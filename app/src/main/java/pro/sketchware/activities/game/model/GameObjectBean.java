@@ -1,5 +1,9 @@
 package pro.sketchware.activities.game.model;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import java.util.UUID;
 
 /**
@@ -278,7 +282,7 @@ public class GameObjectBean {
                 obj.width = 220f;
                 obj.height = 52f;
                 obj.color = 0xFFFFFFFF;
-                obj.text = "Sign Text";
+                obj.text = Helper.getResString(R.string.game_default_sign_text);
                 obj.zIndex = 20;
                 obj.tag = "text";
             }
@@ -486,7 +490,7 @@ public class GameObjectBean {
                 obj.width = 240f;
                 obj.height = 56f;
                 obj.color = 0xFFFFFFFF;
-                obj.text = "Score: 0";
+                obj.text = Helper.getResString(R.string.game_default_score_text);
                 obj.zIndex = 100;
                 obj.tag = "hud";
             }
@@ -505,7 +509,7 @@ public class GameObjectBean {
                 obj.width = 136f;
                 obj.height = 136f;
                 obj.color = 0xFF42A5F5;
-                obj.text = "JUMP";
+                obj.text = Helper.getResString(R.string.game_default_jump_button);
                 obj.actionKey = "JUMP";
                 obj.zIndex = 100;
                 obj.tag = "hud";
@@ -536,7 +540,7 @@ public class GameObjectBean {
                 obj.width = 220f;
                 obj.height = 32f;
                 obj.color = 0xFF66BB6A;
-                obj.text = "100/100";
+                obj.text = Helper.getResString(R.string.game_default_health_bar);
                 obj.zIndex = 100;
                 obj.tag = "hud";
             }
@@ -559,7 +563,7 @@ public class GameObjectBean {
                 obj.color = 0xFF0F172A;
                 obj.alpha = 0.92f;
                 obj.actionKey = "NPC";
-                obj.text = "Hello, hero! Tap to continue...";
+                obj.text = Helper.getResString(R.string.game_default_dialog_text);
                 obj.visible = false;
                 obj.zIndex = 120;
                 obj.tag = "hud";
@@ -570,7 +574,7 @@ public class GameObjectBean {
                 obj.width = 180f;
                 obj.height = 56f;
                 obj.color = 0xFF22C55E;
-                obj.text = "SOUND";
+                obj.text = Helper.getResString(R.string.game_default_sound_toggle);
                 obj.actionKey = "TOGGLE_SOUND";
                 obj.toggled = true;
                 obj.zIndex = 100;

@@ -1309,7 +1309,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         radioButton.setText("");
         radioButton.setTag(fontName);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (int) (ViewInflationUtils.a(this, 1.0f) * 60.0f));
-        radioButton.setGravity(Gravity.CENTER | Gravity.LEFT);
+        radioButton.setGravity(Gravity.CENTER | Gravity.START);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;
     }
@@ -1423,7 +1423,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     private LinearLayout getFontPreview(String fontName) {
         LinearLayout linearLayout = new LinearLayout(this);
         linearLayout.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (ViewInflationUtils.a(this, 1.0f) * 60.0f)));
-        linearLayout.setGravity(Gravity.CENTER | Gravity.LEFT);
+        linearLayout.setGravity(Gravity.CENTER | Gravity.START);
         linearLayout.setOrientation(LinearLayout.HORIZONTAL);
         TextView name = new TextView(this);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1462,7 +1462,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         radioButton.setText(type + " : " + id);
         radioButton.setTag(id);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (ViewInflationUtils.a(this, 1.0f) * 40.0f));
-        radioButton.setGravity(Gravity.CENTER | Gravity.LEFT);
+        radioButton.setGravity(Gravity.CENTER | Gravity.START);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;
     }
@@ -1516,7 +1516,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         layoutParams.topMargin = (int) ViewInflationUtils.a(getContext(), 4.0f);
         layoutParams.bottomMargin = (int) ViewInflationUtils.a(getContext(), 4.0f);
-        radioButton.setGravity(Gravity.CENTER | Gravity.LEFT);
+        radioButton.setGravity(Gravity.CENTER | Gravity.START);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;
     }
@@ -1527,7 +1527,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         layoutParams.topMargin = (int) ViewInflationUtils.a(getContext(), 4.0f);
         layoutParams.bottomMargin = (int) ViewInflationUtils.a(getContext(), 4.0f);
-        checkBox.setGravity(Gravity.CENTER | Gravity.LEFT);
+        checkBox.setGravity(Gravity.CENTER | Gravity.START);
         checkBox.setLayoutParams(layoutParams);
         return checkBox;
     }
@@ -1700,18 +1700,18 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             openBlocksMenuButton.setLayoutParams(params);
             layoutParams = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
             layoutParams.addRule(RelativeLayout.ALIGN_PARENT_TOP);
-            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_END);
             layoutParams.topMargin = DeviceEnvironmentUtils.a(getContext());
             orientation = LinearLayout.HORIZONTAL;
         } else {
             K.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) ViewInflationUtils.a(this, 240.0f)));
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            params.gravity = Gravity.CENTER | Gravity.RIGHT;
+            params.gravity = Gravity.CENTER | Gravity.END;
             int dimension2 = (int) getResources().getDimension(R.dimen.action_button_margin);
             params.setMargins(dimension2, dimension2, dimension2, dimension2);
             openBlocksMenuButton.setLayoutParams(params);
             layoutParams = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_START);
             layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
             orientation = LinearLayout.VERTICAL;
         }
@@ -1736,7 +1736,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         boolean var2 = X;
         if (i == 2) {
             if (!var2) {
-                J.setTranslationX(ViewInflationUtils.a(this, 320.0F));
+                J.setTranslationX(getPaletteClosedTranslation());
             } else {
                 J.setTranslationX(0.0F);
             }
@@ -1753,7 +1753,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
         if (i == 2) {
             U = ObjectAnimator.ofFloat(J, View.TRANSLATION_X, 0.0F);
-            V = ObjectAnimator.ofFloat(J, View.TRANSLATION_X, ViewInflationUtils.a(this, 320.0F));
+            V = ObjectAnimator.ofFloat(J, View.TRANSLATION_X, getPaletteClosedTranslation());
         } else {
             U = ObjectAnimator.ofFloat(J, View.TRANSLATION_Y, 0.0F);
             V = ObjectAnimator.ofFloat(J, View.TRANSLATION_Y, ViewInflationUtils.a(this, 240.0F));
@@ -2601,6 +2601,12 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 }
             });
         });
+    }
+
+    private float getPaletteClosedTranslation() {
+        float distance = ViewInflationUtils.a(this, 320.0F);
+        return getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                ? -distance : distance;
     }
 
     public void t() {

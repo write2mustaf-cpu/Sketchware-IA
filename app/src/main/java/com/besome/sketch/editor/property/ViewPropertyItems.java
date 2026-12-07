@@ -564,9 +564,9 @@ public class ViewPropertyItems extends LinearLayout implements ObjectChangeListe
         removeAllViews();
         LayoutParams params = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT);
-        params.gravity = Gravity.LEFT;
+        params.gravity = Gravity.START;
         setLayoutParams(params);
-        setGravity(Gravity.LEFT);
+        setGravity(Gravity.START);
         ArrayList<String> items = ProjectResourceRegistry.a().a(bean.getClassInfo().getClassName());
         if (items == null) {
             setupViews();

@@ -396,7 +396,7 @@ import pro.sketchware.utility.TranslationFunction;
 
             Helper.applyRipple(ManageJavaActivity.this, holder.binding.more);
 
-            holder.binding.more.setOnClickListener(v -> itemContextMenu(v, position, Gravity.RIGHT));
+            holder.binding.more.setOnClickListener(v -> itemContextMenu(v, position, Gravity.END));
         }
 
         @Override

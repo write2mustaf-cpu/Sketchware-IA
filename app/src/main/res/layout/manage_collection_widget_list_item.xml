@@ -13,22 +13,22 @@
         android:layout_height="match_parent"
         android:layout_gravity="center_vertical"
         android:background="?selectableItemBackground"
-        android:gravity="center|left"
+        android:gravity="center|start"
         android:orientation="horizontal">
 
         <CheckBox
             android:id="@+id/chk_select"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="16dp"
+            android:layout_marginStart="16dp"
             android:contentDescription="@null" />
 
         <LinearLayout
             android:id="@+id/delete_img_container"
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:layout_marginLeft="16dp"
-            android:layout_marginRight="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
             android:alpha="0.8"
             android:background="@drawable/circle_bg_dark_grey_alpha"
             android:gravity="center"
@@ -46,8 +46,8 @@
             android:id="@+id/img_widget"
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:layout_marginLeft="16dp"
-            android:layout_marginRight="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
             android:padding="8dp" />
 
         <TextView

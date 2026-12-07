@@ -27,7 +27,7 @@
                 android:id="@+id/iv_trash"
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_mtrl_delete" />
 
@@ -35,7 +35,7 @@
                 android:id="@+id/tv_delete"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:gravity="center"
                 tools:text="Delete" />
         </LinearLayout>
@@ -61,7 +61,7 @@
                 android:id="@+id/iv_copy"
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/abc_ic_menu_copy_mtrl_am_alpha"
                 tools:tint="?attr/colorControlNormal" />
@@ -70,7 +70,7 @@
                 android:id="@+id/tv_copy"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:gravity="center"
                 tools:text="Duplicate" />
         </LinearLayout>
@@ -96,7 +96,7 @@
                 android:id="@+id/iv_bookmark"
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_mtrl_bookmark" />
 
@@ -104,7 +104,7 @@
                 android:id="@+id/tv_favorite"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:gravity="center"
                 tools:text="Collection" />
         </LinearLayout>
@@ -130,7 +130,7 @@
                 android:id="@+id/iv_detail"
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_mtrl_block" />
 
@@ -138,7 +138,7 @@
                 android:id="@+id/tv_detail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
                 android:gravity="center"
                 tools:text="Detail" />
         </LinearLayout>

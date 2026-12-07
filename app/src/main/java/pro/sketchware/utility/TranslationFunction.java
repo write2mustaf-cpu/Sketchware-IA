@@ -120,14 +120,16 @@ public class TranslationFunction {
 
     public static String getString(Context context, int resId) {
         TranslationFunction translationFunction = instance;
-        return translationFunction != null ? translationFunction.getString(resId) : context.getString(resId);
+        if (translationFunction == null) {
+            return context.getString(resId);
+        }
+        Resources resources = context.getResources();
+        String externalValue = translationFunction.findOverride(unwrapResources(resources), resId);
+        return externalValue != null ? externalValue : resources.getString(resId);
     }
 
     public static String getString(Context context, int resId, Object... formatArgs) {
-        TranslationFunction translationFunction = instance;
-        return translationFunction != null
-                ? translationFunction.getString(resId, formatArgs)
-                : formatString(Locale.getDefault(), context.getString(resId), formatArgs);
+        return formatString(Locale.getDefault(), getString(context, resId), formatArgs);
     }
 
     private static void refreshProvidedStringsFile(Context context) {

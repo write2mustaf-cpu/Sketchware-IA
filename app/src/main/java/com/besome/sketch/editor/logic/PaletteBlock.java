@@ -111,7 +111,7 @@ public class PaletteBlock extends LinearLayout {
         textView.setText(title);
         textView.setTextColor(getColor(context, isDarkThemeEnabled(context) ? R.attr.colorOnSurface : R.attr.colorOnSurfaceInverse));
         textView.setTextSize(10.0F);
-        textView.setGravity(Gravity.CENTER | Gravity.LEFT);
+        textView.setGravity(Gravity.CENTER | Gravity.START);
         textView.setPadding((int) (f * 12.0F), 0, (int) (f * 12.0F), 0);
         cardView.addView(textView);
 

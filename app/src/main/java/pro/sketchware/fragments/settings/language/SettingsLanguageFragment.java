@@ -1,0 +1,94 @@
+package pro.sketchware.fragments.settings.language;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import pro.sketchware.databinding.FragmentSettingsLanguageBinding;
+import pro.sketchware.editor.BaseEditorFragment;
+import pro.sketchware.utility.LanguageManager;
+
+public class SettingsLanguageFragment extends BaseEditorFragment {
+
+    private FragmentSettingsLanguageBinding binding;
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentSettingsLanguageBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        setupToolbar();
+        showCurrentLanguage();
+        setupClickListeners();
+
+        View content = binding.content;
+        int left = content.getPaddingLeft();
+        int top = content.getPaddingTop();
+        int right = content.getPaddingRight();
+        int bottom = content.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(left + bars.left, top, right + bars.right, bottom + bars.bottom);
+            return insets;
+        });
+    }
+
+    private void setupToolbar() {
+        binding.toolbar.setNavigationOnClickListener(v -> {
+            if (requireActivity().getSupportFragmentManager().getBackStackEntryCount() > 0) {
+                requireActivity().getSupportFragmentManager().popBackStack();
+            } else {
+                requireActivity().onBackPressed();
+            }
+        });
+
+        View appBar = binding.appBarLayout;
+        int left = appBar.getPaddingLeft();
+        int top = appBar.getPaddingTop();
+        int right = appBar.getPaddingRight();
+        int bottom = appBar.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(appBar, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(left + bars.left, top + bars.top, right + bars.right, bottom);
+            return insets;
+        });
+    }
+
+    private void showCurrentLanguage() {
+        String language = LanguageManager.getSavedLanguage(requireContext());
+        binding.radioSystem.setChecked(language.isEmpty());
+        binding.radioEnglish.setChecked(LanguageManager.LANGUAGE_ENGLISH.equals(language));
+        binding.radioArabic.setChecked(LanguageManager.LANGUAGE_ARABIC.equals(language));
+    }
+
+    private void setupClickListeners() {
+        binding.cardSystem.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_SYSTEM));
+        binding.cardEnglish.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_ENGLISH));
+        binding.cardArabic.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_ARABIC));
+    }
+
+    private void selectLanguage(String languageTag) {
+        if (languageTag.equals(LanguageManager.getSavedLanguage(requireContext()))) {
+            return;
+        }
+        LanguageManager.setLanguage(requireContext(), languageTag);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+}

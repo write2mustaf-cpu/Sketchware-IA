@@ -1,0 +1,90 @@
+package pro.sketchware.utility;
+
+import android.app.LocaleManager;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.LocaleList;
+
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
+
+public final class LanguageManager {
+
+    public static final String LANGUAGE_SYSTEM = "";
+    public static final String LANGUAGE_ENGLISH = "en";
+    public static final String LANGUAGE_ARABIC = "ar";
+
+    private static final String PREFERENCES = "app_language";
+    private static final String KEY_LANGUAGE = "language_tag";
+
+    private LanguageManager() {
+    }
+
+    public static void applySavedLanguage(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // The framework persists per-app locales on Android 13+, including changes
+            // made from system settings, so there is nothing to reapply here.
+            return;
+        }
+        AppCompatDelegate.setApplicationLocales(toLocales(getSavedLanguage(context)));
+    }
+
+    public static void setLanguage(Context context, String languageTag) {
+        getPreferences(context).edit().putString(KEY_LANGUAGE, languageTag).apply();
+        applyLanguage(context, languageTag);
+    }
+
+    public static String getSavedLanguage(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            String frameworkLanguage = Api33.get(context);
+            if (frameworkLanguage != null) {
+                return frameworkLanguage;
+            }
+        }
+        return getPreferences(context).getString(KEY_LANGUAGE, LANGUAGE_SYSTEM);
+    }
+
+    private static void applyLanguage(Context context, String languageTag) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Api33.apply(context, languageTag);
+        } else {
+            AppCompatDelegate.setApplicationLocales(toLocales(languageTag));
+        }
+    }
+
+    private static LocaleListCompat toLocales(String languageTag) {
+        return languageTag == null || languageTag.isEmpty()
+                ? LocaleListCompat.getEmptyLocaleList()
+                : LocaleListCompat.forLanguageTags(languageTag);
+    }
+
+    private static SharedPreferences getPreferences(Context context) {
+        return context.getApplicationContext()
+                .getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private static final class Api33 {
+        static void apply(Context context, String languageTag) {
+            LocaleManager localeManager = context.getSystemService(LocaleManager.class);
+            if (localeManager == null) {
+                return;
+            }
+            LocaleList locales = languageTag == null || languageTag.isEmpty()
+                    ? LocaleList.getEmptyLocaleList()
+                    : LocaleList.forLanguageTags(languageTag);
+            localeManager.setApplicationLocales(locales);
+        }
+
+        static String get(Context context) {
+            LocaleManager localeManager = context.getSystemService(LocaleManager.class);
+            if (localeManager == null) {
+                return null;
+            }
+            LocaleList locales = localeManager.getApplicationLocales();
+            return locales.isEmpty() ? LANGUAGE_SYSTEM : locales.get(0).getLanguage();
+        }
+    }
+}

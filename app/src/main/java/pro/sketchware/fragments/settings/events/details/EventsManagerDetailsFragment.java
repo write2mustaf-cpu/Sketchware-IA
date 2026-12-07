@@ -64,7 +64,7 @@ public class EventsManagerDetailsFragment extends BaseEditorFragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         configureToolbar(binding.toolbar);
-        binding.toolbar.setTitle("Event Details");
+        binding.toolbar.setTitle(R.string.settings_event_details_title);
         binding.toolbar.setSubtitle(listName);
         binding.fabNewEvent.setOnClickListener(v -> {
             Bundle args = new Bundle();
@@ -184,7 +184,7 @@ public class EventsManagerDetailsFragment extends BaseEditorFragment {
 
             holder.binding.eventTitle.setText((String) item.get("name"));
             if ("".equals(dataArray.get(position).get("var"))) {
-                holder.binding.eventSubtitle.setText("Activity event");
+                holder.binding.eventSubtitle.setText(R.string.settings_event_activity_type);
             } else {
                 holder.binding.eventSubtitle.setText((String) dataArray.get(position).get("var"));
             }
@@ -208,7 +208,7 @@ public class EventsManagerDetailsFragment extends BaseEditorFragment {
             holder.itemView.setOnLongClickListener(v -> {
                 new MaterialAlertDialogBuilder(requireContext())
                         .setTitle((String) dataArray.get(position).get("name"))
-                        .setMessage("Delete this event?")
+                        .setMessage(R.string.settings_delete_event_title)
                         .setPositiveButton("Delete", (dialog, i) -> deleteItem(position))
                         .setNeutralButton("Edit", (dialog, i) -> {
                             Bundle args = new Bundle();

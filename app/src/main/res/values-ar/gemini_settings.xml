@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gemini_key_label">مفتاح Gemini API</string>
+    <string name="gemini_save">حفظ</string>
+    <string name="gemini_key_required">أدخل مفتاح Gemini API.</string>
+    <string name="gemini_loading_models">جارٍ الاستعلام عن النماذج المتاحة…</string>
+    <string name="gemini_saved_models">%1$d نماذج متاحة في الدردشة.</string>
+    <string name="gemini_save_failed">تعذر الحفظ. تحقق من المفتاح والاتصال والوصول إلى النماذج وحاول مرة أخرى.</string>
+</resources>

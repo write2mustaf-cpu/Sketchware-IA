@@ -61,8 +61,8 @@
                         android:id="@+id/lib_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="right"
-                        android:layout_marginLeft="8dp" />
+                        android:layout_gravity="end"
+                        android:layout_marginStart="8dp" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -77,14 +77,14 @@
                 <ImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
-                    android:layout_marginRight="8dp"
+                    android:layout_marginEnd="8dp"
                     android:padding="4dp"
                     android:src="@drawable/ic_mtrl_design" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="left"
+                    android:gravity="start"
                     android:textSize="14sp"
                     android:text="@string/design_library_material_3_description" />
 
@@ -163,14 +163,14 @@
                 <ImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
-                    android:layout_marginRight="8dp"
+                    android:layout_marginEnd="8dp"
                     android:padding="4dp"
                     android:src="@drawable/ic_mtrl_design" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="left"
+                    android:gravity="start"
                     android:textSize="14sp"
                     android:text="@string/design_library_material_3_theme_mode_description" />
 
@@ -207,8 +207,8 @@
                         android:id="@+id/dynamic_colors_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="right"
-                        android:layout_marginLeft="8dp" />
+                        android:layout_gravity="end"
+                        android:layout_marginStart="8dp" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -223,14 +223,14 @@
                 <ImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
-                    android:layout_marginRight="8dp"
+                    android:layout_marginEnd="8dp"
                     android:padding="4dp"
                     android:src="@drawable/ic_mtrl_design" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="left"
+                    android:gravity="start"
                     android:textSize="14sp"
                     android:text="@string/design_library_dynamic_colors_description" />
 
@@ -241,7 +241,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:gravity="left"
+                android:gravity="start"
                 android:padding="8dp"
                 android:textColor="?colorError"
                 android:textSize="14sp"

@@ -42,7 +42,7 @@
             android:id="@+id/cv_console"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="right"
+            android:layout_gravity="end"
             android:clickable="true"
             android:focusable="true">
 
@@ -63,7 +63,7 @@
                     android:id="@+id/tv_goto_console"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="8dp"
+                    android:layout_marginStart="8dp"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     tools:text="Go To Firebase Console" />
             </LinearLayout>
@@ -74,8 +74,8 @@
         android:layout_width="match_parent"
         android:layout_height="1.1999817dip"
         android:layout_marginHorizontal="64dp"
-        android:layout_marginLeft="64dp"
-        android:layout_marginRight="64dp"
+        android:layout_marginStart="64dp"
+        android:layout_marginEnd="64dp"
         android:background="@color/color_secondary"
         android:visibility="gone" />
 

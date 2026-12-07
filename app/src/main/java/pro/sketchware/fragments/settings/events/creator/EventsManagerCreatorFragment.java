@@ -154,11 +154,11 @@ public class EventsManagerCreatorFragment extends BaseEditorFragment {
 
     private void save() {
         if (!filledIn()) {
-            SketchwareUtil.toast("Some required fields are empty!");
+            SketchwareUtil.toast(Helper.getResString(R.string.settings_required_fields_empty));
             return;
         }
         if (!OldResourceIdMapper.isValidIconId(Helper.getText(binding.eventsCreatorIcon))) {
-            binding.eventsCreatorIconTil.setError("Invalid icon ID");
+            binding.eventsCreatorIconTil.setError(Helper.getResString(R.string.settings_invalid_icon_id));
             binding.eventsCreatorIcon.requestFocus();
             return;
         }
@@ -189,7 +189,7 @@ public class EventsManagerCreatorFragment extends BaseEditorFragment {
             arrayList.add(hashMap);
         }
         FileUtil.writeFile(concat, getGson().toJson(arrayList));
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(Helper.getResString(R.string.settings_saved));
         getParentFragmentManager().popBackStack();
     }
 
@@ -210,12 +210,12 @@ public class EventsManagerCreatorFragment extends BaseEditorFragment {
         configureToolbar(binding.toolbar);
 
         if (isEdit) {
-            binding.toolbar.setTitle("Event Properties");
+            binding.toolbar.setTitle(R.string.settings_event_properties_title);
             binding.toolbar.setSubtitle(event_name);
         } else if (isActivityEvent) {
-            binding.toolbar.setTitle("New Activity Event");
+            binding.toolbar.setTitle(R.string.settings_new_activity_event_title);
         } else {
-            binding.toolbar.setTitle("New Event");
+            binding.toolbar.setTitle(R.string.settings_new_event_title);
             binding.toolbar.setSubtitle(lisName);
         }
     }

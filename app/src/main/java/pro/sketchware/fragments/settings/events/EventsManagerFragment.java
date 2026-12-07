@@ -54,7 +54,7 @@ public class EventsManagerFragment extends BaseEditorFragment {
                 }
             }
         }
-        return "Events: " + eventAmount;
+        return Helper.getResString(R.string.settings_events_count, eventAmount);
     }
 
     @Override
@@ -149,9 +149,9 @@ public class EventsManagerFragment extends BaseEditorFragment {
         }
 
         var dialog = new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(existingListener == null ? "New Listener" : "Edit Listener")
+                .setTitle(existingListener == null ? R.string.settings_new_listener_title : R.string.settings_edit_listener_title)
                 .setView(listenerBinding.getRoot())
-                .setPositiveButton("Save", (di, i) -> {
+                .setPositiveButton(Helper.getResString(R.string.common_word_save), (di, i) -> {
                     String listenerName = Helper.getText(listenerBinding.listenerName);
                     if (!listenerName.isEmpty()) {
                         HashMap<String, Object> hashMap = existingListener != null ? existingListener : new HashMap<>();
@@ -170,10 +170,10 @@ public class EventsManagerFragment extends BaseEditorFragment {
                         addListenerItem();
                         di.dismiss();
                     } else {
-                        SketchwareUtil.toastError("Invalid name!");
+                        SketchwareUtil.toastError(Helper.getResString(R.string.settings_invalid_name));
                     }
                 })
-                .setNegativeButton("Cancel", (di, i) -> di.dismiss()).create();
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel), (di, i) -> di.dismiss()).create();
         dialog.show();
     }
 
@@ -189,23 +189,23 @@ public class EventsManagerFragment extends BaseEditorFragment {
 
     private void showImportEventsDialog() {
         FilePickerOptions options = new FilePickerOptions();
-        options.setTitle("Select a .txt file");
+        options.setTitle(Helper.getResString(R.string.settings_select_txt_file));
         options.setExtensions(new String[]{"txt"});
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override
             public void onFileSelected(File file) {
                 if (FileUtil.readFile(file.getAbsolutePath()).isEmpty()) {
-                    SketchwareUtil.toastError("The selected file is empty!");
+                    SketchwareUtil.toastError(Helper.getResString(R.string.common_message_selected_file_empty));
                 } else if (FileUtil.readFile(file.getAbsolutePath()).equals("[]")) {
-                    SketchwareUtil.toastError("The selected file is empty!");
+                    SketchwareUtil.toastError(Helper.getResString(R.string.common_message_selected_file_empty));
                 } else {
                     try {
                         String[] split = FileUtil.readFile(file.getAbsolutePath()).split("\n");
                         importEvents(new Gson().fromJson(split[0], Helper.TYPE_MAP_LIST),
                                 new Gson().fromJson(split[1], Helper.TYPE_MAP_LIST));
                     } catch (Exception e) {
-                        SketchwareUtil.toastError("Invalid file");
+                        SketchwareUtil.toastError(Helper.getResString(R.string.settings_invalid_file));
                     }
                 }
             }
@@ -226,7 +226,7 @@ public class EventsManagerFragment extends BaseEditorFragment {
         listMap.addAll(data);
         FileUtil.writeFile(EventsManagerConstants.LISTENERS_FILE.getAbsolutePath(), new Gson().toJson(listMap));
         refreshList();
-        SketchwareUtil.toast("Successfully imported events");
+        SketchwareUtil.toast(Helper.getResString(R.string.settings_events_import_success));
     }
 
     private void exportListener(int p) {
@@ -244,8 +244,8 @@ public class EventsManagerFragment extends BaseEditorFragment {
             }
         }
         FileUtil.writeFile(concat + ex.get(0).get("name").toString() + ".txt", new Gson().toJson(ex) + "\n" + new Gson().toJson(ex2));
-        SketchwareUtil.toast("Successfully exported event to:\n" +
-                "/Internal storage/.sketchware/data/system/export/events", Toast.LENGTH_LONG);
+        SketchwareUtil.toast(Helper.getResString(R.string.settings_event_export_success,
+                "/Internal storage/.sketchware/data/system/export/events"), Toast.LENGTH_LONG);
     }
 
     private void exportAllEvents() {
@@ -255,8 +255,8 @@ public class EventsManagerFragment extends BaseEditorFragment {
         }
         FileUtil.writeFile(new File(EventsManagerConstants.EVENT_EXPORT_LOCATION, "All_Events.txt").getAbsolutePath(),
                 new Gson().toJson(listMap) + "\n" + new Gson().toJson(events));
-        SketchwareUtil.toast("Successfully exported events to:\n" +
-                "/Internal storage/.sketchware/data/system/export/events", Toast.LENGTH_LONG);
+        SketchwareUtil.toast(Helper.getResString(R.string.settings_events_export_success,
+                "/Internal storage/.sketchware/data/system/export/events"), Toast.LENGTH_LONG);
     }
 
     private void addListenerItem() {
@@ -318,7 +318,7 @@ public class EventsManagerFragment extends BaseEditorFragment {
             holder.itemView.setOnLongClickListener(v -> {
                 new MaterialAlertDialogBuilder(context)
                         .setTitle(name)
-                        .setItems(new String[]{"Edit", "Export", "Delete"}, (dialog, which) -> {
+                        .setItems(new String[]{Helper.getResString(R.string.common_word_edit), Helper.getResString(R.string.common_word_export), Helper.getResString(R.string.common_word_delete)}, (dialog, which) -> {
                             switch (which) {
                                 case 0:
                                     showEditListenerDialog(position);
@@ -328,14 +328,14 @@ public class EventsManagerFragment extends BaseEditorFragment {
                                     break;
                                 case 2:
                                     new MaterialAlertDialogBuilder(context)
-                                            .setTitle("Delete listener")
-                                            .setMessage("Are you sure you want to delete this item?")
-                                            .setPositiveButton("Yes", (di, i) -> {
+                                            .setTitle(R.string.settings_delete_listener_title)
+                                            .setMessage(R.string.settings_delete_item_message)
+                                            .setPositiveButton(Helper.getResString(R.string.common_word_yes), (di, i) -> {
                                                 deleteRelatedEvents(name);
                                                 deleteItem(position);
                                                 di.dismiss();
                                             })
-                                            .setNegativeButton("No", (di, i) -> di.dismiss())
+                                            .setNegativeButton(Helper.getResString(R.string.common_word_no), (di, i) -> di.dismiss())
                                             .show();
                                     break;
                             }

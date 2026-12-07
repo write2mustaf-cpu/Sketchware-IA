@@ -74,7 +74,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:gravity="left"
+                    android:gravity="start"
                     android:padding="8dp"
                     android:text="@string/settings_appearance_theme_light"
                     tools:textColor="?colorOnPrimary" />
@@ -84,7 +84,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:gravity="right"
+                    android:gravity="end"
                     android:padding="8dp"
                     tools:text="#FFFFFF"
                     tools:textColor="?colorPrimary" />
@@ -103,7 +103,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:gravity="left"
+                    android:gravity="start"
                     android:padding="8dp"
                     tools:text="#0000FF"
                     tools:textColor="?colorOnPrimary" />
@@ -113,7 +113,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:gravity="right"
+                    android:gravity="end"
                     android:padding="8dp"
                     android:text="@string/settings_appearance_theme_dark"
                     tools:textColor="?colorPrimary" />
@@ -135,7 +135,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:paddingLeft="8dp"
+                android:paddingStart="8dp"
                 android:visibility="gone"
                 app:srcCompat="@drawable/checked_white_32"
                 tools:visibility="visible" />

@@ -29,14 +29,14 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:layout_marginRight="8dp"
+                    android:layout_marginEnd="8dp"
                     android:src="@drawable/ic_add_circle_outline_grey600_36dp" />
 
                 <TextView
                     android:id="@+id/tv_manual_add_ad_unit"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingLeft="4dp"
+                    android:paddingStart="4dp"
                     android:textSize="15sp"
                     tools:text="@string/design_library_admob_button_manual_add_to_adunit" />
             </LinearLayout>

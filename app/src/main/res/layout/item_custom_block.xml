@@ -29,9 +29,9 @@
                 android:id="@+id/tv_block_id"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_toRightOf="@id/checkBox"
+                android:layout_toEndOf="@id/checkBox"
                 android:paddingVertical="8dp"
-                android:paddingLeft="4dp"
+                android:paddingStart="4dp"
                 android:singleLine="true"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 tools:text="Block ID" />
@@ -43,7 +43,7 @@
                 android:layout_below="@id/tv_block_id"
                 android:layout_alignStart="@id/tv_block_id"
                 android:orientation="horizontal"
-                android:paddingLeft="4dp"
+                android:paddingStart="4dp"
                 android:paddingBottom="8dp"/>
 
         </RelativeLayout>

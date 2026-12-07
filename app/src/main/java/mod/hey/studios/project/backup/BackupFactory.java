@@ -526,7 +526,7 @@ public class BackupFactory {
     public void backupAndroidStudioProject(String project_name) {
         File sourceFolder = getProjectDirectory();
         if (!sourceFolder.exists() || !sourceFolder.isDirectory()) {
-            error = "Android Studio project folder not found";
+            error = Helper.getResString(R.string.ui_backup_android_studio_folder_not_found);
             outPath = null;
             return;
         }
@@ -630,7 +630,7 @@ public class BackupFactory {
 
         File targetFolder = getProjectDirectory();
         if (targetFolder.exists()) {
-            error = "project id already exists";
+            error = Helper.getResString(R.string.ui_backup_project_id_exists);
             restoreSuccess = false;
             return;
         }
@@ -716,7 +716,7 @@ public class BackupFactory {
         File outFolder = createUniqueTempFolder(getBackupDirFile(), name + "_" + sc_id + "_restore");
 
         if (!unzip(swbPath, outFolder)) {
-            error = "couldn't unzip the backup";
+            error = Helper.getResString(R.string.ui_backup_couldnt_unzip);
             restoreSuccess = false;
             deleteRecursivelyQuiet(outFolder);
             return;
@@ -1133,7 +1133,10 @@ public class BackupFactory {
 
     private String sanitizeFileName(String name) {
         String sanitized = name == null ? "" : name.replaceAll("[\\\\/:*?\"<>|]", "_").trim();
-        return sanitized.isEmpty() ? "ProjectBackup" : sanitized;
+        if (sanitized.isEmpty() || ".".equals(sanitized) || "..".equals(sanitized)) {
+            return "ProjectBackup";
+        }
+        return sanitized;
     }
 
     private static boolean unzipSafely(File zipFile, File destinationDir) {

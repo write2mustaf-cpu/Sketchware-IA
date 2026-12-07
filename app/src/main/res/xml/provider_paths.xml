@@ -1,7 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <paths>
     <external-path
-        name="external_files"
-        path="." />
+        name="sketchware"
+        path="sketchware/" />
+    <external-path
+        name="dot_sketchware"
+        path=".sketchware/" />
     <external-files-path
         name="external_app_files"
         path="." />

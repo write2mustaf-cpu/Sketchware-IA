@@ -14,6 +14,7 @@ import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import pro.sketchware.R;
 import pro.sketchware.chat.BaseAppCompatActivity;
+import pro.sketchware.chat.SecretStore;
 import pro.sketchware.chat.port.VoidPortSettings;
 
 public final class IaSettingsActivity extends BaseAppCompatActivity {
@@ -88,6 +89,14 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
         status.setText(R.string.gemini_loading_models);
         String requestKey = key;
         new Thread(() -> {
+            if (!SecretStore.isAvailable()) {
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        finishRequest(getString(R.string.gemini_secure_storage_failed));
+                    }
+                });
+                return;
+            }
             try {
                 HttpUrl url = HttpUrl.get(VoidPortSettings.defaultBaseForProviderType("gemini") + "/models");
                 List<String> models = GeminiCatalog.fetch(client, url, requestKey);
@@ -96,6 +105,12 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
                     try {
                         VoidPortSettings.saveGeminiCatalog(prefs, requestKey, models);
                         keyField.setText("");
+                        String stored = prefs.getString(
+                                VoidPortSettings.providerPrefKey("gemini", "api_key"), "");
+                        if (stored == null || stored.trim().isEmpty()) {
+                            finishRequest(getString(R.string.gemini_secure_storage_failed));
+                            return;
+                        }
                         clear.setEnabled(true);
                         finishRequest(getString(R.string.gemini_saved_models, models.size()));
                     } catch (org.json.JSONException e) {

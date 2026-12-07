@@ -14,4 +14,5 @@
     <string name="gemini_clear_key_message">سيُحذف المفتاح المحفوظ وقائمة النماذج من هذا الجهاز.</string>
     <string name="gemini_clear_key_confirm">مسح</string>
     <string name="gemini_key_cleared">تم مسح المفتاح.</string>
+    <string name="gemini_secure_storage_failed">تعذر تخزين المفتاح بأمان على هذا الجهاز. حاول مرة أخرى أو تحقق من إعدادات أمان الجهاز.</string>
 </resources>

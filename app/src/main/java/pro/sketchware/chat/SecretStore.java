@@ -31,6 +31,8 @@ public final class SecretStore {
     private static final String KEYSTORE = "AndroidKeyStore";
     private static final String KEY_ALIAS = "axion_secret_key_v1";
     private static final String PREFIX = "enc:v1:";
+    /** Stored instead of plaintext when the Keystore is unavailable. */
+    private static final String UNAVAILABLE = PREFIX + "unavailable";
     private static final int GCM_TAG_BITS = 128;
     private static final int IV_BYTES = 12;
 
@@ -42,9 +44,26 @@ public final class SecretStore {
         return value != null && value.startsWith(PREFIX);
     }
 
+    /** True when a write failed closed because the Keystore was unavailable. */
+    public static boolean isUnavailable(String value) {
+        return UNAVAILABLE.equals(value);
+    }
+
+    /** Verifies that the Keystore key can be created or loaded before saving. */
+    public static boolean isAvailable() {
+        try {
+            obtainKey();
+            return true;
+        } catch (Exception e) {
+            Log.w(TAG, "Keystore unavailable", e);
+            return false;
+        }
+    }
+
     /**
-     * Encrypts a secret. Plain input is returned unchanged when Keystore is
-     * unavailable so callers never lose data (degrades to plaintext on disk).
+     * Encrypts a secret. When the Keystore is unavailable the value is replaced
+     * with {@link #UNAVAILABLE} so plaintext never reaches disk; readers see an
+     * empty value and the UI asks the user to re-enter the credential.
      */
     public static String encrypt(String plain) {
         if (plain == null || plain.isEmpty() || isEncrypted(plain)) {
@@ -59,8 +78,8 @@ public final class SecretStore {
                     + Base64.encodeToString(iv, Base64.NO_WRAP) + ":"
                     + Base64.encodeToString(ciphertext, Base64.NO_WRAP);
         } catch (Exception e) {
-            Log.w(TAG, "encrypt failed; storing as-is", e);
-            return plain;
+            Log.w(TAG, "encrypt failed; refusing to store plaintext", e);
+            return UNAVAILABLE;
         }
     }
 
@@ -68,6 +87,9 @@ public final class SecretStore {
     public static String decrypt(String value) {
         if (!isEncrypted(value)) {
             return value;
+        }
+        if (isUnavailable(value)) {
+            return "";
         }
         try {
             String[] parts = value.substring(PREFIX.length()).split(":", 2);

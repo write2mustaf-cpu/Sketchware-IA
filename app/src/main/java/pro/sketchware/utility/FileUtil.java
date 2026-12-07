@@ -56,6 +56,8 @@ import java.util.zip.ZipInputStream;
 
 @SuppressWarnings("unused")
 public class FileUtil {
+    private static final long MAX_ZIP_UNCOMPRESSED_BYTES = 2L * 1024 * 1024 * 1024;
+    private static final int MAX_ZIP_ENTRIES = 100_000;
     public static long getFileSize(File file) {
         if (file == null || !file.exists()) {
             return 0;
@@ -746,19 +748,12 @@ public class FileUtil {
     }
 
     public static byte[] readFromInputStream(InputStream stream) {
-        int available;
-
-        try {
-            available = stream.available();
-        } catch (IOException e) {
-            available = 0;
-        }
-
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        byte[] buffer = new byte[available];
+        byte[] buffer = new byte[8192];
 
         try {
-            for (int len = stream.read(buffer); len != -1; len = stream.read(buffer)) {
+            int len;
+            while ((len = stream.read(buffer)) != -1) {
                 outputStream.write(buffer, 0, len);
             }
         } catch (IOException e) {
@@ -788,19 +783,43 @@ public class FileUtil {
 
     public static void extractZipTo(ZipInputStream input, String outPath) throws IOException {
         File outDir = new File(outPath);
-        if (!outDir.exists()) {
-            outDir.mkdirs();
+        if (!outDir.exists() && !outDir.mkdirs()) {
+            throw new IOException("Could not create output directory: " + outDir.getAbsolutePath());
         }
+        String canonicalRoot = outDir.getCanonicalPath() + File.separator;
+        byte[] buffer = new byte[8192];
+        long totalBytes = 0;
+        int entryCount = 0;
 
         ZipEntry entry = input.getNextEntry();
         while (entry != null) {
-            String entryPathExtracted = new File(outPath, entry.getName()).getAbsolutePath();
+            if (++entryCount > MAX_ZIP_ENTRIES) {
+                throw new IOException("Too many zip entries");
+            }
+            File target = new File(outPath, entry.getName());
+            if (!target.getCanonicalPath().startsWith(canonicalRoot)) {
+                throw new IOException("Invalid zip entry: " + entry.getName());
+            }
 
             if (entry.isDirectory()) {
-                new File(entryPathExtracted).mkdirs();
+                if (!target.exists() && !target.mkdirs()) {
+                    throw new IOException("Could not create directory: " + target.getAbsolutePath());
+                }
             } else {
-                new File(entryPathExtracted).getParentFile().mkdirs();
-                writeBytes(new File(entryPathExtracted), readFromInputStream(input));
+                File parent = target.getParentFile();
+                if (parent != null && !parent.exists() && !parent.mkdirs()) {
+                    throw new IOException("Could not create directory: " + parent.getAbsolutePath());
+                }
+                try (FileOutputStream output = new FileOutputStream(target)) {
+                    int length;
+                    while ((length = input.read(buffer)) > 0) {
+                        totalBytes += length;
+                        if (totalBytes > MAX_ZIP_UNCOMPRESSED_BYTES) {
+                            throw new IOException("Zip too large");
+                        }
+                        output.write(buffer, 0, length);
+                    }
+                }
             }
             input.closeEntry();
             entry = input.getNextEntry();

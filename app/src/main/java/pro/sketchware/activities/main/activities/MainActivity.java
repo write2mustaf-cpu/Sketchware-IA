@@ -267,7 +267,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
 
                             if (BackupFactory.zipContainsFile(path, "local_libs")) {
                                 new MaterialAlertDialogBuilder(MainActivity.this)
-                                        .setTitle("Warning")
+                                        .setTitle(R.string.common_word_warning)
                                         .setMessage(BackupRestoreManager.getRestoreIntegratedLocalLibrariesMessage(false, -1, -1, null))
                                         .setPositiveButton(R.string.common_word_copy, (dialog, which) -> manager.doRestore(path, true))
                                         .setNegativeButton(R.string.ui_don_t_copy, (dialog, which) -> manager.doRestore(path, false))

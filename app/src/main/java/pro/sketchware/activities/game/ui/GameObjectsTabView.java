@@ -215,7 +215,7 @@ public class GameObjectsTabView extends FrameLayout {
         box.addView(lblName);
 
         EditText etName = new EditText(context);
-        etName.setHint(R.string.ui_leave_blank_for_auto_name);
+        etName.setHint(Helper.getResString(R.string.ui_leave_blank_for_auto_name));
         etName.setInputType(InputType.TYPE_CLASS_TEXT);
         etName.setSingleLine(true);
         box.addView(etName);

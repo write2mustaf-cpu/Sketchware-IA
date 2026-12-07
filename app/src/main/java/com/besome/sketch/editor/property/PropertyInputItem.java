@@ -301,9 +301,9 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                             binding.tiInput.setError(null);
                         } else {
                             if (key.equals("property_scale_x") || key.equals("property_scale_y")) {
-                                binding.tiInput.setError("Value must be 0.1 or greater");
+                                binding.tiInput.setError(Helper.getResString(R.string.ui_value_must_be_0_1_or_greater));
                             } else {
-                                binding.tiInput.setError("Value must be 0 or greater");
+                                binding.tiInput.setError(Helper.getResString(R.string.ui_value_must_be_0_or_greater));
                             }
                         }
                     } else if (key.equals("property_progress") && bean != null) {
@@ -323,7 +323,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                         }
                     }
                 } catch (NumberFormatException e) {
-                    binding.tiInput.setError("Invalid value");
+                    binding.tiInput.setError(Helper.getResString(R.string.ui_invalid_value));
                 }
             }
         });
@@ -391,7 +391,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                 } else {
                     binding.sliderSection.setVisibility(View.VISIBLE);
                     binding.tiInput.setVisibility(View.GONE);
-                    customButton.setText("Custom");
+                    customButton.setText(R.string.ui_custom_2);
                 }
             });
 
@@ -1027,7 +1027,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         var input = binding.edTiAutoCompleteInput;
         binding.tiInput.setVisibility(View.GONE);
         binding.tiAutoCompleteInput.setVisibility(View.VISIBLE);
-        binding.tiAutoCompleteInput.setHint(R.string.ui_enter_new_attribute);
+        binding.tiAutoCompleteInput.setHint(Helper.getResString(R.string.ui_enter_new_attribute));
         input.setAdapter(
                 new ArrayAdapter<>(
                         getContext(),

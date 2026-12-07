@@ -1433,7 +1433,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         linearLayout.addView(name);
         TextView preview = new TextView(this);
         preview.setLayoutParams(layoutParams);
-        preview.setText("Preview");
+        preview.setText(R.string.common_word_preview);
 
         Typeface typeface;
         if (fontName.equalsIgnoreCase("default_font")) {
@@ -2044,7 +2044,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             LogicSyntaxChecker.SyntaxResult result = (LogicSyntaxChecker.SyntaxResult) v.getTag();
             if (result != null && !result.isValid) {
                 new MaterialAlertDialogBuilder(this)
-                        .setTitle("Syntax Error Details")
+                        .setTitle(R.string.ui_syntax_error_details)
                         .setMessage(result.errorMessage)
                         .setPositiveButton(R.string.common_word_ok, null)
                         .show();

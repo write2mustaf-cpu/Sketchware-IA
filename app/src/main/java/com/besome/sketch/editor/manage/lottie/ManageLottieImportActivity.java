@@ -171,7 +171,7 @@ public class ManageLottieImportActivity extends BaseAppCompatActivity implements
         ed_input_edittext = ed_input.getEditText();
         ed_input_edittext.setText(selectedCollections.get(0).resName);
         ed_input_edittext.setPrivateImeOptions("defaultInputmode=english;");
-        ed_input.setHint("Enter Lottie animation name");
+        ed_input.setHint(Helper.getResString(R.string.ui_enter_lottie_animation_name));
         nameValidator = new DualListNameInputValidator(getApplicationContext(), ed_input.getTextInputLayout(), ComponentNameRegistry.b, getReservedProjectLottieNames(), getReservedSelectedCollectionNames());
         chk_samename = findViewById(R.id.chk_samename);
         chk_samename.setOnCheckedChangeListener((buttonView, isChecked) -> {

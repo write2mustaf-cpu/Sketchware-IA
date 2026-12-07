@@ -123,8 +123,8 @@ public class BlockSelectorManagerFragment extends BaseEditorFragment {
 
     private void showCreateEditDialog(int index, boolean isEdit) {
         DialogBlockConfigurationBinding dialogBinding = DialogBlockConfigurationBinding.inflate(LayoutInflater.from(requireContext()));
-        dialogBinding.tilPalettesPath.setHint(R.string.settings_selector_name_hint);
-        dialogBinding.tilBlocksPath.setHint(R.string.settings_selector_title_hint);
+        dialogBinding.tilPalettesPath.setHint(Helper.getResString(R.string.settings_selector_name_hint));
+        dialogBinding.tilBlocksPath.setHint(Helper.getResString(R.string.settings_selector_title_hint));
 
         if (isEdit) {
             dialogBinding.palettesPath.setText(selectors.get(index).getName());

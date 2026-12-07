@@ -168,7 +168,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
         binding.title.setText(R.string.studio_action_dependencies);
         binding.dependencyInput.setText(queuedDependencies.get(0));
         binding.dependencyInput.setEnabled(false);
-        binding.dependencyInputLayout.setHint(R.string.studio_dependencies_detected_input_hint);
+        binding.dependencyInputLayout.setHint(Helper.getResString(R.string.studio_dependencies_detected_input_hint));
         binding.dependencyInfo.setText(getString(R.string.studio_dependencies_queue_info, queuedDependencies.size()));
         binding.btnDownload.setText(R.string.studio_dependencies_download_all);
     }
@@ -181,14 +181,14 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
 
         dependencyName = Helper.getText(binding.dependencyInput);
         if (dependencyName.isEmpty()) {
-            binding.dependencyInputLayout.setError("Please enter a dependency");
+            binding.dependencyInputLayout.setError(Helper.getResString(R.string.ui_please_enter_a_dependency));
             binding.dependencyInputLayout.setErrorEnabled(true);
             return;
         }
 
         var parts = parseDependencyName(dependencyName);
         if (parts == null) {
-            binding.dependencyInputLayout.setError("Invalid dependency format");
+            binding.dependencyInputLayout.setError(Helper.getResString(R.string.ui_invalid_dependency_format));
             binding.dependencyInputLayout.setErrorEnabled(true);
             return;
         }
@@ -348,7 +348,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                 public void onVersionNotFound(@NonNull Artifact dep) {
                     handler.post(() -> {
                         DependencyDownloadItem item = findOrCreateDependencyItem(dep);
-                        item.setError("Version not available");
+                        item.setError(Helper.getResString(R.string.ui_version_not_available));
                         dependencyAdapter.updateDependency(item);
                     });
                 }
@@ -357,7 +357,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                 public void onDependenciesNotFound(@NonNull Artifact dep) {
                     handler.post(() -> {
                         DependencyDownloadItem item = findOrCreateDependencyItem(dep);
-                        item.setError("Dependencies not found");
+                        item.setError(Helper.getResString(R.string.ui_dependencies_not_found));
                         dependencyAdapter.updateDependency(item);
                     });
                 }
@@ -375,7 +375,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                 public void invalidPackaging(@NonNull Artifact dep) {
                     handler.post(() -> {
                         DependencyDownloadItem item = findOrCreateDependencyItem(dep);
-                        item.setError("Invalid packaging");
+                        item.setError(Helper.getResString(R.string.ui_invalid_packaging));
                         dependencyAdapter.updateDependency(item);
                     });
                 }

@@ -218,7 +218,7 @@ public class ArraysEditor extends Fragment {
             hasUnsavedChanges = true;
         });
         dialog.setNeutralButton(Helper.getResString(R.string.common_word_delete), (d, which) -> new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Warning")
+                .setTitle(R.string.common_word_warning)
                 .setMessage("Are you sure you want to delete " + array.getArrayName() + "?")
                 .setPositiveButton(R.string.common_word_yes, (d2, w) -> {
                     arraysList.remove(position);
@@ -255,7 +255,7 @@ public class ArraysEditor extends Fragment {
                     @Override
                     public void onItemLongClick(LinkedHashMap<String, String> attributes, String attr) {
                         new MaterialAlertDialogBuilder(requireContext())
-                                .setTitle("Warning")
+                                .setTitle(R.string.common_word_warning)
                                 .setMessage("Are you sure you want to delete " + attr + "?")
                                 .setPositiveButton(R.string.common_word_yes, (d, w) -> {
                                     attributes.remove(attr);

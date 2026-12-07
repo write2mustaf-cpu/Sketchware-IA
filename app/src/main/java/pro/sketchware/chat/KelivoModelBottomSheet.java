@@ -1,5 +1,7 @@
 package pro.sketchware.chat;
 
+import mod.hey.studios.util.Helper;
+
 
 import pro.sketchware.R;
 import android.content.Context;
@@ -75,7 +77,7 @@ public final class KelivoModelBottomSheet {
             if (providerId == null) {
                 back.setVisibility(View.GONE);
                 title.setText(R.string.axion_choose_provider);
-                search.setHint(R.string.axion_search_providers);
+                search.setHint(Helper.getResString(R.string.axion_search_providers));
                 favoritesJump.setVisibility(View.GONE);
                 adapter.submit(buildProviderRows(activity, allProviders, query, prefs));
                 return;
@@ -86,14 +88,14 @@ public final class KelivoModelBottomSheet {
                 openProviderId.set(null);
                 back.setVisibility(View.GONE);
                 title.setText(R.string.axion_choose_provider);
-                search.setHint(R.string.axion_search_providers);
+                search.setHint(Helper.getResString(R.string.axion_search_providers));
                 favoritesJump.setVisibility(View.GONE);
                 adapter.submit(buildProviderRows(activity, allProviders, query, prefs));
                 return;
             }
             back.setVisibility(View.VISIBLE);
             title.setText(provider.title);
-            search.setHint(R.string.axion_search_models);
+            search.setHint(Helper.getResString(R.string.axion_search_models));
             favoritesJump.setVisibility(hasPinnedForProvider(activity, provider.providerId)
                     ? View.VISIBLE : View.GONE);
             adapter.submit(buildModelRows(activity, provider, query, prefs));

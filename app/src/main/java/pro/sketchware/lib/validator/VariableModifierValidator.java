@@ -1,5 +1,9 @@
 package pro.sketchware.lib.validator;
 
+import mod.hey.studios.util.Helper;
+
+import pro.sketchware.R;
+
 import android.content.Context;
 
 import com.google.android.material.textfield.TextInputLayout;
@@ -27,7 +31,7 @@ public class VariableModifierValidator extends TextInputValidator {
         String reconsInput = String.join(" ", words);
 
         if (!input.equals(reconsInput)) {
-            b.setError("Extra spaces between words or at the end are not allowed.");
+            b.setError(Helper.getResString(R.string.ui_extra_spaces_between_words_or_at_the_end_are_not));
             d = false;
             return;
         }
@@ -47,7 +51,7 @@ public class VariableModifierValidator extends TextInputValidator {
             }
             if (isAccessModifier(word)) {
                 if (hasAccessModifier) {
-                    b.setError("Access modifier can only set one of public / protected / private");
+                    b.setError(Helper.getResString(R.string.ui_access_modifier_can_only_set_one_of_public_prote));
                     d = false;
                     return;
                 }

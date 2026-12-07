@@ -305,7 +305,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             }
             fileName.setText(currentJavaFileName);
         } else if (viewPager.getCurrentItem() == 3) {
-            fileName.setText("strings.xml");
+            fileName.setText(R.string.strings_xml);
         }
     }
 
@@ -427,8 +427,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                                 }
                             }
                         } else {
-                            String sharedErrorMessage = "Failed to install package, result code: " + result.getCode() + ". ";
-                            SketchwareUtil.toastError(sharedErrorMessage + "Logs are available in /Internal storage/.sketchware/debug.txt", Toast.LENGTH_LONG);
+                            String sharedErrorMessage = getString(R.string.ui_failed_to_install_package_result_code) + result.getCode() + ". ";
+                            SketchwareUtil.toastError(sharedErrorMessage + getString(R.string.ui_logs_available_in_debug), Toast.LENGTH_LONG);
                             LogUtil.e("DesignActivity", sharedErrorMessage + "stdout: " + stdout + ", stderr: " + stderr);
                         }
                     });
@@ -553,11 +553,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             }).start();
             return true;
         });
-        bottomMenu.add(Menu.NONE, 3, Menu.NONE, "Show last compile error").setOnMenuItemClickListener(item -> {
+        bottomMenu.add(Menu.NONE, 3, Menu.NONE, getString(R.string.ui_show_last_compile_error)).setOnMenuItemClickListener(item -> {
             new CompileErrorSaver(sc_id).showLastErrors(this);
             return true;
         });
-        bottomMenu.add(Menu.NONE, 5, Menu.NONE, "Show source code").setOnMenuItemClickListener(item -> {
+        bottomMenu.add(Menu.NONE, 5, Menu.NONE, getString(R.string.design_drawer_menu_title_source_code)).setOnMenuItemClickListener(item -> {
             showCurrentActivitySrcCode();
             return true;
         });

@@ -457,7 +457,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
     private void showProviderGroupPicker() {
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_text_input, null);
         TextInputEditText input = dialogView.findViewById(R.id.dialog_edit_text);
-        input.setHint(R.string.ia_group_label);
+        input.setHint(Helper.getResString(R.string.ia_group_label));
         input.setText("other".equals(providerGroup) ? "" : providerGroup);
         new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ia_group_label))
@@ -480,7 +480,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
     private void showMultiKeyManager() {
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_text_input, null);
         TextInputEditText input = dialogView.findViewById(R.id.dialog_edit_text);
-        input.setHint(R.string.ia_multi_key_dialog_hint);
+        input.setHint(Helper.getResString(R.string.ia_multi_key_dialog_hint));
         input.setSingleLine(false);
         input.setMinLines(5);
         JSONObject config = VoidPortSettings.getProviderConfigObject(prefs, providerId);
@@ -531,7 +531,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
     private void showNetworkSettings() {
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_text_input, null);
         TextInputEditText input = dialogView.findViewById(R.id.dialog_edit_text);
-        input.setHint(R.string.ia_network_dialog_hint);
+        input.setHint(Helper.getResString(R.string.ia_network_dialog_hint));
         JSONObject config = VoidPortSettings.getProviderConfigObject(prefs, providerId);
         String host = config == null ? "" : config.optString("proxyHost", "");
         String port = config == null ? "8080" : config.optString("proxyPort", "8080");
@@ -569,9 +569,9 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         int padding = Math.round(20 * getResources().getDisplayMetrics().density);
         content.setPadding(padding, 0, padding, 0);
         TextInputEditText headers = new TextInputEditText(this);
-        headers.setHint(R.string.ia_custom_headers_hint);
+        headers.setHint(Helper.getResString(R.string.ia_custom_headers_hint));
         TextInputEditText body = new TextInputEditText(this);
-        body.setHint(R.string.ia_custom_body_hint);
+        body.setHint(Helper.getResString(R.string.ia_custom_body_hint));
         body.setMinLines(3);
         JSONObject config = VoidPortSettings.getProviderConfigObject(prefs, providerId);
         headers.setText(config == null ? "{}" : config.optString("headers", "{}"));
@@ -637,7 +637,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_text_input, null);
         TextInputEditText input = dialogView.findViewById(R.id.dialog_edit_text);
         if (input != null) {
-            input.setHint(R.string.ia_model_id_label);
+            input.setHint(Helper.getResString(R.string.ia_model_id_label));
         }
 
         new MaterialAlertDialogBuilder(this)
@@ -736,7 +736,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.ia_delete_provider, (dialog, which) -> {
                     VoidPortSettings.removeProviderConfig(prefs, providerId);
-                    Toast.makeText(this, providerName + " excluído", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, String.format(getString(R.string.ui_provider_deleted), providerName), Toast.LENGTH_SHORT).show();
                     finish();
                 })
                 .show();

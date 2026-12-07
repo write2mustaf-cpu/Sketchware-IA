@@ -180,8 +180,8 @@ import pro.sketchware.utility.TranslationFunction;
 
         var dialog = new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
-                .setTitle("Create new")
-                .setMessage("File extension will be added automatically based on the file type you select")
+                .setTitle(R.string.assets_manager_add_new)
+                .setMessage(R.string.ui_file_extension_will_be_added_automatically_based)
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(R.string.common_word_create, null)
                 .create();

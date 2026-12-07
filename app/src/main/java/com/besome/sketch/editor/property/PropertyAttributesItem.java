@@ -235,7 +235,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                                 if (isReference(attr)) {
                                     List<String> targets = referenceTargets();
                                     new MaterialAlertDialogBuilder(getContext())
-                                            .setTitle("Choose an id")
+                                            .setTitle(R.string.ui_choose_an_id)
                                             .setAdapter(new ArrayAdapter<>(getContext(), android.R.layout.simple_list_item_1, targets), (d2, w2) -> {
                                                 var id = targets.get(w2);
                                                 if (constraintMode || new CircularDependencyDetector(beans, bean).isLegalAttribute(id, attr)) {
@@ -327,7 +327,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                     var filteredIds = new ArrayList<>(referenceTargets());
                     filteredIds.remove(value.get(attr));
                     new MaterialAlertDialogBuilder(getContext())
-                            .setTitle("Choose an id")
+                            .setTitle(R.string.ui_choose_an_id)
                             .setAdapter(new ArrayAdapter<>(getContext(), android.R.layout.simple_list_item_1, filteredIds), (d, w) -> {
                                 var id = filteredIds.get(w);
                                 value.put(attr, id);

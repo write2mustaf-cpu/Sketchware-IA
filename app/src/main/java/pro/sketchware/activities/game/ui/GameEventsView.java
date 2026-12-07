@@ -145,10 +145,10 @@ public class GameEventsView extends FrameLayout {
         paletteView = findViewById(R.id.palette);
         if (paletteView.getMenu() != null) {
             android.view.Menu menu = paletteView.getMenu();
-            if (menu.findItem(R.id.activity) != null) menu.findItem(R.id.activity).setTitle("Scene");
+            if (menu.findItem(R.id.activity) != null) menu.findItem(R.id.activity).setTitle(R.string.ui_scene);
             if (menu.findItem(R.id.view) != null) menu.findItem(R.id.view).setTitle(Helper.getResString(R.string.ui_objects));
-            if (menu.findItem(R.id.component) != null) menu.findItem(R.id.component).setTitle("Collision");
-            if (menu.findItem(R.id.drawer) != null) menu.findItem(R.id.drawer).setTitle("HUD");
+            if (menu.findItem(R.id.component) != null) menu.findItem(R.id.component).setTitle(R.string.ui_collision);
+            if (menu.findItem(R.id.drawer) != null) menu.findItem(R.id.drawer).setTitle(R.string.game_engine_layer_hud);
             if (menu.findItem(R.id.moreblock) != null) menu.findItem(R.id.moreblock).setTitle(Helper.getResString(R.string.ui_messages));
         }
         View tvImport = findViewById(R.id.tv_import);
@@ -454,7 +454,7 @@ public class GameEventsView extends FrameLayout {
         if (currentCategoryId == R.id.moreblock) {
             LinearLayout box = createDialogContainer(context);
             EditText etKey = new EditText(context);
-            etKey.setHint(R.string.ui_message_key_e_g_game_over);
+            etKey.setHint(Helper.getResString(R.string.ui_message_key_e_g_game_over));
             etKey.setInputType(InputType.TYPE_CLASS_TEXT);
             etKey.setSingleLine(true);
             box.addView(etKey);
@@ -517,7 +517,7 @@ public class GameEventsView extends FrameLayout {
 
         if (currentCategoryId == R.id.view || currentCategoryId == R.id.drawer) {
             TextView lblType = new TextView(context);
-            lblType.setText("Event type:");
+            lblType.setText(R.string.ui_event_type);
             lblType.setTextSize(12f);
             lblType.setTextColor(colorOnSurfaceVariant);
             lblType.setPadding(0, dp(10), 0, dp(4));
@@ -552,14 +552,14 @@ public class GameEventsView extends FrameLayout {
                     .show();
         } else if (currentCategoryId == R.id.component) {
             TextView lblTag = new TextView(context);
-            lblTag.setText("Other object's collision tag (blank = any):");
+            lblTag.setText(R.string.ui_other_object_s_collision_tag_blank_any);
             lblTag.setTextSize(12f);
             lblTag.setTextColor(colorOnSurfaceVariant);
             lblTag.setPadding(0, dp(10), 0, dp(4));
             box.addView(lblTag);
 
             EditText etTag = new EditText(context);
-            etTag.setHint(R.string.ui_e_g_enemy_coin_ground);
+            etTag.setHint(Helper.getResString(R.string.ui_e_g_enemy_coin_ground));
             etTag.setSingleLine(true);
             box.addView(etTag);
 

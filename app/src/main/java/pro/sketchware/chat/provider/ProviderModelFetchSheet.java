@@ -1,5 +1,7 @@
 package pro.sketchware.chat.provider;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -74,7 +76,7 @@ final class ProviderModelFetchSheet {
 
         EditText search = new EditText(context);
         search.setSingleLine(true);
-        search.setHint(R.string.ia_filter_models_hint);
+        search.setHint(Helper.getResString(R.string.ia_filter_models_hint));
         search.setTextSize(14);
         search.setTextColor(ContextCompat.getColor(context, R.color.chat_text_primary));
         search.setHintTextColor(ContextCompat.getColor(context, R.color.chat_text_secondary));

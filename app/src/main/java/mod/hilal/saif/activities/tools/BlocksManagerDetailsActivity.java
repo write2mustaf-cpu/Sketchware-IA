@@ -570,7 +570,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                 spec.setHint("");
             } else {
                 name.setText("");
-                name.setHint("(Invalid block name entry)");
+                name.setHint(Helper.getResString(R.string.ui_invalid_block_name_entry));
             }
 
             Object blockSpec = block.get("spec");
@@ -579,7 +579,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                 spec.setHint("");
             } else {
                 spec.setText("");
-                spec.setHint("(Invalid block spec entry)");
+                spec.setHint(Helper.getResString(R.string.ui_invalid_block_spec_entry));
             }
 
             Object blockType = block.get("type");

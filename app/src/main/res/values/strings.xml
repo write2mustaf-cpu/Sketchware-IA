@@ -4474,4 +4474,13 @@ Please resolve the issue before saving</string>
     <string name="ai_layout_error_single_child">view \"%1$s\": a %2$s takes exactly one child, it has %3$s. Wrap them in a LinearLayout.</string>
     <string name="ai_layout_error_text_input_child">view \"%1$s\": a TextInputLayout child must be a TextInputEditText.</string>
     <string name="ai_layout_error_relative_cycle">children of \"%1$s\": %2$s relative rules form a circle around \"%3$s\"; RelativeLayout can\'t resolve that.</string>
+    <string name="ui_backup_directory_hint">Directory inside /Internal storage/, e.g. .sketchware/backups</string>
+    <string name="ui_default_hint_text">Text</string>
+    <string name="ui_default_switch_label">Switch</string>
+    <string name="game_default_sign_text">Sign Text</string>
+    <string name="game_default_score_text">Score: 0</string>
+    <string name="game_default_jump_button">JUMP</string>
+    <string name="game_default_health_bar">100/100</string>
+    <string name="game_default_dialog_text">Hello, hero! Tap to continue...</string>
+    <string name="game_default_sound_toggle">SOUND</string>
 </resources>

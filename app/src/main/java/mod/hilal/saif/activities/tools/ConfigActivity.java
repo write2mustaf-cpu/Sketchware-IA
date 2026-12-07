@@ -224,7 +224,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
                 AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                         .setView(binding.getRoot())
                         .setTitle(Helper.getResString(R.string.ui_backup_directory))
-                        .setMessage("Directory inside /Internal storage/, e.g. .sketchware/backups")
+                        .setMessage(Helper.getResString(R.string.ui_backup_directory_hint))
                         .setNegativeButton(R.string.common_word_cancel, null)
                         .setPositiveButton(R.string.common_word_save, null)
                         .create();

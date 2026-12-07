@@ -3899,4 +3899,13 @@ ACTION_VIEW
     <string name="ai_layout_error_single_child">العرض \"%1$s\": العنصر %2$s يقبل عنصرًا فرعيًا واحدًا فقط، لكنه يحتوي على %3$s. ضعها داخل LinearLayout.</string>
     <string name="ai_layout_error_text_input_child">العرض \"%1$s\": يجب أن يكون العنصر الفرعي لـ TextInputLayout من نوع TextInputEditText.</string>
     <string name="ai_layout_error_relative_cycle">أبناء \"%1$s\": قواعد %2$s النسبية تشكل حلقة حول \"%3$s\"؛ لا يستطيع RelativeLayout حل ذلك.</string>
+    <string name="ui_backup_directory_hint">مجلد داخل /التخزين الداخلي/، مثال: .sketchware/backups</string>
+    <string name="ui_default_hint_text">نص</string>
+    <string name="ui_default_switch_label">مفتاح</string>
+    <string name="game_default_sign_text">نص اللافتة</string>
+    <string name="game_default_score_text">النقاط: 0</string>
+    <string name="game_default_jump_button">قفز</string>
+    <string name="game_default_health_bar">100/100</string>
+    <string name="game_default_dialog_text">مرحبًا أيها البطل! اضغط للمتابعة...</string>
+    <string name="game_default_sound_toggle">صوت</string>
 </resources>

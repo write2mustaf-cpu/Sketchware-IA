@@ -1,5 +1,7 @@
 package pro.sketchware.widgets;
 
+import mod.hey.studios.util.Helper;
+
 import android.view.Gravity;
 import android.view.ViewGroup;
 
@@ -175,7 +177,7 @@ public final class BuiltInWidgets {
             bean.type = ViewBean.VIEW_TYPE_WIDGET_EDITTEXT;
             bean.convert = "com.google.android.material.textfield.TextInputEditText";
             bean.layout.width = ViewGroup.LayoutParams.MATCH_PARENT;
-            bean.text.hint = "Text";
+            bean.text.hint = Helper.getResString(R.string.ui_default_hint_text);
             bean.text.text = "";
             return bean;
         }));
@@ -185,7 +187,7 @@ public final class BuiltInWidgets {
             bean.type = ViewBean.VIEW_TYPE_WIDGET_SWITCH;
             bean.convert = "com.google.android.material.materialswitch.MaterialSwitch";
             bean.layout.width = ViewGroup.LayoutParams.MATCH_PARENT;
-            bean.text.text = "Switch";
+            bean.text.text = Helper.getResString(R.string.ui_default_switch_label);
             bean.layout.gravity = Gravity.CENTER_VERTICAL;
             return bean;
         }));

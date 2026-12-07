@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+        <exclude domain="sharedpref" path="ia_settings.xml" />
+        <exclude domain="sharedpref" path="supabase_session.xml" />
+        <exclude domain="sharedpref" path="chat_settings.xml" />
+        <exclude domain="database" path="axion_chat.db" />
+        <exclude domain="file" path="chat-logs/" />
+        <exclude domain="file" path="tasks/" />
+        <exclude domain="file" path="chat_checkpoints/" />
+</full-backup-content>

@@ -57,6 +57,8 @@ import pro.sketchware.utility.FileUtil;
 import pro.sketchware.utility.SketchwareUtil;
 
 public class BackupFactory {
+    private static final long MAX_UNCOMPRESSED_BYTES = 2L * 1024 * 1024 * 1024;
+    private static final int MAX_ZIP_ENTRIES = 100_000;
     public static final String EXTENSION = "swb";
     public static final String ANDROID_STUDIO_EXTENSION = "zip";
     public static final String DEF_PATH = ".sketchware/backups/";
@@ -190,8 +192,13 @@ public class BackupFactory {
             destinationDir.mkdirs();
             String destinationPath = destinationDir.getCanonicalPath() + File.separator;
             Enumeration<? extends ZipEntry> zipFileEntries = zip.entries();
+            long totalBytes = 0;
+            int entryCount = 0;
             while (zipFileEntries.hasMoreElements()) {
                 ZipEntry entry = zipFileEntries.nextElement();
+                if (++entryCount > MAX_ZIP_ENTRIES) {
+                    return false;
+                }
                 String entryName = entry.getName();
                 File destFile = new File(destinationDir, entryName);
                 // Backups can come from anyone (opened from other apps, the store): an entry
@@ -214,6 +221,10 @@ public class BackupFactory {
                             try (BufferedOutputStream dest = new BufferedOutputStream(fos, DEFAULT_BUFFER)) {
                                 while ((currentByte = is.read(data, 0, DEFAULT_BUFFER)) != -1 /*EOF*/) {
                                     dest.write(data, 0, currentByte);
+                                    totalBytes += currentByte;
+                                    if (totalBytes > MAX_UNCOMPRESSED_BYTES) {
+                                        return false;
+                                    }
                                 }
                                 dest.flush();
                             }
@@ -1131,8 +1142,13 @@ public class BackupFactory {
             String destinationPath = destinationDir.getCanonicalPath() + File.separator;
             Enumeration<? extends ZipEntry> entries = zip.entries();
             byte[] buffer = new byte[4096];
+            long totalBytes = 0;
+            int entryCount = 0;
             while (entries.hasMoreElements()) {
                 ZipEntry entry = entries.nextElement();
+                if (++entryCount > MAX_ZIP_ENTRIES) {
+                    return false;
+                }
                 File destFile = new File(destinationDir, entry.getName());
                 String destPath = destFile.getCanonicalPath();
                 if (!destPath.equals(destinationDir.getCanonicalPath()) && !destPath.startsWith(destinationPath)) {
@@ -1151,6 +1167,10 @@ public class BackupFactory {
                     int length;
                     while ((length = input.read(buffer)) > 0) {
                         output.write(buffer, 0, length);
+                        totalBytes += length;
+                        if (totalBytes > MAX_UNCOMPRESSED_BYTES) {
+                            return false;
+                        }
                     }
                 }
             }

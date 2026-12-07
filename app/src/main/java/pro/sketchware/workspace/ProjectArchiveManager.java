@@ -22,6 +22,9 @@ public class ProjectArchiveManager {
       if (!var4.endsWith(File.separator)) {
          var4 = var4 + File.separator;
       }
+      String var4Canonical = new File(var4).getCanonicalPath() + File.separator;
+      long varTotal = 0;
+      int varEntries = 0;
       File var5 = new File(var4);
       if (!var5.exists()) {
          if (!var5.mkdirs()) {
@@ -36,6 +39,9 @@ public class ProjectArchiveManager {
          ZipEntry var8 = var7.getNextEntry();
          while (var8 != null) {
             File var9 = new File(var4 + var8.getName());
+            if (++varEntries > 100000 || !var9.getCanonicalPath().startsWith(var4Canonical)) {
+               throw new IOException("Invalid zip entry");
+            }
             if (var8.isDirectory()) {
                if (!var9.isDirectory()) {
                   var9.mkdirs();
@@ -49,6 +55,10 @@ public class ProjectArchiveManager {
                int var12 = var7.read(var3, 0, var3.length);
                while (var12 > 0) {
                   var11.write(var3, 0, var12);
+                  varTotal += var12;
+                  if (varTotal > 2L * 1024 * 1024 * 1024) {
+                     throw new IOException("Zip too large");
+                  }
                   var12 = var7.read(var3, 0, var3.length);
                }
                var7.closeEntry();
@@ -142,6 +152,9 @@ public class ProjectArchiveManager {
       if (!var4.endsWith(File.separator)) {
          var4 = var4 + File.separator;
       }
+      String var4Canonical = new File(var4).getCanonicalPath() + File.separator;
+      long varTotal = 0;
+      int varEntries = 0;
       File var5 = new File(var4);
       if (!var5.exists()) {
          var5.mkdirs();
@@ -154,6 +167,9 @@ public class ProjectArchiveManager {
          ZipEntry var8 = var7.getNextEntry();
          while (var8 != null) {
             File var9 = new File(var4 + var8.getName());
+            if (++varEntries > 100000 || !var9.getCanonicalPath().startsWith(var4Canonical)) {
+               throw new IOException("Invalid zip entry");
+            }
             if (var8.isDirectory()) {
                if (!var9.isDirectory()) {
                   var9.mkdirs();
@@ -167,6 +183,10 @@ public class ProjectArchiveManager {
                int var12 = var7.read(var3, 0, var3.length);
                while (var12 > 0) {
                   var11.write(var3, 0, var12);
+                  varTotal += var12;
+                  if (varTotal > 2L * 1024 * 1024 * 1024) {
+                     throw new IOException("Zip too large");
+                  }
                   var12 = var7.read(var3, 0, var3.length);
                }
                var7.closeEntry();
@@ -176,7 +196,7 @@ public class ProjectArchiveManager {
             var8 = var7.getNextEntry();
          }
       } catch (Exception var13) {
-         var13.printStackTrace();
+         throw new IOException(var13);
       } finally {
          try {
             if (var7 != null) {

@@ -9,10 +9,10 @@ import okhttp3.OkHttpClient;
  * workspace traffic now fail closed against invalid certificates instead of
  * being sent through any MITM proxy that presents a self-signed cert.
  *
- * The system trust anchors already cover user-installed CAs on devices where
- * the user deliberately configured them (the app's network security config
- * keeps {@code <certificates src="user" />} for debugging proxies like
- * Charles/Fiddler when explicitly installed by the device owner).
+ * The app's network security config trusts only system CAs, so a
+ * user-installed proxy certificate cannot silently intercept API keys.
+ * Cleartext remains allowed for LAN-hosted local AI servers and
+ * self-hosted Supabase instances.
  */
 public final class SslUtils {
     private SslUtils() {

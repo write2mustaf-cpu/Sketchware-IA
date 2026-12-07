@@ -154,7 +154,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:padding="4dp"
-                        android:text="Background Type"
+                        android:text="@string/ui_background_type"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -175,7 +175,7 @@
                             style="@style/Widget.Material3Expressive.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="Color"
+                            android:text="@string/ui_color"
                             android:layout_weight="1"/>
 
                         <com.google.android.material.button.MaterialButton
@@ -183,7 +183,7 @@
                             style="@style/Widget.Material3Expressive.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="Gradient"
+                            android:text="@string/ui_gradient"
                             android:layout_weight="1"/>
                     </com.google.android.material.button.MaterialButtonToggleGroup>
 
@@ -271,7 +271,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:padding="4dp"
-                            android:text="Gradient Direction"
+                            android:text="@string/ui_gradient_direction"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
                             android:textSize="12sp" />
 
@@ -363,7 +363,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:padding="4dp"
-                        android:text="Effects"
+                        android:text="@string/ui_effects"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -373,14 +373,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:checked="false"
-                        android:text="Score effect" />
+                        android:text="@string/ui_score_effect" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/texture_check"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:checked="false"
-                        android:text="Textures" />
+                        android:text="@string/ui_textures" />
 
                     <LinearLayout
                         android:id="@+id/texture_cont"
@@ -442,7 +442,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:padding="4dp"
-                            android:text="Color"
+                            android:text="@string/ui_color"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
                             android:textSize="12sp" />
 
@@ -468,7 +468,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:padding="4dp"
-                            android:text="Opacity"
+                            android:text="@string/ui_opacity"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
                             android:textSize="12sp" />
 
@@ -505,7 +505,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:padding="4dp"
-                            android:text="Scale"
+                            android:text="@string/ui_scale"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
                             android:textSize="12sp" />
 
@@ -542,7 +542,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:padding="4dp"
-                            android:text="Rotation"
+                            android:text="@string/ui_rotation"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
                             android:textSize="12sp" />
 
@@ -601,7 +601,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:padding="4dp"
-                        android:text="Corners"
+                        android:text="@string/ui_corners"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -659,7 +659,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:padding="4dp"
-                        android:text="Image"
+                        android:text="@string/ui_image"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -669,7 +669,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:padding="4dp"
-                        android:text="Color"
+                        android:text="@string/ui_color"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 
@@ -696,7 +696,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:padding="4dp"
-                        android:text="Size"
+                        android:text="@string/ui_size"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 
@@ -734,7 +734,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:padding="4dp"
-                        android:text="Vertical position"
+                        android:text="@string/ui_vertical_position"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 
@@ -772,7 +772,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:padding="4dp"
-                        android:text="horizontal position"
+                        android:text="@string/ui_horizontal_position"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 
@@ -836,7 +836,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="10dp"
                             android:gravity="center_vertical"
-                            android:hint="Text"
+                            android:hint="@string/ui_text"
                             android:importantForAutofill="noExcludeDescendants"
                             app:layout_constraintEnd_toStartOf="@+id/txt_color_preview_card"
                             app:layout_constraintStart_toStartOf="parent"
@@ -877,7 +877,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:padding="4dp"
-                        android:text="Size"
+                        android:text="@string/ui_size"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 
@@ -914,7 +914,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:padding="4dp"
-                        android:text="Vertical position"
+                        android:text="@string/ui_vertical_position"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 
@@ -952,7 +952,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:padding="4dp"
-                        android:text="horizontal position"
+                        android:text="@string/ui_horizontal_position"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 
@@ -1011,7 +1011,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:padding="4dp"
-                        android:text="Other"
+                        android:text="@string/ui_other"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -1028,7 +1028,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="10dp"
                             android:gravity="center_vertical"
-                            android:hint="Badge text"
+                            android:hint="@string/ui_badge_text"
                             android:importantForAutofill="noExcludeDescendants"
                             app:layout_constraintEnd_toStartOf="@+id/badge_txt_color_preview_card"
                             app:layout_constraintStart_toStartOf="parent"
@@ -1066,7 +1066,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:padding="4dp"
-                        android:text="Badge background color"
+                        android:text="@string/ui_badge_background_color"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 
@@ -1093,7 +1093,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:checked="false"
-                        android:text="Adaptive Icon" />
+                        android:text="@string/ui_adaptive_icon" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

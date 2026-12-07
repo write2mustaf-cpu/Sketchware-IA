@@ -440,11 +440,11 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
     private void initializeAppBundleExportViews() {
         export_aab_button.setOnClickListener(view -> {
             MaterialAlertDialogBuilder confirmationDialog = new MaterialAlertDialogBuilder(this);
-            confirmationDialog.setTitle("Important note");
-            confirmationDialog.setMessage("The generated .aab file must be signed.\nCopy your keystore to /Internal storage/sketchware/keystore/release_key.jks and enter the alias' password.");
+            confirmationDialog.setTitle(R.string.ui_important_note);
+            confirmationDialog.setMessage(R.string.ui_aab_signing_note);
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
 
-            confirmationDialog.setPositiveButton("Understood", (v, which) -> {
+            confirmationDialog.setPositiveButton(R.string.ui_understood, (v, which) -> {
                 showAabSigningDialog();
                 v.dismiss();
             });
@@ -581,16 +581,11 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
         sign_apk_button.setOnClickListener(view -> {
             MaterialAlertDialogBuilder confirmationDialog = new MaterialAlertDialogBuilder(this);
-            confirmationDialog.setTitle("Important note");
-            confirmationDialog.setMessage("""
-                    To sign an APK, you need a keystore. Use your already created one, and copy it to \
-                    /Internal storage/sketchware/keystore/release_key.jks and enter the alias's password.
-                    
-                    Note that this only signs your APK using signing scheme V1, to target Android 11+ for example, \
-                    use a 3rd-party tool (for now).""");
+            confirmationDialog.setTitle(R.string.ui_important_note);
+            confirmationDialog.setMessage(R.string.ui_apk_signing_note);
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
 
-            confirmationDialog.setPositiveButton("Understood", (v, which) -> {
+            confirmationDialog.setPositiveButton(R.string.ui_understood, (v, which) -> {
                 showApkSigningDialog();
                 v.dismiss();
             });

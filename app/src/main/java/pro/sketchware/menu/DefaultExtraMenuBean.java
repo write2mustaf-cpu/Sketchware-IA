@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import pro.sketchware.R;
 import pro.sketchware.editor.BlockMenuItem;
 import pro.sketchware.beans.ProjectDataManager;
 import pro.sketchware.workspace.ProjectDataManagerRegistry;
@@ -94,7 +95,7 @@ public class DefaultExtraMenuBean {
                 menus.addAll(Helper.createStringList("MATCH_PARENT", "WRAP_CONTENT"));
             }
             case "Command" -> {
-                title = "Select command";
+                title = Helper.getResString(R.string.ui_select_command);
                 menus.addAll(
                         Helper.createStringList(
                                 "insert",

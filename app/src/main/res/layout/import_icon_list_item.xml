@@ -29,7 +29,7 @@
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="2"
-        android:text="Title"
+        android:text="@string/ui_title"
         android:textColor="@color/chat_text_secondary"
         android:textSize="11sp" />
 

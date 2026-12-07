@@ -40,12 +40,12 @@ public class VariableModifierValidator extends TextInputValidator {
 
         for (String word : words) {
             if (!PATTERN_MODIFIER.matcher(word).matches()) {
-                b.setError("Invalid modifier: " + word);
+                b.setError(Helper.getResString(R.string.ui_invalid_modifier) + word);
                 d = false;
                 return;
             }
             if (!usedModifiers.add(word)) {
-                b.setError("Duplicate modifier: " + word);
+                b.setError(Helper.getResString(R.string.ui_duplicate_modifier) + word);
                 d = false;
                 return;
             }

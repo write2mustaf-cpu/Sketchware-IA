@@ -981,7 +981,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                         var builder =
                                 new MaterialAlertDialogBuilder(getContext())
                                         .setTitle(Helper.getResString(R.string.common_word_delete))
-                                        .setMessage("Are you sure you want to delete " + attr + "?")
+                                        .setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + attr + "?")
                                         .setPositiveButton(
                                                 R.string.common_word_yes,
                                                 (d, w) -> {

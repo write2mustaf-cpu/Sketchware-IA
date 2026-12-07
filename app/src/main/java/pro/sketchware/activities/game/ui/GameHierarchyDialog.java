@@ -302,7 +302,7 @@ public class GameHierarchyDialog {
 
             // Section 1: Scene Objects (ordered top-most zIndex first)
             TextView objHeader = new TextView(context);
-            objHeader.setText("Scene Objects (" + currentScene.objects.size() + ")");
+            objHeader.setText(Helper.getResString(R.string.ui_scene_objects) + currentScene.objects.size() + ")");
             objHeader.setTextColor(colorPrimary);
             objHeader.setTextSize(12.5f);
             objHeader.setTypeface(null, Typeface.BOLD);
@@ -440,7 +440,7 @@ public class GameHierarchyDialog {
             content.addView(divider, divLp);
 
             TextView prefabHeader = new TextView(context);
-            prefabHeader.setText("Saved Prefabs (" + project.prefabs.size() + ")");
+            prefabHeader.setText(Helper.getResString(R.string.ui_saved_prefabs) + project.prefabs.size() + ")");
             prefabHeader.setTextColor(colorPrimary);
             prefabHeader.setTextSize(12.5f);
             prefabHeader.setTypeface(null, Typeface.BOLD);
@@ -699,7 +699,7 @@ public class GameHierarchyDialog {
         box.setPadding(dp(20), dp(12), dp(20), dp(8));
 
         EditText etName = new EditText(context);
-        etName.setText("Level " + (project.scenes.size() + 1));
+        etName.setText(Helper.getResString(R.string.ui_level) + (project.scenes.size() + 1));
         etName.setHint(Helper.getResString(R.string.ui_new_scene_name));
         etName.setSingleLine(true);
         box.addView(createLabeledInput(context, "Scene Name", etName, colorOnSurfaceVariant));

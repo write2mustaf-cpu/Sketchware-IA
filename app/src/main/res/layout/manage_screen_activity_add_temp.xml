@@ -321,7 +321,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Portrait" />
+                            android:text="@string/layout_portrait" />
 
                         <Button
                             android:id="@+id/select_landscape"
@@ -329,7 +329,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Landscape" />
+                            android:text="@string/layout_landscape" />
 
                         <Button
                             android:id="@+id/select_both"
@@ -337,7 +337,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Both" />
+                            android:text="@string/layout_both" />
 
                     </com.google.android.material.button.MaterialButtonToggleGroup>
                 </LinearLayout>
@@ -373,7 +373,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Unspecified" />
+                            android:text="@string/layout_unspecified" />
 
                         <Button
                             android:id="@+id/select_visible"
@@ -381,7 +381,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Visible" />
+                            android:text="@string/layout_visible" />
 
                         <Button
                             android:id="@+id/select_hidden"
@@ -389,7 +389,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Hidden" />
+                            android:text="@string/layout_hidden" />
                     </com.google.android.material.button.MaterialButtonToggleGroup>
                 </LinearLayout>
             </LinearLayout>

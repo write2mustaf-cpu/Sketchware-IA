@@ -1063,7 +1063,7 @@ public class GamePropertyPanelView extends LinearLayout {
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                tvAngle.setText("Rotation: " + progress + "°");
+                tvAngle.setText(Helper.getResString(R.string.ui_rotation) + progress + "°");
                 if (fromUser) {
                     etRot.setText(String.valueOf(progress));
                 }

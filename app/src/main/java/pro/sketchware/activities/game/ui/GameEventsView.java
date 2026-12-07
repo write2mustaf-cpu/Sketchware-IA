@@ -571,7 +571,7 @@ public class GameEventsView extends FrameLayout {
             }
             if (!tags.isEmpty()) {
                 TextView lblChips = new TextView(context);
-                lblChips.setText("Suggestions: " + String.join(", ", tags));
+                lblChips.setText(Helper.getResString(R.string.ui_suggestions) + String.join(", ", tags));
                 lblChips.setTextSize(11f);
                 lblChips.setTextColor(colorOnSurfaceVariant);
                 lblChips.setPadding(0, dp(4), 0, 0);

@@ -206,7 +206,7 @@ public class BackupRestoreManager {
         FilePickerOptions options = new FilePickerOptions();
         options.setMultipleSelection(true);
         options.setExtensions(new String[]{BackupFactory.EXTENSION, BackupFactory.ANDROID_STUDIO_EXTENSION});
-        options.setTitle("Select backups to restore (" + BackupFactory.EXTENSION + " or " + BackupFactory.ANDROID_STUDIO_EXTENSION + ")");
+        options.setTitle(Helper.getResString(R.string.ui_select_backups_to_restore) + BackupFactory.EXTENSION + " or " + BackupFactory.ANDROID_STUDIO_EXTENSION + ")");
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override

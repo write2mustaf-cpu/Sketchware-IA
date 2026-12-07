@@ -2333,7 +2333,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         });
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle("Search Blocks (" + defs.size() + ")")
+                .setTitle(Helper.getResString(R.string.ui_search_blocks) + defs.size() + ")")
                 .setView(container)
                 .setNegativeButton(R.string.common_word_close, null)
                 .create();

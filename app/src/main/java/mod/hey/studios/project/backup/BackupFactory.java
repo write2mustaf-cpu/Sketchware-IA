@@ -59,6 +59,7 @@ import pro.sketchware.utility.SketchwareUtil;
 public class BackupFactory {
     private static final long MAX_UNCOMPRESSED_BYTES = 2L * 1024 * 1024 * 1024;
     private static final int MAX_ZIP_ENTRIES = 100_000;
+    private static final long MAX_PROJECT_METADATA_BYTES = 16L * 1024 * 1024;
     public static final String EXTENSION = "swb";
     public static final String ANDROID_STUDIO_EXTENSION = "zip";
     public static final String DEF_PATH = ".sketchware/backups/";
@@ -134,7 +135,11 @@ public class BackupFactory {
         try {
             byte[] encrypted;
             try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
-                encrypted = new byte[(int) raf.length()];
+                long length = raf.length();
+                if (length <= 0 || length > MAX_PROJECT_METADATA_BYTES) {
+                    return null;
+                }
+                encrypted = new byte[(int) length];
                 raf.readFully(encrypted);
             }
             return decryptProjectBytes(encrypted);
@@ -338,7 +343,11 @@ public class BackupFactory {
 
         try (ZipInputStream zp = new ZipInputStream(new FileInputStream(zipPath))) {
             ZipEntry en;
+            int entryCount = 0;
             while ((en = zp.getNextEntry()) != null) {
+                if (++entryCount > MAX_ZIP_ENTRIES) {
+                    return false;
+                }
                 String name = en.getName().replace('\\', '/');
                 if (name.equals(normalizedTarget) || name.startsWith(normalizedTarget + "/")) {
                     return true;

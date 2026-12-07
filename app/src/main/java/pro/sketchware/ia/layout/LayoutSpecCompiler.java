@@ -1,5 +1,9 @@
 package pro.sketchware.ia.layout;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -99,29 +103,29 @@ public final class LayoutSpecCompiler {
         try {
             document = new JSONObject(extractJson(response));
         } catch (JSONException e) {
-            errors.add("The answer is not a JSON object: " + e.getMessage() + ". Reply with the JSON object only.");
+            errors.add(Helper.getResString(R.string.ai_layout_error_not_json, e.getMessage()));
             return new Result(null, errors);
         }
 
         JSONObject rootJson = document.optJSONObject("root");
         if (rootJson == null) {
-            errors.add("Missing \"root\" object.");
+            errors.add(Helper.getResString(R.string.ai_layout_error_missing_root));
             return new Result(null, errors);
         }
         LayoutComponentRegistry.Component rootComponent = registry.find(rootJson.optString("type", "LinearLayout"));
         if (rootComponent == null || !rootComponent.isContainer() || rootComponent.name.equals("include")) {
-            errors.add("root.type must be one of the containers in the catalog, got \"" + rootJson.optString("type") + "\".");
+            errors.add(Helper.getResString(R.string.ai_layout_error_invalid_root_type, rootJson.optString("type")));
             return new Result(null, errors);
         }
         View root = new View("root", rootComponent, rootJson, null);
 
         JSONArray viewsJson = document.optJSONArray("views");
         if (viewsJson == null) {
-            errors.add("Missing \"views\" array.");
+            errors.add(Helper.getResString(R.string.ai_layout_error_missing_views));
             return new Result(null, errors);
         }
         if (viewsJson.length() > 120) {
-            errors.add("Too many views (" + viewsJson.length() + "); keep the layout under 120 views.");
+            errors.add(Helper.getResString(R.string.ai_layout_error_too_many_views, viewsJson.length()));
         }
 
         Map<String, View> views = new LinkedHashMap<>();
@@ -169,13 +173,12 @@ public final class LayoutSpecCompiler {
 
         for (View view : views.values()) {
             if (view.component.kind == LayoutComponentRegistry.Kind.SINGLE_CHILD && view.children.size() > 1) {
-                errors.add("view \"" + view.id + "\": a " + view.component.name + " takes exactly one child, it has "
-                        + view.children.size() + ". Wrap them in a LinearLayout.");
+                errors.add(Helper.getResString(R.string.ai_layout_error_single_child, view.id, view.component.name, view.children.size()));
             }
             if (view.component.name.equals("TextInputLayout")) {
                 for (View child : view.children) {
                     if (!child.component.name.equals("TextInputEditText") && !child.component.name.equals("EditText")) {
-                        errors.add("view \"" + child.id + "\": a TextInputLayout child must be a TextInputEditText.");
+                        errors.add(Helper.getResString(R.string.ai_layout_error_text_input_child, child.id));
                     }
                 }
             }
@@ -553,8 +556,7 @@ public final class LayoutSpecCompiler {
                 Map<String, Integer> state = new HashMap<>();
                 for (String id : edges.keySet()) {
                     if (visit(id, edges, state)) {
-                        errors.add("children of \"" + container.id + "\": " + axis + " relative rules form a circle around \"" + id
-                                + "\"; RelativeLayout can't resolve that.");
+                        errors.add(Helper.getResString(R.string.ai_layout_error_relative_cycle, container.id, axis, id));
                         break;
                     }
                 }

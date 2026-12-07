@@ -1951,12 +1951,12 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         resolver.resolveDependency(new DependencyResolver.DependencyResolverCallback() {
             @Override
             public void onDownloadError(@NonNull Artifact artifact, @NonNull Throwable error) {
-                errors.add("Downloading dependency '" + artifact + "' failed: " + error.getMessage());
+                errors.add(Helper.getResString(R.string.ui_dependency_download_failed, artifact, error.getMessage()));
             }
 
             @Override
             public void dexingFailed(@NonNull Artifact artifact, @NonNull Exception error) {
-                errors.add("Dexing dependency '" + artifact + "' failed: " + error.getMessage());
+                errors.add(Helper.getResString(R.string.ui_dexing_dependency_failed, artifact, error.getMessage()));
             }
 
             @Override

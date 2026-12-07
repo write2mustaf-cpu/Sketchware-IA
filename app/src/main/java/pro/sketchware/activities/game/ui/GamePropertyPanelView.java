@@ -1517,9 +1517,9 @@ public class GamePropertyPanelView extends LinearLayout {
         List<String> keys = new ArrayList<>();
         List<String> labels = new ArrayList<>();
         keys.add("__next__");
-        labels.add("Next Scene (Auto Order)");
+        labels.add(Helper.getResString(R.string.ui_next_scene_auto_order));
         keys.add("__prev__");
-        labels.add("Previous Scene (Auto Order)");
+        labels.add(Helper.getResString(R.string.ui_previous_scene_auto_order));
         if (project != null && project.scenes != null) {
             for (GameScene s : project.scenes) {
                 if (s != null) {
@@ -1558,12 +1558,12 @@ public class GamePropertyPanelView extends LinearLayout {
         List<String> candidateValues = new ArrayList<>();
         List<String> candidateLabels = new ArrayList<>();
         candidateValues.add("");
-        candidateLabels.add("(None)");
+        candidateLabels.add(Helper.getResString(R.string.ui_none));
         if (project != null && project.prefabs != null) {
             for (GameObjectBean pf : project.prefabs) {
                 if (pf != null && pf.name != null && !pf.name.trim().isEmpty()) {
                     candidateValues.add(pf.name);
-                    candidateLabels.add("Prefab: " + pf.name);
+                    candidateLabels.add(Helper.getResString(R.string.ui_prefab_prefix) + pf.name);
                 }
             }
         }
@@ -1572,7 +1572,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 if (obj != null && !obj.id.equals(selected.id) && obj.name != null && !obj.name.trim().isEmpty()) {
                     if (!candidateValues.contains(obj.name)) {
                         candidateValues.add(obj.name);
-                        candidateLabels.add("Scene: " + obj.name);
+                        candidateLabels.add(Helper.getResString(R.string.ui_scene_prefix) + obj.name);
                     }
                 }
             }

@@ -1152,19 +1152,19 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         List<String> labels = new ArrayList<>();
         List<GameBlockItem> blocks = new ArrayList<>();
         if (!TextUtils.isEmpty(currentVal)) {
-            labels.add("Clear condition (empty < >)");
+            labels.add(Helper.getResString(R.string.game_block_clear_condition));
             blocks.add(null);
         }
 
-        addBlockChoice(labels, blocks, "button [JUMP] pressed?", "touchingButton");
-        addBlockChoice(labels, blocks, "button [FIRE] just pressed?", "isActionJustPressed");
-        addBlockChoice(labels, blocks, "joystick active?", "isJoystickActive");
-        addBlockChoice(labels, blocks, "screen touched?", "isTouchingScreen");
-        addBlockChoice(labels, blocks, "touching tag [coin] ?", "touchingTag");
-        addBlockChoice(labels, blocks, "touching [touch] ?", "touchingObject");
-        addBlockChoice(labels, blocks, "on ground?", "isOnGround");
-        addBlockChoice(labels, blocks, "outside world?", "isOutsideWorld");
-        addBlockChoice(labels, blocks, "left screen?", "hasLeftScreen");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_jump_pressed), "touchingButton");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_fire_pressed), "isActionJustPressed");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_joystick_active), "isJoystickActive");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_screen_touched), "isTouchingScreen");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_touching_coin), "touchingTag");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_touching_touch), "touchingObject");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_on_ground), "isOnGround");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_outside_world), "isOutsideWorld");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_left_screen), "hasLeftScreen");
 
         GameBlockItem gtBlock = createComparisonPresetBlock("opGt", firstVar, "10");
         if (gtBlock != null) {
@@ -1182,9 +1182,9 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             blocks.add(eqBlock);
         }
 
-        addBlockChoice(labels, blocks, "< > and < >", "opAnd");
-        addBlockChoice(labels, blocks, "< > or < >", "opOr");
-        addBlockChoice(labels, blocks, "not < >", "opNot");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_and), "opAnd");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_or), "opOr");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_not), "opNot");
 
         new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_choose_condition_block))
@@ -1216,7 +1216,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                         varBlk.parameters.add("");
                     }
                     varBlk.parameters.set(0, varName);
-                    labels.add("Variable: " + varName);
+                    labels.add(Helper.getResString(R.string.game_block_variable, varName));
                     blocks.add(varBlk);
                 }
             }
@@ -1224,24 +1224,24 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             addBlockChoice(labels, blocks, "Variable: score", "getVar");
         }
 
-        addBlockChoice(labels, blocks, "joystick x", "joyX");
-        addBlockChoice(labels, blocks, "joystick y", "joyY");
-        addBlockChoice(labels, blocks, "x position", "getPosX");
-        addBlockChoice(labels, blocks, "y position", "getPosY");
-        addBlockChoice(labels, blocks, "direction", "getDirection");
-        addBlockChoice(labels, blocks, "touch x", "touchX");
-        addBlockChoice(labels, blocks, "touch y", "touchY");
-        addBlockChoice(labels, blocks, "timer", "timer");
-        addBlockChoice(labels, blocks, "pick random 1 to 10", "opRandom");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_joystick_x), "joyX");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_joystick_y), "joyY");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_x_position), "getPosX");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_y_position), "getPosY");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_direction), "getDirection");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_touch_x), "touchX");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_touch_y), "touchY");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_timer), "timer");
+        addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_random), "opRandom");
         addBlockChoice(labels, blocks, "( ) + ( )", "opAdd");
         addBlockChoice(labels, blocks, "( ) - ( )", "opSub");
         addBlockChoice(labels, blocks, "( ) * ( )", "opMul");
         addBlockChoice(labels, blocks, "( ) / ( )", "opDiv");
         if (GameBlockCatalog.KIND_TEXT.equals(kind)) {
-            addBlockChoice(labels, blocks, "join [ ] [ ]", "opJoin");
-            addBlockChoice(labels, blocks, "size", "getSize");
-            addBlockChoice(labels, blocks, "costume name", "getSpriteName");
-            addBlockChoice(labels, blocks, "current scene name", "getSceneName");
+            addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_join), "opJoin");
+            addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_size), "getSize");
+            addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_costume_name), "getSpriteName");
+            addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_scene_name), "getSceneName");
         }
 
         new MaterialAlertDialogBuilder(this)

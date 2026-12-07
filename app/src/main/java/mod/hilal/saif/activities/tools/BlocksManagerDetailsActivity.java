@@ -310,15 +310,15 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
         if (palette == -1) {
             PopupMenu popupMenu = new PopupMenu(this, view);
             Menu menu = popupMenu.getMenu();
-            menu.add("Delete permanently");
-            menu.add("Restore");
+            menu.add(0, 1, 0, Helper.getResString(R.string.ui_delete_permanently));
+            menu.add(0, 2, 0, Helper.getResString(R.string.common_word_restore));
             popupMenu.setOnMenuItemClickListener(item -> {
-                switch (item.getTitle().toString()) {
-                    case "Delete permanently":
+                switch (item.getItemId()) {
+                    case 1:
                         _deleteBlock(position);
                         break;
 
-                    case "Restore":
+                    case 2:
                         _changePallette(position);
                         break;
 
@@ -332,17 +332,17 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
         }
         PopupMenu popupMenu = new PopupMenu(this, view);
         Menu menu = popupMenu.getMenu();
-        menu.add("Insert above");
-        menu.add("Delete");
-        menu.add("Duplicate");
-        menu.add("Move to palette");
+        menu.add(0, 1, 0, Helper.getResString(R.string.ui_insert_above));
+        menu.add(0, 2, 0, Helper.getResString(R.string.common_word_delete));
+        menu.add(0, 3, 0, Helper.getResString(R.string.ui_duplicate));
+        menu.add(0, 4, 0, Helper.getResString(R.string.ui_move_to_palette));
         popupMenu.setOnMenuItemClickListener(item -> {
-            switch (item.getTitle().toString()) {
-                case "Duplicate":
+            switch (item.getItemId()) {
+                case 3:
                     _duplicateBlock(position);
                     break;
 
-                case "Insert above":
+                case 1:
                     Object paletteColor = pallet_list.get(palette - 9).get("color");
                     if (paletteColor instanceof String) {
                         Intent intent = new Intent(getApplicationContext(), BlocksManagerCreatorActivity.class);
@@ -356,11 +356,11 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                     }
                     break;
 
-                case "Move to palette":
+                case 4:
                     _changePallette(position);
                     break;
 
-                case "Delete":
+                case 2:
                     new MaterialAlertDialogBuilder(this)
                             .setTitle(Helper.getResString(R.string.ui_delete_block_title))
                             .setMessage(R.string.ui_delete_block_confirm)

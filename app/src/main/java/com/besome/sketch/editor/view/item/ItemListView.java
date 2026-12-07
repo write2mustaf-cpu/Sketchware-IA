@@ -1,5 +1,9 @@
 package com.besome.sketch.editor.view.item;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -40,9 +44,9 @@ public class ItemListView extends ListView implements ItemView {
         paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         paint.setStrokeWidth(ViewInflationUtils.a(getContext(), 2.0f));
         setDrawingCacheEnabled(true);
-        exampleData.add("List item 1");
-        exampleData.add("List item 2");
-        exampleData.add("List item 3");
+        exampleData.add(Helper.getResString(R.string.ui_list_item_1));
+        exampleData.add(Helper.getResString(R.string.ui_list_item_2));
+        exampleData.add(Helper.getResString(R.string.ui_list_item_3));
         setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_list_item_1, exampleData));
     }
 

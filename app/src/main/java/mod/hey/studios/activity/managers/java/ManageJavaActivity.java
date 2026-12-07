@@ -474,32 +474,32 @@ import pro.sketchware.utility.TranslationFunction;
 
             if (!isFolder(position)) {
                 if (isActivityInManifest) {
-                    popupMenuMenu.add("Remove Activity from manifest");
+                    popupMenuMenu.add(0, 1, 0, Helper.getResString(R.string.ui_manifest_remove_activity));
                 } else if (!isServiceInManifest) {
-                    popupMenuMenu.add("Add as Activity to manifest");
+                    popupMenuMenu.add(0, 2, 0, Helper.getResString(R.string.ui_manifest_add_activity));
                 }
 
                 if (isServiceInManifest) {
-                    popupMenuMenu.add("Remove Service from manifest");
+                    popupMenuMenu.add(0, 3, 0, Helper.getResString(R.string.ui_manifest_remove_service));
                 } else if (!isActivityInManifest) {
-                    popupMenuMenu.add("Add as Service to manifest");
+                    popupMenuMenu.add(0, 4, 0, Helper.getResString(R.string.ui_manifest_add_service));
                 }
 
-                popupMenuMenu.add("Edit");
-                popupMenuMenu.add("Edit with...");
+                popupMenuMenu.add(0, 5, 0, Helper.getResString(R.string.common_word_edit));
+                popupMenuMenu.add(0, 6, 0, Helper.getResString(R.string.ui_edit_with));
             }
 
-            popupMenuMenu.add("Rename");
-            popupMenuMenu.add("Delete");
+            popupMenuMenu.add(0, 7, 0, Helper.getResString(R.string.common_word_rename));
+            popupMenuMenu.add(0, 8, 0, Helper.getResString(R.string.common_word_delete));
 
             popupMenu.setOnMenuItemClickListener(item -> {
-                switch (item.getTitle().toString()) {
-                    case "Add as Activity to manifest" -> {
+                switch (item.getItemId()) {
+                    case 2 -> {
                         frc.getJavaManifestList().add(getFullName(position));
                         FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
                         SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_successfully_added_activity), getFileNameWoExt(position)));
                     }
-                    case "Remove Activity from manifest" -> {
+                    case 1 -> {
                         if (frc.getJavaManifestList().remove(getFullName(position))) {
                             FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
                             SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_successfully_removed_activity), getFileNameWoExt(position)));
@@ -507,12 +507,12 @@ import pro.sketchware.utility.TranslationFunction;
                             SketchwareUtil.toast(Helper.getResString(R.string.ui_activity_was_not_defined_in_androidmanifest));
                         }
                     }
-                    case "Add as Service to manifest" -> {
+                    case 4 -> {
                         frc.getServiceManifestList().add(getFullName(position));
                         FileUtil.writeFile(fpu.getManifestService(sc_id), new Gson().toJson(frc.listServiceManifest));
                         SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_successfully_added_service), getFileNameWoExt(position)));
                     }
-                    case "Remove Service from manifest" -> {
+                    case 3 -> {
                         if (frc.getServiceManifestList().remove(getFullName(position))) {
                             FileUtil.writeFile(fpu.getManifestService(sc_id), new Gson().toJson(frc.listServiceManifest));
                             SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_successfully_removed_service), getFileNameWoExt(position)));
@@ -520,14 +520,14 @@ import pro.sketchware.utility.TranslationFunction;
                             SketchwareUtil.toast(Helper.getResString(R.string.ui_service_was_not_defined_in_androidmanifest));
                         }
                     }
-                    case "Edit" -> goEditFile(position);
-                    case "Edit with..." -> {
+                    case 5 -> goEditFile(position);
+                    case 6 -> {
                         Intent launchIntent = new Intent(Intent.ACTION_VIEW);
                         launchIntent.setDataAndType(Uri.fromFile(new File(getItem(position))), "text/plain");
                         startActivity(launchIntent);
                     }
-                    case "Rename" -> showRenameDialog(position);
-                    case "Delete" -> showDeleteDialog(position);
+                    case 7 -> showRenameDialog(position);
+                    case 8 -> showDeleteDialog(position);
                     default -> {
                         return false;
                     }

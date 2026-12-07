@@ -129,35 +129,35 @@ public class CodeEditorLayout extends LinearLayout implements TextWatcher {
         PopupMenu popup = new PopupMenu(context, v);
         Menu menu = popup.getMenu();
 
-        menu.add("Font size")
+        menu.add(0, 1, 0, Helper.getResString(R.string.ui_font_size))
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
 
-        menu.add("Word wrap")
+        menu.add(0, 2, 0, Helper.getResString(R.string.ui_word_wrap))
                 .setCheckable(true)
                 .setChecked(word_wrap)
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
 
-        menu.add("Complete brackets")
+        menu.add(0, 3, 0, Helper.getResString(R.string.ui_complete_brackets))
                 .setCheckable(true)
                 .setChecked(complete_brackets)
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
 
-        menu.add("Dark theme")
+        menu.add(0, 4, 0, Helper.getResString(R.string.ui_dark_theme))
                 .setCheckable(true)
                 .setChecked(dark_theme)
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
 
-        menu.add("Pretty print")
+        menu.add(0, 5, 0, Helper.getResString(R.string.ui_pretty_print))
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
 
-        menu.add("Exit confirmation")
+        menu.add(0, 6, 0, Helper.getResString(R.string.ui_exit_confirmation))
                 .setCheckable(true)
                 .setChecked(exit_confirmation_dialog)
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
 
         popup.setOnMenuItemClickListener(item -> {
-            switch (item.getTitle().toString()) {
-                case "Font size":
+            switch (item.getItemId()) {
+                case 1:
                     AlertDialog.Builder builder = new AlertDialog.Builder(context);
 
                     NumberPicker numPicker = new NumberPicker(context);
@@ -176,25 +176,25 @@ public class CodeEditorLayout extends LinearLayout implements TextWatcher {
                             .show();
                     break;
 
-                case "Word wrap":
+                case 2:
                     item.setChecked(!item.isChecked());
                     setWordWrap(item.isChecked());
                     break;
 
-                case "Complete brackets":
+                case 3:
                     item.setChecked(!item.isChecked());
                     complete_brackets = item.isChecked();
                     setPreference("complete_brackets", complete_brackets);
                     break;
 
-                case "Dark theme":
+                case 4:
                     item.setChecked(!item.isChecked());
                     dark_theme = item.isChecked();
                     editText.removeTextChangedListener(this);
                     startHighlighting(type);
                     break;
 
-                case "Pretty print":
+                case 5:
                     StringBuilder string = new StringBuilder();
                     String[] lines = getText().split("\n");
 
@@ -217,7 +217,7 @@ public class CodeEditorLayout extends LinearLayout implements TextWatcher {
                     setText(prettifiedString);
                     break;
 
-                case "Exit confirmation":
+                case 6:
                     exit_confirmation_dialog = !item.isChecked();
                     item.setChecked(exit_confirmation_dialog);
                     setPreference("exit_confirmation_dialog", exit_confirmation_dialog);

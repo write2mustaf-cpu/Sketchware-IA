@@ -171,6 +171,16 @@ public final class VoidPortSettings {
                 .putString(PREF_CURRENT_MODEL, models.contains(selected) ? selected : models.get(0)).apply();
     }
 
+    public static void clearGeminiKey(SharedPreferences prefs) {
+        prefs.edit()
+                .remove(providerPrefKey("gemini", "api_key"))
+                .remove(PREF_PROVIDER_CONFIGS)
+                .remove(PREF_CUSTOM_MODELS)
+                .remove(PREF_CURRENT_MODEL)
+                .putString(PREF_CURRENT_PROVIDER, "gemini")
+                .apply();
+    }
+
     public static String getChatMode(SharedPreferences prefs) {
         String mode = prefs.getString(PREF_CHAT_MODE, "agent");
         if ("normal".equals(mode) || "gather".equals(mode) || "agent".equals(mode)) {

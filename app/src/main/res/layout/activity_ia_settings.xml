@@ -1,22 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:background="@color/chat_background">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/chat_background">
+
     <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/top_app_bar" android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize" app:title="@string/ia_settings_title"
+        android:id="@+id/top_app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/ia_settings_title"
         app:navigationIcon="@drawable/ic_mtrl_back" />
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_margin="16dp" android:hint="@string/gemini_key_label" app:endIconMode="password_toggle">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/gemini_api_key" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:inputType="textPassword"
-            android:saveEnabled="false" android:singleLine="true" />
-    </com.google.android.material.textfield.TextInputLayout>
-    <Button android:id="@+id/gemini_save" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:text="@string/gemini_save" />
-    <TextView android:id="@+id/gemini_status" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_margin="16dp"
-        android:accessibilityLiveRegion="polite" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/gemini_key_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/gemini_key_label"
+                app:endIconMode="password_toggle"
+                android:importantForAutofill="noExcludeDescendants">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/gemini_api_key"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints=""
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="textPassword"
+                    android:saveEnabled="false"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/gemini_save"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/gemini_save" />
+
+                <Button
+                    android:id="@+id/gemini_clear"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/gemini_clear_key" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/gemini_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/chat_text_secondary" />
+
+            <TextView
+                android:id="@+id/gemini_key_storage_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/gemini_key_storage_note"
+                android:textColor="@color/chat_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/gemini_get_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="?attr/selectableItemBackground"
+                android:paddingVertical="8dp"
+                android:text="@string/ia_link_get_gemini_api_key"
+                android:textColor="?attr/colorPrimary"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

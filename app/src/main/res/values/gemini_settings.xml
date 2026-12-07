@@ -1,8 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="gemini_key_label">Chave da API Gemini</string>
-    <string name="gemini_save">Salvar</string>
-    <string name="gemini_key_required">Informe a chave da API Gemini.</string>
-    <string name="gemini_loading_models">Consultando os modelos disponíveis…</string>
-    <string name="gemini_saved_models">%1$d modelos disponíveis no chat.</string>
-    <string name="gemini_save_failed">Não foi possível salvar. Confira a chave, a conexão e o acesso aos modelos e tente novamente.</string>
+    <string name="gemini_key_label">Gemini API key</string>
+    <string name="gemini_save">Save</string>
+    <string name="gemini_key_required">Enter the Gemini API key.</string>
+    <string name="gemini_loading_models">Checking available models…</string>
+    <string name="gemini_saved_models">%1$d models available in chat.</string>
+    <string name="gemini_save_failed">Could not save. Check the key, connection, and model access, then try again.</string>
+    <string name="gemini_key_saved_on_device">A key is saved on this device. Enter a new key to replace it.</string>
+    <string name="gemini_key_invalid">Enter a valid API key.</string>
+    <string name="gemini_key_storage_note">Your key is encrypted on this device and is only sent to Google when you chat.</string>
+    <string name="gemini_clear_key">Clear key</string>
+    <string name="gemini_clear_key_title">Clear saved key?</string>
+    <string name="gemini_clear_key_message">The saved key and model list will be removed from this device.</string>
+    <string name="gemini_clear_key_confirm">Clear</string>
+    <string name="gemini_key_cleared">Key cleared.</string>
 </resources>

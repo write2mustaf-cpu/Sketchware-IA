@@ -2761,6 +2761,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 currentDebugMessage = null;
                 removeDebugMessagesFromChat();
             } else {
+                ChatFlowLogger.initialize(this);
                 appendDebugMessage(getString(R.string.chat_debug_enabled_message));
             }
             SharedPreferences prefs = getSharedPreferences("chat_settings", MODE_PRIVATE);

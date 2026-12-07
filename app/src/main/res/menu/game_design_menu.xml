@@ -12,14 +12,14 @@
         android:id="@+id/game_option_menu_preview"
         android:icon="@drawable/ic_mtrl_visibility"
         android:orderInCategory="111"
-        android:title="Preview"
+        android:title="@string/common_word_preview"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/design_actionbar_titleopen_drawer"
         android:icon="@drawable/selector_ic_more_tinted_24"
         android:orderInCategory="112"
-        android:title="Design Drawer"
+        android:title="@string/ui_design_drawer"
         app:showAsAction="always" />
 
 </menu>

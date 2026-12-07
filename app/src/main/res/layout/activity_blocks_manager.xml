@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:fitsSystemWindows="true"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="Block Manager" />
+        app:title="@string/ui_block_manager" />
 
     <LinearLayout
         android:id="@+id/background"

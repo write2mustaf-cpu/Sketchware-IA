@@ -211,7 +211,7 @@ public class GameHierarchyDialog {
                             new MaterialAlertDialogBuilder(context)
                                     .setTitle("Delete Scene")
                                     .setMessage("Delete \"" + nonEmpty(scene.name, scene.id) + "\"?")
-                                    .setPositiveButton("Delete", (d2, w2) -> {
+                                    .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
                                         project.scenes.remove(scene);
                                         project.cleanupDeletedSceneReferences(scene.id, scene.name);
                                         if (scene.id != null && scene.id.equals(project.startSceneId)) {
@@ -224,7 +224,7 @@ public class GameHierarchyDialog {
                                         if (callback != null) callback.onProjectUpdated();
                                         rebuild[0].run();
                                     })
-                                    .setNegativeButton("Cancel", null)
+                                    .setNegativeButton(R.string.common_word_cancel, null)
                                     .show();
                         });
                 btnDel.setAlpha(canDelete ? 1f : 0.4f);
@@ -250,7 +250,7 @@ public class GameHierarchyDialog {
                 .setTitle("Scene Manager")
                 .setView(scrollView)
                 .setPositiveButton("New Scene", null)
-                .setNegativeButton("Close", null)
+                .setNegativeButton(R.string.common_word_close, null)
                 .show();
 
         dialogRef[0].getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v ->
@@ -408,12 +408,12 @@ public class GameHierarchyDialog {
                             colorError, "Delete", v -> new MaterialAlertDialogBuilder(context)
                                     .setTitle("Delete Object")
                                     .setMessage("Delete \"" + nonEmpty(obj.name, obj.id) + "\" and its attached scripts?")
-                                    .setPositiveButton("Delete", (d2, w2) -> {
+                                    .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
                                         currentScene.removeObjectCascade(obj.id);
                                         if (callback != null) callback.onSceneUpdated();
                                         rebuild[0].run();
                                     })
-                                    .setNegativeButton("Cancel", null)
+                                    .setNegativeButton(R.string.common_word_cancel, null)
                                     .show()));
 
                     card.addView(row);
@@ -527,7 +527,7 @@ public class GameHierarchyDialog {
         dialogRef[0] = new MaterialAlertDialogBuilder(context)
                 .setTitle("Hierarchy & Prefabs")
                 .setView(scrollView)
-                .setNegativeButton("Close", null)
+                .setNegativeButton(R.string.common_word_close, null)
                 .show();
     }
 
@@ -665,7 +665,7 @@ public class GameHierarchyDialog {
         new MaterialAlertDialogBuilder(context)
                 .setTitle("2D Engine Settings")
                 .setView(scrollView)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     project.virtualWidth = parseIntClamped(etWidth.getText().toString(), 1280, 240, 4096);
                     project.virtualHeight = parseIntClamped(etHeight.getText().toString(), 720, 240, 4096);
                     project.landscape = swLandscape.isChecked();
@@ -675,7 +675,7 @@ public class GameHierarchyDialog {
                         onSaved.run();
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -769,7 +769,7 @@ public class GameHierarchyDialog {
                     }
                     onCreate.accept(newScene);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -796,7 +796,7 @@ public class GameHierarchyDialog {
                 .setTitle(title)
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> onConfirm.accept(et.getText().toString()))
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         et.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {

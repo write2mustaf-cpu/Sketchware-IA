@@ -41,7 +41,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
                             "Do you want to report this error log so that we can fix it? " +
                             "No personal information will be included.")
                     .setPositiveButton("Copy", null)
-                    .setNegativeButton("Cancel", (dialogInterface, which) -> finish())
+                    .setNegativeButton(R.string.common_word_cancel, (dialogInterface, which) -> finish())
                     .setNeutralButton("Show error", null) // null to set proper onClick listeners later without dismissing the AlertDialog
 
                     .setCancelable(false)

@@ -102,7 +102,7 @@ public class StringsAdapter extends RecyclerView.Adapter<StringsAdapter.ViewHold
             }
 
             dialog.setTitle("Edit string");
-            dialog.setPositiveButton("Save", (d, which) -> {
+            dialog.setPositiveButton(R.string.common_word_save, (d, which) -> {
                 String keyInput = Objects.requireNonNull(dialogBinding.stringKeyInput.getText()).toString();
                 String valueInput = Objects.requireNonNull(dialogBinding.stringValueInput.getText()).toString();
                 if (keyInput.isEmpty() || valueInput.isEmpty()) {

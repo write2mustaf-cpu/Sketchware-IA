@@ -221,7 +221,7 @@ public class GameObjectsTabView extends FrameLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle("Add 2D Object / Component")
                 .setView(box)
-                .setPositiveButton("Add", (d, w) -> {
+                .setPositiveButton(R.string.common_word_add, (d, w) -> {
                     int idx = spnType.getSelectedItemPosition();
                     if (idx < 0 || idx >= types.length) return;
                     String chosenType = types[idx];
@@ -244,7 +244,7 @@ public class GameObjectsTabView extends FrameLayout {
                         listener.onObjectsModified();
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 

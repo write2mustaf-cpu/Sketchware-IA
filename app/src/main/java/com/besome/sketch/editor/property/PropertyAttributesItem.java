@@ -247,7 +247,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                                                     SketchwareUtil.toastError("IllegalStateException : Circular dependencies cannot exist in RelativeLayout");
                                                 }
                                             })
-                                            .setNegativeButton("Cancel", (d2, which) -> d.dismiss())
+                                            .setNegativeButton(R.string.common_word_cancel, (d2, which) -> d.dismiss())
                                             .show();
                                 } else {
                                     // Adding a rule such as alignParentTop means turning it on.
@@ -258,7 +258,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                                     adapter.submitList(visibleKeys());
                                 }
                             })
-                    .setNegativeButton("Cancel", (d, which) -> d.dismiss())
+                    .setNegativeButton(R.string.common_word_cancel, (d, which) -> d.dismiss())
                     .show();
         });
     }
@@ -335,12 +335,12 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                                 if (valueChangeListener != null)
                                     valueChangeListener.a(key, value);
                             })
-                            .setNegativeButton("Cancel", (d, which) -> d.dismiss())
+                            .setNegativeButton(R.string.common_word_cancel, (d, which) -> d.dismiss())
                             .show();
                 });
                 itemView.setOnLongClickListener(v -> {
                     MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
-                    dialog.setTitle("Delete");
+                    dialog.setTitle(R.string.common_word_delete);
                     dialog.setMessage("Are you sure you want to delete " + attr + "?");
                     dialog.setPositiveButton("Yes", (view, which) -> {
                         value.remove(attr);
@@ -376,7 +376,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                 });
                 itemView.setOnLongClickListener(v -> {
                     MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
-                    dialog.setTitle("Delete");
+                    dialog.setTitle(R.string.common_word_delete);
                     dialog.setMessage("Are you sure you want to delete " + attr + "?");
                     dialog.setPositiveButton("Yes", (view, which) -> {
                         value.remove(attr);

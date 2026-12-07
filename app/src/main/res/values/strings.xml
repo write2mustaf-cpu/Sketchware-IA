@@ -4488,4 +4488,7 @@ Please resolve the issue before saving</string>
     <string name="ui_import_open_failed">Unable to open the selected file</string>
     <string name="ui_import_empty_file">The selected file is empty</string>
     <string name="ui_import_too_large">The backup file is too large</string>
+    <string name="ui_backup_android_studio_folder_not_found">Android Studio project folder not found</string>
+    <string name="ui_backup_project_id_exists">Project ID already exists</string>
+    <string name="ui_backup_couldnt_unzip">Couldn\'t unzip the backup</string>
 </resources>

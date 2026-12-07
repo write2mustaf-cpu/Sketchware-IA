@@ -3913,4 +3913,7 @@ ACTION_VIEW
     <string name="ui_import_open_failed">تعذر فتح الملف المحدد</string>
     <string name="ui_import_empty_file">الملف المحدد فارغ</string>
     <string name="ui_import_too_large">ملف النسخة الاحتياطية كبير جدًا</string>
+    <string name="ui_backup_android_studio_folder_not_found">لم يتم العثور على مجلد مشروع Android Studio</string>
+    <string name="ui_backup_project_id_exists">معرّف المشروع موجود بالفعل</string>
+    <string name="ui_backup_couldnt_unzip">تعذر فك ضغط النسخة الاحتياطية</string>
 </resources>

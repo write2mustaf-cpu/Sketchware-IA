@@ -1,5 +1,7 @@
 package pro.sketchware.chat;
 
+import mod.hey.studios.util.Helper;
+
 
 import pro.sketchware.R;
 import android.content.Context;
@@ -1470,7 +1472,7 @@ public class AiProviderService {
             json = new JSONObject(body);
         } catch (Exception e) {
             throw new UnsupportedProviderEnvelopeException(
-                    "O provedor retornou JSON inválido: " + previewForDebug(body));
+                    Helper.getResString(R.string.ai_provider_invalid_json, previewForDebug(body)));
         }
 
         android.util.Log.d("AiProviderService", "=== PARSING JSON RESPONSE ===");
@@ -1834,7 +1836,7 @@ public class AiProviderService {
             }
         }
         if (!state.protocolError.isEmpty()) {
-            throw new IOException("O provedor encerrou o stream com erro: " + state.protocolError);
+            throw new IOException(Helper.getResString(R.string.ai_provider_stream_error, state.protocolError));
         }
         List<ToolCall> nativeCalls = new ArrayList<>();
         boolean droppedTruncatedTool = false;
@@ -1878,19 +1880,17 @@ public class AiProviderService {
             }
             if (!state.protocolError.isEmpty()) {
                 throw new UnsupportedProviderEnvelopeException(
-                        "O provedor retornou um erro dentro de uma resposta HTTP válida: "
-                                + state.protocolError);
+                        Helper.getResString(R.string.ai_provider_error_in_http_response, state.protocolError));
             }
             String details = "envelope=" + (state.envelope.isEmpty() ? "desconhecido" : state.envelope)
                     + (state.finishReason.isEmpty() ? "" : ", finishReason=" + state.finishReason);
             emitDebug(listener, "Final assistant payload was empty, " + details);
             if (!state.recognizedPayload) {
                 throw new UnsupportedProviderEnvelopeException(
-                        "Formato de resposta não reconhecido pelo cliente (" + details + ").");
+                        Helper.getResString(R.string.ai_provider_unrecognized_format, details));
             }
             throw new EmptyProviderResponseException(
-                    "O provedor retornou um payload reconhecido, porém sem conteúdo, raciocínio ou chamadas de ferramenta ("
-                            + details + ").");
+                    Helper.getResString(R.string.ai_provider_empty_payload, details));
         }
         emitDebug(listener, "Final assistant payload: contentChars=" + finalContent.length()
                 + ", reasoningChars=" + finalReasoning.length()
@@ -1946,7 +1946,7 @@ public class AiProviderService {
             json = new JSONObject(body);
         } catch (Exception e) {
             throw new UnsupportedProviderEnvelopeException(
-                    "Gemini retornou JSON invalido: " + previewForDebug(body));
+                    Helper.getResString(R.string.ai_gemini_invalid_json, previewForDebug(body)));
         }
 
         OpenAiStreamState state = new OpenAiStreamState();
@@ -2243,13 +2243,13 @@ public class AiProviderService {
             json = new JSONObject(body);
         } catch (Exception e) {
             throw new UnsupportedProviderEnvelopeException(
-                    "Anthropic retornou JSON invalido: " + previewForDebug(body));
+                    Helper.getResString(R.string.ai_anthropic_invalid_json, previewForDebug(body)));
         }
 
         String providerError = readProviderError(json);
         if (!providerError.isEmpty()) {
             throw new UnsupportedProviderEnvelopeException(
-                    "Anthropic retornou erro: " + providerError);
+                    Helper.getResString(R.string.ai_anthropic_error, providerError));
         }
 
         AnthropicStreamState state = new AnthropicStreamState();
@@ -2528,7 +2528,7 @@ public class AiProviderService {
         } catch (IOException e) {
             throw e;
         } catch (Exception e) {
-            throw new IOException("Falha ao processar evento Anthropic", e);
+            throw new IOException(Helper.getResString(R.string.ai_anthropic_event_failed), e);
         }
     }
 

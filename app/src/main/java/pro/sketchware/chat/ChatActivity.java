@@ -2431,8 +2431,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 .append(safeError.getTitle()).append("\n")
                 .append(safeError.getMessage());
         if (safeError.canRetry()) {
-            visibleMessage.append("\n\n").append(getString(R.string.common_retry))
-                    .append(": envie a mensagem novamente.");
+            visibleMessage.append("\n\n").append(getString(R.string.chat_error_retry_hint));
         }
         if (requestId != null && !requestId.trim().isEmpty()) {
             visibleMessage.append("\n\n")

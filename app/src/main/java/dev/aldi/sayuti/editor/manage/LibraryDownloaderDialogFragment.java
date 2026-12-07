@@ -366,7 +366,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                 public void onInvalidScope(@NonNull Artifact dep, @NonNull String scope) {
                     handler.post(() -> {
                         DependencyDownloadItem item = findOrCreateDependencyItem(dep);
-                        item.setError("Invalid scope: " + scope);
+                        item.setError(Helper.getResString(R.string.ui_invalid_scope) + scope);
                         dependencyAdapter.updateDependency(item);
                     });
                 }
@@ -407,7 +407,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                         dependencyAdapter.updateDependency(item);
                         setDownloadState(false);
                         SketchwareUtil.showAnErrorOccurredDialog(getActivity(),
-                                "Downloading dependency '" + dep + "' failed: " + Log.getStackTraceString(e));
+                                Helper.getResString(R.string.ui_dependency_download_failed, dep, Log.getStackTraceString(e)));
                     });
                 }
 
@@ -426,11 +426,11 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                     handler.post(() -> {
                         dexingFailures.add(dependency.toString());
                         DependencyDownloadItem item = findOrCreateDependencyItem(dependency);
-                        item.setError("Dexing failed: " + e.getMessage());
+                        item.setError(Helper.getResString(R.string.ui_dexing_failed) + e.getMessage());
                         dependencyAdapter.updateDependency(item);
                         setDownloadState(false);
                         SketchwareUtil.showAnErrorOccurredDialog(getActivity(),
-                                "Dexing dependency '" + dependency + "' failed: " + Log.getStackTraceString(e));
+                                Helper.getResString(R.string.ui_dexing_dependency_failed, dependency, Log.getStackTraceString(e)));
                     });
                 }
 

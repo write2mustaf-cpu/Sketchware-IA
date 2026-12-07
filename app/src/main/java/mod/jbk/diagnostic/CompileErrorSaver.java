@@ -1,5 +1,9 @@
 package mod.jbk.diagnostic;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.content.Intent;
 
@@ -13,7 +17,7 @@ import pro.sketchware.utility.FileUtil;
 
 public class CompileErrorSaver {
 
-    private static final String MESSAGE_NO_COMPILE_ERRORS_SAVED = "No compile errors have been saved yet.";
+    private static final String MESSAGE_NO_COMPILE_ERRORS_SAVED = Helper.getResString(R.string.ui_no_compile_errors_saved);
     private static final int DISPLAY_PREVIEW_HEAD_CHARS = 96 * 1024;
     private static final int DISPLAY_PREVIEW_TAIL_CHARS = 64 * 1024;
     private static final int DISPLAY_PREVIEW_MAX_CHARS = DISPLAY_PREVIEW_HEAD_CHARS + DISPLAY_PREVIEW_TAIL_CHARS;
@@ -109,7 +113,7 @@ public class CompileErrorSaver {
                 }
             }
         } catch (IOException e) {
-            return "Unable to read compile log preview: " + e.getMessage();
+            return Helper.getResString(R.string.ui_unable_to_read_compile_log_preview) + e.getMessage();
         }
 
         if (totalChars <= DISPLAY_PREVIEW_MAX_CHARS) {

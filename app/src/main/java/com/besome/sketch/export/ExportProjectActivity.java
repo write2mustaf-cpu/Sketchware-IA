@@ -755,7 +755,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                 File outputFile = new File(getCorrectResultFilename(project_metadata.releaseApkPath));
                 if (outputFile.exists()) {
                     if (!outputFile.delete()) {
-                        throw new IllegalStateException("Couldn't delete file " + outputFile.getAbsolutePath());
+                        throw new IllegalStateException(Helper.getResString(R.string.ui_couldn_t_delete_file) + outputFile.getAbsolutePath());
                     }
                 }
                 project_metadata.c(a);
@@ -955,7 +955,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                 if (throwable instanceof LoadKeystoreException &&
                         "Incorrect password, or integrity check failed.".equals(throwable.getMessage())) {
                     activity.get().runOnUiThread(() -> SketchwareUtil.showAnErrorOccurredDialog(activity.get(),
-                            "Either an incorrect password was entered, or your key store is corrupt."));
+                            activity.get().getString(R.string.ui_incorrect_password_or_corrupt_keystore)));
                 } else {
                     Log.e("AppExporter", throwable.getMessage(), throwable);
                     activity.get().runOnUiThread(() -> SketchwareUtil.showAnErrorOccurredDialog(activity.get(),

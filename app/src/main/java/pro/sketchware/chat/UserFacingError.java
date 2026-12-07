@@ -1,5 +1,9 @@
 package pro.sketchware.chat;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -70,7 +74,7 @@ public class UserFacingError {
 
     public static class Builder {
         @NonNull
-        private String title = "Erro";
+        private String title = Helper.getResString(R.string.common_error_an_error_occurred);
         @NonNull
         private String message = "";
         @Nullable

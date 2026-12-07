@@ -1205,7 +1205,7 @@ public class GameStageEditorView extends View {
         textPaint.setColor(isOverTrashZone ? colorOnErrorContainer : colorOnSurface);
         Paint.FontMetrics fm = textPaint.getFontMetrics();
         float baseline = trashRect.centerY() - (fm.ascent + fm.descent) * 0.5f;
-        canvas.drawText(isOverTrashZone ? "Drop to delete" : "Drag here to delete", trashRect.centerX(), baseline, textPaint);
+        canvas.drawText(isOverTrashZone ? getContext().getString(R.string.ui_drop_to_delete) : getContext().getString(R.string.ui_drag_here_to_delete), trashRect.centerX(), baseline, textPaint);
     }
 
     private void drawStatusOverlay(Canvas canvas, int virtualW, int virtualH) {

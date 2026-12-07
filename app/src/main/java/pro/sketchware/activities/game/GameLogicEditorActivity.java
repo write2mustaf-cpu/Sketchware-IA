@@ -429,7 +429,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         boolean isVariablesCat = "variables".equals(cat.id);
 
         if (isVariablesCat) {
-            TextView addVarBtn = paletteBlock.a("Add Variable");
+            TextView addVarBtn = paletteBlock.a(getString(R.string.ui_add_variable));
             addVarBtn.setOnClickListener(v -> showAddVariableDialog());
 
             TextView removeVarBtn = paletteBlock.a("Remove Variable");
@@ -1822,7 +1822,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         });
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle("Add Variable")
+                .setTitle(R.string.ui_add_variable)
                 .setView(container)
                 .setPositiveButton("Add", null)
                 .setNegativeButton("Cancel", null)

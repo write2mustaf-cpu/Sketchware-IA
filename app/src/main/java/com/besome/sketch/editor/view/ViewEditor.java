@@ -1047,7 +1047,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
             deleteText.setText("Drag here to see the Actions");
         } else if (z) {
             deleteIcon.setImageDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.ic_mtrl_delete));
-            deleteText.setText("Drag here to delete");
+            deleteText.setText(R.string.ui_drag_here_to_delete);
             setDeleteViewIconAndTextUi(false);
         }
         deleteView.bringToFront();
@@ -1371,7 +1371,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
             deleteText.setText(D ? "Release to see the actions" : "Drag here to see the Actions");
         } else {
             deleteIcon.setImageDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.ic_mtrl_delete));
-            deleteText.setText(D ? "Release to delete" : "Drag here to delete");
+            deleteText.setText(D ? R.string.ui_release_to_delete : R.string.ui_drag_here_to_delete);
         }
     }
 

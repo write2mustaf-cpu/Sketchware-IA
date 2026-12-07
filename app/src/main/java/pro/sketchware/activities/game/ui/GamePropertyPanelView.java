@@ -937,7 +937,7 @@ public class GamePropertyPanelView extends LinearLayout {
         androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(context)
                 .setTitle(title)
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> onConfirm.accept(et.getText().toString()))
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> onConfirm.accept(et.getText().toString()))
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         et.setOnEditorActionListener((v, actionId, event) -> {
@@ -1015,7 +1015,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_position_size))
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.x = parseFloatOr(etX.getText().toString(), selected.x);
                     selected.y = parseFloatOr(etY.getText().toString(), selected.y);
@@ -1086,7 +1086,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_rotation_scale_opacity))
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.rotation = parseFloatOr(etRot.getText().toString(), selected.rotation);
                     selected.scaleX = parseFloatOr(etScaleX.getText().toString(), 1f);
@@ -1116,7 +1116,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_layer_order_z_index))
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     try {
                         selected.zIndex = Integer.parseInt(etZ.getText().toString().trim());
@@ -1172,7 +1172,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_initial_velocity))
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.velocityX = parseFloatOr(etVx.getText().toString(), selected.velocityX);
                     selected.velocityY = parseFloatOr(etVy.getText().toString(), selected.velocityY);
@@ -1212,7 +1212,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_hud_bar_value))
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     float c = Math.max(0f, parseFloatOr(etCur.getText().toString(), 100f));
                     float m = Math.max(1f, parseFloatOr(etMax.getText().toString(), 100f));
@@ -1278,7 +1278,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_object_2d_physics))
                 .setView(sv)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.physicsEnabled = swEnabled.isChecked();
                     selected.isStatic = swStatic.isChecked();
@@ -1428,7 +1428,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_scene_world_size))
                 .setView(sv)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     float wVal = parseFloatOr(etW.getText().toString(), 0f);
                     float hVal = parseFloatOr(etH.getText().toString(), 0f);
                     scene.worldWidth = wVal <= 0f ? 0 : Math.round(Math.max(240f, Math.min(20000f, wVal)));
@@ -1470,7 +1470,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_ambient_darkness_2d_lights))
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     float pct = Math.max(0f, Math.min(95f, parseFloatOr(etPct.getText().toString(), currentPct)));
                     scene.ambientDarkness = pct / 100f;
                     notifySceneChanged(false);
@@ -1504,7 +1504,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.ui_world_bounds_fall_behavior))
                 .setSingleChoiceItems(labels, checked, (d, which) -> chosen[0] = which)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     scene.worldBoundsMode = modes[chosen[0]];
                     notifySceneChanged(false);
                 })
@@ -1539,7 +1539,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.ui_goal_portal_destination))
                 .setSingleChoiceItems(labels.toArray(new String[0]), currentIdx, (d, which) -> chosen[0] = which)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.targetScene = keys.get(chosen[0]);
                     notifySceneChanged(false);
@@ -1598,7 +1598,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_spawner_emitter_config))
                 .setView(sv)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     int pos = spPrefab.getSelectedItemPosition();
                     selected.prefabName = (pos >= 0 && pos < candidateValues.size()) ? candidateValues.get(pos) : "";
@@ -1643,7 +1643,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(isParallax ? "Parallax & Auto-Scroll" : "Motion & Speed")
                 .setView(sv)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.moveX = parseFloatOr(etMoveX.getText().toString(), selected.moveX);
                     selected.moveY = parseFloatOr(etMoveY.getText().toString(), selected.moveY);
@@ -1688,7 +1688,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_sprite_animation))
                 .setView(sv)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.spriteFrames = etFrames.getText().toString().trim();
                     selected.animFps = Math.max(0.5f, Math.min(60f, parseFloatOr(etFps.getText().toString(), selected.animFps)));
@@ -1708,7 +1708,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_bounce_pad_power))
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.speed = Math.max(50f, parseFloatOr(etPower.getText().toString(), selected.speed));
                     notifySceneChanged(false);
@@ -1727,7 +1727,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(label)
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> {
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
                     selected.damage = Math.max(0f, parseFloatOr(etVal.getText().toString(), selected.damage));
                     notifySceneChanged(false);
@@ -1861,10 +1861,10 @@ public class GamePropertyPanelView extends LinearLayout {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context)
                 .setTitle(title)
                 .setView(sv)
-                .setPositiveButton("Apply", (d, w) -> onPicked.accept(chosen[0]))
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> onPicked.accept(chosen[0]))
                 .setNegativeButton(R.string.common_word_cancel, null);
         if (allowReset) {
-            builder.setNeutralButton("Default", (d, w) -> onPicked.accept(0));
+            builder.setNeutralButton(R.string.ui_default, (d, w) -> onPicked.accept(0));
         }
         builder.show();
     }
@@ -2225,7 +2225,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_event_on_collision))
                 .setView(box)
-                .setPositiveButton("Open Blocks", (d, w) ->
+                .setPositiveButton(R.string.ui_open_blocks, (d, w) ->
                         openBlocks(target, GameScriptNode.EVENT_COLLISION, etTag.getText().toString().trim()))
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
@@ -2240,7 +2240,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_event_on_message))
                 .setView(box)
-                .setPositiveButton("Open Blocks", (d, w) ->
+                .setPositiveButton(R.string.ui_open_blocks, (d, w) ->
                         openBlocks(target, GameScriptNode.EVENT_MESSAGE, etMsg.getText().toString().trim()))
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();

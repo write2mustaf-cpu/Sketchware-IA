@@ -210,7 +210,7 @@ public class CodeEditorLayout extends LinearLayout implements TextWatcher {
                     try {
                         prettifiedString = ComponentSourceGenerator.j(ComponentSourceGenerator.j(prettifiedString, false), false);
                     } catch (Exception e) {
-                        SketchwareUtil.toastError("Error: Your code contains incorrectly nested parentheses");
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_error_your_code_contains_incorrectly_nested_pare));
                         break;
                     }
 

@@ -507,7 +507,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
                 .setView(dialogBinding.getRoot())
                 .setTitle(Helper.getResString(R.string.ui_filter_icons))
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
-                .setPositiveButton("Apply", null)
+                .setPositiveButton(R.string.common_word_apply, null)
                 .create();
         dialog.setView(dialogBinding.getRoot());
 

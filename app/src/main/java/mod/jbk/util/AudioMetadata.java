@@ -1,5 +1,7 @@
 package mod.jbk.util;
 
+import mod.hey.studios.util.Helper;
+
 import android.app.Activity;
 import android.media.AudioAttributes;
 import android.media.MediaMetadataRetriever;
@@ -41,7 +43,7 @@ public class AudioMetadata {
             try {
                 mediaMetadataRetriever.release();
             } catch (IOException e) {
-                SketchwareUtil.toastError("Failed to release file " + audio + ": " + e);
+                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_failed_to_release_file), audio, e));
             }
         }
     }

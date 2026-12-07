@@ -1,5 +1,7 @@
 package mod.hey.studios.editor.manage.block.v2;
 
+import mod.hey.studios.util.Helper;
+
 import static com.google.android.material.color.MaterialColors.harmonizeWithPrimary;
 
 import android.content.Context;
@@ -70,7 +72,7 @@ public class BlockLoader {
                 }
 
             } catch (Exception e) {
-                SketchwareUtil.toastError("Failed to get Custom Blocks for project " + sc_id + ": " + e.getMessage());
+                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_failed_to_get_custom_blocks_for_project), sc_id, e.getMessage()));
             }
         }
 
@@ -102,7 +104,7 @@ public class BlockLoader {
                 info.setName((String) name);
             } else {
                 info.setName("");
-                SketchwareUtil.toastError("Invalid name entry in Custom Block #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_name_entry_custom_block) + (i + 1));
                 continue;
             }
 
@@ -139,7 +141,7 @@ public class BlockLoader {
                         int harmonizedColor = harmonizeWithPrimary(context, Color.parseColor((String) color));
                         info.setColor(harmonizedColor);
                     } catch (IllegalArgumentException e) {
-                        SketchwareUtil.toastError("Invalid color in Custom Block #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_color_custom_block) + (i + 1));
                         continue;
                     }
                 }
@@ -166,22 +168,22 @@ public class BlockLoader {
                                             try {
                                                 info.setPaletteColor((Integer) paletteColor);
                                             } catch (IllegalArgumentException e) {
-                                                SketchwareUtil.toastError("Invalid color in Custom Block palette #" + (j + 1));
+                                                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_color_palette) + (j + 1));
                                             }
                                         } else {
-                                            SketchwareUtil.toastError("Invalid color value type in Custom Block palette #" + (j + 1));
+                                            SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_color_type_palette) + (j + 1));
                                         }
                                     }
                                 } else {
-                                    SketchwareUtil.toastError("Invalid palette index value type in Custom Block palette #" + (j + 1));
+                                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_palette_index_type) + (j + 1));
                                 }
                             }
                         } catch (NumberFormatException e) {
-                            SketchwareUtil.toastError("Invalid palette number in Custom Block #" + (i + 1));
+                            SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_palette_number) + (i + 1));
                             continue;
                         }
                     } else {
-                        SketchwareUtil.toastError("Invalid palette number value type in Custom Block #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_palette_number_type) + (i + 1));
                         continue;
                     }
                 }

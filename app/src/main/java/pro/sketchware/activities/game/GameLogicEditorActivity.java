@@ -1396,7 +1396,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 showCustomDropdownInputDialog(hostBlock, menuName, menuItem, currentVal);
             });
         } else if ("gameVar".equals(menuName)) {
-            builder.setNeutralButton("+ New Variable", (dialog, which) -> {
+            builder.setNeutralButton(R.string.ui_new_variable, (dialog, which) -> {
                 dialog.dismiss();
                 showAddVariableDialog();
             });
@@ -1875,7 +1875,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_remove_variable))
                 .setView(binding.getRoot())
-                .setPositiveButton("Remove", null)
+                .setPositiveButton(R.string.common_word_remove, null)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
@@ -2503,7 +2503,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_event_script_summary))
                 .setView(scroll)
-                .setNeutralButton("Copy", (d, w) -> {
+                .setNeutralButton(R.string.common_word_copy, (d, w) -> {
                     ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                     if (cm != null) {
                         cm.setPrimaryClip(ClipData.newPlainText("Game Script", text));

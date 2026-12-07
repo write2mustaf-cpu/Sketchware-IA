@@ -1,5 +1,7 @@
 package mod.hey.studios.project.backup;
 
+import pro.sketchware.R;
+
 import android.content.Context;
 import android.os.Environment;
 import android.util.Log;
@@ -830,7 +832,7 @@ public class BackupFactory {
             } catch (Throwable ignored) {
                 if (notifyOnCustomFormatError) {
                     try {
-                        SketchwareUtil.toastError("Failed To Parse Custom Filename For Backup. Using default");
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_parse_custom_filename_for_backup_using));
                     } catch (Throwable ignoredToast) {
                     }
                 }

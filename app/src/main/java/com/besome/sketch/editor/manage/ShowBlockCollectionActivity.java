@@ -170,7 +170,7 @@ public class ShowBlockCollectionActivity extends BaseAppCompatActivity implement
             addBlocks(block.blocks);
             resizeBottomViews();
         } else {
-            SketchwareUtil.toastError("Can't open corrupt Block");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_can_t_open_corrupt_block));
             finish();
         }
     }
@@ -192,9 +192,9 @@ public class ShowBlockCollectionActivity extends BaseAppCompatActivity implement
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == 12) {
             if (ImageFactory.saveBitmap(binding.editor.getChildAt(0), blockName).exists()) {
-                SketchwareUtil.toast("Saved image to /Internal storage/sketchware/saved_block/" + blockName + ".png!");
+                SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_saved_image_to), blockName));
             } else {
-                SketchwareUtil.toastError("Couldn't save image");
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_save_image));
             }
         }
 

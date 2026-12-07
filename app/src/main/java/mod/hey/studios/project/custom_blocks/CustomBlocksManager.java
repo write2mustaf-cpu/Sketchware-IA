@@ -1,5 +1,9 @@
 package mod.hey.studios.project.custom_blocks;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.os.Environment;
 
@@ -114,7 +118,7 @@ public class CustomBlocksManager {
                         new TypeToken<ArrayList<ExtraBlockInfo>>() {
                         }.getType());
             } catch (Exception e) {
-                SketchwareUtil.toastError("Failed to get Custom Blocks : " + e.getMessage());
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_get_custom_blocks) + e.getMessage());
             }
         }
 

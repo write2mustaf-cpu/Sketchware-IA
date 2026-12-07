@@ -285,7 +285,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(Helper.getResString(R.string.ui_confirm_download))
                 .setMessage(message)
-                .setPositiveButton("Download", (dialog, which) -> startDownloadProcess(group, artifact, version))
+                .setPositiveButton(R.string.common_word_download, (dialog, which) -> startDownloadProcess(group, artifact, version))
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
@@ -456,12 +456,10 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
 
     private void finishDownloadFlow() {
         if (dexingFailures.isEmpty()) {
-            SketchwareUtil.toast("Library downloaded successfully");
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_library_downloaded_successfully));
         } else {
             // Saying "successfully" here hid libraries whose code was then left out of the APK
-            SketchwareUtil.toastError("Downloaded, but " + String.join(", ", dexingFailures)
-                    + " couldn't be converted to DEX. Building the project converts it again or says why it can't.",
-                    Toast.LENGTH_LONG);
+            SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_downloaded_but_dex_failed), String.join(", ", dexingFailures)), Toast.LENGTH_LONG);
         }
         if (getActivity() == null) return;
         dismiss();

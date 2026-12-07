@@ -42,7 +42,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
                     .setMessage("An error occurred while running Sketchware IA. " +
                             "Do you want to report this error log so that we can fix it? " +
                             "No personal information will be included.")
-                    .setPositiveButton("Copy", null)
+                    .setPositiveButton(R.string.common_word_copy, null)
                     .setNegativeButton(R.string.common_word_cancel, (dialogInterface, which) -> finish())
                     .setNeutralButton(R.string.ui_show_error, null) // null to set proper onClick listeners later without dismissing the AlertDialog
 
@@ -79,7 +79,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
                 ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                 ClipData clip = ClipData.newPlainText("error", deviceInfo + "\n\n```\n" + error + "\n```");
                 clipboard.setPrimaryClip(clip);
-                runOnUiThread(() -> SketchwareUtil.toast("Copied", Toast.LENGTH_LONG));
+                runOnUiThread(() -> SketchwareUtil.toast(Helper.getResString(R.string.common_word_copied), Toast.LENGTH_LONG));
             });
         }
     }

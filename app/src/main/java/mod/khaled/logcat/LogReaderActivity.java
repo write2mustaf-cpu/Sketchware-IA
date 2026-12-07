@@ -134,12 +134,12 @@ public class LogReaderActivity extends BaseAppCompatActivity {
                 .setMessage("For multiple package names, separate them with a comma (,).")
                 .setIcon(R.drawable.ic_mtrl_filter)
                 .setView(view)
-                .setPositiveButton("Apply", (dialog, which) -> {
+                .setPositiveButton(R.string.common_word_apply, (dialog, which) -> {
                     pkgFilter = Helper.getText(dialogBinding.easyEdInput);
                     pkgFilterList = new ArrayList<>(Arrays.asList(pkgFilter.split(",")));
                     binding.searchInput.setText(Helper.getText(binding.searchInput));
                 })
-                .setNeutralButton("Reset", (dialog, which) -> {
+                .setNeutralButton(R.string.common_word_reset, (dialog, which) -> {
                     pkgFilter = "";
                     pkgFilterList.clear();
                     dialogBinding.easyEdInput.setText("");
@@ -157,7 +157,7 @@ public class LogReaderActivity extends BaseAppCompatActivity {
 
     private void exportLogcat(ArrayList<HashMap<String, Object>> logs) {
         if (logs.isEmpty()) {
-            SketchwareUtil.toastError("Nothing to Export");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_nothing_to_export));
             return;
         }
         try {
@@ -193,9 +193,9 @@ public class LogReaderActivity extends BaseAppCompatActivity {
 
             }
             FileUtil.writeFile(filePath, contentBuilder.toString());
-            SketchwareUtil.toast("Logcat exported successfully: " + filePath);
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_logcat_exported_successfully) + filePath);
         } catch (Exception ex) {
-            SketchwareUtil.toastError("Something went wrong!");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_something_went_wrong));
         }
     }
 
@@ -356,7 +356,7 @@ public class LogReaderActivity extends BaseAppCompatActivity {
                 binding.dateHeader.setVisibility(View.GONE);
             }
             binding.getRoot().setOnLongClickListener(v -> {
-                SketchwareUtil.toast("Copied to clipboard");
+                SketchwareUtil.toast(Helper.getResString(R.string.kelivo_copied));
                 ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", data.get(position).get("logRaw").toString()));
                 return true;
             });

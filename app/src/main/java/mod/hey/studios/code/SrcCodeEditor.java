@@ -352,7 +352,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                     if (activitiesComponents.get(i).get("name").equals(activityName)) {
                         activitiesComponents.get(i).put("value", beforeContent);
                         FileUtil.writeFile(filePath, getGson().toJson(activitiesComponents));
-                        SketchwareUtil.toast("Saved");
+                        SketchwareUtil.toast(Helper.getResString(R.string.common_word_saved));
                         return;
                     }
                 }
@@ -371,7 +371,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
             }
         } else FileUtil.writeFile(getIntent().getStringExtra("content"), beforeContent);
 
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(Helper.getResString(R.string.common_word_saved));
     }
 
     @Override
@@ -448,7 +448,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                                 ss = ComponentSourceGenerator.j(ss, true);
                             } catch (Exception e) {
                                 err = true;
-                                SketchwareUtil.toastError("Your code contains incorrectly nested parentheses");
+                                SketchwareUtil.toastError(Helper.getResString(R.string.ui_your_code_contains_incorrectly_nested_parenthese));
                             }
 
                             if (!err) binding.editor.setText(ss);
@@ -459,10 +459,10 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                             if (format != null) {
                                 binding.editor.setText(format);
                             } else {
-                                SketchwareUtil.toastError("Failed to format XML file", Toast.LENGTH_LONG);
+                                SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_format_xml), Toast.LENGTH_LONG);
                             }
                         } else {
-                            SketchwareUtil.toast("Only Java and XML files can be formatted");
+                            SketchwareUtil.toast(Helper.getResString(R.string.ui_only_java_and_xml_files_can_be_formatted));
                         }
                         break;
 

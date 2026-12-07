@@ -141,7 +141,7 @@ public class ManagePermissionActivity extends BaseAppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_reset_permissions))
                 .setMessage(R.string.ui_are_you_sure_you_want_to_reset_all_permissions)
-                .setPositiveButton("Reset", (dialog, which) -> {
+                .setPositiveButton(R.string.common_word_reset, (dialog, which) -> {
                     FileUtil.writeFile(new FilePathUtil().getPathPermission(numProj), "[]");
                     frc = new FileResConfig(numProj);
                     loadAndSortData();

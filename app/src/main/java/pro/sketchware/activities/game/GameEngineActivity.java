@@ -1030,7 +1030,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         if (currentScene != null && !TextUtils.isEmpty(currentScene.name)) {
             fileName.setText(currentScene.name);
         } else {
-            fileName.setText("Scene 1");
+            fileName.setText(R.string.ui_scene_1);
         }
     }
 
@@ -1296,11 +1296,11 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     }
 
     private void indicateCompileErrorOccurred(String error) {
-        String safeError = error == null ? "Unknown build error" : error;
+        String safeError = error == null ? getString(R.string.ui_unknown_build_error) : error;
         new CompileErrorSaver(scId).writeLogsToFile(safeError);
         Snackbar snackbar = Snackbar.make(
                 coordinatorLayout != null ? coordinatorLayout : findViewById(android.R.id.content),
-                "Show compile log",
+                R.string.ui_show_compile_log,
                 Snackbar.LENGTH_INDEFINITE);
         snackbar.setAction(R.string.common_word_show, v -> {
             snackbar.dismiss();

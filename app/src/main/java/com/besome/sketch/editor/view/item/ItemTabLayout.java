@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.view.item;
 
+import pro.sketchware.R;
+
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -33,9 +35,9 @@ public class ItemTabLayout extends TabLayout implements ItemView {
         setDrawingCacheEnabled(true);
         setClickable(false);
         setFocusable(false);
-        addTab(newTab().setText("Tab 1"), true);
-        addTab(newTab().setText("Tab 2"));
-        addTab(newTab().setText("Tab 3"));
+        addTab(newTab().setText(R.string.ui_tab_1), true);
+        addTab(newTab().setText(R.string.ui_tab_2));
+        addTab(newTab().setText(R.string.ui_tab_3));
     }
 
     @Override

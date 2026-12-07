@@ -1885,7 +1885,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 return;
             }
             if (isVariableInUse(targetName)) {
-                Toast.makeText(this, "Cannot remove '" + targetName + "': used in a script.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, String.format(getString(R.string.ui_cannot_remove_used_in_script), targetName), Toast.LENGTH_SHORT).show();
                 return;
             }
             if (gameProject != null && gameProject.globalVariables != null) {
@@ -2296,7 +2296,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         container.setPadding(dp(16), dp(12), dp(16), dp(4));
 
         EditText etSearch = new EditText(this);
-        etSearch.setHint(R.string.ui_search_blocks_jump_var_sound);
+        etSearch.setHint(Helper.getResString(R.string.ui_search_blocks_jump_var_sound));
         etSearch.setSingleLine(true);
         container.addView(etSearch);
 
@@ -2349,7 +2349,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 // Reporters must be dragged into a slot: jump directly to their category
                 showCategory(catIdx);
                 setPaletteOpen(true, true);
-                Toast.makeText(this, "Opened " + cats.get(catIdx).title + " — drag block into a slot.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, String.format(getString(R.string.ui_opened_drag_block), cats.get(catIdx).title), Toast.LENGTH_SHORT).show();
             } else {
                 appendCatalogBlockToRoot(chosen);
                 setPaletteOpen(false, true);

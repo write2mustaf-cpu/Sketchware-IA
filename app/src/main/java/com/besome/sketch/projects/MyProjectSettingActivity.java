@@ -992,7 +992,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                         data.put("studio_path", WorkspacePathManager.getAndroidStudioProjectPath(sc_id));
                         RecentProjectsRegistry.b(sc_id, data);
                     } catch (Exception e) {
-                        saveError = "Falha ao configurar o projeto Android Studio: " + e.getMessage();
+                        saveError = getString(R.string.ui_failed_to_configure_studio_project) + e.getMessage();
                     }
                 } else {
                     RecentProjectsRegistry.b(sc_id, data);
@@ -1014,7 +1014,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                         data.put("studio_path", WorkspacePathManager.getAndroidStudioProjectPath(sc_id));
                         RecentProjectsRegistry.saveAndroidStudioProject(sc_id, data);
                     } catch (Exception e) {
-                        saveError = "Falha ao criar o projeto Android Studio: " + e.getMessage();
+                        saveError = getString(R.string.ui_failed_to_create_studio_project) + e.getMessage();
                     }
                 } else {
                     RecentProjectsRegistry.a(sc_id, data);

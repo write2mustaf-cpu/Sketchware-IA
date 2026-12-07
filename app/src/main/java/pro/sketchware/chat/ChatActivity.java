@@ -436,7 +436,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         textSelectedContext = findViewById(R.id.text_selected_context);
         imagePreviewScroll = findViewById(R.id.selected_image_preview_scroll);
         imagePreviewList = findViewById(R.id.selected_image_preview_list);
-        editTextMessage.setHint(R.string.kelivo_input_hint);
+        editTextMessage.setHint(Helper.getResString(R.string.kelivo_input_hint));
 
         messages = new ArrayList<>();
         messageAdapter = new ChatMessageAdapter(messages);
@@ -804,7 +804,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
-        input.setHint(R.string.kelivo_profile_name_hint);
+        input.setHint(Helper.getResString(R.string.kelivo_profile_name_hint));
         input.setText(getDrawerUserName());
         input.setSelectAllOnFocus(true);
         int padding = dp(18);
@@ -980,7 +980,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         }
         String selected = prefs.getString(VoidPortSettings.PREF_CURRENT_MODEL, "");
         new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-                .setTitle("Gemini")
+                .setTitle(R.string.ia_settings_title)
                 .setSingleChoiceItems(models.toArray(new String[0]), models.indexOf(selected), (dialog, index) -> {
                     new AiSettingsRepository(this).select("gemini", models.get(index));
                     updateModelUI();
@@ -2074,7 +2074,7 @@ public class ChatActivity extends BaseAppCompatActivity {
 
         EditText search = new EditText(this);
         search.setSingleLine(true);
-        search.setHint(R.string.chat_reference_search_hint);
+        search.setHint(Helper.getResString(R.string.chat_reference_search_hint));
         container.addView(search, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT

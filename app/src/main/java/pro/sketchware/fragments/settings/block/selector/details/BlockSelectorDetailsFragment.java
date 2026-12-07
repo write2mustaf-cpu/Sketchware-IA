@@ -123,7 +123,7 @@ public class BlockSelectorDetailsFragment extends BaseEditorFragment {
 
     private void showCreateEditDialog(boolean isEdit, int indexA) {
         DialogAddCustomActivityBinding dialogBinding = DialogAddCustomActivityBinding.inflate(LayoutInflater.from(requireContext()));
-        dialogBinding.activityNameInputLayout.setHint(R.string.common_word_name);
+        dialogBinding.activityNameInputLayout.setHint(Helper.getResString(R.string.common_word_name));
         if (isEdit) {
             dialogBinding.activityNameInput.setText(selectors.get(index).getData().get(indexA));
         }

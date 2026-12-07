@@ -659,7 +659,7 @@ public class ExtraMenuBean {
                                 }
                                 if (!activityMenu.isEmpty()) {
                                         TextView txt = new TextView(logicEditor);
-                                        txt.setText("Custom Activities");
+                                        txt.setText(R.string.ui_custom_activities);
                                         txt.setPadding((int) getDip(2), (int) getDip(4), (int) getDip(4), (int) getDip(4));
                                         txt.setTextSize(14f);
                                         viewGroup.addView(txt);
@@ -717,7 +717,7 @@ public class ExtraMenuBean {
                         case "ResAttr":
                         case "ResXml":
                         title = "Deprecated";
-                        dialog.setMessage("This Block Menu was initially used to parse resource values, but was too I/O heavy and has been removed due to that. Please use the Code Editor instead.");
+                        dialog.setMessage(R.string.ui_this_block_menu_was_initially_used_to_parse_reso);
                         break;
 
                         case "AdUnit":

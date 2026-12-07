@@ -138,11 +138,11 @@ public class AndroidStudioProjectSettingsDialog {
             return false;
         }
         if (minSdk > targetSdk) {
-            binding.tilTargetSdkVersion.setError("Target SDK must be at least Minimum SDK");
+            binding.tilTargetSdkVersion.setError(Helper.getResString(R.string.ui_target_sdk_must_be_at_least_minimum_sdk));
             return false;
         }
         if (targetSdk > compileSdk) {
-            binding.tilCompileSdkVersion.setError("Compile SDK must be at least Target SDK");
+            binding.tilCompileSdkVersion.setError(Helper.getResString(R.string.ui_compile_sdk_must_be_at_least_target_sdk));
             return false;
         }
         return true;
@@ -156,7 +156,7 @@ public class AndroidStudioProjectSettingsDialog {
             }
         } catch (NumberFormatException ignored) {
         }
-        layout.setError("Enter a valid SDK version");
+        layout.setError(Helper.getResString(R.string.ui_enter_a_valid_sdk_version));
         return -1;
     }
 

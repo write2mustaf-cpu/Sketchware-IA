@@ -59,7 +59,7 @@ public class ItemUnityBanner extends LinearLayout implements ItemView {
         textsParams.leftMargin = padding;
         texts.setLayoutParams(textsParams);
         TextView title = new TextView(context);
-        title.setText("Unity Ads banner");
+        title.setText(R.string.ui_unity_ads_banner);
         title.setTextColor(Color.WHITE);
         title.setTextSize(13);
         texts.addView(title);

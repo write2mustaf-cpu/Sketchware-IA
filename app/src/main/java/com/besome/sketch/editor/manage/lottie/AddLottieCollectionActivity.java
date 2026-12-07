@@ -116,11 +116,11 @@ public class AddLottieCollectionActivity extends BaseDialogActivity implements V
         ed_input = findViewById(R.id.ed_input);
         ed_input_edittext = ed_input.getEditText();
         ed_input_edittext.setPrivateImeOptions("defaultInputmode=english;");
-        ed_input.setHint("Enter Lottie animation name");
+        ed_input.setHint(Helper.getResString(R.string.ui_enter_lottie_animation_name));
         lottieNameValidator = new MultiSuffixNameInputValidator(this, ed_input.getTextInputLayout(), ComponentNameRegistry.b, getReservedLottieNames());
         lottieNameValidator.a(1);
         chk_collection.setText(TranslationManager.b().a(getApplicationContext(), R.string.design_manager_title_add_to_collection));
-        tv_add_lottie.setText("Add Lottie Animation");
+        tv_add_lottie.setText(R.string.ui_add_lottie_animation);
         preview.setOnClickListener(this);
         r.setOnClickListener(this);
         s.setOnClickListener(this);

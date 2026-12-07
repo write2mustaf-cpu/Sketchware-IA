@@ -120,8 +120,8 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
 
         var dialog = new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
-                .setTitle("Create new")
-                .setMessage("If you're creating a file, make sure to add an extension.")
+                .setTitle(R.string.assets_manager_add_new)
+                .setMessage(R.string.ui_if_you_re_creating_a_file_make_sure_to_add_an_ex)
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(R.string.common_word_create, null)
                 .create();

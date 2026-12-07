@@ -925,7 +925,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setHint(R.string.studio_line_number_hint);
+        input.setHint(Helper.getResString(R.string.studio_line_number_hint));
         new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.studio_action_jump_to_line))
                 .setView(input)

@@ -39,9 +39,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
 
             var dialog = new MaterialAlertDialogBuilder(this)
                     .setTitle(Helper.getResString(R.string.common_error_an_error_occurred))
-                    .setMessage("An error occurred while running Sketchware IA. " +
-                            "Do you want to report this error log so that we can fix it? " +
-                            "No personal information will be included.")
+                    .setMessage(R.string.ui_error_report_message)
                     .setPositiveButton(R.string.common_word_copy, null)
                     .setNegativeButton(R.string.common_word_cancel, (dialogInterface, which) -> finish())
                     .setNeutralButton(R.string.ui_show_error, null) // null to set proper onClick listeners later without dismissing the AlertDialog

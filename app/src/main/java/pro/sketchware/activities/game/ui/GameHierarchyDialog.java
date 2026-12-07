@@ -311,7 +311,7 @@ public class GameHierarchyDialog {
 
             if (currentScene.objects.isEmpty()) {
                 TextView empty = new TextView(context);
-                empty.setText("Empty scene. Drag objects from the palette onto the stage.");
+                empty.setText(R.string.ui_empty_scene_drag_objects_from_the_palette_onto_t);
                 empty.setTextColor(colorOnSurfaceVariant);
                 empty.setTextSize(12f);
                 empty.setPadding(dp(4), dp(4), dp(4), dp(10));
@@ -569,7 +569,7 @@ public class GameHierarchyDialog {
         etHeight.setTextColor(colorOnSurface);
 
         MaterialSwitch swLandscape = new MaterialSwitch(context);
-        swLandscape.setText("Landscape Mode");
+        swLandscape.setText(R.string.ui_landscape_mode);
         swLandscape.setChecked(project.landscape);
 
         HorizontalScrollView hsv = new HorizontalScrollView(context);
@@ -700,7 +700,7 @@ public class GameHierarchyDialog {
 
         EditText etName = new EditText(context);
         etName.setText("Level " + (project.scenes.size() + 1));
-        etName.setHint(R.string.ui_new_scene_name);
+        etName.setHint(Helper.getResString(R.string.ui_new_scene_name));
         etName.setSingleLine(true);
         box.addView(createLabeledInput(context, "Scene Name", etName, colorOnSurfaceVariant));
 

@@ -131,7 +131,7 @@ public class LogReaderActivity extends BaseAppCompatActivity {
 
         var builder = new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_filter_by_package_name))
-                .setMessage("For multiple package names, separate them with a comma (,).")
+                .setMessage(R.string.ui_for_multiple_package_names_separate_them_with_a_)
                 .setIcon(R.drawable.ic_mtrl_filter)
                 .setView(view)
                 .setPositiveButton(R.string.common_word_apply, (dialog, which) -> {

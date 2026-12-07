@@ -430,7 +430,7 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
         if (codeObject instanceof String) {
             binding.code.setText((String) codeObject);
         } else {
-            binding.code.setHint("(Invalid code block data)");
+            binding.code.setHint(Helper.getResString(R.string.ui_invalid_code_block_data));
         }
     }
 

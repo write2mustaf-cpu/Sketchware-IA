@@ -804,7 +804,7 @@ public class GamePropertyPanelView extends LinearLayout {
         tvTitle.setTextColor(danger ? colorError : colorOnSurface);
 
         tvSub.setVisibility(VISIBLE);
-        tvSub.setText("Action");
+        tvSub.setText(R.string.ui_action);
         tvSub.setTextSize(10f);
     }
 
@@ -2154,7 +2154,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     }
                 }
             }
-            Toast.makeText(getContext(), "Prefab \"" + trimmed + "\" saved!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), String.format(getContext().getString(R.string.ui_prefab_saved), trimmed), Toast.LENGTH_SHORT).show();
             if (listener != null) {
                 listener.onPropertyChanged();
             }

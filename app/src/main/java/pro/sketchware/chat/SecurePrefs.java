@@ -91,6 +91,11 @@ public final class SecurePrefs implements SharedPreferences {
                 String raw = (String) value;
                 if (SecretKeys.matches(key) || SecretKeys.matchesMcp(key)) {
                     String upgraded = encryptValue(key, raw);
+                    if (SecretStore.isUnavailable(upgraded)) {
+                        // Leave legacy plaintext in place for a later attempt rather
+                        // than destroying it while the Keystore is temporarily down.
+                        continue;
+                    }
                     if (!upgraded.equals(raw)) {
                         realEditor.putString(key, upgraded);
                         changed = true;
@@ -142,7 +147,11 @@ public final class SecurePrefs implements SharedPreferences {
                     JSONObject server = servers.optJSONObject(name);
                     JSONObject headers = server == null ? null : server.optJSONObject("headers");
                     if (headers != null && headers.length() > 0 && !SecretStore.isEncrypted(headers.toString())) {
-                        server.put("headers", SecretStore.encrypt(headers.toString()));
+                        String encryptedHeaders = SecretStore.encrypt(headers.toString());
+                        if (SecretStore.isUnavailable(encryptedHeaders)) {
+                            return SecretStore.encrypt(rawJson);
+                        }
+                        server.put("headers", encryptedHeaders);
                         changed = true;
                     }
                 }

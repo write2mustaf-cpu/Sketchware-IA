@@ -14,4 +14,5 @@
     <string name="gemini_clear_key_message">The saved key and model list will be removed from this device.</string>
     <string name="gemini_clear_key_confirm">Clear</string>
     <string name="gemini_key_cleared">Key cleared.</string>
+    <string name="gemini_secure_storage_failed">Could not store the key securely on this device. Try again or check device security settings.</string>
 </resources>

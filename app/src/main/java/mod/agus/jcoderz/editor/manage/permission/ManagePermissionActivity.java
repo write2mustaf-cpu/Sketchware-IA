@@ -144,7 +144,7 @@ public class ManagePermissionActivity extends BaseAppCompatActivity {
                     frc = new FileResConfig(numProj);
                     loadAndSortData();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 

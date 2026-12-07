@@ -1109,7 +1109,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 .setView(container)
                 .setNeutralButton("Use Block", (d, w) ->
                         showReporterBlockPickerDialog(hostBlock, menuItem, kind))
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     String val = binding.edInput.getText() != null
                             ? binding.edInput.getText().toString() : "";
                     if (numericMode) {
@@ -1117,7 +1117,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                     }
                     applyMenuItemValue(hostBlock, menuItem, val);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1194,7 +1194,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                         snapGameBlockIntoMenuSlot(hostBlock, menuItem, chosen);
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1246,7 +1246,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 .setTitle("Insert block")
                 .setItems(labels.toArray(new String[0]), (d, which) ->
                         snapGameBlockIntoMenuSlot(hostBlock, menuItem, blocks.get(which)))
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1379,14 +1379,14 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
                 .setTitle(getMenuDialogTitle(menuName))
                 .setView(binding.getRoot())
-                .setPositiveButton("Select", (dialog, which) -> {
+                .setPositiveButton(R.string.ui_select, (dialog, which) -> {
                     String selected = getCheckedRadioValue(binding.rgContent);
                     if (selected != null) {
                         applyMenuItemValue(hostBlock, menuItem, selected);
                     }
                     dialog.dismiss();
                 })
-                .setNegativeButton("Cancel", null);
+                .setNegativeButton(R.string.common_word_cancel, null);
 
         if (allowsCustomEntry(menuName)) {
             builder.setNeutralButton("Custom...", (dialog, which) -> {
@@ -1443,12 +1443,12 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         new MaterialAlertDialogBuilder(this)
                 .setTitle(getMenuDialogTitle(menuName))
                 .setView(binding.getRoot())
-                .setPositiveButton("Select", (d, w) -> {
+                .setPositiveButton(R.string.ui_select, (d, w) -> {
                     String selected = adapter.getSelected();
                     applyMenuItemValue(hostBlock, menuItem, "NONE".equals(selected) ? "" : selected);
                     d.dismiss();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1494,14 +1494,14 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         AlertDialog alertDialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(getMenuDialogTitle(menuName))
                 .setView(binding.getRoot())
-                .setPositiveButton("Select", (dialog, which) -> {
+                .setPositiveButton(R.string.ui_select, (dialog, which) -> {
                     String selected = getCheckedRadioValue(binding.rgContent);
                     if (selected != null) {
                         applyMenuItemValue(hostBlock, menuItem, selected);
                     }
                     dialog.dismiss();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         alertDialog.setOnDismissListener(d -> {
             try {
@@ -1525,14 +1525,14 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         new MaterialAlertDialogBuilder(this)
                 .setTitle(getMenuDialogTitle(menuName))
                 .setView(binding.getRoot())
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     String typed = binding.edInput.getText() != null
                             ? binding.edInput.getText().toString().trim() : "";
                     if (!typed.isEmpty()) {
                         applyMenuItemValue(hostBlock, menuItem, typed);
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1824,8 +1824,8 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.ui_add_variable)
                 .setView(container)
-                .setPositiveButton("Add", null)
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(R.string.common_word_add, null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String name = nameBinding.edInput.getText() != null
@@ -1874,7 +1874,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 .setTitle("Remove Variable")
                 .setView(binding.getRoot())
                 .setPositiveButton("Remove", null)
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String targetName = getCheckedRadioValue(binding.rgContent);
@@ -2092,8 +2092,8 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(title)
                 .setView(binding.getRoot())
-                .setPositiveButton("Save", null)
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(R.string.common_word_save, null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String next = binding.edInput.getText() != null
@@ -2333,7 +2333,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle("Search Blocks (" + defs.size() + ")")
                 .setView(container)
-                .setNegativeButton("Close", null)
+                .setNegativeButton(R.string.common_word_close, null)
                 .create();
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
@@ -2508,7 +2508,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                         Toast.makeText(this, "Copied to clipboard.", Toast.LENGTH_SHORT).show();
                     }
                 })
-                .setPositiveButton("Close", null)
+                .setPositiveButton(R.string.common_word_close, null)
                 .show();
     }
 

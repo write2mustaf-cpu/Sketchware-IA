@@ -936,7 +936,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setTitle(title)
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> onConfirm.accept(et.getText().toString()))
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         et.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
@@ -982,17 +982,17 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle("Collision Tag / Group")
                 .setView(box)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     pushUndo();
                     selected.tag = et.getText().toString().trim();
                     notifySceneChanged(false);
                 })
-                .setNeutralButton("Clear", (d, w) -> {
+                .setNeutralButton(R.string.ui_clear, (d, w) -> {
                     pushUndo();
                     selected.tag = "";
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1029,7 +1029,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.y = (vh - selected.height) * 0.5f;
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1100,7 +1100,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.alpha = 1f;
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1128,7 +1128,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.zIndex = scene.computeTopZIndex(forHud) + 1;
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1146,13 +1146,13 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(isDialogBox ? "Dialog Text & Speaker" : "Text & Action")
                 .setView(box)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     pushUndo();
                     selected.text = etText.getText().toString();
                     selected.actionKey = etAction.getText().toString().trim();
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1182,7 +1182,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.velocityY = 0f;
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1217,7 +1217,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.text = formatFloat(c) + "/" + formatFloat(m);
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1290,7 +1290,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.friction = Math.max(0f, parseFloatOr(etFriction.getText().toString(), selected.friction));
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1433,7 +1433,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     scene.worldHeight = hVal <= 0f ? 0 : Math.round(Math.max(240f, Math.min(20000f, hVal)));
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1473,7 +1473,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     scene.ambientDarkness = pct / 100f;
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1506,7 +1506,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     scene.worldBoundsMode = modes[chosen[0]];
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1542,7 +1542,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.targetScene = keys.get(chosen[0]);
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1605,7 +1605,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.moveY = parseFloatOr(etMoveY.getText().toString(), selected.moveY);
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1653,7 +1653,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     }
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1692,7 +1692,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.animFps = Math.max(0.5f, Math.min(60f, parseFloatOr(etFps.getText().toString(), selected.animFps)));
                     notifySceneChanged(true);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1711,7 +1711,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.speed = Math.max(50f, parseFloatOr(etPower.getText().toString(), selected.speed));
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1730,7 +1730,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.damage = Math.max(0f, parseFloatOr(etVal.getText().toString(), selected.damage));
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1769,11 +1769,11 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(context)
                 .setTitle("Scene Gravity Y")
                 .setView(box)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     scene.gravityY = parseFloatOr(etGrav.getText().toString(), scene.gravityY);
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -1860,7 +1860,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setTitle(title)
                 .setView(sv)
                 .setPositiveButton("Apply", (d, w) -> onPicked.accept(chosen[0]))
-                .setNegativeButton("Cancel", null);
+                .setNegativeButton(R.string.common_word_cancel, null);
         if (allowReset) {
             builder.setNeutralButton("Default", (d, w) -> onPicked.accept(0));
         }
@@ -1911,7 +1911,7 @@ public class GamePropertyPanelView extends LinearLayout {
                         listener.onRequestOpenImageManager();
                     }
                 })
-                .setNegativeButton("Close", null)
+                .setNegativeButton(R.string.common_word_close, null)
                 .show();
     }
 
@@ -1956,7 +1956,7 @@ public class GamePropertyPanelView extends LinearLayout {
                         listener.onRequestOpenSoundManager();
                     }
                 })
-                .setNegativeButton("Close", null)
+                .setNegativeButton(R.string.common_word_close, null)
                 .show();
     }
 
@@ -2001,7 +2001,7 @@ public class GamePropertyPanelView extends LinearLayout {
                         listener.onRequestOpenFontManager();
                     }
                 })
-                .setNegativeButton("Close", null)
+                .setNegativeButton(R.string.common_word_close, null)
                 .show();
     }
 
@@ -2167,7 +2167,7 @@ public class GamePropertyPanelView extends LinearLayout {
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle("Delete Object")
                 .setMessage("Delete \"" + name + "\" and its attached scripts?")
-                .setPositiveButton("Delete", (d, w) -> {
+                .setPositiveButton(R.string.common_word_delete, (d, w) -> {
                     pushUndo();
                     scene.removeObjectCascade(selected.id);
                     selected = null;
@@ -2176,7 +2176,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     }
                     notifySceneChanged(false);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -2225,7 +2225,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setView(box)
                 .setPositiveButton("Open Blocks", (d, w) ->
                         openBlocks(target, GameScriptNode.EVENT_COLLISION, etTag.getText().toString().trim()))
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -2240,7 +2240,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setView(box)
                 .setPositiveButton("Open Blocks", (d, w) ->
                         openBlocks(target, GameScriptNode.EVENT_MESSAGE, etMsg.getText().toString().trim()))
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 

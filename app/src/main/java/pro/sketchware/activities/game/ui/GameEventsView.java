@@ -444,7 +444,7 @@ public class GameEventsView extends FrameLayout {
                         String evName = which == 0 ? "onCreate" : "onUpdate";
                         createAndOpenEvent(null, evType, "", "Scene", evName);
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(R.string.common_word_cancel, null)
                     .show();
             return;
         }
@@ -467,7 +467,7 @@ public class GameEventsView extends FrameLayout {
                         }
                         createAndOpenEvent(null, GameScriptNode.EVENT_MESSAGE, key, "Message", "onMessage: " + key);
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(R.string.common_word_cancel, null)
                     .show();
             return;
         }
@@ -546,7 +546,7 @@ public class GameEventsView extends FrameLayout {
                         String evName = isButton ? "onClick" : "onTouchDown";
                         createAndOpenEvent(obj, evType, evParam, nonEmpty(obj.name, obj.id), evName);
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(R.string.common_word_cancel, null)
                     .show();
         } else if (currentCategoryId == R.id.component) {
             TextView lblTag = new TextView(context);
@@ -586,7 +586,7 @@ public class GameEventsView extends FrameLayout {
                         String param = etTag.getText().toString().trim();
                         createAndOpenEvent(obj, GameScriptNode.EVENT_COLLISION, param, nonEmpty(obj.name, obj.id), "onCollision");
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(R.string.common_word_cancel, null)
                     .show();
         }
     }

@@ -286,7 +286,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                 .setTitle("Confirm Download")
                 .setMessage(message)
                 .setPositiveButton("Download", (dialog, which) -> startDownloadProcess(group, artifact, version))
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 

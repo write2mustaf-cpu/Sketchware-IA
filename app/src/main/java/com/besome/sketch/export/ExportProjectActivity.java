@@ -673,7 +673,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         export_ide_output_stage.setVisibility(View.VISIBLE);
         export_ide_output_path.setText(export_ide_postfix + File.separator + androidStudioScId);
         export_ide_button.setVisibility(View.VISIBLE);
-        SketchwareUtil.toast("IDE project created");
+        SketchwareUtil.toast(Helper.getResString(R.string.ui_ide_project_created));
     }
 
     private static class BuildingAsyncTask extends BackgroundTask implements DialogInterface.OnCancelListener, BuildProgressReceiver {

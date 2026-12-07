@@ -152,7 +152,7 @@ public class BackupRestoreManager {
             }
             context.startActivity(chooser);
         } catch (Exception e) {
-            SketchwareUtil.toastError("Error: " + e.getMessage(), Toast.LENGTH_LONG);
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_error_prefix) + e.getMessage(), Toast.LENGTH_LONG);
         }
     }
 
@@ -221,8 +221,8 @@ public class BackupRestoreManager {
                                 .setTitle("Warning")
                                 .setMessage(getRestoreIntegratedLocalLibrariesMessage(restoringMultipleBackups, i, files.size(),
                                         FileUtil.getFileNameNoExtension(backupFilePath)))
-                                .setPositiveButton("Copy", (dialog, which) -> doRestore(backupFilePath, true))
-                                .setNegativeButton("Don't copy", (dialog, which) -> doRestore(backupFilePath, false))
+                                .setPositiveButton(R.string.common_word_copy, (dialog, which) -> doRestore(backupFilePath, true))
+                                .setNegativeButton(R.string.ui_don_t_copy, (dialog, which) -> doRestore(backupFilePath, false))
                                 .setNeutralButton(R.string.common_word_cancel, null)
                                 .show();
 
@@ -281,12 +281,12 @@ public class BackupRestoreManager {
         Activity activity = activityRef.get();
         if (activity instanceof MainActivity mainActivity) {
             mainActivity.n();
-            SketchwareUtil.toast("Restored successfully");
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_restored_successfully));
         } else if (projectsFragment != null) {
             projectsFragment.refreshProjectsList();
-            SketchwareUtil.toast("Restored successfully");
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_restored_successfully));
         } else {
-            SketchwareUtil.toast("Restored successfully. Refresh to see the project", Toast.LENGTH_LONG);
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_restored_successfully_refresh), Toast.LENGTH_LONG);
         }
     }
 
@@ -338,9 +338,9 @@ public class BackupRestoreManager {
             dismissSafely(activityWeakReference, dlg);
 
             if (bm.getOutFile() != null) {
-                SketchwareUtil.toast("Successfully created backup to: " + bm.getOutFile().getAbsolutePath());
+                SketchwareUtil.toast(Helper.getResString(R.string.ui_successfully_created_backup_to) + bm.getOutFile().getAbsolutePath());
             } else {
-                SketchwareUtil.toastError("Error: " + bm.error, Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_error_prefix) + bm.error, Toast.LENGTH_LONG);
             }
         }
     }
@@ -390,9 +390,9 @@ public class BackupRestoreManager {
             dismissSafely(activityWeakReference, dlg);
 
             if (bm.getOutFile() != null) {
-                SketchwareUtil.toast("Successfully created backup to: " + bm.getOutFile().getAbsolutePath());
+                SketchwareUtil.toast(Helper.getResString(R.string.ui_successfully_created_backup_to) + bm.getOutFile().getAbsolutePath());
             } else {
-                SketchwareUtil.toastError("Error: " + bm.error, Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_error_prefix) + bm.error, Toast.LENGTH_LONG);
             }
         }
     }
@@ -450,7 +450,7 @@ public class BackupRestoreManager {
             dismissSafely(activityWeakReference, dlg);
 
             if (!bm.isRestoreSuccess() || error) {
-                SketchwareUtil.toastError("Couldn't restore: " + bm.error, Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_restore) + bm.error, Toast.LENGTH_LONG);
             } else {
                 notifyRestoreCompleted(activityWeakReference, projectsFragment);
             }
@@ -510,7 +510,7 @@ public class BackupRestoreManager {
             dismissSafely(activityWeakReference, dlg);
 
             if (!bm.isRestoreSuccess() || error) {
-                SketchwareUtil.toastError("Couldn't restore: " + bm.error, Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_restore) + bm.error, Toast.LENGTH_LONG);
             } else {
                 notifyRestoreCompleted(activityWeakReference, projectsFragment);
             }

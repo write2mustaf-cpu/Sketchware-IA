@@ -170,7 +170,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                 .setTitle("Create a new folder")
                 .setMessage("Enter the name of the new folder")
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
-                .setPositiveButton("Create", null)
+                .setPositiveButton(R.string.common_word_create, null)
                 .create();
 
         dialogBinding.chipGroupTypes.setVisibility(View.GONE);
@@ -213,7 +213,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
 
                 FileUtil.makeDir(path);
                 handleAdapter(nativeLibrariesPath);
-                SketchwareUtil.toast("Created folder successfully");
+                SketchwareUtil.toast(Helper.getResString(R.string.ui_created_folder_successfully));
 
                 dialog.dismiss();
             });
@@ -241,7 +241,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                     try {
                         FileUtil.copyDirectory(file, new File(nativeLibrariesPath + File.separator + Uri.fromFile(file).getLastPathSegment()));
                     } catch (IOException e) {
-                        SketchwareUtil.toastError("Couldn't import library! [" + e.getMessage() + "]");
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_import_library) + e.getMessage() + "]");
                     }
                 }
 
@@ -261,18 +261,18 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                 .setTitle("Rename")
                 .setView(dialogBinding.getRoot())
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
-                .setPositiveButton("Rename", (dialogInterface, i) -> {
+                .setPositiveButton(R.string.studio_action_rename, (dialogInterface, i) -> {
                     String newName = Helper.getText(inputText);
                     if (!newName.isEmpty()) {
                         if (FileUtil.renameFile(path, path.substring(0, path.lastIndexOf(File.separator)) + File.separator + newName)) {
-                            SketchwareUtil.toast("Renamed successfully");
+                            SketchwareUtil.toast(Helper.getResString(R.string.ui_renamed_successfully));
                         } else {
-                            SketchwareUtil.toastError("Renaming failed");
+                            SketchwareUtil.toastError(Helper.getResString(R.string.ui_renaming_failed));
                         }
                         handleAdapter(nativeLibrariesPath);
                         handleFab();
                     } else {
-                        SketchwareUtil.toast("Nothing changed");
+                        SketchwareUtil.toast(Helper.getResString(R.string.ui_nothing_changed));
                     }
                     dialogInterface.dismiss();
                 })
@@ -351,7 +351,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                     menu.setOnMenuItemClickListener(item -> {
                         FileUtil.deleteFile(frc.listFileNativeLibs.get(position));
                         handleAdapter(nativeLibrariesPath);
-                        SketchwareUtil.toast("Deleted");
+                        SketchwareUtil.toast(Helper.getResString(R.string.chat_diff_kind_deleted));
 
                         return true;
                     });

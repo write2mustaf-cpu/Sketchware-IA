@@ -195,7 +195,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             scId = ProjectTracker.SC_ID;
         }
         if (TextUtils.isEmpty(scId)) {
-            SketchwareUtil.toastError("Invalid project.");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_project));
             finish();
             return;
         }
@@ -534,7 +534,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     if (workspace != null && FileUtil.isExistFile(workspace.finalToInstallApkPath)) {
                         installBuiltApk(workspace);
                     } else {
-                        SketchwareUtil.toast("APK not built yet.");
+                        SketchwareUtil.toast(Helper.getResString(R.string.ui_apk_not_built_yet));
                     }
                     return true;
                 });
@@ -566,7 +566,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                         FileUtil.deleteFile(path);
                         runOnUiThread(() -> {
                             updateBottomMenu();
-                            SketchwareUtil.toast("Temporary files removed.");
+                            SketchwareUtil.toast(Helper.getResString(R.string.ui_temporary_files_removed));
                         });
                     });
                     return true;
@@ -1245,7 +1245,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return;
         }
         if (currentBuildTask != null && !currentBuildTask.canceled && !currentBuildTask.isBuildFinished) {
-            SketchwareUtil.toast("Build is already in progress.");
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_build_is_already_in_progress));
             return;
         }
         BuildGameApkTask task = new BuildGameApkTask();
@@ -1276,7 +1276,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     private void installBuiltApk(@NonNull ProjectWorkspaceManager builtWorkspace) {
         File apkFile = new File(builtWorkspace.finalToInstallApkPath);
         if (!apkFile.exists()) {
-            SketchwareUtil.toastError("Built APK not found.");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_built_apk_not_found));
             return;
         }
         try {
@@ -1291,7 +1291,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             intent.setDataAndType(apkUri, "application/vnd.android.package-archive");
             startActivity(intent);
         } catch (Throwable t) {
-            SketchwareUtil.toastError("Could not open installer: " + t.getMessage());
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_could_not_open_installer) + t.getMessage());
         }
     }
 
@@ -1577,7 +1577,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                 }
                 updateBuildUiState(false, null);
                 updateBottomMenu();
-                SketchwareUtil.toast("Build canceled.");
+                SketchwareUtil.toast(Helper.getResString(R.string.ui_build_canceled));
             });
         }
     }

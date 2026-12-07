@@ -1,5 +1,7 @@
 package mod.hey.studios.project;
 
+import pro.sketchware.R;
+
 import static com.besome.sketch.Config.VAR_DEFAULT_COMPILE_SDK_VERSION;
 import static com.besome.sketch.Config.VAR_DEFAULT_MIN_SDK_VERSION;
 import static com.besome.sketch.Config.VAR_DEFAULT_TARGET_SDK_VERSION;
@@ -85,10 +87,10 @@ public class AndroidStudioProjectSettingsDialog {
             settings.setValues(preferences);
             try {
                 applyStoredSettingsToGradle(scId, projectRoot);
-                SketchwareUtil.toast("Project configuration saved");
+                SketchwareUtil.toast(Helper.getResString(R.string.ui_project_configuration_saved));
                 dialog.dismiss();
             } catch (IOException e) {
-                SketchwareUtil.toastError("Couldn't update build.gradle: " + e.getMessage());
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_update_build_gradle) + e.getMessage());
             }
         });
         binding.cancel.setOnClickListener(v -> dialog.dismiss());

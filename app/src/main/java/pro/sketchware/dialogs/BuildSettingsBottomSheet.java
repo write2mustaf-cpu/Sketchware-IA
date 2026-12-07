@@ -1,5 +1,9 @@
 package pro.sketchware.dialogs;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import static mod.hey.studios.build.BuildSettings.SETTING_ANDROID_JAR_PATH;
 import static mod.hey.studios.build.BuildSettings.SETTING_CLASSPATH;
 import static mod.hey.studios.build.BuildSettings.SETTING_DEXER;
@@ -59,7 +63,7 @@ public class BuildSettingsBottomSheet extends BottomSheetDialogFragment {
 
     public static void handleJavaVersionChange(String choice) {
         if (!choice.equals(SETTING_JAVA_VERSION_1_7)) {
-            SketchwareUtil.toast("Don't forget to enable D8 to be able to compile Java 8+ code");
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_don_t_forget_to_enable_d8_to_be_able_to_compile_));
         }
     }
 
@@ -157,7 +161,7 @@ public class BuildSettingsBottomSheet extends BottomSheetDialogFragment {
         checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
                 if (key.equals(SETTING_NO_HTTP_LEGACY)) {
-                    SketchwareUtil.toast("Note that this option may cause issues if RequestNetwork component is used");
+                    SketchwareUtil.toast(Helper.getResString(R.string.ui_note_that_this_option_may_cause_issues_if_reques));
                 }
             }
         });

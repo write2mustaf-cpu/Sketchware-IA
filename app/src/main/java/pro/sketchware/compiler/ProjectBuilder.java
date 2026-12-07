@@ -1,5 +1,9 @@
 package pro.sketchware.compiler;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
@@ -854,10 +858,10 @@ public class ProjectBuilder {
                         dexes.addAll(dexLocalLibraryJar((String) localLibraryName, new File(localLibraryJarPath)));
                     }
                 } else {
-                    SketchwareUtil.toastError("Invalid DEX file path of enabled Local library #" + i1, Toast.LENGTH_LONG);
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_dex_file_path) + i1, Toast.LENGTH_LONG);
                 }
             } else {
-                SketchwareUtil.toastError("Invalid name of enabled Local library #" + i1, Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_library_name) + i1, Toast.LENGTH_LONG);
             }
         }
 

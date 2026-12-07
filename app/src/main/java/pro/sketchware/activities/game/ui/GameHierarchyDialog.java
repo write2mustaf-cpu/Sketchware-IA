@@ -726,7 +726,7 @@ public class GameHierarchyDialog {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_new_scene))
                 .setView(box)
-                .setPositiveButton("Create", (d, w) -> {
+                .setPositiveButton(R.string.common_word_create, (d, w) -> {
                     String trimmed = etName.getText().toString().trim();
                     if (trimmed.isEmpty()) {
                         trimmed = "Level " + (project.scenes.size() + 1);
@@ -797,7 +797,7 @@ public class GameHierarchyDialog {
         AlertDialog dialog = new MaterialAlertDialogBuilder(context)
                 .setTitle(title)
                 .setView(box)
-                .setPositiveButton("Apply", (d, w) -> onConfirm.accept(et.getText().toString()))
+                .setPositiveButton(R.string.common_word_apply, (d, w) -> onConfirm.accept(et.getText().toString()))
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
         et.setOnEditorActionListener((v, actionId, event) -> {

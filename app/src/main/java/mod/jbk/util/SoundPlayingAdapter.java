@@ -1,5 +1,9 @@
 package mod.jbk.util;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import android.media.MediaPlayer;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -157,7 +161,7 @@ public abstract class SoundPlayingAdapter<VH extends SoundPlayingAdapter.ViewHol
                     nowPlayingPosition = -1;
 
                     LogUtil.e("SoundPlayer", "Failed to play Sound " + audio, e);
-                    SketchwareUtil.toastError("Failed to play Sound: " + e);
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_play_sound) + e);
                 }
             }
         }

@@ -349,7 +349,7 @@ public class IconCreatorActivity extends BaseAppCompatActivity {
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (data == null && requestCode != REQUEST_CODE_PICK_CROPPED_ICON) {
-            SketchwareUtil.toastError("Received invalid data");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_received_invalid_data));
             return;
         }
         Uri uri = data != null ? data.getData() : null;

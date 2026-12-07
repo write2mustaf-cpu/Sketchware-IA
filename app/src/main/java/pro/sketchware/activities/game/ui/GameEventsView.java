@@ -462,7 +462,7 @@ public class GameEventsView extends FrameLayout {
             new MaterialAlertDialogBuilder(context)
                     .setTitle(Helper.getResString(R.string.ui_new_message_event))
                     .setView(box)
-                    .setPositiveButton("Create & Open", (d, w) -> {
+                    .setPositiveButton(R.string.ui_create_open, (d, w) -> {
                         String key = etKey.getText().toString().trim();
                         if (key.isEmpty()) {
                             key = "message_1";
@@ -538,7 +538,7 @@ public class GameEventsView extends FrameLayout {
             new MaterialAlertDialogBuilder(context)
                     .setTitle(currentCategoryId == R.id.drawer ? "New HUD / Camera Event" : "New Object Event")
                     .setView(box)
-                    .setPositiveButton("Create & Open", (d, w) -> {
+                    .setPositiveButton(R.string.ui_create_open, (d, w) -> {
                         int pos = spnObject.getSelectedItemPosition();
                         if (pos < 0 || pos >= candidates.size()) return;
                         GameObjectBean obj = candidates.get(pos);
@@ -581,7 +581,7 @@ public class GameEventsView extends FrameLayout {
             new MaterialAlertDialogBuilder(context)
                     .setTitle(Helper.getResString(R.string.ui_new_collision_event))
                     .setView(box)
-                    .setPositiveButton("Create & Open", (d, w) -> {
+                    .setPositiveButton(R.string.ui_create_open, (d, w) -> {
                         int pos = spnObject.getSelectedItemPosition();
                         if (pos < 0 || pos >= candidates.size()) return;
                         GameObjectBean obj = candidates.get(pos);

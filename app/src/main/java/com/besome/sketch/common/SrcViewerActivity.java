@@ -148,7 +148,7 @@ public class SrcViewerActivity extends BaseAppCompatActivity {
                 .setTitle(Helper.getResString(R.string.compile_log_font_size_title))
                 .setIcon(R.drawable.ic_mtrl_formattext)
                 .setView(layout)
-                .setPositiveButton("Apply", (dialog, which) -> {
+                .setPositiveButton(R.string.common_word_apply, (dialog, which) -> {
                     editorFontSize = picker.getValue();
                     binding.editor.setTextSize(editorFontSize);
                 })

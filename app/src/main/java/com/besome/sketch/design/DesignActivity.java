@@ -417,13 +417,13 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
                     Shell.cmd("cat " + apkUri + " | pm install -S " + length).to(stdout, stderr).submit(result -> {
                         if (result.isSuccess()) {
-                            SketchwareUtil.toast("Package installed successfully!");
+                            SketchwareUtil.toast(Helper.getResString(R.string.ui_package_installed_successfully));
                             if (ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_ROOT_AUTO_OPEN_AFTER_INSTALLING)) {
                                 Intent launcher = getPackageManager().getLaunchIntentForPackage(q.packageName);
                                 if (launcher != null) {
                                     startActivity(launcher);
                                 } else {
-                                    SketchwareUtil.toastError("Couldn't launch project, either not installed or not with launcher activity.");
+                                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_launch_project_either_not_installed_or_));
                                 }
                             }
                         } else {
@@ -433,7 +433,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                         }
                     });
                 } else {
-                    SketchwareUtil.toastError("No root access granted. Continuing using default package install prompt.");
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_no_root_access_granted_continuing_using_default_));
                     requestPackageInstallerInstall();
                 }
             });
@@ -549,7 +549,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             new Thread(() -> {
                 FileUtil.deleteFile(q.projectMyscPath);
                 updateBottomMenu();
-                runOnUiThread(() -> SketchwareUtil.toast("Done cleaning temporary files!"));
+                runOnUiThread(() -> SketchwareUtil.toast(Helper.getResString(R.string.ui_done_cleaning_temporary_files)));
             }).start();
             return true;
         });
@@ -564,7 +564,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         bottomMenu.add(Menu.NONE, 4, Menu.NONE, "Install last built APK").setVisible(false).setOnMenuItemClickListener(item -> {
             if (FileUtil.isExistFile(q.finalToInstallApkPath)) {
                 installBuiltApk();
-            } else SketchwareUtil.toast("APK doesn't exist anymore");
+            } else SketchwareUtil.toast(Helper.getResString(R.string.ui_apk_doesn_t_exist_anymore));
             return true;
         });
         bottomMenu.add(Menu.NONE, 6, Menu.NONE, "Show Apk signatures").setVisible(false).setOnMenuItemClickListener(item -> {
@@ -922,9 +922,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 viewTabAdapter.i();
                 refreshViewTabAdapter();
             }
-            SketchwareUtil.toast("Root layout reset to default");
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_root_layout_reset_to_default));
         } catch (Exception e) {
-            SketchwareUtil.toastError("Failed to reset root: " + e.getMessage());
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_reset_root) + e.getMessage());
         }
     }
 
@@ -1369,7 +1369,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 if (isFinishing()) return;
                 h();
                 if (code.isEmpty()) {
-                    SketchwareUtil.toast("Failed to generate source.");
+                    SketchwareUtil.toast(Helper.getResString(R.string.manifest_manager_source_failed));
                     return;
                 }
                 var scheme = filename.endsWith(".xml") ? CodeViewerActivity.SCHEME_XML : CodeViewerActivity.SCHEME_JAVA;
@@ -1782,10 +1782,10 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                         dialog.setMessage("A directory important for building is missing. " +
                                 "Sketchware IA can try creating " + e.getMissingFile().getAbsolutePath() +
                                 " if you'd like to.");
-                        dialog.setNeutralButton("Create", (v, which) -> {
+                        dialog.setNeutralButton(R.string.common_word_create, (v, which) -> {
                             v.dismiss();
                             if (!e.getMissingFile().mkdirs()) {
-                                SketchwareUtil.toastError("Failed to create directory / directories!");
+                                SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_create_directory_directories));
                             }
                         });
                     } else {
@@ -1794,7 +1794,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                                 "Put the correct file back to " + e.getMissingFile().getAbsolutePath() +
                                 " and try building again.");
                     }
-                    dialog.setPositiveButton("Dismiss", null);
+                    dialog.setPositiveButton(R.string.common_word_dismiss, null);
                     dialog.show();
                 });
             } catch (ProjectResourceStore ProjectResourceStore) {

@@ -353,7 +353,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         });
 
         dialog.setNegativeButton(Helper.getResString(R.string.common_word_reset), null);
-        dialog.setNeutralButton("Custom", null);
+        dialog.setNeutralButton(R.string.ui_custom_2, null);
 
         AlertDialog alertDialog = dialog.create();
 

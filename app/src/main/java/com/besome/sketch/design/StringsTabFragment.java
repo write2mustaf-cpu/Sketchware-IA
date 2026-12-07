@@ -237,18 +237,18 @@ public class StringsTabFragment extends Fragment {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
         ViewStringEditorAddBinding dialogBinding = ViewStringEditorAddBinding.inflate(getLayoutInflater());
         dialog.setTitle(Helper.getResString(R.string.ui_create_new_string));
-        dialog.setPositiveButton("Create", (d, which) -> {
+        dialog.setPositiveButton(R.string.common_word_create, (d, which) -> {
             String key = Objects.requireNonNull(dialogBinding.stringKeyInput.getText()).toString().trim();
             String value = Objects.requireNonNull(dialogBinding.stringValueInput.getText()).toString();
             String header = Objects.requireNonNull(dialogBinding.stringHeaderInput.getText()).toString().trim();
 
             if (key.isEmpty() || value.isEmpty()) {
-                SketchwareUtil.toastError("Please fill in all fields");
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_please_fill_in_all_fields));
                 return;
             }
 
             if (isDuplicateKey(key, null)) {
-                SketchwareUtil.toastError("\"" + key + "\" is already exist");
+                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_is_already_exist), key));
                 return;
             }
 
@@ -294,14 +294,14 @@ public class StringsTabFragment extends Fragment {
             String keyInput = Objects.requireNonNull(dialogBinding.stringKeyInput.getText()).toString().trim();
             String valueInput = Objects.requireNonNull(dialogBinding.stringValueInput.getText()).toString();
             if (keyInput.isEmpty() || valueInput.isEmpty()) {
-                SketchwareUtil.toastError("Please fill in all fields");
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_please_fill_in_all_fields));
                 return;
             }
 
             // check duplicate among other items
 
             if (!oldKey.equals(keyInput) && isDuplicateKey(keyInput, position)) {
-                SketchwareUtil.toastError("\"" + keyInput + "\" is already exist");
+                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_is_already_exist), keyInput));
                 return;
             }
 

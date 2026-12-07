@@ -266,7 +266,7 @@ public class FirebaseActivity extends BaseAppCompatActivity implements View.OnCl
     private void showGetChromeDialog() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.chrome_96);
-        dialog.setTitle(R.string.title_compatible_chrome_browser);
+        dialog.setTitle(Helper.getResString(R.string.title_compatible_chrome_browser));
         dialog.setMessage(R.string.message_compatible_chrome_brower);
         dialog.setPositiveButton(R.string.common_word_ok, (v, which) -> {
             if (!EditorViewUtils.a()) {

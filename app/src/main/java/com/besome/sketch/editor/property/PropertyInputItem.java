@@ -980,7 +980,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                         dialog.dismiss();
                         var builder =
                                 new MaterialAlertDialogBuilder(getContext())
-                                        .setTitle(R.string.common_word_delete)
+                                        .setTitle(Helper.getResString(R.string.common_word_delete))
                                         .setMessage("Are you sure you want to delete " + attr + "?")
                                         .setPositiveButton(
                                                 R.string.common_word_yes,
@@ -1019,7 +1019,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
     private void addNewAttribute(Map<String, String> attributes) {
         var builder = new MaterialAlertDialogBuilder(getContext());
-        builder.setTitle("Add new attribute");
+        builder.setTitle(Helper.getResString(R.string.ui_add_new_attribute));
 
         PropertyPopupInputTextBinding binding =
                 PropertyPopupInputTextBinding.inflate(LayoutInflater.from(getContext()));
@@ -1027,7 +1027,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         var input = binding.edTiAutoCompleteInput;
         binding.tiInput.setVisibility(View.GONE);
         binding.tiAutoCompleteInput.setVisibility(View.VISIBLE);
-        binding.tiAutoCompleteInput.setHint("Enter new attribute");
+        binding.tiAutoCompleteInput.setHint(R.string.ui_enter_new_attribute);
         input.setAdapter(
                 new ArrayAdapter<>(
                         getContext(),

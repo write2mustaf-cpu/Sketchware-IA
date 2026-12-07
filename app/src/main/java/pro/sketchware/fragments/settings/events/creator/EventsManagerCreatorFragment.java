@@ -210,12 +210,12 @@ public class EventsManagerCreatorFragment extends BaseEditorFragment {
         configureToolbar(binding.toolbar);
 
         if (isEdit) {
-            binding.toolbar.setTitle(R.string.settings_event_properties_title);
+            binding.toolbar.setTitle(Helper.getResString(R.string.settings_event_properties_title));
             binding.toolbar.setSubtitle(event_name);
         } else if (isActivityEvent) {
-            binding.toolbar.setTitle(R.string.settings_new_activity_event_title);
+            binding.toolbar.setTitle(Helper.getResString(R.string.settings_new_activity_event_title));
         } else {
-            binding.toolbar.setTitle(R.string.settings_new_event_title);
+            binding.toolbar.setTitle(Helper.getResString(R.string.settings_new_event_title));
             binding.toolbar.setSubtitle(lisName);
         }
     }

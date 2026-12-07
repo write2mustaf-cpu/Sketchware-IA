@@ -328,7 +328,7 @@ public class EventsManagerFragment extends BaseEditorFragment {
                                     break;
                                 case 2:
                                     new MaterialAlertDialogBuilder(context)
-                                            .setTitle(R.string.settings_delete_listener_title)
+                                            .setTitle(Helper.getResString(R.string.settings_delete_listener_title))
                                             .setMessage(R.string.settings_delete_item_message)
                                             .setPositiveButton(Helper.getResString(R.string.common_word_yes), (di, i) -> {
                                                 deleteRelatedEvents(name);

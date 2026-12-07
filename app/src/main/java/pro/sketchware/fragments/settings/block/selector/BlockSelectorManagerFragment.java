@@ -179,7 +179,7 @@ public class BlockSelectorManagerFragment extends BaseEditorFragment {
     private void showActionsDialog(int index) {
         DialogSelectorActionsBinding dialogBinding = DialogSelectorActionsBinding.inflate(LayoutInflater.from(requireContext()));
         AlertDialog dialog = new MaterialAlertDialogBuilder(requireActivity()).create();
-        dialog.setTitle(R.string.settings_actions_title);
+        dialog.setTitle(Helper.getResString(R.string.settings_actions_title));
         dialog.setView(dialogBinding.getRoot());
 
         dialogBinding.edit.setOnClickListener(v -> {
@@ -207,7 +207,7 @@ public class BlockSelectorManagerFragment extends BaseEditorFragment {
 
     private void showConfirmationDialog(String message, ConfirmListener onConfirm, CancelListener onCancel) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
-        dialog.setTitle(R.string.settings_attention_title);
+        dialog.setTitle(Helper.getResString(R.string.settings_attention_title));
         dialog.setMessage(message);
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_yes), (v, which) -> onConfirm.onConfirm(v));
         dialog.setNegativeButton(Helper.getResString(R.string.common_word_cancel), (v, which) -> onCancel.onCancel(v));

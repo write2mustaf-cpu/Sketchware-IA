@@ -104,7 +104,7 @@ public class TestDevicesStepView extends LinearLayout implements ProjectLibraryD
 
     private void showAddTestDeviceDialog() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
-        dialog.setTitle(R.string.design_library_admob_dialog_set_test_device_title);
+        dialog.setTitle(Helper.getResString(R.string.design_library_admob_dialog_set_test_device_title));
         dialog.setIcon(R.drawable.ic_mtrl_add);
         View content = ViewInflationUtils.a(getContext(), R.layout.manage_library_setting_admob_test_device_add);
         EditText edDeviceId = content.findViewById(R.id.ed_device_id);
@@ -131,7 +131,7 @@ public class TestDevicesStepView extends LinearLayout implements ProjectLibraryD
 
     private void showDeleteTestDeviceDialog(int index) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
-        dialog.setTitle(R.string.design_library_admob_dialog_delete_test_device_title);
+        dialog.setTitle(Helper.getResString(R.string.design_library_admob_dialog_delete_test_device_title));
         dialog.setIcon(R.drawable.delete_96);
         dialog.setMessage(R.string.design_library_admob_dialog_confirm_delete_test_device);
         dialog.setPositiveButton(R.string.common_word_delete, (v, which) -> {

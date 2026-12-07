@@ -159,7 +159,7 @@ public class MoreblockImporter {
 
     private void showAutoAddDialog(MoreBlockCollectionBean moreBlock) {
         MaterialAlertDialogBuilder aBVar = new MaterialAlertDialogBuilder(activity);
-        aBVar.setTitle(R.string.logic_more_block_title_add_variable_resource);
+        aBVar.setTitle(Helper.getResString(R.string.logic_more_block_title_add_variable_resource));
         aBVar.setIcon(R.drawable.break_warning_96_red);
         aBVar.setMessage(R.string.logic_more_block_desc_add_variable_resource);
         aBVar.setPositiveButton(R.string.common_word_continue, (v, which) -> {
@@ -189,7 +189,7 @@ public class MoreblockImporter {
 
     private void showEditMoreBlockNameDialog(MoreBlockCollectionBean moreBlock) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
-        dialog.setTitle(R.string.logic_more_block_title_change_block_name);
+        dialog.setTitle(Helper.getResString(R.string.logic_more_block_title_change_block_name));
         dialog.setIcon(R.drawable.more_block_96dp);
 
         View customView = ViewInflationUtils.a(activity, R.layout.property_popup_save_to_favorite);

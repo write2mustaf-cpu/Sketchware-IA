@@ -1,5 +1,7 @@
 package pro.sketchware.activities.game;
 
+import mod.hey.studios.util.Helper;
+
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
@@ -230,7 +232,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
 
         readInputState(savedInstanceState);
         if (TextUtils.isEmpty(scId)) {
-            Toast.makeText(this, "Invalid project.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.ui_invalid_project, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -243,7 +245,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             currentScene = gameProject.getStartScene();
         }
         if (currentScene == null) {
-            Toast.makeText(this, "Scene not found.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.ui_scene_not_found, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -1107,7 +1109,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         new MaterialAlertDialogBuilder(this)
                 .setTitle(numericMode ? "Enter number" : "Enter text")
                 .setView(container)
-                .setNeutralButton("Use Block", (d, w) ->
+                .setNeutralButton(R.string.ui_use_block, (d, w) ->
                         showReporterBlockPickerDialog(hostBlock, menuItem, kind))
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     String val = binding.edInput.getText() != null
@@ -1185,7 +1187,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         addBlockChoice(labels, blocks, "not < >", "opNot");
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Choose condition block")
+                .setTitle(Helper.getResString(R.string.ui_choose_condition_block))
                 .setItems(labels.toArray(new String[0]), (d, which) -> {
                     GameBlockItem chosen = blocks.get(which);
                     if (chosen == null) {
@@ -1243,7 +1245,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Insert block")
+                .setTitle(Helper.getResString(R.string.ui_insert_block))
                 .setItems(labels.toArray(new String[0]), (d, which) ->
                         snapGameBlockIntoMenuSlot(hostBlock, menuItem, blocks.get(which)))
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -1345,7 +1347,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                                             @NonNull String currentVal) {
         List<String> options = buildDropdownOptions(hostBlock.U, menuName);
         if ("gameVar".equals(menuName) && options.isEmpty()) {
-            Toast.makeText(this, "No variables yet. Create one first.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.ui_no_variables_yet_create_one_first, Toast.LENGTH_SHORT).show();
             showAddVariableDialog();
             return;
         }
@@ -1389,7 +1391,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 .setNegativeButton(R.string.common_word_cancel, null);
 
         if (allowsCustomEntry(menuName)) {
-            builder.setNeutralButton("Custom...", (dialog, which) -> {
+            builder.setNeutralButton(R.string.ui_custom, (dialog, which) -> {
                 dialog.dismiss();
                 showCustomDropdownInputDialog(hostBlock, menuName, menuItem, currentVal);
             });
@@ -1822,7 +1824,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         });
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ui_add_variable)
+                .setTitle(Helper.getResString(R.string.ui_add_variable))
                 .setView(container)
                 .setPositiveButton(R.string.common_word_add, null)
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -1831,15 +1833,15 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             String name = nameBinding.edInput.getText() != null
                     ? nameBinding.edInput.getText().toString().trim() : "";
             if (TextUtils.isEmpty(name)) {
-                nameBinding.tiInput.setError("Enter a variable name");
+                nameBinding.tiInput.setError(Helper.getResString(R.string.logic_editor_more_block_hint_enter_variable_name));
                 return;
             }
             if (!name.matches("[A-Za-z_][A-Za-z0-9_]*")) {
-                nameBinding.tiInput.setError("Use letters, numbers, or underscore (start with letter/_)");
+                nameBinding.tiInput.setError(Helper.getResString(R.string.ui_use_letters_numbers_or_underscore_start_with_let));
                 return;
             }
             if (gameProject.globalVariables != null && gameProject.globalVariables.containsKey(name)) {
-                nameBinding.tiInput.setError("Variable already exists");
+                nameBinding.tiInput.setError(Helper.getResString(R.string.ui_variable_already_exists));
                 return;
             }
             if (gameProject.globalVariables == null) {
@@ -1859,19 +1861,19 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
     private void showRemoveVariableDialog() {
         List<String> names = getSortedVariableNames();
         if (names.isEmpty()) {
-            Toast.makeText(this, "No variables to remove.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.ui_no_variables_to_remove, Toast.LENGTH_SHORT).show();
             return;
         }
         PropertyPopupSelectorSingleBinding binding = PropertyPopupSelectorSingleBinding.inflate(getLayoutInflater());
         binding.desc.setVisibility(View.VISIBLE);
-        binding.desc.setText("Select a variable to remove");
+        binding.desc.setText(R.string.ui_select_a_variable_to_remove);
         for (String name : names) {
             binding.rgContent.addView(createSelectorRadioButton(name));
         }
         ExtraMenuBean.setupSearchView(binding.getRoot(), binding.rgContent);
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle("Remove Variable")
+                .setTitle(Helper.getResString(R.string.ui_remove_variable))
                 .setView(binding.getRoot())
                 .setPositiveButton("Remove", null)
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -1879,7 +1881,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String targetName = getCheckedRadioValue(binding.rgContent);
             if (TextUtils.isEmpty(targetName)) {
-                Toast.makeText(this, "Select a variable first.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.ui_select_a_variable_first, Toast.LENGTH_SHORT).show();
                 return;
             }
             if (isVariableInUse(targetName)) {
@@ -2099,7 +2101,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             String next = binding.edInput.getText() != null
                     ? binding.edInput.getText().toString().trim() : "";
             if (TextUtils.isEmpty(next)) {
-                binding.tiInput.setError("Enter a value");
+                binding.tiInput.setError(Helper.getResString(R.string.ui_enter_a_value));
                 return;
             }
             preDragSnapshot = captureSnapshot();
@@ -2294,7 +2296,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         container.setPadding(dp(16), dp(12), dp(16), dp(4));
 
         EditText etSearch = new EditText(this);
-        etSearch.setHint("Search blocks (jump, var, sound...)");
+        etSearch.setHint(R.string.ui_search_blocks_jump_var_sound);
         etSearch.setSingleLine(true);
         container.addView(etSearch);
 
@@ -2499,13 +2501,13 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         scroll.addView(tv);
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Event Script Summary")
+                .setTitle(Helper.getResString(R.string.ui_event_script_summary))
                 .setView(scroll)
                 .setNeutralButton("Copy", (d, w) -> {
                     ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                     if (cm != null) {
                         cm.setPrimaryClip(ClipData.newPlainText("Game Script", text));
-                        Toast.makeText(this, "Copied to clipboard.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.ui_copied_to_clipboard, Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setPositiveButton(R.string.common_word_close, null)

@@ -132,7 +132,7 @@ import pro.sketchware.utility.TranslationFunction;
 
     private void setupUI() {
         binding.topAppBar.setNavigationOnClickListener(Helper.getBackPressedClickListener(this));
-        binding.topAppBar.setTitle("Java/Kotlin Manager");
+        binding.topAppBar.setTitle(Helper.getResString(R.string.text_title_menu_java));
         binding.showOptionsButton.setOnClickListener(view -> hideShowOptionsButton(false));
         binding.closeButton.setOnClickListener(view -> hideShowOptionsButton(true));
         binding.createNewButton.setOnClickListener(v -> {
@@ -251,7 +251,7 @@ import pro.sketchware.utility.TranslationFunction;
         FilePickerOptions options = new FilePickerOptions();
         options.setMultipleSelection(true);
         options.setExtensions(new String[]{"java", "kt"});
-        options.setTitle("Select Java/Kotlin file(s)");
+        options.setTitle(Helper.getResString(R.string.ui_select_java_kotlin_file_s));
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override

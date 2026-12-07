@@ -279,7 +279,7 @@ public class WidgetsCreatorManager {
                 FilePickerOptions options = new FilePickerOptions();
                 options.setMultipleSelection(true);
                 options.setExtensions(new String[]{"json"});
-                options.setTitle("Select .json widgets files");
+                options.setTitle(Helper.getResString(R.string.ui_select_json_widgets_files));
 
                 FilePickerCallback callback = new FilePickerCallback() {
                     @Override
@@ -504,7 +504,7 @@ public class WidgetsCreatorManager {
 
     private void deleteWidgetMap(int position) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
-        dialog.setTitle(R.string.view_widget_favorites_delete_title);
+        dialog.setTitle(Helper.getResString(R.string.view_widget_favorites_delete_title));
         dialog.setIcon(R.drawable.ic_mtrl_delete);
         dialog.setMessage(R.string.view_widget_favorites_delete_message);
         dialog.setPositiveButton(R.string.common_word_delete, (v, which) -> {

@@ -1,5 +1,7 @@
 package mod.agus.jcoderz.editor.manage.permission;
 
+import mod.hey.studios.util.Helper;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
@@ -137,8 +139,8 @@ public class ManagePermissionActivity extends BaseAppCompatActivity {
 
     private void showResetDialog() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Reset permissions")
-                .setMessage("Are you sure you want to reset all permissions?")
+                .setTitle(Helper.getResString(R.string.ui_reset_permissions))
+                .setMessage(R.string.ui_are_you_sure_you_want_to_reset_all_permissions)
                 .setPositiveButton("Reset", (dialog, which) -> {
                     FileUtil.writeFile(new FilePathUtil().getPathPermission(numProj), "[]");
                     frc = new FileResConfig(numProj);

@@ -1,5 +1,7 @@
 package pro.sketchware.activities.main.fragments.projects;
 
+import mod.hey.studios.util.Helper;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
@@ -237,7 +239,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     private void showNewProjectTypeDialog() {
         View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_new_project_type, null);
         var dialog = new MaterialAlertDialogBuilder(requireActivity())
-                .setTitle(R.string.myprojects_list_menu_title_create_a_new_project)
+                .setTitle(Helper.getResString(R.string.myprojects_list_menu_title_create_a_new_project))
                 .setView(dialogView)
                 .create();
 
@@ -342,7 +344,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
 
     private void showProjectSortingDialog() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
-        dialog.setTitle("Sort options");
+        dialog.setTitle(Helper.getResString(R.string.ui_sort_options));
 
         SortProjectDialogBinding dialogBinding = SortProjectDialogBinding.inflate(LayoutInflater.from(requireActivity()));
         RadioButton sortByName = dialogBinding.sortByName;

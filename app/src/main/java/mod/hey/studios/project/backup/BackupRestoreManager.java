@@ -72,7 +72,7 @@ public class BackupRestoreManager {
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(act);
         dialog.setIcon(R.drawable.ic_backup);
-        dialog.setTitle("Backup Options");
+        dialog.setTitle(Helper.getResString(R.string.ui_backup_options));
 
         LinearLayout checkboxContainer = new LinearLayout(act);
         checkboxContainer.setOrientation(LinearLayout.VERTICAL);
@@ -104,7 +104,7 @@ public class BackupRestoreManager {
 
         CheckBox includeLocalLibraries = new CheckBox(act);
         includeLocalLibraries.setTag(localLibrariesTag);
-        includeLocalLibraries.setText("Include used Local libraries");
+        includeLocalLibraries.setText(R.string.ui_include_used_local_libraries);
         includeLocalLibraries.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -113,7 +113,7 @@ public class BackupRestoreManager {
 
         CheckBox includeUsedCustomBlocks = new CheckBox(act);
         includeUsedCustomBlocks.setTag(customBlocksTag);
-        includeUsedCustomBlocks.setText("Include used Custom Blocks");
+        includeUsedCustomBlocks.setText(R.string.ui_include_used_custom_blocks);
         includeUsedCustomBlocks.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -121,7 +121,7 @@ public class BackupRestoreManager {
         checkboxContainer.addView(includeUsedCustomBlocks);
 
         dialog.setView(checkboxContainer);
-        dialog.setPositiveButton("Back up", (v, which) -> {
+        dialog.setPositiveButton(R.string.ui_back_up, (v, which) -> {
             v.dismiss();
             doBackup(sc_id, project_name);
         });
@@ -173,7 +173,7 @@ public class BackupRestoreManager {
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(act);
         dialog.setIcon(R.drawable.ic_backup);
-        dialog.setTitle("Backup Options");
+        dialog.setTitle(Helper.getResString(R.string.ui_backup_options));
 
         LinearLayout checkboxContainer = new LinearLayout(act);
         checkboxContainer.setOrientation(LinearLayout.VERTICAL);
@@ -184,7 +184,7 @@ public class BackupRestoreManager {
         checkboxContainer.setPadding(dip, dip, dip, dip);
 
         CheckBox includeLocalLibraries = new CheckBox(act);
-        includeLocalLibraries.setText("Include used Local libraries");
+        includeLocalLibraries.setText(R.string.ui_include_used_local_libraries);
         includeLocalLibraries.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -192,7 +192,7 @@ public class BackupRestoreManager {
         checkboxContainer.addView(includeLocalLibraries);
 
         dialog.setView(checkboxContainer);
-        dialog.setPositiveButton("Back up", (v, which) -> {
+        dialog.setPositiveButton(R.string.ui_back_up, (v, which) -> {
             v.dismiss();
             new AndroidStudioBackupAsyncTask(new WeakReference<>(act), sc_id, project_name, includeLibs[0]).execute("");
         });
@@ -313,9 +313,9 @@ public class BackupRestoreManager {
                 return;
             }
             ProgressMsgBoxBinding loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
-            loadingDialogBinding.tvProgress.setText("Creating backup...");
+            loadingDialogBinding.tvProgress.setText(R.string.ui_creating_backup);
             dlg = new MaterialAlertDialogBuilder(activity)
-                    .setTitle("Please wait")
+                    .setTitle(Helper.getResString(R.string.ui_please_wait))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
                     .create();
@@ -368,9 +368,9 @@ public class BackupRestoreManager {
                 return;
             }
             ProgressMsgBoxBinding loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
-            loadingDialogBinding.tvProgress.setText("Creating backup...");
+            loadingDialogBinding.tvProgress.setText(R.string.ui_creating_backup);
             dlg = new MaterialAlertDialogBuilder(activity)
-                    .setTitle("Please wait")
+                    .setTitle(Helper.getResString(R.string.ui_please_wait))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
                     .create();
@@ -421,9 +421,9 @@ public class BackupRestoreManager {
                 return;
             }
             ProgressMsgBoxBinding loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
-            loadingDialogBinding.tvProgress.setText("Restoring...");
+            loadingDialogBinding.tvProgress.setText(R.string.ui_restoring);
             dlg = new MaterialAlertDialogBuilder(activity)
-                    .setTitle("Please wait")
+                    .setTitle(Helper.getResString(R.string.ui_please_wait))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
                     .create();
@@ -481,9 +481,9 @@ public class BackupRestoreManager {
                 return;
             }
             ProgressMsgBoxBinding loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
-            loadingDialogBinding.tvProgress.setText("Restoring...");
+            loadingDialogBinding.tvProgress.setText(R.string.ui_restoring);
             dlg = new MaterialAlertDialogBuilder(activity)
-                    .setTitle("Please wait")
+                    .setTitle(Helper.getResString(R.string.ui_please_wait))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
                     .create();

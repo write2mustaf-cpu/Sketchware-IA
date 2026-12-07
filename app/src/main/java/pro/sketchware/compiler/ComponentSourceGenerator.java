@@ -1,5 +1,7 @@
 package pro.sketchware.compiler;
 
+import pro.sketchware.R;
+
 import android.text.TextUtils;
 
 import com.besome.sketch.Config;
@@ -3300,7 +3302,7 @@ public class ComponentSourceGenerator {
                             _intent.putExtra("return-data", false);
                             _activity.startActivityForResult(_intent, _requestCode);
                         } catch (ActivityNotFoundException _e) {
-                            Toast.makeText(_activity, "Your device doesn't support the crop action!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(_activity, R.string.ui_your_device_doesn_t_support_the_crop_action, Toast.LENGTH_SHORT).show();
                         }
                     }
                 

@@ -141,7 +141,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         });
         binding.actionEditCustom.setOnClickListener(v -> openCustomEditor());
         binding.actionLoadGenerated.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.manifest_manager_action_load_generated)
+                .setTitle(Helper.getResString(R.string.manifest_manager_action_load_generated))
                 .setMessage(R.string.manifest_manager_load_generated_message)
                 .setPositiveButton(R.string.common_word_continue, (d, w) -> generateIntoCustom(false))
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -152,7 +152,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
                 SketchwareUtil.toast(getString(R.string.manifest_manager_valid));
             } else {
                 new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.manifest_manager_invalid_title)
+                        .setTitle(Helper.getResString(R.string.manifest_manager_invalid_title))
                         .setMessage(error)
                         .setPositiveButton(R.string.common_word_close, null)
                         .show();
@@ -160,7 +160,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
             refreshMode();
         });
         binding.actionDiscardCustom.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.manifest_manager_action_discard)
+                .setTitle(Helper.getResString(R.string.manifest_manager_action_discard))
                 .setMessage(R.string.manifest_manager_discard_message)
                 .setPositiveButton(R.string.common_word_delete, (d, w) -> {
                     FileUtil.writeFile(customManifestPath(), "");

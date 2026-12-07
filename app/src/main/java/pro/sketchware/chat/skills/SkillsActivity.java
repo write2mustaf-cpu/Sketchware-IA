@@ -1,5 +1,7 @@
 package pro.sketchware.chat.skills;
 
+import mod.hey.studios.util.Helper;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -205,7 +207,7 @@ public class SkillsActivity extends BaseAppCompatActivity {
     private void confirmDelete(Skill skill) {
         String name = skill.name.trim().isEmpty() ? "-" : skill.name.trim();
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.skill_delete_title)
+                .setTitle(Helper.getResString(R.string.skill_delete_title))
                 .setMessage(getString(R.string.skill_delete_message, name))
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.main_delete_project_confirm, (dialog, which) -> {

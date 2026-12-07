@@ -77,7 +77,7 @@ public class AddAppIdStepView extends LinearLayout implements ProjectLibraryData
 
     private void showAddAppIdDialog() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
-        dialog.setTitle(R.string.design_library_admob_dialog_set_app_id);
+        dialog.setTitle(Helper.getResString(R.string.design_library_admob_dialog_set_app_id));
         dialog.setIcon(R.drawable.ic_mtrl_add);
         ManageLibrarySettingAdmobAppIdAddBinding addBinding = ManageLibrarySettingAdmobAppIdAddBinding.inflate(LayoutInflater.from(getContext()));
         EditText edAppId = addBinding.edAppId;

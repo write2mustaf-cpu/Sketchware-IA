@@ -1,5 +1,7 @@
 package pro.sketchware.activities.game.ui;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
@@ -196,7 +198,7 @@ public class GameObjectsTabView extends FrameLayout {
         box.setPadding(dp(20), dp(12), dp(20), dp(8));
 
         TextView lblType = new TextView(context);
-        lblType.setText("Object / component type:");
+        lblType.setText(R.string.ui_object_component_type);
         lblType.setTextSize(12f);
         lblType.setTextColor(colorOnSurfaceVariant);
         box.addView(lblType);
@@ -206,20 +208,20 @@ public class GameObjectsTabView extends FrameLayout {
         box.addView(spnType);
 
         TextView lblName = new TextView(context);
-        lblName.setText("Name (optional):");
+        lblName.setText(R.string.ui_name_optional);
         lblName.setTextSize(12f);
         lblName.setTextColor(colorOnSurfaceVariant);
         lblName.setPadding(0, dp(10), 0, dp(4));
         box.addView(lblName);
 
         EditText etName = new EditText(context);
-        etName.setHint("Leave blank for auto name");
+        etName.setHint(R.string.ui_leave_blank_for_auto_name);
         etName.setInputType(InputType.TYPE_CLASS_TEXT);
         etName.setSingleLine(true);
         box.addView(etName);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Add 2D Object / Component")
+                .setTitle(Helper.getResString(R.string.ui_add_2d_object_component))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_add, (d, w) -> {
                     int idx = spnType.getSelectedItemPosition();
@@ -322,7 +324,7 @@ public class GameObjectsTabView extends FrameLayout {
                 componentEvents = itemView.findViewById(R.id.component_events);
                 componentOption = itemView.findViewById(R.id.component_option);
 
-                componentOption.getDeleteButton().getLabel().setText("Delete object");
+                componentOption.getDeleteButton().getLabel().setText(R.string.ui_delete_object_2);
                 componentOption.setButtonOnClickListener(v -> {
                     int pos = getLayoutPosition();
                     if (EditorViewUtils.a() || pos < 0 || pos >= items.size()) {

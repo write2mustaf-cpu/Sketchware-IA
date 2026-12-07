@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.view;
 
+import mod.hey.studios.util.Helper;
+
 import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -1044,7 +1046,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
     private void b(boolean z, boolean isCustomWidget) {
         if (isCustomWidget) {
             deleteIcon.setImageDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.ic_mtrl_edit));
-            deleteText.setText("Drag here to see the Actions");
+            deleteText.setText(R.string.ui_drag_here_to_see_the_actions);
         } else if (z) {
             deleteIcon.setImageDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.ic_mtrl_delete));
             deleteText.setText(R.string.ui_drag_here_to_delete);
@@ -1251,7 +1253,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         }
         String[] items = layouts.toArray(new String[0]);
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle(R.string.design_include_choose_layout)
+                .setTitle(Helper.getResString(R.string.design_include_choose_layout))
                 .setItems(items, (dialog, which) -> {
                     ViewBean before = bean.clone();
                     InjectAttributes.set(bean, "layout", "@layout/" + items[which]);

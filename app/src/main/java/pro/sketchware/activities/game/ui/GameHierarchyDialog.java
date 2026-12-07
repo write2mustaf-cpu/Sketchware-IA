@@ -1,5 +1,7 @@
 package pro.sketchware.activities.game.ui;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
@@ -95,7 +97,7 @@ public class GameHierarchyDialog {
             list.removeAllViews();
             if (project.scenes.isEmpty()) {
                 TextView empty = new TextView(context);
-                empty.setText("No scenes found.");
+                empty.setText(R.string.ui_no_scenes_found);
                 empty.setTextColor(colorOnSurfaceVariant);
                 empty.setPadding(dp(8), dp(12), dp(8), dp(12));
                 list.addView(empty);
@@ -180,11 +182,11 @@ public class GameHierarchyDialog {
                                 promptText(context, "Rename Scene", nonEmpty(scene.name, ""), "Scene name", newName -> {
                                     String trimmed = newName == null ? "" : newName.trim();
                                     if (trimmed.isEmpty()) {
-                                        Toast.makeText(context, "Scene name cannot be empty.", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(context, R.string.ui_scene_name_cannot_be_empty, Toast.LENGTH_SHORT).show();
                                         return;
                                     }
                                     if (!project.renameScene(scene, trimmed)) {
-                                        Toast.makeText(context, "A scene with that name already exists.", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(context, R.string.ui_a_scene_with_that_name_already_exists, Toast.LENGTH_SHORT).show();
                                         return;
                                     }
                                     if (callback != null) callback.onProjectUpdated();
@@ -205,11 +207,11 @@ public class GameHierarchyDialog {
                 ImageView btnDel = createIconAction(context, R.drawable.ic_game_trash,
                         canDelete ? colorError : colorOnSurfaceVariant, "Delete", v -> {
                             if (!canDelete) {
-                                Toast.makeText(context, "The project must have at least 1 scene.", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(context, R.string.ui_the_project_must_have_at_least_1_scene, Toast.LENGTH_SHORT).show();
                                 return;
                             }
                             new MaterialAlertDialogBuilder(context)
-                                    .setTitle("Delete Scene")
+                                    .setTitle(Helper.getResString(R.string.ui_delete_scene))
                                     .setMessage("Delete \"" + nonEmpty(scene.name, scene.id) + "\"?")
                                     .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
                                         project.scenes.remove(scene);
@@ -247,9 +249,9 @@ public class GameHierarchyDialog {
         rebuild[0].run();
 
         dialogRef[0] = new MaterialAlertDialogBuilder(context)
-                .setTitle("Scene Manager")
+                .setTitle(Helper.getResString(R.string.ui_scene_manager))
                 .setView(scrollView)
-                .setPositiveButton("New Scene", null)
+                .setPositiveButton(R.string.ui_new_scene, null)
                 .setNegativeButton(R.string.common_word_close, null)
                 .show();
 
@@ -406,7 +408,7 @@ public class GameHierarchyDialog {
                     // Delete (with confirmation & cascade script cleanup)
                     row.addView(createIconAction(context, R.drawable.ic_game_trash,
                             colorError, "Delete", v -> new MaterialAlertDialogBuilder(context)
-                                    .setTitle("Delete Object")
+                                    .setTitle(Helper.getResString(R.string.ui_delete_object))
                                     .setMessage("Delete \"" + nonEmpty(obj.name, obj.id) + "\" and its attached scripts?")
                                     .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
                                         currentScene.removeObjectCascade(obj.id);
@@ -525,7 +527,7 @@ public class GameHierarchyDialog {
         rebuild[0].run();
 
         dialogRef[0] = new MaterialAlertDialogBuilder(context)
-                .setTitle("Hierarchy & Prefabs")
+                .setTitle(Helper.getResString(R.string.ui_hierarchy_prefabs))
                 .setView(scrollView)
                 .setNegativeButton(R.string.common_word_close, null)
                 .show();
@@ -549,7 +551,7 @@ public class GameHierarchyDialog {
         scrollView.addView(form);
 
         TextView presetTitle = new TextView(context);
-        presetTitle.setText("Resolution Presets");
+        presetTitle.setText(R.string.ui_resolution_presets);
         presetTitle.setTextSize(12f);
         presetTitle.setTypeface(null, Typeface.BOLD);
         presetTitle.setTextColor(colorOnSurfaceVariant);
@@ -615,7 +617,7 @@ public class GameHierarchyDialog {
 
         // FPS Target toggle buttons (30 vs 60)
         TextView fpsTitle = new TextView(context);
-        fpsTitle.setText("Frame Rate (Target FPS)");
+        fpsTitle.setText(R.string.ui_frame_rate_target_fps);
         fpsTitle.setTextSize(12f);
         fpsTitle.setTextColor(colorOnSurfaceVariant);
         fpsTitle.setPadding(0, dp(10), 0, dp(6));
@@ -655,7 +657,7 @@ public class GameHierarchyDialog {
         form.addView(fpsRow);
 
         MaterialSwitch swHitboxes = new MaterialSwitch(context);
-        swHitboxes.setText("Show Debug Hitboxes");
+        swHitboxes.setText(R.string.ui_show_debug_hitboxes);
         swHitboxes.setChecked(project.showDebugHitboxes);
         LinearLayout.LayoutParams hbLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -663,7 +665,7 @@ public class GameHierarchyDialog {
         form.addView(swHitboxes, hbLp);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("2D Engine Settings")
+                .setTitle(Helper.getResString(R.string.ui_2d_engine_settings))
                 .setView(scrollView)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     project.virtualWidth = parseIntClamped(etWidth.getText().toString(), 1280, 240, 4096);
@@ -698,12 +700,12 @@ public class GameHierarchyDialog {
 
         EditText etName = new EditText(context);
         etName.setText("Level " + (project.scenes.size() + 1));
-        etName.setHint("New scene name");
+        etName.setHint(R.string.ui_new_scene_name);
         etName.setSingleLine(true);
         box.addView(createLabeledInput(context, "Scene Name", etName, colorOnSurfaceVariant));
 
         TextView lblPreset = new TextView(context);
-        lblPreset.setText("Scene Preset (starts completely blank)");
+        lblPreset.setText(R.string.ui_scene_preset_starts_completely_blank);
         lblPreset.setTextSize(11.5f);
         lblPreset.setTextColor(colorOnSurfaceVariant);
         LinearLayout.LayoutParams lpLbl = new LinearLayout.LayoutParams(
@@ -722,7 +724,7 @@ public class GameHierarchyDialog {
         box.addView(spPreset);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("New Scene")
+                .setTitle(Helper.getResString(R.string.ui_new_scene))
                 .setView(box)
                 .setPositiveButton("Create", (d, w) -> {
                     String trimmed = etName.getText().toString().trim();

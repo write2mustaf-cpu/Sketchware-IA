@@ -1,5 +1,7 @@
 package pro.sketchware.activities.resourceseditor.components.adapters;
 
+import pro.sketchware.R;
+
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -74,7 +76,7 @@ public class StylesAdapter extends RecyclerView.Adapter<StylesAdapter.StyleViewH
         public void bind(StyleModel style) {
             binding.title.setText(style.getStyleName());
             if (style.getParent().isEmpty()) {
-                binding.sub.setText("No Parent");
+                binding.sub.setText(R.string.ui_no_parent);
             } else {
                 binding.sub.setText(style.getParent());
             }

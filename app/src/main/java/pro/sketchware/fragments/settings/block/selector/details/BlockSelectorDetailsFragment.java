@@ -129,7 +129,7 @@ public class BlockSelectorDetailsFragment extends BaseEditorFragment {
         }
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
-        dialog.setTitle(R.string.settings_new_selector_item_title);
+        dialog.setTitle(Helper.getResString(R.string.settings_new_selector_item_title));
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_create), (v, which) -> {
             String newItem = Helper.getText(dialogBinding.activityNameInput);
             if (newItem != null && !newItem.isEmpty()) {
@@ -152,7 +152,7 @@ public class BlockSelectorDetailsFragment extends BaseEditorFragment {
         DialogSelectorActionsBinding dialogBinding = DialogSelectorActionsBinding.inflate(LayoutInflater.from(requireContext()));
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(requireActivity()).create();
-        dialog.setTitle(R.string.settings_actions_title);
+        dialog.setTitle(Helper.getResString(R.string.settings_actions_title));
         dialog.setView(dialogBinding.getRoot());
 
         dialogBinding.edit.setOnClickListener(v -> {
@@ -181,7 +181,7 @@ public class BlockSelectorDetailsFragment extends BaseEditorFragment {
 
     private void showConfirmationDialog(String message, OnDialogClickListener onConfirm, OnDialogClickListener onCancel) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
-        dialog.setTitle(R.string.settings_attention_title);
+        dialog.setTitle(Helper.getResString(R.string.settings_attention_title));
         dialog.setMessage(message);
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_yes), (v, which) -> onConfirm.onClick(v));
         dialog.setNegativeButton(Helper.getResString(R.string.common_word_cancel), (v, which) -> onCancel.onClick(v));

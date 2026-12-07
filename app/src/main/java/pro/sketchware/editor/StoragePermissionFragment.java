@@ -1,5 +1,7 @@
 package pro.sketchware.editor;
 
+import mod.hey.studios.util.Helper;
+
 import androidx.annotation.NonNull;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -60,7 +62,7 @@ public abstract class StoragePermissionFragment extends BaseEditorFragment {
     public void d(int var1) {
         if (!BlockTypeUtils.a) {
             MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(super.a);
-            dialog.setTitle(R.string.common_message_permission_title_storage);
+            dialog.setTitle(Helper.getResString(R.string.common_message_permission_title_storage));
             dialog.setIcon(R.drawable.break_warning_96_red);
             dialog.setMessage(R.string.common_message_permission_storage);
             dialog.setPositiveButton(R.string.common_word_ok, (view, which) -> {
@@ -86,7 +88,7 @@ public abstract class StoragePermissionFragment extends BaseEditorFragment {
     public void e(int var1) {
         if (!BlockTypeUtils.a) {
             MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(super.a);
-            builder.setTitle(R.string.common_message_permission_title_storage);
+            builder.setTitle(Helper.getResString(R.string.common_message_permission_title_storage));
             builder.setIcon(R.drawable.break_warning_96_red);
             builder.setMessage(R.string.common_message_permission_storage1);
             builder.setPositiveButton(R.string.common_word_settings, (view, which) -> {

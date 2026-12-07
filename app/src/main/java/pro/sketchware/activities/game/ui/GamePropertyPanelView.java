@@ -1,5 +1,7 @@
 package pro.sketchware.activities.game.ui;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
@@ -186,11 +188,11 @@ public class GamePropertyPanelView extends LinearLayout {
         cardsStrip.setGravity(Gravity.CENTER_VERTICAL);
 
         imgDelete.setImageResource(R.drawable.ic_game_trash);
-        imgDelete.setContentDescription("Delete object");
+        imgDelete.setContentDescription(Helper.getResString(R.string.ui_delete_object_2));
         imgDelete.setOnClickListener(v -> deleteSelectedObject());
 
         imgSave.setImageResource(R.drawable.ic_mtrl_package);
-        imgSave.setContentDescription("Save as Prefab");
+        imgSave.setContentDescription(Helper.getResString(R.string.ui_save_as_prefab));
         imgSave.setOnClickListener(v -> promptSavePrefab());
 
         spinnerAdapter = new WidgetSpinnerAdapter(context);
@@ -378,13 +380,13 @@ public class GamePropertyPanelView extends LinearLayout {
                 v -> showTextInputDialog("Scene Name", nonEmpty(scene.name, ""), "e.g., Level 1", value -> {
                     String trimmed = value == null ? "" : value.trim();
                     if (trimmed.isEmpty()) {
-                        Toast.makeText(getContext(), "Scene name cannot be empty.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), R.string.ui_scene_name_cannot_be_empty, Toast.LENGTH_SHORT).show();
                         return;
                     }
                     pushUndo();
                     if (project != null) {
                         if (!project.renameScene(scene, trimmed)) {
-                            Toast.makeText(getContext(), "A scene with that name already exists.", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getContext(), R.string.ui_a_scene_with_that_name_already_exists, Toast.LENGTH_SHORT).show();
                             return;
                         }
                     } else {
@@ -956,7 +958,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(et);
 
         TextView quickLabel = new TextView(context);
-        quickLabel.setText("Quick suggestions:");
+        quickLabel.setText(R.string.ui_quick_suggestions);
         quickLabel.setTextSize(12f);
         quickLabel.setTextColor(colorOnSurfaceVariant);
         quickLabel.setPadding(0, dp(10), 0, dp(6));
@@ -980,7 +982,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(hsv);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Collision Tag / Group")
+                .setTitle(Helper.getResString(R.string.ui_collision_tag_group))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     pushUndo();
@@ -1011,7 +1013,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, "Height", etH));
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Position & Size")
+                .setTitle(Helper.getResString(R.string.ui_position_size))
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1021,7 +1023,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.height = Math.max(16f, parseFloatOr(etH.getText().toString(), selected.height));
                     notifySceneChanged(false);
                 })
-                .setNeutralButton("Center", (d, w) -> {
+                .setNeutralButton(R.string.ui_center, (d, w) -> {
                     pushUndo();
                     int vw = project != null && project.virtualWidth > 0 ? project.virtualWidth : 1280;
                     int vh = project != null && project.virtualHeight > 0 ? project.virtualHeight : 720;
@@ -1082,7 +1084,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, "Opacity (0..1)", etAlpha));
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Rotation, Scale & Opacity")
+                .setTitle(Helper.getResString(R.string.ui_rotation_scale_opacity))
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1092,7 +1094,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.alpha = Math.max(0.05f, Math.min(1f, parseFloatOr(etAlpha.getText().toString(), 1f)));
                     notifySceneChanged(false);
                 })
-                .setNeutralButton("Reset (0°)", (d, w) -> {
+                .setNeutralButton(R.string.ui_reset_0, (d, w) -> {
                     pushUndo();
                     selected.rotation = 0f;
                     selected.scaleX = 1f;
@@ -1112,7 +1114,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(etZ);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Layer Order (Z-Index)")
+                .setTitle(Helper.getResString(R.string.ui_layer_order_z_index))
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1122,7 +1124,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     }
                     notifySceneChanged(false);
                 })
-                .setNeutralButton("Bring to Front", (d, w) -> {
+                .setNeutralButton(R.string.ui_bring_to_front, (d, w) -> {
                     pushUndo();
                     boolean forHud = selected.isHud || selected.isHudType();
                     selected.zIndex = scene.computeTopZIndex(forHud) + 1;
@@ -1168,7 +1170,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, "Initial Velocity Y (px/s)", etVy));
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Initial Velocity")
+                .setTitle(Helper.getResString(R.string.ui_initial_velocity))
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1176,7 +1178,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.velocityY = parseFloatOr(etVy.getText().toString(), selected.velocityY);
                     notifySceneChanged(false);
                 })
-                .setNeutralButton("Reset (0,0)", (d, w) -> {
+                .setNeutralButton(R.string.ui_reset_0_0, (d, w) -> {
                     pushUndo();
                     selected.velocityX = 0f;
                     selected.velocityY = 0f;
@@ -1208,7 +1210,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, "Max Value", etMax));
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("HUD Bar Value")
+                .setTitle(Helper.getResString(R.string.ui_hud_bar_value))
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1228,37 +1230,37 @@ public class GamePropertyPanelView extends LinearLayout {
         sv.addView(box);
 
         MaterialSwitch swEnabled = new MaterialSwitch(context);
-        swEnabled.setText("Physics Enabled");
+        swEnabled.setText(R.string.ui_physics_enabled);
         swEnabled.setChecked(selected.physicsEnabled);
         box.addView(swEnabled);
 
         MaterialSwitch swStatic = new MaterialSwitch(context);
-        swStatic.setText("Static Body (does not fall)");
+        swStatic.setText(R.string.ui_static_body_does_not_fall);
         swStatic.setChecked(selected.isStatic);
         box.addView(swStatic);
 
         MaterialSwitch swSensor = new MaterialSwitch(context);
-        swSensor.setText("Sensor (detects collision only)");
+        swSensor.setText(R.string.ui_sensor_detects_collision_only);
         swSensor.setChecked(selected.isSensor);
         box.addView(swSensor);
 
         MaterialSwitch swCircle = new MaterialSwitch(context);
-        swCircle.setText("Circle Collider");
+        swCircle.setText(R.string.ui_circle_collider);
         swCircle.setChecked(selected.circleCollider);
         box.addView(swCircle);
 
         MaterialSwitch swOneWay = new MaterialSwitch(context);
-        swOneWay.setText("One-Way Platform (jump through bottom)");
+        swOneWay.setText(R.string.ui_one_way_platform_jump_through_bottom);
         swOneWay.setChecked(selected.oneWay);
         box.addView(swOneWay);
 
         MaterialSwitch swDestroyOff = new MaterialSwitch(context);
-        swDestroyOff.setText("Destroy Offscreen");
+        swDestroyOff.setText(R.string.ui_destroy_offscreen);
         swDestroyOff.setChecked(selected.destroyOffscreen);
         box.addView(swDestroyOff);
 
         MaterialSwitch swNearCam = new MaterialSwitch(context);
-        swNearCam.setText("Active Only Near Camera");
+        swNearCam.setText(R.string.ui_active_only_near_camera);
         swNearCam.setChecked(selected.activeOnlyNearCamera);
         box.addView(swNearCam);
 
@@ -1274,7 +1276,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, "Friction", etFriction));
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Object 2D Physics")
+                .setTitle(Helper.getResString(R.string.ui_object_2d_physics))
                 .setView(sv)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1424,7 +1426,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(hsv);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Scene World Size")
+                .setTitle(Helper.getResString(R.string.ui_scene_world_size))
                 .setView(sv)
                 .setPositiveButton("Apply", (d, w) -> {
                     float wVal = parseFloatOr(etW.getText().toString(), 0f);
@@ -1466,7 +1468,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(hsv);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Ambient Darkness (2D Lights)")
+                .setTitle(Helper.getResString(R.string.ui_ambient_darkness_2d_lights))
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> {
                     float pct = Math.max(0f, Math.min(95f, parseFloatOr(etPct.getText().toString(), currentPct)));
@@ -1500,7 +1502,7 @@ public class GamePropertyPanelView extends LinearLayout {
         }
         final int[] chosen = new int[]{checked};
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("World Bounds & Fall Behavior")
+                .setTitle(Helper.getResString(R.string.ui_world_bounds_fall_behavior))
                 .setSingleChoiceItems(labels, checked, (d, which) -> chosen[0] = which)
                 .setPositiveButton("Apply", (d, w) -> {
                     scene.worldBoundsMode = modes[chosen[0]];
@@ -1535,7 +1537,7 @@ public class GamePropertyPanelView extends LinearLayout {
         }
         final int[] chosen = new int[]{currentIdx};
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Goal / Portal Destination")
+                .setTitle(Helper.getResString(R.string.ui_goal_portal_destination))
                 .setSingleChoiceItems(labels.toArray(new String[0]), currentIdx, (d, which) -> chosen[0] = which)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1594,7 +1596,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, "Initial Velocity Y", etMoveY));
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Spawner Emitter Config")
+                .setTitle(Helper.getResString(R.string.ui_spawner_emitter_config))
                 .setView(sv)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1684,7 +1686,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(btnAddFrame, addFrameLp);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Sprite Animation")
+                .setTitle(Helper.getResString(R.string.ui_sprite_animation))
                 .setView(sv)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1704,7 +1706,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         box.addView(labeledField(context, "Jump Impulse (px/sec)", etPower));
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Bounce Pad Power")
+                .setTitle(Helper.getResString(R.string.ui_bounce_pad_power))
                 .setView(box)
                 .setPositiveButton("Apply", (d, w) -> {
                     pushUndo();
@@ -1767,7 +1769,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(hsv);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Scene Gravity Y")
+                .setTitle(Helper.getResString(R.string.ui_scene_gravity_y))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     scene.gravityY = parseFloatOr(etGrav.getText().toString(), scene.gravityY);
@@ -1897,7 +1899,7 @@ public class GamePropertyPanelView extends LinearLayout {
 
         if (images == null || images.isEmpty()) {
             TextView empty = new TextView(context);
-            empty.setText("No images imported in this project yet.");
+            empty.setText(R.string.ui_no_images_imported_in_this_project_yet);
             empty.setTextColor(colorOnSurfaceVariant);
             empty.setPadding(dp(8), dp(12), dp(8), dp(4));
             list.addView(empty);
@@ -1906,7 +1908,7 @@ public class GamePropertyPanelView extends LinearLayout {
         dialogRef[0] = new MaterialAlertDialogBuilder(context)
                 .setTitle(title)
                 .setView(sv)
-                .setNeutralButton("Manage Images", (d, w) -> {
+                .setNeutralButton(R.string.ui_manage_images, (d, w) -> {
                     if (listener != null) {
                         listener.onRequestOpenImageManager();
                     }
@@ -1942,7 +1944,7 @@ public class GamePropertyPanelView extends LinearLayout {
 
         if (sounds == null || sounds.isEmpty()) {
             TextView empty = new TextView(context);
-            empty.setText("No sounds imported in this project yet.");
+            empty.setText(R.string.ui_no_sounds_imported_in_this_project_yet);
             empty.setTextColor(colorOnSurfaceVariant);
             empty.setPadding(dp(8), dp(12), dp(8), dp(4));
             list.addView(empty);
@@ -1951,7 +1953,7 @@ public class GamePropertyPanelView extends LinearLayout {
         dialogRef[0] = new MaterialAlertDialogBuilder(context)
                 .setTitle(title)
                 .setView(sv)
-                .setNeutralButton("Manage Sounds", (d, w) -> {
+                .setNeutralButton(R.string.ui_manage_sounds, (d, w) -> {
                     if (listener != null) {
                         listener.onRequestOpenSoundManager();
                     }
@@ -1987,7 +1989,7 @@ public class GamePropertyPanelView extends LinearLayout {
 
         if (fonts == null || fonts.isEmpty()) {
             TextView empty = new TextView(context);
-            empty.setText("No fonts imported in this project yet.");
+            empty.setText(R.string.ui_no_fonts_imported_in_this_project_yet);
             empty.setTextColor(colorOnSurfaceVariant);
             empty.setPadding(dp(8), dp(12), dp(8), dp(4));
             list.addView(empty);
@@ -1996,7 +1998,7 @@ public class GamePropertyPanelView extends LinearLayout {
         dialogRef[0] = new MaterialAlertDialogBuilder(context)
                 .setTitle(title)
                 .setView(sv)
-                .setNeutralButton("Manage Fonts", (d, w) -> {
+                .setNeutralButton(R.string.ui_manage_fonts, (d, w) -> {
                     if (listener != null) {
                         listener.onRequestOpenFontManager();
                     }
@@ -2165,7 +2167,7 @@ public class GamePropertyPanelView extends LinearLayout {
         }
         String name = nonEmpty(selected.name, selected.id);
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Delete Object")
+                .setTitle(Helper.getResString(R.string.ui_delete_object))
                 .setMessage("Delete \"" + name + "\" and its attached scripts?")
                 .setPositiveButton(R.string.common_word_delete, (d, w) -> {
                     pushUndo();
@@ -2197,7 +2199,7 @@ public class GamePropertyPanelView extends LinearLayout {
         }
         if (!tags.isEmpty()) {
             TextView lbl = new TextView(context);
-            lbl.setText("Tags in scene:");
+            lbl.setText(R.string.ui_tags_in_scene);
             lbl.setTextSize(12f);
             lbl.setTextColor(colorOnSurfaceVariant);
             lbl.setPadding(0, dp(8), 0, dp(4));
@@ -2221,7 +2223,7 @@ public class GamePropertyPanelView extends LinearLayout {
         }
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Event: On Collision")
+                .setTitle(Helper.getResString(R.string.ui_event_on_collision))
                 .setView(box)
                 .setPositiveButton("Open Blocks", (d, w) ->
                         openBlocks(target, GameScriptNode.EVENT_COLLISION, etTag.getText().toString().trim()))
@@ -2236,7 +2238,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(etMsg);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Event: On Message")
+                .setTitle(Helper.getResString(R.string.ui_event_on_message))
                 .setView(box)
                 .setPositiveButton("Open Blocks", (d, w) ->
                         openBlocks(target, GameScriptNode.EVENT_MESSAGE, etMsg.getText().toString().trim()))

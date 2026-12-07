@@ -279,7 +279,7 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.rollback_96);
         dialog.setTitle(Helper.getResString(R.string.common_word_reset));
-        dialog.setMessage("Reset excluded built-in libraries? This action cannot be undone.");
+        dialog.setMessage(R.string.ui_reset_excluded_built_in_libraries_this_action_ca);
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_reset), (v, which) -> {
             saveConfig(sc_id, false, Collections.emptyList());
             binding.libSwitch.setChecked(false);
@@ -295,7 +295,7 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         DialogSelectLibrariesBinding binding = DialogSelectLibrariesBinding.inflate(getLayoutInflater());
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
-        dialog.setTitle("Select built-in libraries");
+        dialog.setTitle(Helper.getResString(R.string.ui_select_built_in_libraries));
 
         // magic to initialize scrollbars even without android:scrollbars defined in XML
 

@@ -247,7 +247,7 @@ public class CompileLogActivity extends BaseAppCompatActivity {
             Gravity.CENTER));
 
         new MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.compile_log_font_size_title)
+            .setTitle(Helper.getResString(R.string.compile_log_font_size_title))
             .setView(layout)
             .setPositiveButton(R.string.common_word_save, (dialog, which) -> {
                 logViewerPreferences.edit().putInt(PREFERENCE_FONT_SIZE, picker.getValue()).apply();

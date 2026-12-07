@@ -57,7 +57,7 @@
             android:id="@+id/initializer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Initializer, e.g. new File() (optional)"
+            android:hint="@string/hint_initializer_example"
             android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
 

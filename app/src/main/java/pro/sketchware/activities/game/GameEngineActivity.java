@@ -1542,7 +1542,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     String path = e.getMissingFile() != null ? e.getMissingFile().getAbsolutePath() : "";
                     new MaterialAlertDialogBuilder(GameEngineActivity.this)
                             .setTitle(Helper.getResString(R.string.ui_missing_file_detected))
-                            .setMessage("Missing required file/directory: " + path)
+                            .setMessage(Helper.getResString(R.string.ui_missing_required_file_dir) + path)
                             .setPositiveButton(R.string.common_word_ok, null)
                             .show();
                 });

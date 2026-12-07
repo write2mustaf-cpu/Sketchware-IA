@@ -473,7 +473,7 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
                 int position = matcher.end();
                 //Unable to resolve this error because the Rs class still undecompiled.
 
-                block.setText("Error: '%m' must be followed by '.param' at position " + position);
+                block.setText(Helper.getResString(R.string.ui_error_percent_m_param) + position);
             } else {
                 block.setText(e.toString());
             }

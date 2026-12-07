@@ -906,7 +906,7 @@ public class ManageCollectionActivity extends BaseAppCompatActivity implements V
 
                     MoreBlockCollectionBean bean = (MoreBlockCollectionBean) currentCollectionTypeItems.get(lastSelectedItemPosition);
                     new MaterialAlertDialogBuilder(ManageCollectionActivity.this)
-                            .setTitle("Excluir " + bean.name + "?")
+                            .setTitle(String.format(Helper.getResString(R.string.ui_delete_named_title), bean.name))
                             .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                                 MoreBlockCollectionManager.h().a(bean.name, false);
                                 MoreBlockCollectionManager.h().e();

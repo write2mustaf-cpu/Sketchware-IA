@@ -341,7 +341,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                 itemView.setOnLongClickListener(v -> {
                     MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
                     dialog.setTitle(Helper.getResString(R.string.common_word_delete));
-                    dialog.setMessage("Are you sure you want to delete " + attr + "?");
+                    dialog.setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + attr + "?");
                     dialog.setPositiveButton(R.string.common_word_yes, (view, which) -> {
                         value.remove(attr);
                         if (valueChangeListener != null)
@@ -377,7 +377,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                 itemView.setOnLongClickListener(v -> {
                     MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
                     dialog.setTitle(Helper.getResString(R.string.common_word_delete));
-                    dialog.setMessage("Are you sure you want to delete " + attr + "?");
+                    dialog.setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + attr + "?");
                     dialog.setPositiveButton(R.string.common_word_yes, (view, which) -> {
                         value.remove(attr);
                         if (valueChangeListener != null)

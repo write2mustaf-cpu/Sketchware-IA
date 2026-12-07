@@ -3795,4 +3795,52 @@ ACTION_VIEW
     <string name="ui_dexing_dependency_failed">فشل تحويل التبعية \'%1$s\' إلى DEX: %2$s</string>
     <string name="ai_provider_unrecognized_format">تنسيق الاستجابة غير معروف للعميل (%1$s).</string>
     <string name="ai_provider_empty_payload">أعاد المزوّد حمولة معروفة لكن بدون محتوى أو استدلال أو استدعاءات أدوات (%1$s).</string>
+    <string name="app_name">سكيتشوير IA</string>
+    <string name="layout_portrait">عمودي</string>
+    <string name="layout_landscape">أفقي</string>
+    <string name="layout_both">كلاهما</string>
+    <string name="layout_unspecified">غير محدد</string>
+    <string name="layout_visible">مرئي</string>
+    <string name="layout_hidden">مخفي</string>
+    <string name="icon_style_label">النمط</string>
+    <string name="icon_style_outlined">محدد</string>
+    <string name="icon_style_baseline">أساسي</string>
+    <string name="icon_style_round">دائري</string>
+    <string name="icon_style_sharp">حاد</string>
+    <string name="widget_label">ودجة</string>
+    <string name="view_groups_label">مجموعات العرض</string>
+    <string name="icon_type_badge">شارة</string>
+    <string name="hint_code_variable_name">الكود (### =&gt; اسم المتغير)</string>
+    <string name="hint_spec_variable_name">المواصفات (### =&gt; اسم المتغير)</string>
+    <string name="hint_event_code_variable_name">كود الحدث (### ==&gt; اسم المتغير)</string>
+    <string name="hint_listener_code_variable_name">كود المستمع (### ==&gt; اسم المتغير)</string>
+    <string name="hint_type_example_arraylist">النوع، مثال: ArrayList&lt;Data&gt;</string>
+    <string name="hint_initializer_example">القيمة الابتدائية، مثال: new File() (اختياري)</string>
+    <string name="hint_keystore_algorithm_example">مثال: SHA256withRSA</string>
+    <string name="helper_moreblock_type_syntax">استخدم (moreblockName[type|typeName] أو\nmoreblockName[type|typeName|typeCode]) لنوع MoreBlock المخصص</string>
+    <string name="helper_m_name_without_percent">m.name (بدون علامة %)</string>
+    <string name="helper_custom_component_variable_name">اسم المتغير الفعلي المستخدم في حقول الفئة (مثال: \'private VariableName name\').\nحافظ على تطابقه مع اسم المكوّن لاستخدام ميزات \'المتغير الإضافي\' بشكل صحيح.</string>
+    <string name="helper_custom_component_additional_fields">يسمح بإضافة حقول متعددة إلى فئتك.\nاستخدم \'###\' كعنصر نائب لاسم المكوّن.</string>
+    <string name="helper_custom_component_initializer">استخدم هذا لتهيئة أي متغيرات إضافية.\nاستخدم \'###\' كعنصر نائب لاسم المكوّن.</string>
+    <string name="ui_delete_title">حذف </string>
+    <string name="ui_edit_title">تعديل </string>
+    <string name="ui_rename_title">إعادة تسمية </string>
+    <string name="ui_confirm_delete_item">هل أنت متأكد من حذف هذا </string>
+    <string name="ui_confirm_delete_named">هل أنت متأكد من حذف </string>
+    <string name="ui_invalid_modifier">معدّل غير صالح: </string>
+    <string name="ui_duplicate_modifier">معدّل مكرر: </string>
+    <string name="ui_search_blocks">بحث في الكتل (</string>
+    <string name="ui_missing_required_file_dir">ملف/مجلد مطلوب مفقود: </string>
+    <string name="ui_suggestions">اقتراحات: </string>
+    <string name="ui_scene_objects">كائنات المشهد (</string>
+    <string name="ui_saved_prefabs">الـ Prefabs المحفوظة (</string>
+    <string name="ui_level">المستوى </string>
+    <string name="ui_reset_appcompat_attrs">هل أنت متأكد من إعادة تعيين سمات appcompat لـ </string>
+    <string name="ui_released_on">صدر في: </string>
+    <string name="ui_couldn_t_get">تعذّر الحصول على </string>
+    <string name="ui_failed_to_parse_json_message">فشل تحليل %1$s من الملف %2$s. أصلح ذلك بإعادة تسمية الملف القديم إلى %3$s.bak؟ وإلا فلن يتم استخدام أي %4$s.</string>
+    <string name="ui_select_backups_to_restore">اختر النسخ الاحتياطية للاستعادة (</string>
+    <string name="ui_blocks_count">الكتل: </string>
+    <string name="ui_error_percent_m_param">خطأ: يجب أن يتبع \'%m\' بـ \'.param\' في الموضع </string>
+    <string name="ui_delete_named_title">حذف %1$s؟</string>
 </resources>

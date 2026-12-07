@@ -49,7 +49,7 @@ public class SettingsLanguageFragment extends BaseEditorFragment {
             if (requireActivity().getSupportFragmentManager().getBackStackEntryCount() > 0) {
                 requireActivity().getSupportFragmentManager().popBackStack();
             } else {
-                requireActivity().onBackPressed();
+                requireActivity().getOnBackPressedDispatcher().onBackPressed();
             }
         });
 
@@ -84,6 +84,7 @@ public class SettingsLanguageFragment extends BaseEditorFragment {
             return;
         }
         LanguageManager.setLanguage(requireContext(), languageTag);
+        showCurrentLanguage();
     }
 
     @Override

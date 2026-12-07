@@ -45,7 +45,7 @@
                  android:layout_width="match_parent"
                  android:hint="Color hex code"
                  android:textSize="16sp"
-                 android:paddingLeft="32dp"
+                 android:paddingStart="32dp"
                  android:singleLine="true"
                  android:maxLength="8"
                  app:errorEnabled="false"
@@ -59,7 +59,7 @@
              android:layout_height="35dp"
              android:layout_width="35dp"
              android:scaleType="fitCenter"
-             android:paddingRight="13dp"
+             android:paddingEnd="13dp"
              android:padding="5dp"
              android:layout_alignParentEnd="true"
              android:layout_centerHorizontal="true"
@@ -73,7 +73,7 @@
              app:layout_constraintTop_toTopOf="@+id/color"
              app:layout_constraintStart_toStartOf="@+id/color"
              android:textSize="20sp"
-             android:paddingLeft="13dp"
+             android:paddingStart="13dp"
              android:layout_marginTop="20dp"
              android:text="\#"/>
 

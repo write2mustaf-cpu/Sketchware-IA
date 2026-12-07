@@ -1,7 +1,9 @@
 package pro.sketchware.utility;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.util.DisplayMetrics;
 
 import java.util.Locale;
 
@@ -18,6 +20,16 @@ public class TranslationResources extends Resources {
 
     public Resources getBaseResources() {
         return baseResources;
+    }
+
+    @Override
+    public Configuration getConfiguration() {
+        return baseResources.getConfiguration();
+    }
+
+    @Override
+    public DisplayMetrics getDisplayMetrics() {
+        return baseResources.getDisplayMetrics();
     }
 
     @Override

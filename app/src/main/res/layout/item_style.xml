@@ -24,8 +24,8 @@
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
             android:layout_marginHorizontal="8dp"
-            android:layout_marginLeft="8dp"
-            android:layout_marginRight="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
             app:srcCompat="@drawable/ic_mtrl_code" />
 
         <TextView
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="40dp"
             android:layout_marginTop="10dp"
-            android:layout_marginRight="16dp"
+            android:layout_marginEnd="16dp"
             android:textColor="?attr/colorOnSurface"
             android:textSize="16sp"
             tools:text="RoundedCornersDialog" />
@@ -45,7 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/style_name"
             android:layout_marginStart="40dp"
-            android:layout_marginRight="16dp"
+            android:layout_marginEnd="16dp"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="14sp"
             tools:text="ThemeOverlay.MaterialComponents.MaterialAlertDialog" />

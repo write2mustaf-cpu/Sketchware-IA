@@ -22,7 +22,7 @@
             android:id="@+id/chk_select"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp" />
+            android:layout_marginStart="10dp" />
 
         <LinearLayout
             android:id="@+id/view_item"
@@ -35,17 +35,17 @@
                 android:id="@+id/img_activity"
                 android:layout_width="48dp"
                 android:layout_height="52dp"
-                android:layout_marginLeft="8dp"
+                android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
-                android:paddingLeft="8dp"
-                android:paddingRight="8dp" />
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp"
-                android:layout_marginRight="16dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -70,7 +70,7 @@
                 android:id="@+id/img_preset_setting"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginRight="16dp"
+                android:layout_marginEnd="16dp"
                 android:src="@drawable/ic_detail_setting_48dp"
                 android:visibility="gone" />
         </LinearLayout>

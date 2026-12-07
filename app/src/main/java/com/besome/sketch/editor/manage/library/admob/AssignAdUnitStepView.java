@@ -47,7 +47,7 @@ public class AssignAdUnitStepView extends LinearLayout implements ProjectLibrary
         LayoutParams layoutParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         layoutParams.topMargin = (int) ViewInflationUtils.a(getContext(), 4F);
         layoutParams.bottomMargin = (int) ViewInflationUtils.a(getContext(), 4F);
-        radioButton.setGravity(Gravity.CENTER | Gravity.LEFT);
+        radioButton.setGravity(Gravity.CENTER | Gravity.START);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;
     }

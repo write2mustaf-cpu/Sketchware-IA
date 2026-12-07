@@ -32,7 +32,7 @@
                 android:layout_width="12dp"
                 android:layout_height="12dp"
                 android:layout_alignParentTop="true"
-                android:layout_alignParentRight="true"
+                android:layout_alignParentEnd="true"
                 app:tint="?colorCoolGreen"
                 android:src="@drawable/ic_mtrl_add_circle" />
         </RelativeLayout>

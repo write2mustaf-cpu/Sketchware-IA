@@ -77,7 +77,7 @@
             android:id="@+id/layout_property_see_all"
             android:layout_width="wrap_content"
             android:layout_height="82dp"
-            android:layout_alignParentRight="true"
+            android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:orientation="horizontal" />
     </RelativeLayout>

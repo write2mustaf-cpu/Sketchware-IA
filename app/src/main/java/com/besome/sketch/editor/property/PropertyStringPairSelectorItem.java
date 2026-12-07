@@ -166,7 +166,7 @@ public class PropertyStringPairSelectorItem extends RelativeLayout implements Vi
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 (int) (ViewInflationUtils.a(getContext(), 1.0f) * 40.0f));
-        radioButton.setGravity(Gravity.CENTER | Gravity.LEFT);
+        radioButton.setGravity(Gravity.CENTER | Gravity.START);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;
     }

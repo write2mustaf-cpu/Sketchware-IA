@@ -12,9 +12,9 @@
         android:orientation="horizontal"
         android:paddingHorizontal="14dp"
         android:paddingVertical="8dp"
-        android:paddingLeft="14dp"
+        android:paddingStart="14dp"
         android:paddingTop="8dp"
-        android:paddingRight="14dp"
+        android:paddingEnd="14dp"
         android:paddingBottom="8dp">
 
         <ImageView
@@ -71,8 +71,8 @@
         android:id="@+id/recycler_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginRight="8dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
         android:layout_weight="1"
         tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/manage_import_list_item"
@@ -117,8 +117,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginRight="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
                     android:gravity="center_horizontal"
                     android:orientation="horizontal">
 
@@ -139,16 +139,16 @@
                     android:id="@+id/ed_input"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginRight="16dp" />
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp" />
 
                 <Button
                     android:id="@+id/btn_decide"
                     style="@style/Widget.Material3Expressive.Button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginRight="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
                     tools:text="@string/design_manager_change_name_button" />
             </LinearLayout>
         </LinearLayout>

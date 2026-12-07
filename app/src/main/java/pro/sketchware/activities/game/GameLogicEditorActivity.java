@@ -464,7 +464,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             lp.width = ViewGroup.LayoutParams.WRAP_CONTENT;
             lp.height = ViewGroup.LayoutParams.MATCH_PARENT;
             lp.removeRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
-            lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+            lp.addRule(RelativeLayout.ALIGN_PARENT_END);
 
             fabLp.gravity = Gravity.BOTTOM | Gravity.END;
             fabLp.setMargins(fabMargin, fabMargin, fabMargin, fabMargin);
@@ -472,7 +472,9 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             areaLp.width = dp(320);
             areaLp.height = ViewGroup.LayoutParams.MATCH_PARENT;
 
-            int closedDist = dp(320);
+            boolean isRtl = getResources().getConfiguration().getLayoutDirection()
+                    == View.LAYOUT_DIRECTION_RTL;
+            int closedDist = isRtl ? -dp(320) : dp(320);
             paletteOpenAnim = ObjectAnimator.ofFloat(layoutPalette, View.TRANSLATION_X, 0f);
             paletteCloseAnim = ObjectAnimator.ofFloat(layoutPalette, View.TRANSLATION_X, closedDist);
             layoutPalette.setTranslationY(0f);
@@ -481,7 +483,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             layoutPalette.setOrientation(LinearLayout.VERTICAL);
             lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
             lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-            lp.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+            lp.removeRule(RelativeLayout.ALIGN_PARENT_END);
             lp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
 
             fabLp.gravity = Gravity.BOTTOM | Gravity.END;

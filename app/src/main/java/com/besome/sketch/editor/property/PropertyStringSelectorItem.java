@@ -183,7 +183,7 @@ public class PropertyStringSelectorItem extends RelativeLayout implements View.O
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         layoutParams.topMargin = (int) ViewInflationUtils.a(getContext(), 4.0f);
         layoutParams.bottomMargin = (int) ViewInflationUtils.a(getContext(), 4.0f);
-        radioButton.setGravity(Gravity.CENTER | Gravity.LEFT);
+        radioButton.setGravity(Gravity.CENTER | Gravity.START);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;
     }

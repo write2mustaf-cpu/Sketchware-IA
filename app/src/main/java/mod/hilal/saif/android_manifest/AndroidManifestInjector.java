@@ -100,9 +100,9 @@ public class AndroidManifestInjector {
             }
             return null;
         } catch (org.xmlpull.v1.XmlPullParserException e) {
-            return "Invalid XML at line " + e.getLineNumber() + ": " + e.getMessage();
+            return Helper.getResString(R.string.ui_invalid_xml_at_line, e.getLineNumber(), e.getMessage());
         } catch (Exception e) {
-            return "Invalid XML: " + e.getMessage();
+            return Helper.getResString(R.string.ui_invalid_xml_reason, e.getMessage());
         }
     }
 

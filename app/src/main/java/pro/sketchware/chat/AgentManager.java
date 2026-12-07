@@ -1,5 +1,7 @@
 package pro.sketchware.chat;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
@@ -153,7 +155,7 @@ public class AgentManager {
         /** Erro final estruturado para a interface, com detalhes técnicos opcionais. */
         default void onUserFacingError(UserFacingError error, @Nullable String requestId) {
             String message = error == null
-                    ? "Não foi possível concluir a operação."
+                    ? Helper.getResString(R.string.chat_error_operation_generic)
                     : error.getTitle() + ": " + error.getMessage();
             onError(message);
         }
@@ -386,7 +388,7 @@ public class AgentManager {
                 mainHandler.post(() -> {
                     if (version == runVersion) {
                         running = false;
-                        listener.onError(e.getMessage() == null ? "Run failed" : e.getMessage());
+                        listener.onError(e.getMessage() == null ? context.getString(R.string.ai_error_run_failed) : e.getMessage());
                     }
                 });
             }
@@ -447,7 +449,7 @@ public class AgentManager {
                 mainHandler.post(() -> {
                     if (version == runVersion) {
                         running = false;
-                        listener.onError(e.getMessage() == null ? "Run failed" : e.getMessage());
+                        listener.onError(e.getMessage() == null ? context.getString(R.string.ai_error_run_failed) : e.getMessage());
                     }
                 });
             }

@@ -219,7 +219,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
                 try (Response response = pinterestClient.newCall(request).execute()) {
                     okhttp3.ResponseBody body = response.body();
                     if (!response.isSuccessful() || body == null) {
-                        throw new RuntimeException("download failed");
+                        throw new RuntimeException(Helper.getResString(R.string.ui_image_download_failed));
                     }
                     bytes = body.bytes();
                 }
@@ -337,7 +337,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
 
         try (Response response = pinterestClient.newCall(request).execute()) {
             if (!response.isSuccessful() || response.body() == null) {
-                throw new RuntimeException("Pinterest search failed with " + response.code());
+                throw new RuntimeException(Helper.getResString(R.string.ui_pinterest_search_failed, response.code()));
             }
 
             JSONObject envelope = new JSONObject(response.body().string());
@@ -368,7 +368,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
 
         try (Response response = pinterestClient.newCall(request).execute()) {
             if (!response.isSuccessful() || response.body() == null) {
-                throw new RuntimeException("Pinterest bootstrap failed with " + response.code());
+                throw new RuntimeException(Helper.getResString(R.string.ui_pinterest_bootstrap_failed, response.code()));
             }
 
             String html = response.body().string();

@@ -1,5 +1,9 @@
 package dev.aldi.sayuti.editor.manage;
 
+import pro.sketchware.R;
+
+import mod.hey.studios.util.Helper;
+
 import androidx.annotation.NonNull;
 import java.util.Locale;
 import java.util.Objects;
@@ -70,35 +74,35 @@ public class DependencyDownloadItem {
     public void setError(String errorMessage) {
         this.state = DownloadState.ERROR;
         this.errorMessage = errorMessage;
-        this.statusMessage = "Error: " + errorMessage;
+        this.statusMessage = Helper.getResString(R.string.ui_dependency_error_prefix) + errorMessage;
     }
 
     private void updateStatusMessage() {
         switch (state) {
             case PENDING:
-                statusMessage = "Pending...";
+                statusMessage = Helper.getResString(R.string.ui_dependency_pending);
                 break;
             case RESOLVING:
-                statusMessage = "Resolving dependency...";
+                statusMessage = Helper.getResString(R.string.ui_dependency_resolving);
                 break;
             case DOWNLOADING:
                 if (totalBytes > 0) {
                     statusMessage = formatBytes(bytesDownloaded) + " / " + formatBytes(totalBytes);
                 } else {
-                    statusMessage = "Downloading...";
+                    statusMessage = Helper.getResString(R.string.ui_dependency_downloading);
                 }
                 break;
             case UNZIPPING:
-                statusMessage = "Unzipping...";
+                statusMessage = Helper.getResString(R.string.ui_dependency_unzipping);
                 break;
             case DEXING:
-                statusMessage = "Processing (DEX)...";
+                statusMessage = Helper.getResString(R.string.ui_dependency_dexing);
                 break;
             case COMPLETED:
-                statusMessage = "Completed";
+                statusMessage = Helper.getResString(R.string.ui_dependency_completed);
                 break;
             case ERROR:
-                statusMessage = "Error: " + (errorMessage != null ? errorMessage : "Unknown error");
+                statusMessage = Helper.getResString(R.string.ui_dependency_error_prefix) + (errorMessage != null ? errorMessage : Helper.getResString(R.string.ui_unknown_error));
                 break;
         }
     }

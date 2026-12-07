@@ -73,12 +73,12 @@ public class CustomBlocksDialog {
 
                 context.runOnUiThread(() -> {
 
-                    String subtitle = "You have used " + customBlocks.size() + " custom block(s) in this project.";
+                    String subtitle = Helper.getResString(R.string.ui_custom_blocks_used_count, customBlocks.size());
 
                     if (missingBlocks > 0) {
                         String errorMsg = (missingBlocks == 1)
-                                ? "There is one missing block"
-                                : "There are " + missingBlocks + " missing blocks";
+                                ? Helper.getResString(R.string.ui_one_missing_block)
+                                : Helper.getResString(R.string.ui_missing_blocks_count, missingBlocks);
                         SketchwareUtil.toastError(errorMsg);
                     }
 

@@ -625,7 +625,7 @@ public class BackupFactory {
         }
 
         if (!unzipSafely(zipPath, tempFolder)) {
-            error = "couldn't unzip the Android Studio backup";
+            error = Helper.getResString(R.string.ui_backup_couldnt_unzip_studio);
             restoreSuccess = false;
             deleteRecursivelyQuiet(tempFolder);
             return;
@@ -642,7 +642,7 @@ public class BackupFactory {
             }
 
             if (sourceFolder == null) {
-                error = "couldn't find an Android Studio project in the backup";
+                error = Helper.getResString(R.string.ui_backup_couldnt_find_studio_project);
                 restoreSuccess = false;
                 return;
             }
@@ -661,7 +661,7 @@ public class BackupFactory {
             copyAndroidStudioSourceTree(sourceFolder, targetFolder, 0);
 
             if (!writeEncrypted(new File(targetFolder, "project"), new Gson().toJson(metadata))) {
-                error = "couldn't write to the Android Studio project metadata file";
+                error = Helper.getResString(R.string.ui_backup_couldnt_write_studio_metadata);
                 restoreSuccess = false;
                 return;
             }
@@ -719,7 +719,7 @@ public class BackupFactory {
             HashMap<String, Object> map = getProject(project);
 
             if (map == null) {
-                error = "couldn't read the project file";
+                error = Helper.getResString(R.string.ui_backup_couldnt_read_project);
                 restoreSuccess = false;
                 return;
             }
@@ -736,7 +736,7 @@ public class BackupFactory {
             }
 
             if (!writeEncrypted(project, new Gson().toJson(map))) {
-                error = "couldn't write to the project file";
+                error = Helper.getResString(R.string.ui_backup_couldnt_write_project);
                 restoreSuccess = false;
                 return;
             }
@@ -1112,7 +1112,7 @@ public class BackupFactory {
 
     private static String formatError(Throwable throwable) {
         if (throwable == null) {
-            return "Unknown error";
+            return Helper.getResString(R.string.ui_unknown_error);
         }
         java.io.StringWriter sw = new java.io.StringWriter();
         throwable.printStackTrace(new java.io.PrintWriter(sw));

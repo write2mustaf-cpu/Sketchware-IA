@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             app:navigationIcon="?attr/homeAsUpIndicator"
             app:subtitle="onCreate"
-            app:title="Activity" />
+            app:title="@string/block_finish_activity_tail" />
 
         <LinearLayout
             android:id="@+id/syntax_check_container"

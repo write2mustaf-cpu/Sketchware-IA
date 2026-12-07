@@ -5,28 +5,28 @@
         android:id="@+id/menu_logic_showsource"
         android:icon="@drawable/ic_mtrl_code"
         android:orderInCategory="100"
-        android:title="Show Source Code"
+        android:title="@string/design_drawer_menu_title_source_code"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_logic_undo"
         android:icon="@drawable/ic_mtrl_undo"
         android:orderInCategory="100"
-        android:title="Undo"
+        android:title="@string/studio_action_undo"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_logic_redo"
         android:icon="@drawable/ic_mtrl_redo"
         android:orderInCategory="100"
-        android:title="Redo"
+        android:title="@string/studio_action_redo"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_block_helper"
         android:icon="@drawable/ic_mtrl_bookmark"
         android:orderInCategory="100"
-        android:title="Blocks collection"
+        android:title="@string/ui_blocks_collection"
         app:showAsAction="always" />
 
 </menu>

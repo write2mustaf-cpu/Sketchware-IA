@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             app:menu="@menu/menu_logcat"
             app:navigationIcon="?attr/homeAsUpIndicator"
-            app:title="Logcat Reader" />
+            app:title="@string/ui_logcat_reader" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <LinearLayout

@@ -22,6 +22,7 @@ public class FileCryptoUtils {
     private static final String CRYPTO_ALGORITHM = "AES/CBC/PKCS5Padding";
     private static final String CRYPTO_KEY = "sketchwaresecure";
     private static final int BUFFER_SIZE = 1024;
+    private static final long MAX_READ_BYTES = 16L * 1024 * 1024;
 
     public boolean verbose = false;
 
@@ -284,20 +285,24 @@ public class FileCryptoUtils {
     }
 
     public byte[] h(String path) {
-        FileInputStream in = null;
-        try {
-            in = new FileInputStream(new File(path));
-            int size = in.available();
-            if (size <= 0) {
-                return null;
+        File file = new File(path);
+        long length = file.length();
+        if (length <= 0 || length > MAX_READ_BYTES) {
+            return null;
+        }
+        try (FileInputStream in = new FileInputStream(file)) {
+            byte[] data = new byte[(int) length];
+            int offset = 0;
+            while (offset < data.length) {
+                int read = in.read(data, offset, data.length - offset);
+                if (read < 0) {
+                    return null;
+                }
+                offset += read;
             }
-            byte[] data = new byte[size];
-            in.read(data);
             return data;
         } catch (Exception ex) {
             return null;
-        } finally {
-            closeQuietly(in);
         }
     }
 

@@ -2603,8 +2603,8 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         });
     }
 
-    private int getPaletteClosedTranslation() {
-        int distance = ViewInflationUtils.a(this, 320.0F);
+    private float getPaletteClosedTranslation() {
+        float distance = ViewInflationUtils.a(this, 320.0F);
         return getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
                 ? -distance : distance;
     }

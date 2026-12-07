@@ -6,4 +6,12 @@
     <string name="gemini_loading_models">جارٍ الاستعلام عن النماذج المتاحة…</string>
     <string name="gemini_saved_models">%1$d نماذج متاحة في الدردشة.</string>
     <string name="gemini_save_failed">تعذر الحفظ. تحقق من المفتاح والاتصال والوصول إلى النماذج وحاول مرة أخرى.</string>
+    <string name="gemini_key_saved_on_device">يوجد مفتاح محفوظ على هذا الجهاز. أدخل مفتاحًا جديدًا لاستبداله.</string>
+    <string name="gemini_key_invalid">أدخل مفتاح API صالحًا.</string>
+    <string name="gemini_key_storage_note">مفتاحك مشفّر على هذا الجهاز ولا يُرسل إلا إلى Google عند الدردشة.</string>
+    <string name="gemini_clear_key">مسح المفتاح</string>
+    <string name="gemini_clear_key_title">مسح المفتاح المحفوظ؟</string>
+    <string name="gemini_clear_key_message">سيُحذف المفتاح المحفوظ وقائمة النماذج من هذا الجهاز.</string>
+    <string name="gemini_clear_key_confirm">مسح</string>
+    <string name="gemini_key_cleared">تم مسح المفتاح.</string>
 </resources>

@@ -4491,4 +4491,5 @@ Please resolve the issue before saving</string>
     <string name="ui_backup_android_studio_folder_not_found">Android Studio project folder not found</string>
     <string name="ui_backup_project_id_exists">Project ID already exists</string>
     <string name="ui_backup_couldnt_unzip">Couldn\'t unzip the backup</string>
+    <string name="chat_add_api_key_short">Add API key</string>
 </resources>

@@ -1,7 +1,11 @@
 package pro.sketchware.chat.provider;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -13,45 +17,86 @@ import pro.sketchware.chat.BaseAppCompatActivity;
 import pro.sketchware.chat.port.VoidPortSettings;
 
 public final class IaSettingsActivity extends BaseAppCompatActivity {
+    private static final int MIN_KEY_LENGTH = 16;
+
     private final OkHttpClient client = new OkHttpClient.Builder().followRedirects(false).build();
     private SharedPreferences prefs;
+    private com.google.android.material.textfield.TextInputLayout keyLayout;
     private EditText keyField;
     private Button save;
+    private Button clear;
     private TextView status;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_ia_settings);
         androidx.appcompat.widget.Toolbar toolbar = findViewById(R.id.top_app_bar);
         toolbar.setNavigationOnClickListener(v -> finish());
         prefs = VoidPortSettings.prefs(this);
+        keyLayout = findViewById(R.id.gemini_key_layout);
         keyField = findViewById(R.id.gemini_api_key);
         save = findViewById(R.id.gemini_save);
+        clear = findViewById(R.id.gemini_clear);
         status = findViewById(R.id.gemini_status);
-        keyField.setText(prefs.getString(VoidPortSettings.providerPrefKey("gemini", "api_key"), ""));
+
+        // Never render a saved key back into the UI. The field only accepts a replacement.
+        keyField.setText("");
+        String savedKey = prefs.getString(VoidPortSettings.providerPrefKey("gemini", "api_key"), "");
+        boolean hasSavedKey = savedKey != null && !savedKey.trim().isEmpty();
+        savedKey = null;
+
         int count = VoidPortSettings.getProviderModels(prefs, "gemini").size();
-        if (count > 0) status.setText(getString(R.string.gemini_saved_models, count));
+        if (count > 0) {
+            status.setText(getString(R.string.gemini_saved_models, count));
+        } else if (hasSavedKey) {
+            status.setText(R.string.gemini_key_saved_on_device);
+        }
+        clear.setEnabled(hasSavedKey);
+        clear.setOnClickListener(v -> confirmClearKey());
         save.setOnClickListener(v -> saveKey());
+
+        View getKey = findViewById(R.id.gemini_get_key);
+        getKey.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse(getString(R.string.url_gemini_api_keys))));
+            } catch (Exception ignored) {
+                // No browser installed; the link is optional.
+            }
+        });
     }
 
     private void saveKey() {
-        String key = keyField.getText().toString().trim();
+        String typed = keyField.getText() == null ? "" : keyField.getText().toString().trim();
+        String key = typed;
         if (key.isEmpty()) {
-            keyField.setError(getString(R.string.gemini_key_required));
+            key = prefs.getString(VoidPortSettings.providerPrefKey("gemini", "api_key"), "").trim();
+            if (key.isEmpty()) {
+                keyLayout.setError(getString(R.string.gemini_key_required));
+                return;
+            }
+        } else if (!isPlausibleKey(key)) {
+            keyLayout.setError(getString(R.string.gemini_key_invalid));
             return;
         }
+
+        keyLayout.setError(null);
         save.setEnabled(false);
         keyField.setEnabled(false);
         status.setText(R.string.gemini_loading_models);
+        String requestKey = key;
         new Thread(() -> {
             try {
                 HttpUrl url = HttpUrl.get(VoidPortSettings.defaultBaseForProviderType("gemini") + "/models");
-                List<String> models = GeminiCatalog.fetch(client, url, key);
+                List<String> models = GeminiCatalog.fetch(client, url, requestKey);
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     try {
-                        VoidPortSettings.saveGeminiCatalog(prefs, key, models);
+                        VoidPortSettings.saveGeminiCatalog(prefs, requestKey, models);
+                        keyField.setText("");
+                        clear.setEnabled(true);
                         finishRequest(getString(R.string.gemini_saved_models, models.size()));
                     } catch (org.json.JSONException e) {
                         finishRequest(getString(R.string.gemini_save_failed));
@@ -59,10 +104,39 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    if (!isFinishing() && !isDestroyed()) finishRequest(getString(R.string.gemini_save_failed));
+                    if (!isFinishing() && !isDestroyed()) {
+                        finishRequest(getString(R.string.gemini_save_failed));
+                    }
                 });
             }
         }, "gemini-models").start();
+    }
+
+    private static boolean isPlausibleKey(String key) {
+        if (key.length() < MIN_KEY_LENGTH) {
+            return false;
+        }
+        for (int i = 0; i < key.length(); i++) {
+            if (Character.isWhitespace(key.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void confirmClearKey() {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.gemini_clear_key_title)
+                .setMessage(R.string.gemini_clear_key_message)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.gemini_clear_key_confirm, (dialog, which) -> {
+                    VoidPortSettings.clearGeminiKey(prefs);
+                    keyField.setText("");
+                    keyLayout.setError(null);
+                    clear.setEnabled(false);
+                    status.setText(R.string.gemini_key_cleared);
+                })
+                .show();
     }
 
     private void finishRequest(String message) {
@@ -73,6 +147,9 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (keyField != null) {
+            keyField.setText("");
+        }
         client.dispatcher().cancelAll();
         super.onDestroy();
     }

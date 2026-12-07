@@ -307,7 +307,9 @@ public class ChatActivity extends BaseAppCompatActivity {
 
             @Override
             public void onDebug(String message) {
-                ChatFlowLogger.event("agent", "debug", message);
+                if (showDebug) {
+                    ChatFlowLogger.event("agent", "debug", message);
+                }
                 runOnUiThread(() -> appendDebugMessage(message));
             }
 

@@ -2794,14 +2794,18 @@ public class AiProviderService {
         if (safeMessage.isEmpty()) {
             return;
         }
-        Log.d(TAG, safeMessage);
+        if (SecureLogger.isDebugBuild()) {
+            Log.d(TAG, safeMessage);
+        }
         listener.onDebug(safeMessage);
     }
 
     private static void emitProtocolPayload(StreamListener listener, String direction, String payload) {
         String safe = ChatFlowLogger.redact(payload == null ? "" : payload);
         emitDebug(listener, direction + " (" + safe.length() + " chars)\n" + safe);
-        ChatFlowLogger.event("protocol", direction, safe);
+        if (SecureLogger.isDebugBuild()) {
+            ChatFlowLogger.event("protocol", direction, safe);
+        }
     }
 
     static boolean isJsonResponse(Response response) {

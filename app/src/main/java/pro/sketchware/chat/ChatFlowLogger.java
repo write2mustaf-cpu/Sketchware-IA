@@ -17,6 +17,7 @@ import java.util.regex.Pattern;
 public final class ChatFlowLogger {
     private static final String TAG = "ChatFlowLogger";
     private static final long MAX_FILE_BYTES = 2L * 1024L * 1024L;
+    private static final long MAX_TOTAL_BYTES = 8L * 1024L * 1024L;
     private static final int MAX_DETAIL_CHARS = 12_000;
     private static final Pattern SECRET = Pattern.compile(
             "(?i)(\\\"?(?:authorization|api[_-]?key|token|password|secret|cookie|set-cookie)\\\"?\\s*[:=]\\s*\\\"?(?:bearer\\s+)?)[^\\s,;\\\"}]+"
@@ -42,6 +43,27 @@ public final class ChatFlowLogger {
         thread.start();
         writer = new Handler(thread.getLooper());
         event("app", "logger_ready", "privateDir=" + directory.getAbsolutePath());
+    }
+
+    /** Deletes every stored diagnostic log for the current user. */
+    public static void clear(Context context) {
+        if (context == null) return;
+        File dir = new File(context.getApplicationContext().getFilesDir(), "chat-logs");
+        Handler handler = writer;
+        Runnable task = () -> deleteRecursively(dir);
+        if (handler != null) {
+            handler.post(task);
+        } else {
+            task.run();
+        }
+    }
+
+    /** True when a diagnostic log file exists on disk. */
+    public static boolean hasLogs(Context context) {
+        if (context == null) return false;
+        File dir = new File(context.getApplicationContext().getFilesDir(), "chat-logs");
+        File[] files = dir.listFiles();
+        return files != null && files.length > 0;
     }
 
     public static void event(String scope, String event, String detail) {
@@ -77,9 +99,37 @@ public final class ChatFlowLogger {
             try (FileOutputStream output = new FileOutputStream(file, true)) {
                 output.write(line.getBytes(StandardCharsets.UTF_8));
             }
+            trimIfNeeded(file);
         } catch (Exception e) {
             Log.e(TAG, "Could not persist chat trace", e);
         }
+    }
+
+    private static void trimIfNeeded(File current) {
+        File[] files = directory.listFiles((dir, name) -> name.endsWith(".txt"));
+        if (files == null) return;
+        long total = 0;
+        for (File file : files) total += file.length();
+        if (total <= MAX_TOTAL_BYTES) return;
+        java.util.Arrays.sort(files, (a, b) -> Long.compare(a.lastModified(), b.lastModified()));
+        for (File file : files) {
+            if (total <= MAX_TOTAL_BYTES) break;
+            if (file.equals(current)) continue;
+            long length = file.length();
+            if (file.delete()) total -= length;
+        }
+    }
+
+    private static void deleteRecursively(File file) {
+        if (file == null || !file.exists()) return;
+        if (file.isDirectory()) {
+            File[] children = file.listFiles();
+            if (children != null) {
+                for (File child : children) deleteRecursively(child);
+            }
+        }
+        //noinspection ResultOfMethodCallIgnored
+        file.delete();
     }
 
     private static String clean(String value) {

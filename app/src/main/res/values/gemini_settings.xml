@@ -15,4 +15,9 @@
     <string name="gemini_clear_key_confirm">Clear</string>
     <string name="gemini_key_cleared">Key cleared.</string>
     <string name="gemini_secure_storage_failed">Could not store the key securely on this device. Try again or check device security settings.</string>
+    <string name="gemini_clear_logs">Clear diagnostics</string>
+    <string name="gemini_clear_logs_title">Clear AI diagnostics?</string>
+    <string name="gemini_clear_logs_message">This removes the local AI diagnostic logs from this device.</string>
+    <string name="gemini_clear_logs_confirm">Clear</string>
+    <string name="gemini_clear_logs_done">Diagnostics cleared.</string>
 </resources>

@@ -15,4 +15,9 @@
     <string name="gemini_clear_key_confirm">مسح</string>
     <string name="gemini_key_cleared">تم مسح المفتاح.</string>
     <string name="gemini_secure_storage_failed">تعذر تخزين المفتاح بأمان على هذا الجهاز. حاول مرة أخرى أو تحقق من إعدادات أمان الجهاز.</string>
+    <string name="gemini_clear_logs">مسح سجلات التشخيص</string>
+    <string name="gemini_clear_logs_title">مسح سجلات تشخيص الذكاء الاصطناعي؟</string>
+    <string name="gemini_clear_logs_message">سيؤدي هذا إلى حذف سجلات تشخيص الذكاء الاصطناعي المحلية من هذا الجهاز.</string>
+    <string name="gemini_clear_logs_confirm">مسح</string>
+    <string name="gemini_clear_logs_done">تم مسح سجلات التشخيص.</string>
 </resources>

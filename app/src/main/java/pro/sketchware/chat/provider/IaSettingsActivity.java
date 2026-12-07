@@ -14,6 +14,7 @@ import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import pro.sketchware.R;
 import pro.sketchware.chat.BaseAppCompatActivity;
+import pro.sketchware.chat.ChatFlowLogger;
 import pro.sketchware.chat.SecretStore;
 import pro.sketchware.chat.port.VoidPortSettings;
 
@@ -26,6 +27,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
     private EditText keyField;
     private Button save;
     private Button clear;
+    private Button clearLogs;
     private TextView status;
 
     @Override
@@ -40,6 +42,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
         keyField = findViewById(R.id.gemini_api_key);
         save = findViewById(R.id.gemini_save);
         clear = findViewById(R.id.gemini_clear);
+        clearLogs = findViewById(R.id.gemini_clear_logs);
         status = findViewById(R.id.gemini_status);
 
         // Never render a saved key back into the UI. The field only accepts a replacement.
@@ -56,6 +59,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
         }
         clear.setEnabled(hasSavedKey);
         clear.setOnClickListener(v -> confirmClearKey());
+        clearLogs.setOnClickListener(v -> confirmClearLogs());
         save.setOnClickListener(v -> saveKey());
 
         View getKey = findViewById(R.id.gemini_get_key);
@@ -137,6 +141,18 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
             }
         }
         return true;
+    }
+
+    private void confirmClearLogs() {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.gemini_clear_logs_title)
+                .setMessage(R.string.gemini_clear_logs_message)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.gemini_clear_logs_confirm, (dialog, which) -> {
+                    ChatFlowLogger.clear(this);
+                    status.setText(R.string.gemini_clear_logs_done);
+                })
+                .show();
     }
 
     private void confirmClearKey() {

@@ -1,5 +1,9 @@
 package pro.sketchware.activities.preview;
 
+import mod.hey.studios.util.Helper;
+
+import pro.sketchware.R;
+
 import android.os.Bundle;
 
 import com.besome.sketch.beans.ViewBean;
@@ -30,7 +34,7 @@ public class LayoutPreviewActivity extends BaseAppCompatActivity {
         setContentView(binding.getRoot());
         var toolbar = binding.toolbar;
         setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Layout Preview");
+        getSupportActionBar().setTitle(Helper.getResString(R.string.ui_layout_preview));
         getSupportActionBar().setSubtitle(getIntent().getStringExtra("title"));
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowTitleEnabled(true);

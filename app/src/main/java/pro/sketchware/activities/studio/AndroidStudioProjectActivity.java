@@ -1,5 +1,7 @@
 package pro.sketchware.activities.studio;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -509,7 +511,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
                     h();
                     new MaterialAlertDialogBuilder(this)
                             .setIcon(R.drawable.open_box_48)
-                            .setTitle(R.string.editable_studio_project_title)
+                            .setTitle(Helper.getResString(R.string.editable_studio_project_title))
                             .setMessage(archive.getAbsolutePath())
                             .setPositiveButton(R.string.share_editable_project_swb, (d, which) ->
                                     BackupRestoreManager.shareBackupFile(this, archive))
@@ -853,7 +855,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
                 getString(R.string.studio_syntax_xml)
         };
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.studio_action_syntax)
+                .setTitle(Helper.getResString(R.string.studio_action_syntax))
                 .setSingleChoiceItems(syntaxItems, syntaxIndexForCurrentFile(), (dialog, which) -> {
                     applySyntaxSelection(which);
                     dialog.dismiss();
@@ -925,7 +927,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setHint(R.string.studio_line_number_hint);
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.studio_action_jump_to_line)
+                .setTitle(Helper.getResString(R.string.studio_action_jump_to_line))
                 .setView(input)
                 .setPositiveButton(R.string.common_word_ok, (dialog, which) -> jumpToLine(input.getText().toString()))
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -993,7 +995,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
                 getString(R.string.studio_action_smooth_mode)
         };
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.studio_action_preferences)
+                .setTitle(Helper.getResString(R.string.studio_action_preferences))
                 .setMultiChoiceItems(items, checked, (dialog, which, isChecked) -> {
                     if (which == 0) {
                         setWordWrapEnabled(isChecked);
@@ -1714,7 +1716,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
     private void showInstallBuiltApkDialog(File apk) {
         new MaterialAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_apk_install)
-                .setTitle(R.string.studio_install_apk_title)
+                .setTitle(Helper.getResString(R.string.studio_install_apk_title))
                 .setMessage(getString(R.string.studio_install_apk_message) + "\n" + apk.getAbsolutePath())
                 .setPositiveButton(R.string.studio_install_apk_button, (dialog, which) -> requestPackageInstallerInstall(apk))
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -2199,7 +2201,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         String guide = buildErrorGuide(source);
         new MaterialAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_warning)
-                .setTitle(R.string.studio_action_errors)
+                .setTitle(Helper.getResString(R.string.studio_action_errors))
                 .setMessage(guide)
                 .setPositiveButton(R.string.common_word_ok, null)
                 .show();
@@ -2585,7 +2587,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         input.setSelectAllOnFocus(true);
         new MaterialAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_edit)
-                .setTitle(R.string.studio_action_rename)
+                .setTitle(Helper.getResString(R.string.studio_action_rename))
                 .setView(input)
                 .setPositiveButton(R.string.common_word_ok, (dialog, which) -> renameTarget(target, input.getText().toString().trim()))
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -2600,7 +2602,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         }
         new MaterialAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_delete)
-                .setTitle(R.string.studio_action_delete)
+                .setTitle(Helper.getResString(R.string.studio_action_delete))
                 .setMessage(getString(R.string.studio_delete_confirm) + "\n" + relativePath(target))
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> deleteTarget(target))
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -2616,7 +2618,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         };
         new MaterialAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_file_present)
-                .setTitle(R.string.studio_action_add_resource)
+                .setTitle(Helper.getResString(R.string.studio_action_add_resource))
                 .setItems(labels, (dialog, which) -> showResourceNameDialog(which))
                 .show();
     }
@@ -2625,7 +2627,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         EditText input = createDialogInput(type == 0 ? "activity_example.xml" : "resource_name.xml");
         new MaterialAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_file_present)
-                .setTitle(R.string.studio_action_add_resource)
+                .setTitle(Helper.getResString(R.string.studio_action_add_resource))
                 .setView(input)
                 .setPositiveButton(R.string.common_word_create, (dialog, which) -> createResource(type, input.getText().toString().trim()))
                 .setNegativeButton(R.string.common_word_cancel, null)

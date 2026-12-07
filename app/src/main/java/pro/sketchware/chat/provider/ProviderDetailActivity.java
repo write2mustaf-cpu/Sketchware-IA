@@ -1,5 +1,7 @@
 package pro.sketchware.chat.provider;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
@@ -438,7 +440,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         String[] values = {"openai", "gemini", "anthropic"};
         int checked = "gemini".equals(providerType) ? 1 : ("anthropic".equals(providerType) ? 2 : 0);
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ia_provider_type_label)
+                .setTitle(Helper.getResString(R.string.ia_provider_type_label))
                 .setSingleChoiceItems(labels, checked, (dialog, which) -> {
                     providerType = values[which];
                     updateProviderTypeLabel();
@@ -458,7 +460,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         input.setHint(R.string.ia_group_label);
         input.setText("other".equals(providerGroup) ? "" : providerGroup);
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ia_group_label)
+                .setTitle(Helper.getResString(R.string.ia_group_label))
                 .setView(dialogView)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setNeutralButton(R.string.ia_group_other, (dialog, which) -> {
@@ -493,7 +495,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         }
         input.setText(existing.toString());
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ia_manage_keys_label)
+                .setTitle(Helper.getResString(R.string.ia_manage_keys_label))
                 .setView(dialogView)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.common_word_ok, (dialog, which) -> {
@@ -535,7 +537,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         String port = config == null ? "8080" : config.optString("proxyPort", "8080");
         input.setText(host.isEmpty() ? "" : host + ":" + port);
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ia_network_label)
+                .setTitle(Helper.getResString(R.string.ia_network_label))
                 .setView(dialogView)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.common_word_ok, (dialog, which) -> {
@@ -577,7 +579,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         content.addView(headers, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         content.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ia_custom_request_label)
+                .setTitle(Helper.getResString(R.string.ia_custom_request_label))
                 .setView(content)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.common_word_ok, (dialog, which) -> {
@@ -639,7 +641,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         }
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ia_add_model_title)
+                .setTitle(Helper.getResString(R.string.ia_add_model_title))
                 .setView(dialogView)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.common_word_ok, (dialog, which) -> {
@@ -729,7 +731,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
 
     private void confirmDeleteProvider() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ia_delete_provider)
+                .setTitle(Helper.getResString(R.string.ia_delete_provider))
                 .setMessage(getString(R.string.ia_delete_provider_message, providerName))
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.ia_delete_provider, (dialog, which) -> {
@@ -759,7 +761,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
             holder.modelName.setText(modelId);
             holder.btnDelete.setOnClickListener(v -> {
                 new MaterialAlertDialogBuilder(ProviderDetailActivity.this)
-                        .setTitle(R.string.ia_delete_model)
+                        .setTitle(Helper.getResString(R.string.ia_delete_model))
                         .setNegativeButton(R.string.common_word_cancel, null)
                         .setPositiveButton(R.string.ia_delete_model, (d, w) -> removeModel(modelId))
                         .show();

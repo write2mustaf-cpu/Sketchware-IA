@@ -1,5 +1,7 @@
 package com.besome.sketch.tools;
 
+import mod.hey.studios.util.Helper;
+
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.ClipData;
@@ -36,13 +38,13 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
             String error = intent.getStringExtra("error");
 
             var dialog = new MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.common_error_an_error_occurred)
+                    .setTitle(Helper.getResString(R.string.common_error_an_error_occurred))
                     .setMessage("An error occurred while running Sketchware IA. " +
                             "Do you want to report this error log so that we can fix it? " +
                             "No personal information will be included.")
                     .setPositiveButton("Copy", null)
                     .setNegativeButton(R.string.common_word_cancel, (dialogInterface, which) -> finish())
-                    .setNeutralButton("Show error", null) // null to set proper onClick listeners later without dismissing the AlertDialog
+                    .setNeutralButton(R.string.ui_show_error, null) // null to set proper onClick listeners later without dismissing the AlertDialog
 
                     .setCancelable(false)
                     .show();

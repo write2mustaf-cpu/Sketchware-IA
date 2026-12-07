@@ -263,7 +263,7 @@ public class ExtraMenuBean {
                         }
                 }
 
-                dialog.setTitle("Select Permissions")
+                dialog.setTitle(Helper.getResString(R.string.ui_select_permissions))
                 .setMultiChoiceItems(permission, checkedItems, (dialogInterface, which, isChecked) ->
                 checkedItems[which] = isChecked)
                 .setPositiveButton(R.string.common_word_select, (v, which) -> {
@@ -823,7 +823,7 @@ public class ExtraMenuBean {
                         v.dismiss();
                 });
                 dialog.setNegativeButton(R.string.common_word_cancel, null);
-                dialog.setNeutralButton("Code Editor", (v, which) -> {
+                dialog.setNeutralButton(R.string.ui_code_editor, (v, which) -> {
                         AsdDialog editor = new AsdDialog(logicEditor);
                         editor.setContent(menu.getArgValue().toString());
                         editor.show();
@@ -889,7 +889,7 @@ public class ExtraMenuBean {
 
         private void asdDialog(BlockMenuItem ss, String message) {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
-                dialog.setTitle(R.string.logic_editor_title_enter_string_value);
+                dialog.setTitle(Helper.getResString(R.string.logic_editor_title_enter_string_value));
 
                 if (!isEmpty(message)) dialog.setMessage(message);
 
@@ -912,7 +912,7 @@ public class ExtraMenuBean {
                         v.dismiss();
                 });
                 dialog.setNegativeButton(R.string.common_word_cancel, null);
-                dialog.setNeutralButton("Code Editor", (v, which) -> {
+                dialog.setNeutralButton(R.string.ui_code_editor, (v, which) -> {
                         AsdDialog asdDialog = new AsdDialog(logicEditor);
                         asdDialog.setContent(Helper.getText(edittext));
                         asdDialog.show();
@@ -930,11 +930,11 @@ public class ExtraMenuBean {
                 mOptions.setSelectionMode(SelectionMode.BOTH);
                 String path = null;
                 if (menuName.equals("Assets")) {
-                        mOptions.setTitle("Select an Asset");
+                        mOptions.setTitle(Helper.getResString(R.string.ui_select_an_asset));
                         path = String.format(ASSETS_PATH, sc_id);
                         markedPath.add(0, path + ss.getArgValue().toString());
                 } else if (menuName.equals("NativeLib")) {
-                        mOptions.setTitle("Select a Native library");
+                        mOptions.setTitle(Helper.getResString(R.string.ui_select_a_native_library));
                         path = String.format(NATIVE_PATH, sc_id);
                         markedPath.add(0, path + ss.getArgValue().toString());
                 }

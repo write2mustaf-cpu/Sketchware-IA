@@ -440,7 +440,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
     private void initializeAppBundleExportViews() {
         export_aab_button.setOnClickListener(view -> {
             MaterialAlertDialogBuilder confirmationDialog = new MaterialAlertDialogBuilder(this);
-            confirmationDialog.setTitle(R.string.ui_important_note);
+            confirmationDialog.setTitle(Helper.getResString(R.string.ui_important_note));
             confirmationDialog.setMessage(R.string.ui_aab_signing_note);
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
 
@@ -581,7 +581,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
         sign_apk_button.setOnClickListener(view -> {
             MaterialAlertDialogBuilder confirmationDialog = new MaterialAlertDialogBuilder(this);
-            confirmationDialog.setTitle(R.string.ui_important_note);
+            confirmationDialog.setTitle(Helper.getResString(R.string.ui_important_note));
             confirmationDialog.setMessage(R.string.ui_apk_signing_note);
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
 
@@ -1027,7 +1027,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             if (buildingAppBundle && new File(Environment.getExternalStorageDirectory(), "sketchware" + File.separator + "signed_aab" + File.separator + aabFilename).exists()) {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity.get());
                 dialog.setIcon(R.drawable.open_box_48);
-                dialog.setTitle("Finished exporting AAB");
+                dialog.setTitle(Helper.getResString(R.string.ui_finished_exporting_aab));
                 dialog.setMessage("You can find the generated, signed AAB file at:\n" +
                         "/Internal storage/sketchware/signed_aab/" + aabFilename);
                 dialog.setPositiveButton(Helper.getResString(R.string.common_word_ok), null);

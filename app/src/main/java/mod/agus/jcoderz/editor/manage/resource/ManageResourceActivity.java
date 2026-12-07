@@ -132,7 +132,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
     }
 
     private void initToolbar() {
-        binding.topAppBar.setTitle("Resource Manager");
+        binding.topAppBar.setTitle(Helper.getResString(R.string.text_title_menu_resource));
         binding.topAppBar.setNavigationOnClickListener(v -> onBackPressed());
         binding.showOptionsButton.setOnClickListener(view -> {
             if (isInMainDirectory()) {
@@ -252,7 +252,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
         FilePickerOptions options = new FilePickerOptions();
         options.setSelectionMode(SelectionMode.BOTH);
         options.setMultipleSelection(true);
-        options.setTitle("Select resource files");
+        options.setTitle(Helper.getResString(R.string.ui_select_resource_files));
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override

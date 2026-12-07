@@ -46,7 +46,7 @@ public class UnityAdsLibraryActivity extends BaseAppCompatActivity {
         toolbar.getLayoutParams().height = android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
         setSupportActionBar(toolbar);
         findViewById(R.id.layout_main_logo).setVisibility(View.GONE);
-        getSupportActionBar().setTitle(R.string.unity_ads_library_title);
+        getSupportActionBar().setTitle(Helper.getResString(R.string.unity_ads_library_title));
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         toolbar.setNavigationOnClickListener(v -> onBackPressed());
 

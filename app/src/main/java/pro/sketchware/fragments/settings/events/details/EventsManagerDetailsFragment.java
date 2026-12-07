@@ -64,7 +64,7 @@ public class EventsManagerDetailsFragment extends BaseEditorFragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         configureToolbar(binding.toolbar);
-        binding.toolbar.setTitle(R.string.settings_event_details_title);
+        binding.toolbar.setTitle(Helper.getResString(R.string.settings_event_details_title));
         binding.toolbar.setSubtitle(listName);
         binding.fabNewEvent.setOnClickListener(v -> {
             Bundle args = new Bundle();

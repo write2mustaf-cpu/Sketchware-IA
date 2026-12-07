@@ -1,5 +1,7 @@
 package mod.jbk.editor.manage.library;
 
+import mod.hey.studios.util.Helper;
+
 import android.app.Activity;
 import android.net.Uri;
 import android.view.LayoutInflater;
@@ -62,7 +64,7 @@ public class LibrarySettingsImporter {
     public void showDialog(Activity activity) {
         this.activity = activity;
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
-        dialog.setTitle(R.string.design_library_title_select_project);
+        dialog.setTitle(Helper.getResString(R.string.design_library_title_select_project));
         dialog.setIcon(R.drawable.widget_firebase);
         LinearLayout root = (LinearLayout) ViewInflationUtils.a(activity, R.layout.manage_library_popup_project_selector);
         LottieAnimationView animationView = root.findViewById(R.id.animation_view);

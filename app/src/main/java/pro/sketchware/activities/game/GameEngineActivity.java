@@ -1,5 +1,7 @@
 package pro.sketchware.activities.game;
 
+import mod.hey.studios.util.Helper;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
@@ -253,10 +255,10 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         if (currentTab == TAB_DESIGN) {
             getMenuInflater().inflate(R.menu.design_view_menu, menu);
             menu.findItem(R.id.menu_view_undo)
-                    .setTitle(R.string.game_engine_action_undo)
+                    .setTitle(Helper.getResString(R.string.game_engine_action_undo))
                     .setEnabled(projectLoaded && gameStage != null && gameStage.canUndo());
             menu.findItem(R.id.menu_view_redo)
-                    .setTitle(R.string.game_engine_action_redo)
+                    .setTitle(Helper.getResString(R.string.game_engine_action_redo))
                     .setEnabled(projectLoaded && gameStage != null && gameStage.canRedo());
         }
         getMenuInflater().inflate(R.menu.game_design_menu, menu);
@@ -350,7 +352,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     }
 
     private void initToolbarAndDrawer() {
-        toolbar.setTitle(R.string.project_type_game_2d);
+        toolbar.setTitle(Helper.getResString(R.string.project_type_game_2d));
         toolbar.setSubtitle(scId);
         setSupportActionBar(toolbar);
         toolbar.setNavigationOnClickListener(v -> onBackPressed());
@@ -1539,7 +1541,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     updateBuildUiState(false, null);
                     String path = e.getMissingFile() != null ? e.getMissingFile().getAbsolutePath() : "";
                     new MaterialAlertDialogBuilder(GameEngineActivity.this)
-                            .setTitle("Missing file detected")
+                            .setTitle(Helper.getResString(R.string.ui_missing_file_detected))
                             .setMessage("Missing required file/directory: " + path)
                             .setPositiveButton(R.string.common_word_ok, null)
                             .show();

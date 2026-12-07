@@ -1,5 +1,7 @@
 package pro.sketchware.activities.game.ui;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
@@ -144,10 +146,10 @@ public class GameEventsView extends FrameLayout {
         if (paletteView.getMenu() != null) {
             android.view.Menu menu = paletteView.getMenu();
             if (menu.findItem(R.id.activity) != null) menu.findItem(R.id.activity).setTitle("Scene");
-            if (menu.findItem(R.id.view) != null) menu.findItem(R.id.view).setTitle("Objects");
+            if (menu.findItem(R.id.view) != null) menu.findItem(R.id.view).setTitle(Helper.getResString(R.string.ui_objects));
             if (menu.findItem(R.id.component) != null) menu.findItem(R.id.component).setTitle("Collision");
             if (menu.findItem(R.id.drawer) != null) menu.findItem(R.id.drawer).setTitle("HUD");
-            if (menu.findItem(R.id.moreblock) != null) menu.findItem(R.id.moreblock).setTitle("Messages");
+            if (menu.findItem(R.id.moreblock) != null) menu.findItem(R.id.moreblock).setTitle(Helper.getResString(R.string.ui_messages));
         }
         View tvImport = findViewById(R.id.tv_import);
         if (tvImport != null) {
@@ -438,7 +440,7 @@ public class GameEventsView extends FrameLayout {
                     "onUpdate — GameLoop (60 FPS)"
             };
             new MaterialAlertDialogBuilder(context)
-                    .setTitle("Scene Events")
+                    .setTitle(Helper.getResString(R.string.ui_scene_events))
                     .setItems(items, (d, which) -> {
                         String evType = which == 0 ? GameScriptNode.EVENT_SCENE_START : GameScriptNode.EVENT_UPDATE;
                         String evName = which == 0 ? "onCreate" : "onUpdate";
@@ -452,13 +454,13 @@ public class GameEventsView extends FrameLayout {
         if (currentCategoryId == R.id.moreblock) {
             LinearLayout box = createDialogContainer(context);
             EditText etKey = new EditText(context);
-            etKey.setHint("Message key (e.g., game_over)");
+            etKey.setHint(R.string.ui_message_key_e_g_game_over);
             etKey.setInputType(InputType.TYPE_CLASS_TEXT);
             etKey.setSingleLine(true);
             box.addView(etKey);
 
             new MaterialAlertDialogBuilder(context)
-                    .setTitle("New Message Event")
+                    .setTitle(Helper.getResString(R.string.ui_new_message_event))
                     .setView(box)
                     .setPositiveButton("Create & Open", (d, w) -> {
                         String key = etKey.getText().toString().trim();
@@ -499,7 +501,7 @@ public class GameEventsView extends FrameLayout {
 
         LinearLayout box = createDialogContainer(context);
         TextView lblTarget = new TextView(context);
-        lblTarget.setText("Target object:");
+        lblTarget.setText(R.string.ui_target_object);
         lblTarget.setTextSize(12f);
         lblTarget.setTextColor(colorOnSurfaceVariant);
         box.addView(lblTarget);
@@ -523,10 +525,10 @@ public class GameEventsView extends FrameLayout {
 
             RadioGroup rg = new RadioGroup(context);
             RadioButton rbTouch = new RadioButton(context);
-            rbTouch.setText("onTouchDown (When object is touched)");
+            rbTouch.setText(R.string.ui_ontouchdown_when_object_is_touched);
             rbTouch.setId(View.generateViewId());
             RadioButton rbButton = new RadioButton(context);
-            rbButton.setText("onClick (When button / action is clicked)");
+            rbButton.setText(R.string.ui_onclick_when_button_action_is_clicked);
             rbButton.setId(View.generateViewId());
             rg.addView(rbTouch);
             rg.addView(rbButton);
@@ -557,7 +559,7 @@ public class GameEventsView extends FrameLayout {
             box.addView(lblTag);
 
             EditText etTag = new EditText(context);
-            etTag.setHint("e.g., enemy, coin, ground");
+            etTag.setHint(R.string.ui_e_g_enemy_coin_ground);
             etTag.setSingleLine(true);
             box.addView(etTag);
 
@@ -577,7 +579,7 @@ public class GameEventsView extends FrameLayout {
             }
 
             new MaterialAlertDialogBuilder(context)
-                    .setTitle("New Collision Event")
+                    .setTitle(Helper.getResString(R.string.ui_new_collision_event))
                     .setView(box)
                     .setPositiveButton("Create & Open", (d, w) -> {
                         int pos = spnObject.getSelectedItemPosition();

@@ -24,7 +24,7 @@ public class SystemSettingActivity extends BaseAppCompatActivity {
         var binding = PreferenceActivityBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        binding.topAppBar.setTitle(R.string.main_drawer_title_system_settings);
+        binding.topAppBar.setTitle(Helper.getResString(R.string.main_drawer_title_system_settings));
         binding.topAppBar.setNavigationOnClickListener(Helper.getBackPressedClickListener(this));
         getSupportFragmentManager().beginTransaction()
                 .replace(binding.fragmentContainer.getId(), new PreferenceFragment())

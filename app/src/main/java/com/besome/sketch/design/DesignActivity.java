@@ -372,7 +372,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
      */
     private void indicateCompileErrorOccurred(String error) {
         new CompileErrorSaver(sc_id).writeLogsToFile(error);
-        Snackbar snackbar = Snackbar.make(coordinatorLayout, "Show compile log", Snackbar.LENGTH_INDEFINITE);
+        Snackbar snackbar = Snackbar.make(coordinatorLayout, R.string.ui_show_compile_log, Snackbar.LENGTH_INDEFINITE);
         snackbar.setAction(Helper.getResString(R.string.common_word_show), v -> {
             if (!EditorViewUtils.a()) {
                 snackbar.dismiss();
@@ -774,7 +774,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     String.join(", ", componentNames), images, colors, Math.max(0, layouts)));
 
             var dialog = new MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.ai_layout_generator_title)
+                    .setTitle(Helper.getResString(R.string.ai_layout_generator_title))
                     .setIcon(R.drawable.ic_mtrl_auto_awesome)
                     .setView(dialogView)
                     .setPositiveButton(R.string.common_word_generate, null)
@@ -1027,7 +1027,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     ? getString(R.string.common_error_an_error_occurred)
                     : message;
             new MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.ai_layout_generator_error_dialog_title)
+                    .setTitle(Helper.getResString(R.string.ai_layout_generator_error_dialog_title))
                     .setMessage(safeMessage)
                     .setPositiveButton(R.string.common_word_copy, (dialog, which) -> {
                         ClipboardManager clipboardManager = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
@@ -1380,7 +1380,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
     private void showAvailableJavaFiles() {
         var dialog = new MaterialAlertDialogBuilder(this).create();
-        dialog.setTitle(R.string.design_file_selector_title_java);
+        dialog.setTitle(Helper.getResString(R.string.design_file_selector_title_java));
         dialog.setIcon(R.drawable.ic_mtrl_java);
         View customView = pro.sketchware.core.ViewInflationUtils.a(this, R.layout.file_selector_popup_select_java);
         RecyclerView recyclerView = customView.findViewById(R.id.file_list);
@@ -1778,7 +1778,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
                     MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
                     if (isMissingDirectory) {
-                        dialog.setTitle("Missing directory detected");
+                        dialog.setTitle(Helper.getResString(R.string.ui_missing_directory_detected));
                         dialog.setMessage("A directory important for building is missing. " +
                                 "Sketchware IA can try creating " + e.getMissingFile().getAbsolutePath() +
                                 " if you'd like to.");
@@ -1789,7 +1789,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                             }
                         });
                     } else {
-                        dialog.setTitle("Missing file detected");
+                        dialog.setTitle(Helper.getResString(R.string.ui_missing_file_detected));
                         dialog.setMessage("A file needed for building is missing. " +
                                 "Put the correct file back to " + e.getMissingFile().getAbsolutePath() +
                                 " and try building again.");

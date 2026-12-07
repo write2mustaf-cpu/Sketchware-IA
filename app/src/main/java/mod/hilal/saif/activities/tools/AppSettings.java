@@ -166,7 +166,7 @@ public class AppSettings extends BaseAppCompatActivity {
                 boolean isDirectory = files.get(0).isDirectory();
                 if (files.size() > 1 || isDirectory) {
                     new MaterialAlertDialogBuilder(AppSettings.this)
-                            .setTitle(R.string.settings_select_action)
+                            .setTitle(Helper.getResString(R.string.settings_select_action))
                             .setSingleChoiceItems(new String[]{Helper.getResString(R.string.common_word_delete)}, -1, (actionDialog, which) -> {
                                 new MaterialAlertDialogBuilder(AppSettings.this)
                                         .setTitle(isDirectory ? R.string.settings_delete_folder_title : R.string.settings_delete_file_title)
@@ -184,7 +184,7 @@ public class AppSettings extends BaseAppCompatActivity {
                             .show();
                 } else {
                     new MaterialAlertDialogBuilder(AppSettings.this)
-                            .setTitle(R.string.settings_select_action)
+                            .setTitle(Helper.getResString(R.string.settings_select_action))
                             .setSingleChoiceItems(new String[]{Helper.getResString(R.string.settings_edit), Helper.getResString(R.string.common_word_delete)}, -1, (actionDialog, which) -> {
                                 switch (which) {
                                     case 0 -> {
@@ -195,7 +195,7 @@ public class AppSettings extends BaseAppCompatActivity {
                                         startActivity(intent);
                                     }
                                     case 1 -> new MaterialAlertDialogBuilder(AppSettings.this)
-                                            .setTitle(R.string.settings_delete_file_title)
+                                            .setTitle(Helper.getResString(R.string.settings_delete_file_title))
                                             .setMessage(R.string.settings_delete_file_message)
                                             .setPositiveButton(R.string.common_word_delete, (deleteDialog, pressedButton) ->
                                                     FileUtil.deleteFile(files.get(0).getAbsolutePath()))
@@ -215,7 +215,7 @@ public class AppSettings extends BaseAppCompatActivity {
     private void signApkFileDialog() {
         boolean[] isAPKSelected = {false};
         MaterialAlertDialogBuilder apkPathDialog = new MaterialAlertDialogBuilder(this);
-        apkPathDialog.setTitle(R.string.settings_sign_apk_title);
+        apkPathDialog.setTitle(Helper.getResString(R.string.settings_sign_apk_title));
 
         DialogSelectApkToSignBinding binding = DialogSelectApkToSignBinding.inflate(getLayoutInflater());
         View testkey_root = binding.getRoot();
@@ -249,7 +249,7 @@ public class AppSettings extends BaseAppCompatActivity {
             if (new File(output_apk_path).exists()) {
                 MaterialAlertDialogBuilder confirmOverwrite = new MaterialAlertDialogBuilder(this);
                 confirmOverwrite.setIcon(R.drawable.color_save_as_new_96);
-                confirmOverwrite.setTitle(R.string.settings_file_exists);
+                confirmOverwrite.setTitle(Helper.getResString(R.string.settings_file_exists));
                 confirmOverwrite.setMessage(getString(R.string.settings_file_exists_message, output_apk_file_name));
 
                 confirmOverwrite.setNegativeButton(Helper.getResString(R.string.common_word_cancel), null);

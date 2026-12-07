@@ -232,7 +232,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
         );
 
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle(R.string.component_file_picker_title_select_mime_type)
+                .setTitle(Helper.getResString(R.string.component_file_picker_title_select_mime_type))
                 .setSingleChoiceItems(mimeTypeLabels.toArray(new String[0]), selectedMime.get(), (dialog, which) -> selectedChoice.set(which))
                 .setPositiveButton(R.string.common_word_select, (dialog, which) -> {
                     String selectedMimeType = mimeTypes.get(selectedChoice.get());

@@ -222,7 +222,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
         }
 
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.studio_dependencies_confirm_batch_title)
+                .setTitle(Helper.getResString(R.string.studio_dependencies_confirm_batch_title))
                 .setMessage(buildBatchConfirmationMessage())
                 .setPositiveButton(R.string.studio_dependencies_download_all, (dialog, which) -> startQueuedDownloadProcess())
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -283,7 +283,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
         }
 
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Confirm Download")
+                .setTitle(Helper.getResString(R.string.ui_confirm_download))
                 .setMessage(message)
                 .setPositiveButton("Download", (dialog, which) -> startDownloadProcess(group, artifact, version))
                 .setNegativeButton(R.string.common_word_cancel, null)

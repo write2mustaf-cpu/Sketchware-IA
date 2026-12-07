@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.manage.image;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -95,7 +97,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
         androidx.appcompat.widget.Toolbar toolbar = findViewById(R.id.topAppBar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle(R.string.search_menu_title);
+            getSupportActionBar().setTitle(Helper.getResString(R.string.search_menu_title));
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
         toolbar.setNavigationOnClickListener(v -> onBackPressed());
@@ -133,7 +135,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
     private void doSearch(String query) {
         String trimmedQuery = query == null ? "" : query.trim();
         if (TextUtils.isEmpty(trimmedQuery)) {
-            Toast.makeText(this, "Enter search term", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.search_enter_term, Toast.LENGTH_SHORT).show();
             return;
         }
         setLoading(true);
@@ -152,7 +154,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
                     setLoading(false);
                     resultUrls.clear();
                     adapter.notifyDataSetChanged();
-                    Toast.makeText(this, "Search failed", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.search_failed, Toast.LENGTH_SHORT).show();
                     updateEmptyState();
                 });
             }

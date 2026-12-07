@@ -1,5 +1,7 @@
 package pro.sketchware.chat;
 
+import mod.hey.studios.util.Helper;
+
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -432,7 +434,7 @@ public class ChatDiffFragment extends Fragment {
 
             private void confirmReject(FileChangeTracker.FileChange change) {
                 new AlertDialog.Builder(requireContext())
-                        .setTitle(R.string.chat_diff_reject_confirm_title)
+                        .setTitle(Helper.getResString(R.string.chat_diff_reject_confirm_title))
                         .setMessage(getString(R.string.chat_diff_reject_confirm_message, change.filePath))
                         .setNegativeButton(android.R.string.cancel, null)
                         .setPositiveButton(R.string.chat_diff_action_reject, (dialog, which) ->
@@ -548,7 +550,7 @@ public class ChatDiffFragment extends Fragment {
 
     private void confirmDiscardAllChanges() {
         new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.chat_diff_bulk_discard_confirm_title)
+                .setTitle(Helper.getResString(R.string.chat_diff_bulk_discard_confirm_title))
                 .setMessage(R.string.chat_diff_bulk_discard_confirm_message)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.chat_diff_action_discard_all,

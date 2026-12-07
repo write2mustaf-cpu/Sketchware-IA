@@ -130,7 +130,7 @@ public class LogReaderActivity extends BaseAppCompatActivity {
         dialogBinding.imgDelete.setVisibility(View.GONE);
 
         var builder = new MaterialAlertDialogBuilder(this)
-                .setTitle("Filter by package name")
+                .setTitle(Helper.getResString(R.string.ui_filter_by_package_name))
                 .setMessage("For multiple package names, separate them with a comma (,).")
                 .setIcon(R.drawable.ic_mtrl_filter)
                 .setView(view)

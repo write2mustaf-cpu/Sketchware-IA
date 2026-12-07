@@ -1,5 +1,7 @@
 package com.besome.sketch.design;
 
+import mod.hey.studios.util.Helper;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -234,7 +236,7 @@ public class StringsTabFragment extends Fragment {
     private void showAddStringDialog() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
         ViewStringEditorAddBinding dialogBinding = ViewStringEditorAddBinding.inflate(getLayoutInflater());
-        dialog.setTitle("Create new string");
+        dialog.setTitle(Helper.getResString(R.string.ui_create_new_string));
         dialog.setPositiveButton("Create", (d, which) -> {
             String key = Objects.requireNonNull(dialogBinding.stringKeyInput.getText()).toString().trim();
             String value = Objects.requireNonNull(dialogBinding.stringValueInput.getText()).toString();
@@ -287,7 +289,7 @@ public class StringsTabFragment extends Fragment {
         dialogBinding.stringValueInput.setText(Objects.toString(currentItem.get("text"), ""));
         dialogBinding.stringHeaderInput.setText(notesByKey.getOrDefault(oldKey, ""));
 
-        dialog.setTitle("Edit string");
+        dialog.setTitle(Helper.getResString(R.string.ui_edit_string));
         dialog.setPositiveButton(R.string.common_word_save, (d, which) -> {
             String keyInput = Objects.requireNonNull(dialogBinding.stringKeyInput.getText()).toString().trim();
             String valueInput = Objects.requireNonNull(dialogBinding.stringValueInput.getText()).toString();

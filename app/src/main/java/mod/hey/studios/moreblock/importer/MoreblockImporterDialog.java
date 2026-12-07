@@ -142,7 +142,7 @@ public class MoreblockImporterDialog extends MaterialAlertDialogBuilder {
 
             holder.binding.transparentOverlay.setOnLongClickListener(v -> {
                 new MaterialAlertDialogBuilder(holder.itemView.getContext())
-                        .setTitle(R.string.event_context_menu_title_delete_more_block)
+                        .setTitle(Helper.getResString(R.string.event_context_menu_title_delete_more_block))
                         .setMessage(R.string.event_dialog_confirm_delete_moreblock)
                         .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                             int adapterPosition = holder.getAbsoluteAdapterPosition();

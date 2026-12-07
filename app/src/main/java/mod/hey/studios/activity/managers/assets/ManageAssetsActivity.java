@@ -166,7 +166,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
         FilePickerOptions options = new FilePickerOptions();
         options.setSelectionMode(SelectionMode.BOTH);
         options.setMultipleSelection(true);
-        options.setTitle("Select an asset file");
+        options.setTitle(Helper.getResString(R.string.ui_select_an_asset_file));
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override

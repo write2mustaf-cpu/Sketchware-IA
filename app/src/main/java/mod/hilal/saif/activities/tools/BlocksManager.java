@@ -209,7 +209,7 @@ public class BlocksManager extends BaseAppCompatActivity {
     private void showBlockConfigurationDialog() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.ic_folder_48dp);
-        dialog.setTitle("Block configuration");
+        dialog.setTitle(Helper.getResString(R.string.ui_block_configuration));
 
         DialogBlockConfigurationBinding dialogBinding = DialogBlockConfigurationBinding.inflate(getLayoutInflater());
 
@@ -244,7 +244,7 @@ public class BlocksManager extends BaseAppCompatActivity {
     private void showMoveToBinDialog(int position) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
         dialog.setIcon(R.drawable.ic_mtrl_delete);
-        dialog.setTitle(R.string.block_move_to_bin);
+        dialog.setTitle(Helper.getResString(R.string.block_move_to_bin));
         dialog.setMessage(R.string.common_message_confirm);
         dialog.setPositiveButton(R.string.common_word_yes, (v, which) -> {
             pallet_listmap.remove(position);
@@ -333,7 +333,7 @@ public class BlocksManager extends BaseAppCompatActivity {
 
     private void refreshCount() {
         if (pallet_listmap.isEmpty()) {
-            binding.paletteCount.setText("No palettes");
+            binding.paletteCount.setText(R.string.ui_no_palettes);
         } else {
             binding.paletteCount.setText(pallet_listmap.size() + " Palettes");
         }
@@ -349,7 +349,7 @@ public class BlocksManager extends BaseAppCompatActivity {
         });
         view.setOnLongClickListener(v -> {
             new MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.ui_recycle_bin)
+                    .setTitle(Helper.getResString(R.string.ui_recycle_bin))
                     .setMessage(R.string.ui_empty_recycle_bin_message)
                     .setPositiveButton(R.string.ui_empty, (dialog, which) -> emptyRecyclebin())
                     .setNegativeButton(R.string.common_word_cancel, null)

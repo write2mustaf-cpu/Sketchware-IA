@@ -199,7 +199,7 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
         switch (item.getItemId()) {
             case 0 -> {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
-                dialog.setTitle(R.string.common_word_reset);
+                dialog.setTitle(Helper.getResString(R.string.common_word_reset));
                 dialog.setMessage(
                         "Are you sure you want to reset appcompat attributes for " + filename + "?");
                 dialog.setPositiveButton(

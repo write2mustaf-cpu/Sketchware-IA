@@ -1,5 +1,7 @@
 package pro.sketchware.chat;
 
+import mod.hey.studios.util.Helper;
+
 
 import pro.sketchware.BuildConfig;
 import android.content.Intent;
@@ -762,7 +764,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 "\uD83D\uDD25", "\uD83D\uDCBB", "\uD83C\uDFA8", "\uD83E\uDDE0", "\u2B50"
         };
         new AlertDialog.Builder(this)
-                .setTitle(R.string.kelivo_profile_choose_emoji)
+                .setTitle(Helper.getResString(R.string.kelivo_profile_choose_emoji))
                 .setItems(emojis, (dialog, which) -> {
                     if (which < 0 || which >= emojis.length) {
                         return;
@@ -813,7 +815,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 FrameLayout.LayoutParams.WRAP_CONTENT
         ));
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.kelivo_profile_edit_name)
+                .setTitle(Helper.getResString(R.string.kelivo_profile_edit_name))
                 .setView(frame)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, null)
@@ -1142,7 +1144,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 FrameLayout.LayoutParams.WRAP_CONTENT));
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.chat_mcp_json_title)
+                .setTitle(Helper.getResString(R.string.chat_mcp_json_title))
                 .setMessage(R.string.chat_mcp_json_hint)
                 .setView(frame)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -1411,7 +1413,7 @@ public class ChatActivity extends BaseAppCompatActivity {
 
     private void showFullAccessConfirmation(SharedPreferences prefs) {
         new AlertDialog.Builder(this)
-                .setTitle(R.string.chat_full_access_dialog_title)
+                .setTitle(Helper.getResString(R.string.chat_full_access_dialog_title))
                 .setMessage(R.string.chat_full_access_dialog_message)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.chat_activate, (dialog, which) ->
@@ -2101,7 +2103,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         refresh.run();
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.chat_reference_picker_title)
+                .setTitle(Helper.getResString(R.string.chat_reference_picker_title))
                 .setView(container)
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
@@ -2779,7 +2781,7 @@ public class ChatActivity extends BaseAppCompatActivity {
             labels[i] = formatThreadLine(threads.get(i));
         }
         new AlertDialog.Builder(this)
-                .setTitle(R.string.chat_threads_title)
+                .setTitle(Helper.getResString(R.string.chat_threads_title))
                 .setItems(labels, (dialog, which) -> {
                     if (which >= 0 && which < threads.size()) {
                         switchThread(threads.get(which).id);
@@ -2834,7 +2836,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 FrameLayout.LayoutParams.WRAP_CONTENT
         ));
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.kelivo_thread_rename)
+                .setTitle(Helper.getResString(R.string.kelivo_thread_rename))
                 .setView(frame)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, null)
@@ -2863,7 +2865,7 @@ public class ChatActivity extends BaseAppCompatActivity {
             return;
         }
         new AlertDialog.Builder(this)
-                .setTitle(R.string.kelivo_thread_delete)
+                .setTitle(Helper.getResString(R.string.kelivo_thread_delete))
                 .setMessage(R.string.kelivo_thread_delete_confirm)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.kelivo_thread_delete, (dialog, which) -> deleteThread(thread))

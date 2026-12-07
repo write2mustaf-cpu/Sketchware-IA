@@ -94,7 +94,7 @@ public class ColorPickerDialog extends PopupWindow {
     private void deleteAllSavedColors() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
         dialog.setIcon(R.drawable.delete_96);
-        dialog.setTitle(R.string.picker_color_title_delete_all_custom_color);
+        dialog.setTitle(Helper.getResString(R.string.picker_color_title_delete_all_custom_color));
         dialog.setMessage(R.string.picker_color_message_delete_all_custom_color);
         dialog.setPositiveButton(R.string.common_word_delete, (v, which) -> {
             colorPref.a();
@@ -369,7 +369,7 @@ public class ColorPickerDialog extends PopupWindow {
     private void showColorRemoveDialog(String color) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
         dialog.setIcon(R.drawable.delete_96);
-        dialog.setTitle(R.string.picker_color_title_delete_custom_color);
+        dialog.setTitle(Helper.getResString(R.string.picker_color_title_delete_custom_color));
         dialog.setMessage(R.string.picker_color_message_delete_custom_color);
         dialog.setPositiveButton(R.string.common_word_delete, (v, which) -> {
             removeSavedColor(color);

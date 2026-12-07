@@ -133,7 +133,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                 ((TextView) findViewById(R.id.tv_title)).setText(Helper.getResString(identifier));
                 return;
             }
-            tvValue.setText("Configure parent attributes");
+            tvValue.setText(R.string.ui_configure_parent_attributes);
             imgLeftIcon.setImageResource(icon);
         }
     }
@@ -228,7 +228,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                 }
             }
             new MaterialAlertDialogBuilder(getContext())
-                    .setTitle("Choose an attributes")
+                    .setTitle(Helper.getResString(R.string.ui_choose_an_attributes))
                     .setAdapter(
                             new ArrayAdapter<>(getContext(), android.R.layout.simple_list_item_1, list), (d, w) -> {
                                 var attr = list.get(w);
@@ -340,7 +340,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                 });
                 itemView.setOnLongClickListener(v -> {
                     MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
-                    dialog.setTitle(R.string.common_word_delete);
+                    dialog.setTitle(Helper.getResString(R.string.common_word_delete));
                     dialog.setMessage("Are you sure you want to delete " + attr + "?");
                     dialog.setPositiveButton("Yes", (view, which) -> {
                         value.remove(attr);
@@ -376,7 +376,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                 });
                 itemView.setOnLongClickListener(v -> {
                     MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
-                    dialog.setTitle(R.string.common_word_delete);
+                    dialog.setTitle(Helper.getResString(R.string.common_word_delete));
                     dialog.setMessage("Are you sure you want to delete " + attr + "?");
                     dialog.setPositiveButton("Yes", (view, which) -> {
                         value.remove(attr);

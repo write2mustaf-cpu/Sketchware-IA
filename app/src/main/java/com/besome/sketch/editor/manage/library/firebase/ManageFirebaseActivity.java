@@ -281,7 +281,7 @@ public class ManageFirebaseActivity extends BaseAppCompatActivity implements Vie
     private void showImportJsonDialog() {
         FilePickerOptions options = new FilePickerOptions();
         options.setExtensions(new String[]{"json"});
-        options.setTitle("Select your google-services.json");
+        options.setTitle(Helper.getResString(R.string.ui_select_your_google_services_json));
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override

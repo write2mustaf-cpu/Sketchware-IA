@@ -5,7 +5,7 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/chat_background"
+    android:background="@drawable/bg_chat_gradient"
     android:fitsSystemWindows="true"
     tools:context=".ChatActivity">
 
@@ -26,6 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:background="@color/chat_surface"
+            android:elevation="1dp"
             android:gravity="center_vertical"
             android:minHeight="56dp"
             android:orientation="horizontal"
@@ -174,12 +175,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
-            android:layout_marginBottom="10dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="12dp"
             app:cardBackgroundColor="@color/chat_surface"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="6dp"
             app:strokeColor="@color/kelivo_border_soft"
             app:strokeWidth="1dp">
 
@@ -445,6 +446,7 @@
                     android:layout_height="32dp"
                     android:background="@drawable/bg_kelivo_send"
                     android:contentDescription="@string/chat_send_content_description"
+                    android:elevation="2dp"
                     android:padding="7dp"
                     android:scaleType="centerInside"
                     android:src="@drawable/kelivo_lucide_arrow_up"

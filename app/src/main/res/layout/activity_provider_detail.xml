@@ -4,7 +4,7 @@
     android:id="@+id/provider_detail_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/chat_background">
+    android:background="@drawable/bg_chat_gradient">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/app_bar_layout"
@@ -61,8 +61,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"
                     app:cardBackgroundColor="@color/chat_surface"
-                    app:cardCornerRadius="14dp"
-                    app:cardElevation="0dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="1dp"
                     app:strokeColor="@color/chat_border"
                     app:strokeWidth="1dp">
 

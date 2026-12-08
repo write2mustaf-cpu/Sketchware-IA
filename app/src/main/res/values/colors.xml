@@ -98,6 +98,12 @@
     <color name="chat_surface_soft">#F2F2F7</color>
     <color name="chat_accent">#6B5CE7</color>
     <color name="chat_accent_soft">#EDE9FE</color>
+    <color name="chat_background_top">#FBFAFF</color>
+    <color name="chat_background_bottom">#F1EEF9</color>
+    <color name="ai_hero_start">#6B5CE7</color>
+    <color name="ai_hero_end">#9B7BFF</color>
+    <color name="ai_hero_subtitle">#EDE9FE</color>
+    <color name="kelivo_user_bubble_end">#DCD4F6</color>
     <color name="kelivo_surface_soft">#F2F2F7</color>
     <color name="kelivo_border_soft">#E5E5EA</color>
     <color name="kelivo_user_bubble">#E8E4F8</color>

@@ -78,7 +78,8 @@ public class Helper {
     }
 
     public static String getResString(@StringRes int resId) {
-        return getContext().getString(resId);
+        Context context = getContext();
+        return context == null ? "" : context.getString(resId);
     }
 
     public static String getResString(@StringRes int resId, Object... formatArgs) {

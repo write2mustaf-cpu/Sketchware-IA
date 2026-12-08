@@ -1159,7 +1159,7 @@
     <string name="common_word_reset">Перезагрузить</string>
     <string name="common_word_restore">Восстановить</string>
     <string name="common_word_review">Обзор</string>
-    <string name="common_word_run">Бегать</string>
+    <string name="common_word_run">Запустить</string>
     <string name="common_word_save">Сохранять</string>
     <string name="common_word_saved">Сохранено</string>
     <string name="common_word_save_as_new">Сохранить как новый</string>
@@ -3511,6 +3511,8 @@ ACTION_VIEW
     <string name="settings_language_chinese_simplified_description">使用简体中文</string>
     <string name="settings_language_hindi">Хинди</string>
     <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
+    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_turkish_description">Использовать турецкий язык</string>
     <string name="settings_category_managers">Менеджеры</string>
     <string name="settings_category_general">Общий</string>
     <string name="settings_block_manager">Менеджер блоков</string>
@@ -3767,7 +3769,7 @@ ACTION_VIEW
     <string name="ui_name">Имя</string>
     <string name="ui_search">Поиск</string>
     <string name="ui_activated">Активировано</string>
-    <string name="ui_run">Бегать</string>
+    <string name="ui_run">Запустить</string>
     <string name="ui_size">Размер</string>
     <string name="ui_parameters">Параметры</string>
     <string name="ui_light">Свет</string>
@@ -4616,8 +4618,8 @@ ACTION_VIEW
     <string name="game_quick_text">Быстрый текст</string>
     <string name="game_enter_number">Введите номер</string>
     <string name="game_enter_text">Введите текст</string>
-    <string name="game_run">Бегать</string>
-    <string name="game_stop">Останавливаться</string>
+    <string name="game_run">Запустить</string>
+    <string name="game_stop">Остановить</string>
     <string name="game_set_start_scene">Установить в качестве начальной сцены</string>
     <string name="chat_model_type_embedding">Встраивание</string>
     <string name="chat_model_type_chat">Чат</string>

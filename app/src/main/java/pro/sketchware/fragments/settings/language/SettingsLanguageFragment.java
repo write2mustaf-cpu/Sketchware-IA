@@ -75,6 +75,7 @@ public class SettingsLanguageFragment extends BaseEditorFragment {
         binding.radioPortugueseBrazil.setChecked(LanguageManager.LANGUAGE_PORTUGUESE_BRAZIL.equals(language));
         binding.radioChineseSimplified.setChecked(LanguageManager.LANGUAGE_CHINESE_SIMPLIFIED.equals(language));
         binding.radioHindi.setChecked(LanguageManager.LANGUAGE_HINDI.equals(language));
+        binding.radioTurkish.setChecked(LanguageManager.LANGUAGE_TURKISH.equals(language));
     }
 
     private void setupClickListeners() {
@@ -85,6 +86,7 @@ public class SettingsLanguageFragment extends BaseEditorFragment {
         binding.cardPortugueseBrazil.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_PORTUGUESE_BRAZIL));
         binding.cardChineseSimplified.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_CHINESE_SIMPLIFIED));
         binding.cardHindi.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_HINDI));
+        binding.cardTurkish.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_TURKISH));
     }
 
     private void selectLanguage(String languageTag) {

@@ -1159,7 +1159,7 @@
     <string name="common_word_reset">रीसेट करें</string>
     <string name="common_word_restore">पुनर्स्थापित करना</string>
     <string name="common_word_review">समीक्षा</string>
-    <string name="common_word_run">दौड़ना</string>
+    <string name="common_word_run">चलाएं</string>
     <string name="common_word_save">बचाना</string>
     <string name="common_word_saved">सहेजा गया</string>
     <string name="common_word_save_as_new">नए के रूप में सहेजें</string>
@@ -3511,6 +3511,8 @@ ACTION_VIEW
     <string name="settings_language_chinese_simplified_description">使用简体中文</string>
     <string name="settings_language_hindi">हिन्दी</string>
     <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
+    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_turkish_description">तुर्की भाषा का उपयोग करें</string>
     <string name="settings_category_managers">प्रबंधकों</string>
     <string name="settings_category_general">सामान्य</string>
     <string name="settings_block_manager">ब्लॉक प्रबंधक</string>
@@ -3767,7 +3769,7 @@ ACTION_VIEW
     <string name="ui_name">नाम</string>
     <string name="ui_search">खोज</string>
     <string name="ui_activated">सक्रिय</string>
-    <string name="ui_run">दौड़ना</string>
+    <string name="ui_run">चलाएं</string>
     <string name="ui_size">आकार</string>
     <string name="ui_parameters">पैरामीटर</string>
     <string name="ui_light">रोशनी</string>
@@ -4616,8 +4618,8 @@ ACTION_VIEW
     <string name="game_quick_text">त्वरित पाठ</string>
     <string name="game_enter_number">नंबर दर्ज करें</string>
     <string name="game_enter_text">पाठ दर्ज करें</string>
-    <string name="game_run">दौड़ना</string>
-    <string name="game_stop">रुकना</string>
+    <string name="game_run">चलाएं</string>
+    <string name="game_stop">रोकें</string>
     <string name="game_set_start_scene">आरंभ दृश्य के रूप में सेट करें</string>
     <string name="chat_model_type_embedding">एम्बेडिंग</string>
     <string name="chat_model_type_chat">बात करना</string>

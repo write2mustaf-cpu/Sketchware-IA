@@ -34,8 +34,7 @@ public class UI {
         Context context = image.getContext();
         if (context instanceof Activity) {
             Activity activity = (Activity) context;
-            if (activity.isFinishing()
-                    || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && activity.isDestroyed())) {
+            if (activity.isFinishing() || activity.isDestroyed()) {
                 return;
             }
         }

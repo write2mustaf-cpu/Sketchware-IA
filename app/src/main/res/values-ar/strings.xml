@@ -3524,7 +3524,6 @@ ACTION_VIEW
     <string name="ui_value_must_be_between_0_and">يجب أن تكون القيمة بين 0 و%.0f</string>
     <string name="ui_value_must_be_between_min_max">يجب أن تكون القيمة بين %1$.1f و%2$.1f</string>
     <string name="ui_on_all_sides">%s على جميع الجوانب</string>
-    <string name="template_author_credit">صنع بواسطة Fabio Silva</string>
     <string name="ui_may_slow_down_loading_blocks_in_logic_editor">قد يؤدي إلى إبطاء تحميل الكتل في محرر المنطق.</string>
     <string name="ui_all_variable_blocks_will_be_visible_even_if_you_">ستكون جميع كتل المتغيرات مرئية، حتى لو لم تكن لديك متغيرات لها.</string>
     <string name="ui_every_single_available_block_will_be_shown_will_">سيتم عرض كل كتلة متاحة. سيؤدي ذلك إلى إبطاء فتح اللوحات!</string>
@@ -4043,7 +4042,7 @@ ACTION_VIEW
     <string name="game_angle_degrees">الزاوية (درجات)</string>
     <string name="game_scale_x">المقياس X</string>
     <string name="game_scale_y">المقياس Y</string>
-    <string name="game_opacity_hint">الشفافية (0.1 - 1.0)</string>
+    <string name="game_opacity_hint">الشفافية (0.1 – 1.0)</string>
     <string name="game_angle">الزاوية (°)</string>
     <string name="game_opacity">الشفافية (0..1)</string>
     <string name="game_z_layer">طبقة ترتيب Z</string>

@@ -3456,7 +3456,6 @@ ACTION_VIEW
     <string name="axion_no_providers_available">आपकी योजना के लिए कोई प्रदाता उपलब्ध नहीं है.</string>
     <string name="axion_search_models">मॉडल खोजें…</string>
     <string name="axion_search_providers">प्रदाता खोजें…</string>
-    <string name="template_author_credit" translatable="false">Made by Fabio Silva</string>
     <string name="template_format_studio">एंड्रॉइड स्टूडियो · जावा और एक्सएमएल</string>
     <string name="template_format_sketchware">स्केचवेयर · दृश्य ब्लॉक</string>
     <string name="template_unlock_message">%1$s\n\nइस मॉडल को अनलॉक करने के लिए वीडियो को अंत तक देखें। आपकी संपादन योग्य प्रति प्रोजेक्ट्स के अंतर्गत दिखाई देगी।</string>
@@ -4578,7 +4577,7 @@ ACTION_VIEW
     <string name="game_angle_degrees">कोण (डिग्री)</string>
     <string name="game_scale_x">स्केल एक्स</string>
     <string name="game_scale_y">स्केल वाई</string>
-    <string name="game_opacity_hint">अपारदर्शिता (0.1 - 1.0)</string>
+    <string name="game_opacity_hint">अपारदर्शिता (0.1 – 1.0)</string>
     <string name="game_angle">कोण (°)</string>
     <string name="game_opacity">अपारदर्शिता (0..1)</string>
     <string name="game_z_layer">Z-सूचकांक परत</string>

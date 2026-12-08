@@ -3457,7 +3457,6 @@ Por favor, tente novamente mais tarde"</string>
     <string name="axion_no_providers_available">Nenhum provedor está disponível para o seu plano.</string>
     <string name="axion_search_models">Pesquisar modelos…</string>
     <string name="axion_search_providers">Provedores de pesquisa…</string>
-    <string name="template_author_credit" translatable="false">Made by Fabio Silva</string>
     <string name="template_format_studio">Android Studio · Java e XML</string>
     <string name="template_format_sketchware">Sketchware · Blocos visuais</string>
     <string name="template_unlock_message">%1$s\n\nAssista ao vídeo até o fim para liberar este modelo. Sua cópia editável aparecerá em Projetos.</string>
@@ -4579,7 +4578,7 @@ Resolva o problema antes de salvar</string>
     <string name="game_angle_degrees">Ângulo (graus)</string>
     <string name="game_scale_x">Escala X</string>
     <string name="game_scale_y">Escala Y</string>
-    <string name="game_opacity_hint">Opacidade (0,1 - 1,0)</string>
+    <string name="game_opacity_hint">Opacidade (0,1 – 1,0)</string>
     <string name="game_angle">Ângulo (°)</string>
     <string name="game_opacity">Opacidade (0..1)</string>
     <string name="game_z_layer">Camada de índice Z</string>

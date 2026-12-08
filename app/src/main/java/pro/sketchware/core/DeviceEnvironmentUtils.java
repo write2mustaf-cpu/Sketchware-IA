@@ -27,7 +27,7 @@ public class DeviceEnvironmentUtils {
    public static String a() {
       String[] var2 = Build.SUPPORTED_ABIS;
       String var1;
-      if (Build.VERSION.SDK_INT >= 21 && var2 != null && var2.length > 0) {
+      if (var2 != null && var2.length > 0) {
          var1 = var2[0];
       } else {
          var1 = Build.CPU_ABI;
@@ -170,11 +170,7 @@ public class DeviceEnvironmentUtils {
 
    public static Locale g(Context var0) {
       Locale var1;
-      if (VERSION.SDK_INT >= 24) {
-         var1 = var0.getResources().getConfiguration().getLocales().get(0);
-      } else {
-         var1 = var0.getResources().getConfiguration().locale;
-      }
+      var1 = var0.getResources().getConfiguration().getLocales().get(0);
 
       return var1;
    }

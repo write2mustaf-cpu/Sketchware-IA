@@ -568,6 +568,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+        android:baselineAligned="false"
             android:paddingTop="10dp"
             android:paddingBottom="14dp">
 

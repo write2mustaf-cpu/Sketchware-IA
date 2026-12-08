@@ -3452,7 +3452,6 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="axion_no_providers_available">Planınız için hiçbir sağlayıcı mevcut değil.</string>
     <string name="axion_search_models">Modelleri ara…</string>
     <string name="axion_search_providers">Sağlayıcıları arayın…</string>
-    <string name="template_author_credit" translatable="false">Made by Fabio Silva</string>
     <string name="template_format_studio">Android Studio · Java ve XML</string>
     <string name="template_format_sketchware">Eskiz yazılımı · Görsel bloklar</string>
     <string name="template_unlock_message">%1$s\n\nBu modelin kilidini açmak için videoyu sonuna kadar izleyin. Düzenlenebilir kopyanız Projeler altında görünecektir.</string>
@@ -4574,7 +4573,7 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="game_angle_degrees">Açı (derece)</string>
     <string name="game_scale_x">Ölçek X</string>
     <string name="game_scale_y">Y Ölçeği</string>
-    <string name="game_opacity_hint">Opaklık (0,1 - 1,0)</string>
+    <string name="game_opacity_hint">Opaklık (0,1 – 1,0)</string>
     <string name="game_angle">Açı (°)</string>
     <string name="game_opacity">Opaklık (0..1)</string>
     <string name="game_z_layer">Z-İndeks Katmanı</string>

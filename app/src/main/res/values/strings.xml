@@ -4616,7 +4616,7 @@ Please resolve the issue before saving</string>
     <string name="game_angle_degrees">Angle (degrees)</string>
     <string name="game_scale_x">Scale X</string>
     <string name="game_scale_y">Scale Y</string>
-    <string name="game_opacity_hint">Opacity (0.1 - 1.0)</string>
+    <string name="game_opacity_hint">Opacity (0.1 – 1.0)</string>
     <string name="game_angle">Angle (°)</string>
     <string name="game_opacity">Opacity (0..1)</string>
     <string name="game_z_layer">Z-Index Layer</string>

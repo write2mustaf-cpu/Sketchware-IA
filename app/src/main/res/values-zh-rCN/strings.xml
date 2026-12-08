@@ -3455,7 +3455,6 @@ ACTION_VIEW
     <string name="axion_no_providers_available">没有适用于您的计划的提供商。</string>
     <string name="axion_search_models">搜索型号…</string>
     <string name="axion_search_providers">搜索提供商…</string>
-    <string name="template_author_credit" translatable="false">Made by Fabio Silva</string>
     <string name="template_format_studio">Android Studio·Java e XML</string>
     <string name="template_format_sketchware">Sketchware · 视觉块</string>
     <string name="template_unlock_message">%1$s\n\n观看视频直至结束即可解锁该模型。您的可编辑副本将显示在“项目”下。</string>
@@ -4577,7 +4576,7 @@ ACTION_VIEW
     <string name="game_angle_degrees">角度（度）</string>
     <string name="game_scale_x">规模 X</string>
     <string name="game_scale_y">比例 Y</string>
-    <string name="game_opacity_hint">不透明度（0.1 - 1.0）</string>
+    <string name="game_opacity_hint">不透明度（0.1 – 1.0）</string>
     <string name="game_angle">角度（°）</string>
     <string name="game_opacity">不透明度 (0..1)</string>
     <string name="game_z_layer">Z 索引层</string>

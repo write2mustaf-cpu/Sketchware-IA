@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:textColor="@color/scolor_blue_01"
-            android:textSize="12dp" />
+            android:textSize="12sp" />
 
         <NumberPicker
             android:id="@+id/version_code"
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:textColor="@color/scolor_blue_01"
-            android:textSize="12dp" />
+            android:textSize="12sp" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -63,7 +63,7 @@
                 android:layout_marginTop="8dp"
                 android:text="."
                 android:textColor="#ff757575"
-                android:textSize="18dp" />
+                android:textSize="18sp" />
 
             <NumberPicker
                 android:id="@+id/version_name2"

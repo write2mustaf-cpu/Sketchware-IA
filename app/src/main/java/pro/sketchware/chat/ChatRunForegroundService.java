@@ -179,7 +179,6 @@ public final class ChatRunForegroundService extends Service {
     }
 
     private void createNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
         NotificationChannel channel = new NotificationChannel(
                 CHANNEL_ID,
                 getString(R.string.chat_background_channel_name),

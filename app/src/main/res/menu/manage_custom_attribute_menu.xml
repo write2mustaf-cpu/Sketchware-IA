@@ -4,5 +4,5 @@
         android:id="@+id/asd_components"
         android:title="@string/ui_components_asd"
         android:icon="@drawable/ic_mtrl_component"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 </menu>

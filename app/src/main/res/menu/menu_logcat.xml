@@ -18,13 +18,13 @@
         android:id="@+id/action_export"
         android:icon="@drawable/ic_mtrl_export"
         android:title="@string/ui_export_logcat"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_clear"
         android:icon="@drawable/ic_mtrl_clear_all"
         android:title="@string/ui_clear_all_logs"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
 
 

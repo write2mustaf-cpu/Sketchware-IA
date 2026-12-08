@@ -5,5 +5,5 @@
         android:icon="@drawable/ic_mtrl_reset"
         android:iconTint="?colorPrimary"
         android:title="@string/common_word_reset"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 </menu>

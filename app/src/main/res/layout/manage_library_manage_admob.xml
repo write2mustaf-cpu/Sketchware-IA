@@ -102,20 +102,13 @@
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
                             android:padding="8dp">
-
-                            <LinearLayout
+                            <TextView
+                                android:id="@+id/tv_app_id"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:id="@+id/tv_app_id"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:gravity="center|start"
-                                    android:textColor="?attr/colorOnSurfaceVariant"
-                                    android:textSize="12sp" />
-                            </LinearLayout>
+                                android:gravity="center|start"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textSize="12sp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>

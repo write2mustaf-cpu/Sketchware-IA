@@ -4868,4 +4868,33 @@ Tap + to create a channel.</string>
     <string name="resources_editor_label_strings">Strings</string>
     <string name="resources_editor_label_string">string</string>
     <string name="view_editor_label_toolbar">Toolbar</string>
+    <string name="about_team_core_members">Core Team Members</string>
+    <string name="about_team_contributors">Contributors</string>
+    <string name="about_deleted_account">Deleted Account</string>
+    <string name="about_date_today">Today</string>
+    <string name="about_date_yesterday">Yesterday</string>
+    <string name="about_date_this_week">This week</string>
+    <string name="about_date_last_week">Last week</string>
+    <string name="about_date_last_month">Last month</string>
+    <string name="about_release_beta">Beta</string>
+    <string name="about_release_official">Official</string>
+    <string name="about_team_maintainer">Maintainer of this repository.</string>
+    <string name="about_team_contributions">%1$d contributions in this repository.</string>
+    <string name="chat_tool_status_analyzing_files">Analyzing project files…</string>
+    <string name="chat_tool_status_applying_changes">Applying project changes…</string>
+    <string name="chat_tool_status_running_tool">Running tool…</string>
+    <string name="chat_tool_status_running_named">Running %1$s…</string>
+    <string name="chat_notice_execution_stopped">Execution stopped safely to avoid a loop. The best verified result was preserved. Reason: %1$s</string>
+    <string name="chat_notice_task_completed">Task completed and verified. The actions and results are recorded above.</string>
+    <string name="chat_notice_stale_mutation">The previous mutation was discarded because it used stale content. The file was read again. Generate a new edit_file or rewrite_file from this current content; do not reuse the previous patch.</string>
+    <string name="chat_error_consecutive_tool_failures">Error: consecutive tool failure limit reached (%1$d).</string>
+    <string name="project_create_folder_failed">Could not create the project folder: %1$s</string>
+    <plurals name="about_date_months_ago">
+        <item quantity="one">%d month ago</item>
+        <item quantity="other">%d months ago</item>
+    </plurals>
+    <plurals name="about_date_years_ago">
+        <item quantity="one">%d year ago</item>
+        <item quantity="other">%d years ago</item>
+    </plurals>
 </resources>

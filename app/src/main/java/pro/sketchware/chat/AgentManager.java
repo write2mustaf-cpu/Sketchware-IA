@@ -1110,15 +1110,17 @@ public class AgentManager {
             return value == null ? "" : value;
         }
 
-        private static String statusForTool(String toolName) {
+        private String statusForTool(String toolName) {
             String name = toolName == null ? "" : toolName.trim();
             if (READ_TOOLS.contains(name)) {
-                return "Analisando os arquivos do projeto…";
+                return stringOf(R.string.chat_tool_status_analyzing_files);
             }
             if (isMutationTool(name)) {
-                return "Aplicando alterações no projeto…";
+                return stringOf(R.string.chat_tool_status_applying_changes);
             }
-            return name.isEmpty() ? "Executando ferramenta…" : "Executando " + name + "…";
+            return name.isEmpty()
+                    ? stringOf(R.string.chat_tool_status_running_tool)
+                    : stringOf(R.string.chat_tool_status_running_named, name);
         }
     }
 
@@ -1680,17 +1682,13 @@ public class AgentManager {
     private String buildTerminalFallback() {
         if (ChatMessage.hasVisibleText(finalResponseReason)
                 && !finalResponseReason.contains("etapas obrigatórias")) {
-            return "A execução foi encerrada de forma segura para evitar um loop. "
-                    + "O melhor resultado verificado foi preservado. Motivo: "
-                    + finalResponseReason;
+            return context.getString(R.string.chat_notice_execution_stopped, finalResponseReason);
         }
-        return "Tarefa concluída e verificada. As ações e os resultados estão registrados acima.";
+        return context.getString(R.string.chat_notice_task_completed);
     }
 
     private String recoveredMutationFeedback() {
-        return "A mutação anterior foi descartada porque usava conteúdo obsoleto. "
-                + "O arquivo foi lido novamente. Gere um novo edit_file ou rewrite_file "
-                + "a partir desse conteúdo atual; não reutilize o patch anterior.";
+        return context.getString(R.string.chat_notice_stale_mutation);
     }
 
     /** The chat's read and mutation tools, by the names they are registered under. */
@@ -1745,8 +1743,7 @@ public class AgentManager {
     }
 
     private String consecutiveToolFailureMessage() {
-        return "Erro: limite de falhas consecutivas de ferramentas atingido ("
-                + consecutiveToolFailures + ").";
+        return context.getString(R.string.chat_error_consecutive_tool_failures, consecutiveToolFailures);
     }
 
     private String safe(String value) {

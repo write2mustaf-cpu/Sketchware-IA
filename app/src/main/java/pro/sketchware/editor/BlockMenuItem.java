@@ -8,6 +8,7 @@ import android.text.TextPaint;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class BlockMenuItem extends BlockCanvasView {
    public Context T;
    public Object U = "";

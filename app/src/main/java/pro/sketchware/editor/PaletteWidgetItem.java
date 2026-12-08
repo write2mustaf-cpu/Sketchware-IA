@@ -7,6 +7,7 @@ import com.besome.sketch.editor.view.palette.IconBase;
 
 import java.util.ArrayList;
 
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class PaletteWidgetItem extends IconBase {
     private final String widgetName;
     private final ArrayList<ViewBean> viewBeans;

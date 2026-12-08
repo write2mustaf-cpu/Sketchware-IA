@@ -265,6 +265,7 @@
                             android:layout_width="48dp"
                             android:layout_height="match_parent"
                             android:gravity="center_vertical"
+                            android:labelFor="@+id/studio_search_find"
                             android:text="@string/studio_search_find_label"
                             android:textColor="@color/studio_text_secondary"
                             android:textSize="13sp" />
@@ -293,6 +294,7 @@
                             android:layout_width="48dp"
                             android:layout_height="match_parent"
                             android:gravity="center_vertical"
+                            android:labelFor="@+id/studio_search_replace"
                             android:text="@string/studio_search_replace_label"
                             android:textColor="@color/studio_text_secondary"
                             android:textSize="13sp" />

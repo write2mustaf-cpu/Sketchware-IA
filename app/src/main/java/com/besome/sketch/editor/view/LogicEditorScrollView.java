@@ -77,6 +77,11 @@ public class LogicEditorScrollView extends FrameLayout {
     }
 
     @Override
+    public boolean performClick() {
+        return super.performClick();
+    }
+
+    @Override
     public boolean onTouchEvent(MotionEvent event) {
         int min;
         int i = 0;
@@ -91,6 +96,7 @@ public class LogicEditorScrollView extends FrameLayout {
             lastPosX = x;
             lastPosY = y;
         } else if (action == MotionEvent.ACTION_UP) {
+            performClick();
             lastPosX = -1.0f;
             lastPosY = -1.0f;
         } else if (action == MotionEvent.ACTION_MOVE) {

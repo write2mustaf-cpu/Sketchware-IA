@@ -20,6 +20,8 @@
 
         <TextView
             android:id="@+id/tv_title_storage_url"
+            android:text="@string/design_library_firebase_title_storage_bucket_url"
+            android:labelFor="@+id/ed_input_storage_url"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"

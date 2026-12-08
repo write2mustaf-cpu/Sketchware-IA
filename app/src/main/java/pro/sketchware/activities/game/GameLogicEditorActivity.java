@@ -629,6 +629,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 lastRawY = event.getRawY();
                 if (!isDragging) {
                     handleBlockTap(bv, event.getX(), event.getY());
+                    v.performClick();
                     touchedBlock = null;
                     return true;
                 }

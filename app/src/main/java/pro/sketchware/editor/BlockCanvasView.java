@@ -12,7 +12,13 @@ import android.widget.RelativeLayout;
 
 import pro.sketchware.core.ViewInflationUtils;
 
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class BlockCanvasView extends RelativeLayout {
+   @Override
+   public boolean performClick() {
+      return super.performClick();
+   }
+
    public int A;
    public int B;
    public int C;

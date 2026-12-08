@@ -1853,7 +1853,7 @@
     <string name="myprojects_list_menu_title_create_a_new_project">नया प्रोजेक्ट</string>
     <string name="myprojects_list_menu_title_delete">मिटाना</string>
     <string name="myprojects_list_menu_title_settings">सेटिंग</string>
-    <string name="myprojects_list_menu_title_sign_export">Sign/Export</string>
+    <string name="myprojects_list_menu_title_sign_export">साइन/निर्यात</string>
     <string name="myprojects_settings_actionbar_title_new_projet">नया प्रोजेक्ट</string>
     <string name="myprojects_settings_actionbar_title_project_settings">प्रोजेक्ट सेटिंग्स</string>
     <string name="myprojects_settings_button_create_app">ऐप बनाएं</string>
@@ -2467,7 +2467,7 @@ ACTION_VIEW
     <string name="component_description_fb_admin">वनसिग्नल ग्राहक जुड़ाव, मोबाइल पुश, वेब पुश, ईमेल और इन-ऐप संदेशों को सशक्त बनाने में मार्केट लीडर है</string>
     <string name="component_description_fb_ads_banner">फेसबुक विज्ञापन बैनर का उपयोग फेसबुक विज्ञापनों के साथ एक विज्ञापन बैनर प्रदर्शित करने के लिए किया जाता है</string>
     <string name="component_description_fb_ads_interstitial">फेसबुक विज्ञापन इंटरस्टिशियल का उपयोग फेसबुक विज्ञापनों के साथ इंटरस्टिशियल विज्ञापन प्रदर्शित करने के लिए किया जाता है</string>
-    <string name="design_drawer_menu_androidmanifest">AndroidManifest प्रबंधक</string>
+    <string name="design_drawer_menu_androidmanifest">AndroidManifest मैनेजर</string>
     <string name="design_drawer_menu_androidmanifest_subtitle">AndroidManifest को संशोधित करें</string>
     <string name="design_drawer_menu_proguard">कोड श्रिंकिंग मैनेजर</string>
     <string name="design_drawer_menu_proguard_subtitle">R8/ProGuard के साथ अपने ऐप को छोटा/मोटा करें</string>
@@ -3085,7 +3085,7 @@ ACTION_VIEW
     <string name="project_options_pin">पिन प्रोजेक्ट</string>
     <string name="project_options_unpin">प्रोजेक्ट अनपिन करें</string>
     <string name="project_options_backup">बैकअप प्रोजेक्ट</string>
-    <string name="project_options_export_sign">Export/Sign</string>
+    <string name="project_options_export_sign">निर्यात/साइन</string>
     <string name="project_options_change_settings">प्रोजेक्ट सेटिंग बदलें</string>
     <string name="project_options_configuration">प्रोजेक्ट कॉन्फ़िगरेशन</string>
     <string name="project_options_delete">प्रोजेक्ट हटाएँ</string>
@@ -4534,9 +4534,9 @@ ACTION_VIEW
     <string name="game_world_width">विश्व चौड़ाई (0 = मैच कैमरा)</string>
     <string name="game_world_height">विश्व ऊँचाई (0 = मैच कैमरा)</string>
     <string name="game_ambient_darkness">परिवेशीय अंधकार (%)</string>
-    <string name="game_light_day">0% Day</string>
-    <string name="game_light_dusk">45% Dusk</string>
-    <string name="game_light_night">85% Night</string>
+    <string name="game_light_day">0% दिन</string>
+    <string name="game_light_dusk">45% गोधूलि</string>
+    <string name="game_light_night">85% रात</string>
     <string name="game_bounds_free_desc">निःशुल्क (कोई विश्व सीमा नहीं)</string>
     <string name="game_bounds_solid_desc">ठोस विश्व किनारे (अंदर रखें)</string>
     <string name="game_bounds_respawn_desc">पतन पर चेकप्वाइंट पर प्रतिक्रिया</string>

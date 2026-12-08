@@ -132,6 +132,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
             List<String> models = VoidPortSettings.getProviderModels(prefs, providerId);
             boolean requiresKey = VoidPortSettings.providerRequiresApiKey(providerId, config);
             boolean hasKey = !VoidPortSettings.getProviderApiKey(prefs, providerId).isEmpty();
+            boolean ready = !models.isEmpty() && (!requiresKey || hasKey);
             if (models.isEmpty()) {
                 status.setText(R.string.ia_provider_status_no_models);
             } else if (requiresKey && !hasKey) {
@@ -139,6 +140,10 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
             } else {
                 status.setText(R.string.ia_provider_status_ready);
             }
+            status.setSelected(ready);
+            status.setTextColor(getColor(ready
+                    ? R.color.provider_status_on_text
+                    : R.color.provider_status_off_text));
             String baseUrl = config.optString("baseUrl", "").trim();
             String enabled = getString(config.optBoolean("enabled", true)
                     ? R.string.ia_provider_enabled : R.string.ia_provider_disabled);

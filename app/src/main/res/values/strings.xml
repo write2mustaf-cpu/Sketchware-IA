@@ -10,9 +10,9 @@
     <string name="project_type_native">Native</string>
     <string name="project_type_android_studio">Android Studio</string>
     <string name="project_type_game_2d">Game Engine 2D</string>
-    <string name="main_search_projects_hint">Search projects...</string>
-    <string name="main_search_web_services_hint">Search web services...</string>
-    <string name="main_search_chat_hint">Search projects to chat about...</string>
+    <string name="main_search_projects_hint">Search projects…</string>
+    <string name="main_search_web_services_hint">Search web services…</string>
+    <string name="main_search_chat_hint">Search projects to chat about…</string>
     <string name="main_restore_projects_description">Restore saved backups and imported projects.</string>
     <string name="main_drawer_subtitle">Project tools and app links</string>
     <string name="store_search_hint">Buscar modelos</string>
@@ -70,7 +70,7 @@
     <string name="studio_dependencies_none">No resolvable Gradle dependencies were found.</string>
     <string name="studio_dependencies_detected_title">%1$d dependencies detected</string>
     <string name="studio_dependencies_detected_message">The editor can download these dependencies into the project local library cache:</string>
-    <string name="studio_dependencies_more_count">...and %1$d more</string>
+    <string name="studio_dependencies_more_count">…and %1$d more</string>
     <string name="studio_dependencies_download_all">Download all</string>
     <string name="studio_dependencies_download_finished">Dependencies downloaded</string>
     <string name="studio_dependencies_detected_input_hint">Detected dependencies</string>
@@ -109,7 +109,7 @@
     <string name="studio_file_size_label">Size</string>
     <string name="studio_format_failed">Could not format file</string>
     <string name="studio_path_copied">Path copied</string>
-    <string name="studio_search_files">Search file names...</string>
+    <string name="studio_search_files">Search file names…</string>
     <string name="studio_image_preview">Image preview</string>
     <string name="studio_layout_preview_unavailable">Layout editor is available for XML files inside app/src/main/res/layout.</string>
     <string name="studio_layout_editor_title">Layout editor</string>
@@ -2307,7 +2307,7 @@ Please try again after adding at least one collection."</string>
 Please try again later"</string>
     <string name="shared_collection_message_download_complete">Download Completed</string>
     <string name="shared_collection_message_download_fail">Download Failed</string>
-    <string name="shared_collection_message_downloaded_data_setting">Applying Downloaded Data...</string>
+    <string name="shared_collection_message_downloaded_data_setting">Applying Downloaded Data…</string>
     <string name="shared_collection_message_no_data">No data to display</string>
     <string name="shared_collection_message_no_search_keyword">Please input keyword to search</string>
     <string name="shared_collection_message_recommend_no_data">No recommendation to display</string>
@@ -2637,12 +2637,12 @@ Please try again later"</string>
     <string name="ai_layout_generator_error_apply">Failed to apply layout: %s</string>
     <string name="ai_layout_generator_error_dialog_title">AI layout error</string>
     <string name="ai_layout_generator_error_unusable_xml">The AI response did not contain a usable layout.</string>
-    <string name="ai_layout_generator_reading_context">Reading current layout to maintain context...</string>
+    <string name="ai_layout_generator_reading_context">Reading current layout to maintain context…</string>
     <string name="common_word_generate">Generate</string>
 
     <string name="ai_explain_title">AI Explanation</string>
     <string name="ai_explain_loading_title">Explaining error</string>
-    <string name="ai_explain_loading_subtitle">Analyzing the compilation log to provide a clear explanation...</string>
+    <string name="ai_explain_loading_subtitle">Analyzing the compilation log to provide a clear explanation…</string>
 
 
     <string name="used_custom_blocks">Used Custom Blocks</string>
@@ -2764,13 +2764,13 @@ Please try again later"</string>
     <string name="ia_imported_providers">Imported %1$d provider(s)</string>
     <string name="ia_import_failed">Import failed: %1$s</string>
     <string name="ia_test_provider">Test provider</string>
-    <string name="ia_testing_provider">Testing provider...</string>
+    <string name="ia_testing_provider">Testing provider…</string>
     <string name="ia_provider_test_ok">Connection OK. Found %1$d model(s)</string>
     <string name="ia_provider_test_failed">Connection failed: %1$s</string>
     <string name="ia_share_provider">Share provider</string>
     <string name="ia_delete_provider">Delete provider</string>
     <string name="ia_delete_provider_message">Delete %1$s from providers?</string>
-    <string name="ia_fetching_models">Fetching models from %1$s...</string>
+    <string name="ia_fetching_models">Fetching models from %1$s…</string>
     <string name="ia_models_fetched">Fetched %1$d model(s)</string>
     <string name="ia_fetch_models_failed">Fetch failed: %1$s</string>
     <string name="ia_api_key_required">API key is required</string>
@@ -2779,7 +2779,7 @@ Please try again later"</string>
     <string name="ia_balance_api_path">Balance API path</string>
     <string name="ia_balance_result_path">Balance result path</string>
     <string name="ia_balance_query">Query</string>
-    <string name="ia_balance_querying">Querying balance...</string>
+    <string name="ia_balance_querying">Querying balance…</string>
     <string name="ia_balance_result">Balance: %1$s</string>
     <string name="ia_balance_error">Balance error: %1$s</string>
     <string name="ia_balance_openai_only">Balance is only supported for OpenAI-compatible providers</string>
@@ -2814,7 +2814,7 @@ Please try again later"</string>
     <string name="chat_project_not_found">Project ID not found</string>
     <string name="chat_default_project_name">this project</string>
     <string name="chat_welcome_message">Hello! How can I help you with %1$s?</string>
-    <string name="chat_voice_prompt">Speak now...</string>
+    <string name="chat_voice_prompt">Speak now…</string>
     <string name="chat_voice_not_supported">Your device does not support voice input</string>
     <string name="chat_model_groq">Groq (Llama 3.1 8B)</string>
     <string name="chat_model_openai">OpenAI (GPT-4o Mini)</string>
@@ -2855,7 +2855,7 @@ Please try again later"</string>
     <string name="chat_run_cancelled">Current execution cancelled</string>
     <string name="chat_input_hint">What do you want me to build?</string>
     <string name="kelivo_input_hint">Type a message for AI</string>
-    <string name="kelivo_drawer_search_hint">Search current assist...</string>
+    <string name="kelivo_drawer_search_hint">Search current assist…</string>
     <string name="kelivo_drawer_history">History</string>
     <string name="kelivo_drawer_translate">Translate</string>
     <string name="kelivo_drawer_settings">Settings</string>
@@ -2914,8 +2914,8 @@ Please try again later"</string>
     <string name="kelivo_instruction_soon">Instruction injection coming soon</string>
     <string name="chat_edit_rewind_hint">Message restored. Edit it and send again.</string>
     <string name="chat_camera_open_failed">Could not open the camera.</string>
-    <string name="chat_processing">Processing...</string>
-    <string name="chat_status_thinking">AI is thinking...</string>
+    <string name="chat_processing">Processing…</string>
+    <string name="chat_status_thinking">AI is thinking…</string>
     <string name="chat_status_ready">Ready</string>
     <string name="chat_changed_files_placeholder">0 Files With Changes</string>
     <string name="chat_recent_changes_title">Recent file changes</string>
@@ -2933,7 +2933,7 @@ Please try again later"</string>
     <string name="chat_compile_dialog_message">The compile log tab will open now and show build progress without leaving the chat.</string>
     <string name="chat_compile_dialog_positive">Compile</string>
     <string name="chat_compile_already_running">Compilation is already running.</string>
-    <string name="chat_compile_log_starting">Starting compilation...</string>
+    <string name="chat_compile_log_starting">Starting compilation…</string>
     <string name="chat_compile_success">Compilation finished.</string>
     <string name="chat_compile_failed">Compilation failed. Check the log tab.</string>
     <string name="chat_compile_apk_missing">Compiled APK was not found.</string>
@@ -2979,7 +2979,7 @@ Please try again later"</string>
     <string name="chat_model_refresh_local">Refresh local</string>
     <string name="chat_model_open_settings">AI Settings</string>
     <string name="chat_model_no_catalog_models">No catalog models. Add or auto-detect models in AI Settings.</string>
-    <string name="chat_model_refresh_started">Refreshing local model providers...</string>
+    <string name="chat_model_refresh_started">Refreshing local model providers…</string>
     <string name="chat_model_refresh_done">%1$s refreshed: %2$d model(s)</string>
     <string name="chat_model_refresh_error">%1$s refresh failed: %2$s</string>
     <string name="chat_list_badge">AI chat</string>
@@ -3033,7 +3033,7 @@ Please try again later"</string>
     <string name="chat_tool_approved_message">Tool approved. Running now.</string>
     <string name="chat_tool_rejected_message">Execution rejected by the user.</string>
     <string name="chat_tool_error_state">The tool did not return a successful result.</string>
-    <string name="chat_tool_result_truncated_ui">%1$s\n... [output truncated for UI view, but full output sent to AI]</string>
+    <string name="chat_tool_result_truncated_ui">%1$s\n… [output truncated for UI view, but full output sent to AI]</string>
     <string name="chat_tool_loop_error">Error processing results (Tool Loop): %1$s</string>
     <string name="logic_editor_syntax_ok">Syntax OK</string>
     <string name="logic_editor_syntax_error_details">Syntax Error! Tap for details</string>
@@ -3583,7 +3583,7 @@ Please try again later"</string>
     <string name="settings_file_exists">File exists</string>
     <string name="settings_file_exists_message">An APK named %1$s already exists at /sketchware/signed_apk/. Overwrite it?</string>
     <string name="settings_overwrite">Overwrite</string>
-    <string name="settings_signing_apk">Signing APK...</string>
+    <string name="settings_signing_apk">Signing APK…</string>
     <string name="settings_signing_success">Successfully saved signed APK to: /Internal storage/sketchware/signed_apk/%1$s</string>
     <string name="settings_signing_error">An error occurred. Check the log for more details.</string>
     <string name="settings_system_settings_description">Auto-save and vibrations</string>
@@ -3787,7 +3787,7 @@ Please try again later"</string>
     <string name="ui_version_code">Version code</string>
     <string name="ui_version_name">Version name</string>
     <string name="ui_version_name_extra">Version name extra</string>
-    <string name="ui_while_you_wait">While you wait...</string>
+    <string name="ui_while_you_wait">While you wait…</string>
     <string name="ui_widget_class_name">Widget class name</string>
     <string name="ui_widget_title">Widget title</string>
     <string name="ui_widget_component_name">Widget/Component name</string>
@@ -3903,7 +3903,7 @@ Please try again later"</string>
     <string name="ui_scene_manager">Scene Manager</string>
     <string name="ui_scene_preset_starts_completely_blank">Scene Preset (starts completely blank)</string>
     <string name="ui_scene_world_size">Scene World Size</string>
-    <string name="ui_search_blocks_jump_var_sound">Search blocks (jump, var, sound...)</string>
+    <string name="ui_search_blocks_jump_var_sound">Search blocks (jump, var, sound…)</string>
     <string name="ui_sensor_detects_collision_only">Sensor (detects collision only)</string>
     <string name="ui_show_debug_hitboxes">Show Debug Hitboxes</string>
     <string name="ui_spawner_emitter_config">Spawner Emitter Config</string>
@@ -3921,7 +3921,7 @@ Please try again later"</string>
     <string name="ui_delete_object_2">Delete object</string>
     <string name="ui_insert_block">Insert block</string>
     <string name="ui_use_block">Use Block</string>
-    <string name="ui_custom">Custom...</string>
+    <string name="ui_custom">Custom…</string>
     <string name="ui_remove_variable">Remove Variable</string>
     <string name="ui_select_a_variable_to_remove">Select a variable to remove</string>
     <string name="ui_no_variables_to_remove">No variables to remove.</string>
@@ -3991,8 +3991,8 @@ Please try again later"</string>
     <string name="ui_backup_options">Backup Options</string>
     <string name="ui_backup_directory">Backup directory</string>
     <string name="ui_backup_filename_format">Backup filename format</string>
-    <string name="ui_creating_backup">Creating backup...</string>
-    <string name="ui_restoring">Restoring...</string>
+    <string name="ui_creating_backup">Creating backup…</string>
+    <string name="ui_restoring">Restoring…</string>
     <string name="ui_include_used_local_libraries">Include used Local libraries</string>
     <string name="ui_include_used_custom_blocks">Include used Custom Blocks</string>
     <string name="ui_finished_exporting_aab">Finished exporting AAB</string>
@@ -4073,7 +4073,7 @@ Please try again later"</string>
     <string name="ui_related_links">Related links</string>
     <string name="ui_github">GitHub</string>
     <string name="ui_add_to_androidmanifest">Add to AndroidManifest</string>
-    <string name="ui_edit_with">Edit with...</string>
+    <string name="ui_edit_with">Edit with…</string>
     <string name="ui_paste">Paste</string>
     <string name="ui_pretty_print">Pretty print</string>
     <string name="ui_find_replace">Find &amp; Replace</string>
@@ -4403,11 +4403,11 @@ Please resolve the issue before saving</string>
     <string name="ui_pinterest_search_failed">Pinterest search failed with code %1$s.</string>
     <string name="ui_pinterest_bootstrap_failed">Pinterest bootstrap failed with code %1$s.</string>
     <string name="ui_dependency_error_prefix">Error: </string>
-    <string name="ui_dependency_pending">Pending...</string>
-    <string name="ui_dependency_resolving">Resolving dependency...</string>
-    <string name="ui_dependency_downloading">Downloading...</string>
-    <string name="ui_dependency_unzipping">Unzipping...</string>
-    <string name="ui_dependency_dexing">Processing (DEX)...</string>
+    <string name="ui_dependency_pending">Pending…</string>
+    <string name="ui_dependency_resolving">Resolving dependency…</string>
+    <string name="ui_dependency_downloading">Downloading…</string>
+    <string name="ui_dependency_unzipping">Unzipping…</string>
+    <string name="ui_dependency_dexing">Processing (DEX)…</string>
     <string name="ui_dependency_completed">Completed</string>
     <string name="ui_invalid_scope">Invalid scope: </string>
     <string name="ui_dependency_download_failed">Downloading dependency \'%1$s\' failed: %2$s</string>
@@ -4525,7 +4525,7 @@ Please resolve the issue before saving</string>
     <string name="game_default_score_text">Score: 0</string>
     <string name="game_default_jump_button">JUMP</string>
     <string name="game_default_health_bar">100/100</string>
-    <string name="game_default_dialog_text">Hello, hero! Tap to continue...</string>
+    <string name="game_default_dialog_text">Hello, hero! Tap to continue…</string>
     <string name="game_default_sound_toggle">SOUND</string>
     <string name="ui_import_unsupported_type">Unsupported backup file type</string>
     <string name="ui_import_invalid_name">Invalid backup file name</string>
@@ -4598,7 +4598,7 @@ Please resolve the issue before saving</string>
     <string name="game_motion_title">Motion &amp; Speed</string>
     <string name="game_sprite_frames">Sprite Frames (comma-separated image names)</string>
     <string name="game_animation_fps">Animation FPS</string>
-    <string name="game_append_frame">Append Image Frame...</string>
+    <string name="game_append_frame">Append Image Frame…</string>
     <string name="game_add_animation_frame">Add Animation Frame</string>
     <string name="game_jump_impulse">Jump Impulse (px/sec)</string>
     <string name="game_value_suffix">%1$s Value</string>
@@ -4822,18 +4822,18 @@ Tap + to create a channel.</string>
     <string name="game_menu_hierarchy">Hierarchy &amp; Prefabs</string>
     <string name="game_menu_show_error">Show Last Compile Error</string>
     <string name="game_menu_clean">Clean Temporary Files</string>
-    <string name="game_build_preparing">Preparing game build...</string>
-    <string name="game_build_canceling">Canceling build...</string>
-    <string name="game_build_saving">Saving 2D project...</string>
-    <string name="game_build_copying">Copying sprites, sounds, and fonts...</string>
-    <string name="game_build_injecting">Injecting 2D runtime...</string>
-    <string name="game_build_aapt2">Preparing AAPT2...</string>
-    <string name="game_build_extracting">Extracting libraries...</string>
-    <string name="game_build_resources">Compiling resources...</string>
-    <string name="game_build_java">Compiling Java code...</string>
-    <string name="game_build_dex">Generating DEX files...</string>
-    <string name="game_build_apk">Building APK...</string>
-    <string name="game_build_signing">Signing APK...</string>
+    <string name="game_build_preparing">Preparing game build…</string>
+    <string name="game_build_canceling">Canceling build…</string>
+    <string name="game_build_saving">Saving 2D project…</string>
+    <string name="game_build_copying">Copying sprites, sounds, and fonts…</string>
+    <string name="game_build_injecting">Injecting 2D runtime…</string>
+    <string name="game_build_aapt2">Preparing AAPT2…</string>
+    <string name="game_build_extracting">Extracting libraries…</string>
+    <string name="game_build_resources">Compiling resources…</string>
+    <string name="game_build_java">Compiling Java code…</string>
+    <string name="game_build_dex">Generating DEX files…</string>
+    <string name="game_build_apk">Building APK…</string>
+    <string name="game_build_signing">Signing APK…</string>
     <string name="game_on_collision_param">On Collision (%1$s)</string>
     <string name="ui_create_new">Create new</string>
     <string name="ui_create_or_import">Create or import</string>

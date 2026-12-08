@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textAlignment="center"
-            android:textSize="10sp"
+            android:textSize="11sp"
             tools:text="Activity" />
     </LinearLayout>
 

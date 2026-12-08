@@ -75,7 +75,7 @@
                 android:paddingEnd="7dp"
                 android:text="@string/kelivo_tag_chat"
                 android:textColor="@color/chat_accent"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
 
             <LinearLayout
                 android:id="@+id/model_io_tag"

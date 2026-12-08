@@ -32,6 +32,7 @@ public class ItemInclude extends View implements ItemView {
     private final TextPaint subtitlePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rect = new RectF();
     private final float dp;
+    private final DashPathEffect dashedBorder;
     private ViewBean viewBean;
     private boolean isSelected;
     private boolean isFixed;
@@ -48,11 +49,12 @@ public class ItemInclude extends View implements ItemView {
     public ItemInclude(Context context) {
         super(context);
         dp = ViewInflationUtils.a(context, 1.0F);
+        dashedBorder = new DashPathEffect(new float[]{dp * 6, dp * 4}, 0);
         setMinimumWidth((int) (dp * 96));
         setMinimumHeight((int) (dp * 56));
         borderPaint.setStyle(Paint.Style.STROKE);
         borderPaint.setStrokeWidth(dp * 1.5f);
-        borderPaint.setPathEffect(new DashPathEffect(new float[]{dp * 6, dp * 4}, 0));
+        borderPaint.setPathEffect(dashedBorder);
         fillPaint.setStyle(Paint.Style.FILL);
         titlePaint.setTextSize(dp * 13);
         titlePaint.setFakeBoldText(true);
@@ -143,7 +145,7 @@ public class ItemInclude extends View implements ItemView {
         // Selected: a solid, thicker border like the other widgets' selection; otherwise dashed.
 
         borderPaint.setStrokeWidth(isSelected ? dp * 2.5f : dp * 1.5f);
-        borderPaint.setPathEffect(isSelected ? null : new DashPathEffect(new float[]{dp * 6, dp * 4}, 0));
+        borderPaint.setPathEffect(isSelected ? null : dashedBorder);
         canvas.drawRoundRect(rect, dp * 6, dp * 6, borderPaint);
 
         String subtitle = getIncludedLayout().isEmpty() ? "Choose a layout in Properties"

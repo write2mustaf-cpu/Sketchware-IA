@@ -79,7 +79,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="10sp"
+                        android:textSize="11sp"
                         tools:text="1.0(1)" />
                 </LinearLayout>
 

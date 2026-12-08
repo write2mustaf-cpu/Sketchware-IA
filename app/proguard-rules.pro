@@ -1,21 +1,25 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Conservative R8 configuration: shrink unused classes without renaming.
+# The app compiles user projects at runtime and loads several compiler
+# components through reflection/service loaders, so obfuscation is disabled.
+-dontobfuscate
+-dontwarn **
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Keep the app and its dynamically referenced packages intact.
+-keep class pro.sketchware.** { *; }
+-keep class com.besome.** { *; }
+-keep class dev.aldi.** { *; }
+-keep class mod.** { *; }
+-keep class a.a.a.** { *; }
+-keep class kellinwood.** { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Allow R8 to remove unused library classes, but keep surviving members
+# and names so reflection keeps working.
+-keep,allowshrinking class ** { *; }
+
+# Runtime-discovered compiler and processor implementations.
+-keep class * implements java.util.ServiceLoader { *; }
+-keep class * implements org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar { *; }
+-keep class * implements org.jetbrains.kotlin.compiler.plugin.CommandLineProcessor { *; }
+-keep class * implements javax.annotation.processing.Processor { *; }

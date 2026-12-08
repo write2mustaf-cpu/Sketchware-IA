@@ -5,5 +5,5 @@
         android:icon="@drawable/photo_library_24px"
         android:orderInCategory="100"
         android:title="@string/design_actionbar_title_manager_image"
-        support:showAsAction="always" />
+        support:showAsAction="ifRoom" />
 </menu>

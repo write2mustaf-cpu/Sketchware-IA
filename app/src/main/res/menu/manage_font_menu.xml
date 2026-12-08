@@ -6,18 +6,18 @@
         android:orderInCategory="1"
         android:title="@string/ui_edit_3"
         android:visible="false"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
     <item
         android:id="@+id/menu_font_delete"
         android:icon="@drawable/ic_mtrl_delete"
         android:orderInCategory="1"
         android:title="@string/ui_remove"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
     <item
         android:id="@+id/menu_font_add"
         android:icon="@drawable/ic_mtrl_add"
         android:orderInCategory="1"
         android:title="@string/block_add_list_int_head"
         android:visible="false"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 </menu>

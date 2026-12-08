@@ -99,11 +99,9 @@ public final class AppUpdateNotifier {
                 != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            manager.createNotificationChannel(new NotificationChannel(CHANNEL_ID,
-                    context.getString(R.string.update_notification_channel),
-                    NotificationManager.IMPORTANCE_DEFAULT));
-        }
+        manager.createNotificationChannel(new NotificationChannel(CHANNEL_ID,
+                context.getString(R.string.update_notification_channel),
+                NotificationManager.IMPORTANCE_DEFAULT));
         String target = commit.url.isEmpty() ? context.getString(R.string.link_github_url) : commit.url;
         PendingIntent pendingIntent = PendingIntent.getActivity(context, NOTIFICATION_ID,
                 new Intent(Intent.ACTION_VIEW, Uri.parse(target)),

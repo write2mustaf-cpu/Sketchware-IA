@@ -3458,7 +3458,6 @@ ACTION_VIEW
     <string name="axion_no_providers_available">Для вашего плана нет доступных поставщиков.</string>
     <string name="axion_search_models">Поиск моделей…</string>
     <string name="axion_search_providers">Поиск поставщиков…</string>
-    <string name="template_author_credit" translatable="false">Made by Fabio Silva</string>
     <string name="template_format_studio">Android Studio · Java и XML</string>
     <string name="template_format_sketchware">Sketchware · Визуальные блоки</string>
     <string name="template_unlock_message">%1$s\n\nПосмотрите видео до конца, чтобы разблокировать эту модель. Ваша редактируемая копия появится в разделе «Проекты».</string>

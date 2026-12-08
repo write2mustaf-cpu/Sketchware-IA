@@ -14,7 +14,7 @@
         android:id="@+id/action_save"
         android:title="@string/studio_action_save"
         android:icon="@drawable/ic_mtrl_save"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_select_variant"

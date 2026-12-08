@@ -6,27 +6,27 @@
         android:icon="@drawable/ic_mtrl_code"
         android:orderInCategory="100"
         android:title="@string/design_drawer_menu_title_source_code"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/menu_logic_undo"
         android:icon="@drawable/ic_mtrl_undo"
         android:orderInCategory="100"
         android:title="@string/studio_action_undo"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/menu_logic_redo"
         android:icon="@drawable/ic_mtrl_redo"
         android:orderInCategory="100"
         android:title="@string/studio_action_redo"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/menu_block_helper"
         android:icon="@drawable/ic_mtrl_bookmark"
         android:orderInCategory="100"
         android:title="@string/ui_blocks_collection"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
 </menu>

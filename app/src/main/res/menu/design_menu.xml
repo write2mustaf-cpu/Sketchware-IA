@@ -6,7 +6,7 @@
         android:icon="@drawable/selector_save_tinted"
         android:orderInCategory="110"
         android:title="@string/design_option_menu_title_save_project"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
 
     <item
@@ -14,13 +14,13 @@
         android:icon="@drawable/ic_mtrl_code"
         android:orderInCategory="111"
         android:title="@string/ai_layout_generator_menu_title"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/design_actionbar_titleopen_drawer"
         android:icon="@drawable/selector_ic_more_tinted_24"
         android:orderInCategory="120"
         android:title="@string/ui_design_drawer"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
 </menu>

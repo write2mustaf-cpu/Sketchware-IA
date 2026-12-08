@@ -189,7 +189,7 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         menu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Reset")
                 .setIcon(AppCompatResources.getDrawable(this, R.drawable.history_24px))
-                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
         return true;
     }
 

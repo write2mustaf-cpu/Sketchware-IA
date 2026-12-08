@@ -6,13 +6,13 @@
         android:id="@+id/action_undo"
         android:title="@string/studio_action_undo"
         android:icon="@drawable/ic_mtrl_undo"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_redo"
         android:title="@string/studio_action_redo"
         android:icon="@drawable/ic_mtrl_redo"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_paste"

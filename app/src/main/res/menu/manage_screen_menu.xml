@@ -7,11 +7,11 @@
         android:orderInCategory="1"
         android:title="@string/ui_edit_3"
         android:visible="false"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
     <item
         android:id="@+id/menu_screen_delete"
         android:icon="@drawable/ic_mtrl_delete"
         android:orderInCategory="1"
         android:title="@string/common_word_delete"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 </menu>

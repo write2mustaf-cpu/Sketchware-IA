@@ -406,7 +406,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
     }
 
     private MenuItem addToolbarAction(Menu menu, int id, int titleRes, int iconRes) {
-        return addToolbarAction(menu, id, titleRes, iconRes, MenuItem.SHOW_AS_ACTION_ALWAYS);
+        return addToolbarAction(menu, id, titleRes, iconRes, MenuItem.SHOW_AS_ACTION_IF_ROOM);
     }
 
     private MenuItem addToolbarAction(Menu menu, int id, int titleRes, int iconRes, int showAsAction) {

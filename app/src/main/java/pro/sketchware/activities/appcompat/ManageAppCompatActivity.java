@@ -190,7 +190,7 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
         }
         menu.add(Menu.NONE, 0, Menu.NONE, R.string.common_word_reset)
                 .setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_reset))
-                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
         return true;
     }
 

@@ -6,20 +6,20 @@
         android:icon="@drawable/selector_save_tinted"
         android:orderInCategory="110"
         android:title="@string/design_option_menu_title_save_project"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/game_option_menu_preview"
         android:icon="@drawable/ic_mtrl_visibility"
         android:orderInCategory="111"
         android:title="@string/common_word_preview"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/design_actionbar_titleopen_drawer"
         android:icon="@drawable/selector_ic_more_tinted_24"
         android:orderInCategory="112"
         android:title="@string/ui_design_drawer"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
 </menu>

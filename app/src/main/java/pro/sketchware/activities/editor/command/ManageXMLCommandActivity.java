@@ -177,7 +177,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         menu.add(Menu.NONE, 0, Menu.NONE, R.string.design_actionbar_title_show_source_code)
                 .setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_code))
-                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
         return true;
     }
 

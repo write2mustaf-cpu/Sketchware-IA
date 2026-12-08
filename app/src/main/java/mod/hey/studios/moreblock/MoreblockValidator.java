@@ -36,10 +36,10 @@ public class MoreblockValidator extends TextInputValidator {
         String name = charSequence.toString();
         int trimmedLength = name.trim().length();
         if (trimmedLength < 1) {
-            b.setError(a.getString(R.string.invalid_value_min_lenth, 1));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_min_lenth, 1, 1));
             d = false;
         } else if (name.length() > 60) {
-            b.setError(a.getString(R.string.invalid_value_max_lenth, 60));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_max_lenth, 60, 60));
             d = false;
         } else {
             if (i != null && !i.isEmpty() && name.equals(i)) {
@@ -84,7 +84,7 @@ public class MoreblockValidator extends TextInputValidator {
                         d = false;
                     }
                     if (name.trim().isEmpty()) {
-                        b.setError(a.getString(R.string.invalid_value_min_lenth, 1));
+                        b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_min_lenth, 1, 1));
                         d = false;
                     }
                 }

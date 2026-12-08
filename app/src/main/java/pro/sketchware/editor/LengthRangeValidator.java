@@ -25,7 +25,7 @@ public class LengthRangeValidator extends TextInputValidator {
         if (s.toString().trim().length() < min) {
             b.setErrorEnabled(true);
             if (e == 0) {
-                b.setError(a.getString(R.string.invalid_value_min_lenth, min));
+                b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_min_lenth, min, min));
             } else {
                 b.setError(a.getString(e, min));
             }
@@ -35,7 +35,7 @@ public class LengthRangeValidator extends TextInputValidator {
             if (s.toString().trim().length() > max) {
                 b.setErrorEnabled(true);
                 if (e == 0) {
-                    b.setError(a.getString(R.string.invalid_value_max_lenth, max));
+                    b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_max_lenth, max, max));
                 } else {
                     b.setError(a.getString(e, max));
                 }

@@ -23,11 +23,11 @@ public class KeyAliasValidator extends TextInputValidator {
     public void onTextChanged(CharSequence s, int start, int before, int count) {
         if (s.toString().trim().length() == 0) {
             b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_min_lenth, 1));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_min_lenth, 1, 1));
             d = false;
         } else if (s.toString().trim().length() > 20) {
             b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_max_lenth, 20));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_max_lenth, 20, 20));
             d = false;
         } else if (!Character.isLetter(s.charAt(0))) {
             b.setErrorEnabled(true);

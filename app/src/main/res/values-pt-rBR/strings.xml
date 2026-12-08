@@ -1608,8 +1608,16 @@ Você quer continuar?"</string>
     <string name="invalid_icon_id">ID de ícone inválido</string>
     <string name="invalid_required_fields">Alguns campos obrigatórios estão vazios</string>
     <string name="invalid_value_format">Formato inválido</string>
-    <string name="invalid_value_max_lenth">Você pode usar o máximo de letras %d</string>
-    <string name="invalid_value_min_lenth">Use pelo menos letra(s) %d</string>
+    <plurals name="invalid_value_max_lenth">
+        <item quantity="one">Você pode usar o máximo de letras %d</item>
+        <item quantity="many">Você pode usar o máximo de letras %d</item>
+        <item quantity="other">Você pode usar o máximo de letras %d</item>
+    </plurals>
+    <plurals name="invalid_value_min_lenth">
+        <item quantity="one">Use pelo menos letra(s) %d</item>
+        <item quantity="many">Use pelo menos letra(s) %d</item>
+        <item quantity="other">Use pelo menos letra(s) %d</item>
+    </plurals>
     <string name="invalid_value_rule_1">Use apenas letras (a-z), números e caracteres especiais (.),(@)</string>
     <string name="invalid_value_rule_2">Use apenas letras (a-z), números e caracteres especiais (.)</string>
     <string name="invalid_value_rule_3">Use apenas letras (a-z), números e caracteres especiais (_)</string>
@@ -2666,7 +2674,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ia_settings_subtitle">Provedores, chaves de API, modelos e configurações do chat</string>
     <string name="ia_settings_description">Gerencie as credenciais do provedor localmente neste dispositivo.</string>
     <string name="ia_max_tokens_title">Máximo de tokens de bate-papo</string>
-    <string name="ia_max_tokens_current_value">Fallback global atual: tokens %1$d</string>
+    <plurals name="ia_max_tokens_current_value">
+        <item quantity="one">Fallback global atual: tokens %1$d</item>
+        <item quantity="many">Fallback global atual: tokens %1$d</item>
+        <item quantity="other">Fallback global atual: tokens %1$d</item>
+    </plurals>
     <string name="ia_max_tokens_default_value">Use o limite global de tokens substitutos.</string>
     <string name="ia_max_tokens_hint">Defina o valor máximo do token substituto usado quando um provedor ou modelo não define seu próprio limite.</string>
     <string name="ia_max_tokens_edit">Editar</string>
@@ -2764,7 +2776,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ia_delete_model">Excluir modelo</string>
     <string name="ia_provider_name_required">O nome do provedor é obrigatório</string>
     <string name="ia_import_provider_hint">Cole o código ai-provider:v1 ou JSON do provedor</string>
-    <string name="ia_imported_providers">Provedor(es) %1$d importado(s)</string>
+    <plurals name="ia_imported_providers">
+        <item quantity="one">Provedor(es) %1$d importado(s)</item>
+        <item quantity="many">Provedor(es) %1$d importado(s)</item>
+        <item quantity="other">Provedor(es) %1$d importado(s)</item>
+    </plurals>
     <string name="ia_import_failed">Falha na importação: %1$s</string>
     <string name="ia_test_provider">Provedor de teste</string>
     <string name="ia_testing_provider">Provedor de testes…</string>
@@ -2961,10 +2977,18 @@ Por favor, tente novamente mais tarde"</string>
     <string name="chat_diff_action_reject_all">Descarte tudo</string>
     <string name="chat_diff_accept_success">Diferença aceita.</string>
     <string name="chat_diff_accept_missing">A diferença já foi apagada.</string>
-    <string name="chat_diff_accept_all_success">Alterações %1$d aceitas.</string>
+    <plurals name="chat_diff_accept_all_success">
+        <item quantity="one">Alterações %1$d aceitas.</item>
+        <item quantity="many">Alterações %1$d aceitas.</item>
+        <item quantity="other">Alterações %1$d aceitas.</item>
+    </plurals>
     <string name="chat_diff_reject_success">Arquivo restaurado.</string>
     <string name="chat_diff_reject_failed">Não foi possível restaurar este arquivo.</string>
-    <string name="chat_diff_reject_all_success">Alterações %1$d descartadas.</string>
+    <plurals name="chat_diff_reject_all_success">
+        <item quantity="one">Alterações %1$d descartadas.</item>
+        <item quantity="many">Alterações %1$d descartadas.</item>
+        <item quantity="other">Alterações %1$d descartadas.</item>
+    </plurals>
     <string name="chat_diff_reject_confirm_title">Rejeitar alterações?</string>
     <string name="chat_diff_reject_confirm_message">Restaurar a versão anterior do %1$s?</string>
     <string name="chat_diff_reject_all_confirm_title">Descartar todas as alterações?</string>
@@ -2994,7 +3018,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="chat_model_open_settings">Configurações de IA</string>
     <string name="chat_model_no_catalog_models">Não há modelos de catálogo. Adicione ou detecte automaticamente modelos nas configurações de IA.</string>
     <string name="chat_model_refresh_started">Atualizando provedores de modelos locais…</string>
-    <string name="chat_model_refresh_done">%1$s atualizado: modelo(s) %2$d</string>
+    <plurals name="chat_model_refresh_done">
+        <item quantity="one">%1$s atualizado: modelo(s) %2$d</item>
+        <item quantity="many">%1$s atualizado: modelo(s) %2$d</item>
+        <item quantity="other">%1$s atualizado: modelo(s) %2$d</item>
+    </plurals>
     <string name="chat_model_refresh_error">Falha na atualização de %1$s: %2$s</string>
     <string name="chat_list_badge">Bate-papo com IA</string>
     <string name="chat_attach_content_description">Anexar contexto</string>
@@ -3153,7 +3181,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="p2p_store_sort_newest">Mais recente</string>
     <string name="p2p_store_sort_likes">Mais curtido</string>
     <string name="p2p_store_sort_downloads">Mais baixados</string>
-    <string name="p2p_store_results">Projetos %1$d</string>
+    <plurals name="p2p_store_results">
+        <item quantity="one">Projetos %1$d</item>
+        <item quantity="many">Projetos %1$d</item>
+        <item quantity="other">Projetos %1$d</item>
+    </plurals>
     <string name="p2p_store_empty_searching">Procurando por colegas</string>
     <string name="p2p_store_empty_searching_message">Os projetos aparecem à medida que os dispositivos que os compartilham são encontrados na rede. Puxe para baixo para olhar novamente.</string>
     <string name="p2p_store_empty_none">Nenhum projeto encontrado</string>
@@ -3466,7 +3498,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ia_custom_headers_hint">Cabeçalhos JSON</string>
     <string name="ia_custom_request_label">Solicitação personalizada</string>
     <string name="ia_delete_custom_selected">Excluir</string>
-    <string name="ia_delete_selected_confirm">Excluir provedor(es) personalizado(s) %1$d? Isto não pode ser desfeito.</string>
+    <plurals name="ia_delete_selected_confirm">
+        <item quantity="one">Excluir provedor(es) personalizado(s) %1$d? Isto não pode ser desfeito.</item>
+        <item quantity="many">Excluir provedor(es) personalizado(s) %1$d? Isto não pode ser desfeito.</item>
+        <item quantity="other">Excluir provedor(es) personalizado(s) %1$d? Isto não pode ser desfeito.</item>
+    </plurals>
     <string name="ia_export_selected">Exportar</string>
     <string name="ia_filter_models_hint">Digite o nome do modelo para filtrar</string>
     <string name="ia_group_other">Outro</string>
@@ -4891,7 +4927,11 @@ Toque em + para criar um canal.</string>
     <string name="ui_not_found_in_strings">Não encontrado em strings.xml</string>
     <string name="ui_error_package_info">De alguma forma, \'t não conseguiu obter informações do pacote. Rastreamento de pilha: \n</string>
     <string name="ui_aab_saved_path">Você pode encontrar o arquivo AAB gerado e assinado em:\n</string>
-    <string name="ui_attributes_count">Atributos %1$d</string>
+    <plurals name="ui_attributes_count">
+        <item quantity="one">Atributos %1$d</item>
+        <item quantity="many">Atributos %1$d</item>
+        <item quantity="other">Atributos %1$d</item>
+    </plurals>
     <string name="ui_edit_item">Editar item</string>
     <string name="ui_edit_attribute">Editar atributo</string>
     <string name="ui_changelog_error">Nós\' estragámos alguma coisa, desculpe pelo inconveniente!\n</string>

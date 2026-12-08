@@ -36,13 +36,13 @@ public class ViewNameValidator extends TextInputValidator {
     public void onTextChanged(CharSequence charSequence, int start, int before, int count) {
         if (charSequence.toString().trim().length() < 3) {
             b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_min_lenth, 3));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_min_lenth, 3, 3));
             d = false;
             return;
         }
         if (charSequence.toString().trim().length() > 100) {
             b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_max_lenth, 100));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_max_lenth, 100, 100));
             d = false;
             return;
         }

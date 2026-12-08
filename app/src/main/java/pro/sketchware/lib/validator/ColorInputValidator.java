@@ -30,7 +30,7 @@ public class ColorInputValidator extends TextInputValidator {
         }
         if (hexCode.length() > 8) {
             b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_max_lenth, 8));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_max_lenth, 8, 8));
             d = false;
         } else {
             if (hexPattern.matcher(hexCode).matches()) {

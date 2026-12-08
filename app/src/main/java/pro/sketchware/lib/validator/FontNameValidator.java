@@ -38,9 +38,9 @@ public class FontNameValidator extends TextInputValidator {
         int msgRes;
         String trim = charSequence.toString().trim();
         if (trim.length() < 3) {
-            a2 = a.getString(R.string.invalid_value_min_lenth, 3);
+            a2 = a.getResources().getQuantityString(R.plurals.invalid_value_min_lenth, 3, 3);
         } else if (trim.length() > 70) {
-            a2 = a.getString(R.string.invalid_value_max_lenth, 70);
+            a2 = a.getResources().getQuantityString(R.plurals.invalid_value_max_lenth, 70, 70);
         } else if (trim.equals("default_image") || "NONE".equalsIgnoreCase(trim) || (!trim.equals(h) && (fontNames != null && fontNames.contains(trim)))) {
             a2 = a.getString(R.string.common_message_name_unavailable);
         } else {

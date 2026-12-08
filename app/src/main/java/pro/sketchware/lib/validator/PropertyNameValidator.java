@@ -35,13 +35,13 @@ public class PropertyNameValidator extends TextInputValidator {
         String trimmedLowerName = charSequence.toString().trim().toLowerCase(java.util.Locale.ROOT);
         if (trimmedLowerName.length() < 1) {
             b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_min_lenth, 1));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_min_lenth, 1, 1));
             d = false;
             return;
         }
         if (trimmedLowerName.length() > 100) {
             b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_max_lenth, 100));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_max_lenth, 100, 100));
             d = false;
             return;
         }

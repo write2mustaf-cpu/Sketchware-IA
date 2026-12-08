@@ -1171,8 +1171,22 @@
     <string name="invalid_icon_id">معرف الرمز غير صالح</string>
     <string name="invalid_required_fields">بعض الحقول المطلوبة فارغة</string>
     <string name="invalid_value_format">التنسيق غير صالح</string>
-    <string name="invalid_value_max_lenth">يمكنك استخدام الحد الأقصى لعدد %d من الحروف</string>
-    <string name="invalid_value_min_lenth">استخدم على الأقل %d حرفًا (حروفًا)</string>
+    <plurals name="invalid_value_max_lenth">
+        <item quantity="zero">لا يمكنك استخدام أي حرف</item>
+        <item quantity="one">يمكنك استخدام حرف واحد كحد أقصى</item>
+        <item quantity="two">يمكنك استخدام حرفين كحد أقصى</item>
+        <item quantity="few">يمكنك استخدام %d أحرف كحد أقصى</item>
+        <item quantity="many">يمكنك استخدام %d حرفًا كحد أقصى</item>
+        <item quantity="other">يمكنك استخدام %d حرف كحد أقصى</item>
+    </plurals>
+    <plurals name="invalid_value_min_lenth">
+        <item quantity="zero">لا يوجد حد أدنى للحروف</item>
+        <item quantity="one">استخدم حرفًا واحدًا على الأقل</item>
+        <item quantity="two">استخدم حرفين على الأقل</item>
+        <item quantity="few">استخدم %d أحرف على الأقل</item>
+        <item quantity="many">استخدم %d حرفًا على الأقل</item>
+        <item quantity="other">استخدم %d حرف على الأقل</item>
+    </plurals>
     <string name="invalid_value_rule_1">استخدم فقط الحروف (a-z) والأرقام والأحرف الخاصة (.) و(@)</string>
     <string name="invalid_value_rule_2">استخدم فقط الحروف (a-z) والأرقام والأحرف الخاصة (.)</string>
     <string name="invalid_value_rule_3">استخدم فقط الحروف (a-z) والأرقام والأحرف الخاصة (_)</string>
@@ -1501,7 +1515,7 @@
     <string name="github_sync_remote_changed">تم تغيير الفرع على GitHub بعد الدفعة الأخيرة. أعد الاتصال أو المزامنة قبل التحميل لتجنب الكتابة فوق التغييرات عن بعد.</string>
     <string name="github_sync_file_too_large">الملف يتجاوز 5 ميغابايت: %1$s</string>
     <string name="github_sync_snapshot_too_large">حجم اللقطة يتجاوز 40 ميجابايت</string>
-    <string name="github_sync_too_many_files">اللقطة تتجاوز %1$d من الملفات</string>
+    <string name="github_sync_too_many_files">تتجاوز اللقطة الحد الأقصى البالغ %1$d ملف</string>
     <string name="github_sync_file_too_large_to_read">الملف كبير جدًا</string>
     <string name="github_sync_file_read_failed">فشل في القراءة %1$s</string>
     <string name="github_sync_token_required">قم بتكوين رمز مميز في إعدادات GitHub</string>
@@ -2085,7 +2099,7 @@ ACTION_VIEW
     <string name="ai_layout_generator_example_login_prompt">شاشة تسجيل الدخول مع شعار التطبيق في الجزء العلوي الأوسط، وحقل البريد الإلكتروني، وحقل كلمة المرور، وزر تسجيل الدخول بالعرض الكامل، و\"هل نسيت كلمة المرور؟\" زر النص الموجود أسفله، كل ذلك داخل عمود تمرير عمودي مع حشوة 24dp</string>
     <string name="ai_layout_generator_example_login">شاشة تسجيل الدخول</string>
     <string name="ai_layout_generator_reference_title">مرجع مرئي (اختياري)</string>
-    <string name="ai_layout_generator_capabilities_body">المكونات: %1$s.\nالموارد: %2$d صور، %3$d ألوان، %4$d تخطيطات ليتم تضمينها.\nيتم دعم قواعد RelativeLayout وقيود ConstraintLayout و&lt;include&gt;. تصبح النصوص موارد سلسلة؛ المعرفات هي حالة ثعبان.</string>
+    <string name="ai_layout_generator_capabilities_body">المكوّنات: %1$s.\nالموارد: %2$d صورة، %3$d لونًا، %4$d تخطيطًا للتضمين.\nتدعم القواعد الخاصة بـ RelativeLayout وقيود ConstraintLayout ووسم &lt;include&gt;. تتحول النصوص إلى موارد نصية، وتُكتب المعرّفات بأسلوب snake_case.</string>
     <string name="ai_layout_generator_capabilities_title">ما يمكن أن يستخدمه الذكاء الاصطناعي</string>
     <string name="ai_layout_generator_root_auto">تلقائي</string>
     <string name="ai_layout_generator_root_helper">يتيح الخيار التلقائي للذكاء الاصطناعي اختيار أفضل حاوية للطلب.</string>
@@ -2147,7 +2161,14 @@ ACTION_VIEW
     <string name="ia_settings_subtitle">إدارة المزودين ومفاتيح API والنماذج وإعدادات المحادثة</string>
     <string name="ia_settings_description">إدارة بيانات اعتماد الموفر محليًا على هذا الجهاز.</string>
     <string name="ia_max_tokens_title">رموز الدردشة القصوى</string>
-    <string name="ia_max_tokens_current_value">الاحتياطي العالمي الحالي: %1$d الرموز المميزة</string>
+    <plurals name="ia_max_tokens_current_value">
+        <item quantity="zero">الاحتياطي العالمي الحالي: لا رموز مميزة</item>
+        <item quantity="one">الاحتياطي العالمي الحالي: رمز مميز واحد</item>
+        <item quantity="two">الاحتياطي العالمي الحالي: رمزان مميزان</item>
+        <item quantity="few">الاحتياطي العالمي الحالي: %1$d رموز مميزة</item>
+        <item quantity="many">الاحتياطي العالمي الحالي: %1$d رمزًا مميزًا</item>
+        <item quantity="other">الاحتياطي العالمي الحالي: %1$d رمز مميز</item>
+    </plurals>
     <string name="ia_max_tokens_default_value">استخدم حد الرمز المميز الاحتياطي العالمي.</string>
     <string name="ia_max_tokens_hint">قم بتعيين قيمة الرمز المميز للحد الأقصى الاحتياطي المستخدمة عندما لا يحدد الموفر أو النموذج الحد الخاص به.</string>
     <string name="ia_max_tokens_edit">تعديل</string>
@@ -2248,7 +2269,14 @@ ACTION_VIEW
     <string name="ia_delete_model">حذف النموذج</string>
     <string name="ia_provider_name_required">اسم الموفر مطلوب</string>
     <string name="ia_import_provider_hint">قم بلصق كود ai-provider:v1 أو الموفر JSON</string>
-    <string name="ia_imported_providers">الموفر (المزودون) %1$d المستورد</string>
+    <plurals name="ia_imported_providers">
+        <item quantity="zero">لم يتم استيراد أي مزوّد</item>
+        <item quantity="one">تم استيراد مزوّد واحد</item>
+        <item quantity="two">تم استيراد مزوّدين</item>
+        <item quantity="few">تم استيراد %1$d مزوّدين</item>
+        <item quantity="many">تم استيراد %1$d مزوّدًا</item>
+        <item quantity="other">تم استيراد %1$d مزوّد</item>
+    </plurals>
     <string name="ia_import_failed">فشل الاستيراد: %1$s</string>
     <string name="ia_test_provider">مزود الاختبار</string>
     <string name="ia_testing_provider">مزود الاختبار…</string>
@@ -2450,10 +2478,24 @@ ACTION_VIEW
     <string name="chat_diff_action_reject_all">تجاهل الكل</string>
     <string name="chat_diff_accept_success">قبلت الفرق.</string>
     <string name="chat_diff_accept_missing">تم مسح الفرق بالفعل.</string>
-    <string name="chat_diff_accept_all_success">تم قبول %1$d من التغييرات.</string>
+    <plurals name="chat_diff_accept_all_success">
+        <item quantity="zero">لم يتم قبول أي تغييرات.</item>
+        <item quantity="one">تم قبول تغيير واحد.</item>
+        <item quantity="two">تم قبول تغييرين.</item>
+        <item quantity="few">تم قبول %1$d تغييرات.</item>
+        <item quantity="many">تم قبول %1$d تغييرًا.</item>
+        <item quantity="other">تم قبول %1$d تغيير.</item>
+    </plurals>
     <string name="chat_diff_reject_success">تمت استعادة الملف.</string>
     <string name="chat_diff_reject_failed">لا يمكن استعادة هذا الملف.</string>
-    <string name="chat_diff_reject_all_success">تم تجاهل %1$d من التغييرات.</string>
+    <plurals name="chat_diff_reject_all_success">
+        <item quantity="zero">لم يتم تجاهل أي تغييرات.</item>
+        <item quantity="one">تم تجاهل تغيير واحد.</item>
+        <item quantity="two">تم تجاهل تغييرين.</item>
+        <item quantity="few">تم تجاهل %1$d تغييرات.</item>
+        <item quantity="many">تم تجاهل %1$d تغييرًا.</item>
+        <item quantity="other">تم تجاهل %1$d تغيير.</item>
+    </plurals>
     <string name="chat_diff_reject_confirm_title">هل ترفض التغييرات؟</string>
     <string name="chat_diff_reject_confirm_message">هل تريد استعادة الإصدار السابق من %1$s؟</string>
     <string name="chat_diff_reject_all_confirm_title">هل تريد تجاهل كافة التغييرات؟</string>
@@ -2483,7 +2525,14 @@ ACTION_VIEW
     <string name="chat_model_open_settings">إعدادات الذكاء الاصطناعي</string>
     <string name="chat_model_no_catalog_models">لا توجد نماذج الكتالوج. قم بإضافة النماذج أو اكتشافها تلقائيًا في إعدادات الذكاء الاصطناعي.</string>
     <string name="chat_model_refresh_started">جارٍ تحديث موفري النماذج المحليين…</string>
-    <string name="chat_model_refresh_done">%1$s تم التحديث: %2$d النموذج (النماذج)</string>
+    <plurals name="chat_model_refresh_done">
+        <item quantity="zero">تم تحديث %1$s: لا نماذج</item>
+        <item quantity="one">تم تحديث %1$s: نموذج واحد</item>
+        <item quantity="two">تم تحديث %1$s: نموذجان</item>
+        <item quantity="few">تم تحديث %1$s: %2$d نماذج</item>
+        <item quantity="many">تم تحديث %1$s: %2$d نموذجًا</item>
+        <item quantity="other">تم تحديث %1$s: %2$d نموذج</item>
+    </plurals>
     <string name="chat_model_refresh_error">%1$s فشل التحديث: %2$s</string>
     <string name="chat_list_badge">دردشة الذكاء الاصطناعي</string>
     <string name="chat_attach_content_description">إرفاق السياق</string>
@@ -2629,7 +2678,7 @@ ACTION_VIEW
     <string name="p2p_store_network_title">شبكة P2P</string>
     <string name="p2p_store_starting">جارٍ بدء شبكة P2P…</string>
     <string name="p2p_store_start_failed">تعذر بدء تشغيل شبكة P2P: %1$s</string>
-    <string name="p2p_store_status">%1$d عقد DHT · %2$d المستخدمين · %3$s</string>
+    <string name="p2p_store_status">%1$d عقدة DHT · %2$d مستخدمًا · %3$s</string>
     <string name="p2p_store_status_sharing">مشاركة</string>
     <string name="p2p_store_status_not_sharing">عدم المشاركة</string>
     <string name="p2p_store_status_waiting_wifi">في انتظار شبكة Wi-Fi (شبكة Wi-Fi قيد التشغيل فقط)</string>
@@ -2644,7 +2693,14 @@ ACTION_VIEW
     <string name="p2p_store_sort_newest">الأحدث</string>
     <string name="p2p_store_sort_likes">الأكثر إعجابًا</string>
     <string name="p2p_store_sort_downloads">الأكثر تحميلا</string>
-    <string name="p2p_store_results">%1$d المشاريع</string>
+    <plurals name="p2p_store_results">
+        <item quantity="zero">لا توجد مشاريع</item>
+        <item quantity="one">مشروع واحد</item>
+        <item quantity="two">مشروعان</item>
+        <item quantity="few">%1$d مشاريع</item>
+        <item quantity="many">%1$d مشروعًا</item>
+        <item quantity="other">%1$d مشروع</item>
+    </plurals>
     <string name="p2p_store_empty_searching">أبحث عن أقرانهم</string>
     <string name="p2p_store_empty_searching_message">تظهر المشاريع عندما تكون الأجهزة التي تشاركها موجودة على الشبكة. اسحب لأسفل للنظر مرة أخرى.</string>
     <string name="p2p_store_empty_none">لم يتم العثور على مشاريع</string>
@@ -2672,7 +2728,7 @@ ACTION_VIEW
     <string name="p2p_store_unpublish">إلغاء النشر</string>
     <string name="p2p_store_unpublish_confirm">هل تريد إيقاف النشر \"%1$s\"؟ يحتفظ الزملاء الذين لديهم هذه النسخة بالفعل بنسخهم، ولكن المتجر سيعرضها على أنها تمت إزالتها.</string>
     <string name="p2p_store_progress_waiting">جارٍ البحث عن أقرانهم الذين لديهم هذا الإصدار…</string>
-    <string name="p2p_store_progress">%1$d%% · %2$d أقرانهم · %3$s/ث</string>
+    <string name="p2p_store_progress">%1$d%% · %2$d قرينًا · %3$s/ث</string>
     <string name="p2p_store_verifying">جارٍ التحقق والاستيراد…</string>
     <string name="p2p_store_imported">تم استيراده كمشروع %1$s</string>
     <string name="p2p_store_download_failed">فشل التنزيل: %1$s</string>
@@ -2975,7 +3031,14 @@ ACTION_VIEW
     <string name="ia_custom_headers_hint">رؤوس JSON</string>
     <string name="ia_custom_request_label">طلب مخصص</string>
     <string name="ia_delete_custom_selected">حذف</string>
-    <string name="ia_delete_selected_confirm">هل تريد حذف %1$d الموفر (الموفرين) المخصص؟ لا يمكن التراجع عن هذا.</string>
+    <plurals name="ia_delete_selected_confirm">
+        <item quantity="zero">هل تريد حذف المزوّدات المخصصة؟ لا يمكن التراجع عن هذا.</item>
+        <item quantity="one">هل تريد حذف مزوّد مخصص واحد؟ لا يمكن التراجع عن هذا.</item>
+        <item quantity="two">هل تريد حذف مزوّدين مخصصين؟ لا يمكن التراجع عن هذا.</item>
+        <item quantity="few">هل تريد حذف %1$d مزوّدات مخصصة؟ لا يمكن التراجع عن هذا.</item>
+        <item quantity="many">هل تريد حذف %1$d مزوّدًا مخصصًا؟ لا يمكن التراجع عن هذا.</item>
+        <item quantity="other">هل تريد حذف %1$d مزوّد مخصص؟ لا يمكن التراجع عن هذا.</item>
+    </plurals>
     <string name="ia_export_selected">تصدير</string>
     <string name="ia_filter_models_hint">اكتب اسم النموذج للتصفية</string>
     <string name="ia_group_other">آخر</string>
@@ -4415,7 +4478,14 @@ ACTION_VIEW
     <string name="ui_not_found_in_strings">غير موجود في strings.xml</string>
     <string name="ui_error_package_info">تعذر الحصول على معلومات الحزمة. تتبع المكدس:\n</string>
     <string name="ui_aab_saved_path">يمكنك العثور على ملف AAB الموقّع الذي تم إنشاؤه في:\n</string>
-    <string name="ui_attributes_count">%1$d سمات</string>
+    <plurals name="ui_attributes_count">
+        <item quantity="zero">لا توجد سمات</item>
+        <item quantity="one">سمة واحدة</item>
+        <item quantity="two">سمتان</item>
+        <item quantity="few">%1$d سمات</item>
+        <item quantity="many">%1$d سمة</item>
+        <item quantity="other">%1$d سمة</item>
+    </plurals>
     <string name="ui_edit_item">تعديل العنصر</string>
     <string name="ui_edit_attribute">تعديل السمة</string>
     <string name="ui_changelog_error">حدث خطأ ما، نعتذر عن الإزعاج!\n</string>

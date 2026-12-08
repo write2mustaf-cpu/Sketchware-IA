@@ -24,7 +24,7 @@ public class PackageNameValidator extends TextInputValidator {
         if (s.toString().trim().length() > 50) {
             b.setErrorEnabled(true);
             if (e == 0) {
-                b.setError(a.getString(R.string.invalid_value_max_lenth, 50));
+                b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_max_lenth, 50, 50));
             } else {
                 //what ???
 

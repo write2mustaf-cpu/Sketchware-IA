@@ -1,5 +1,7 @@
 package mod.hilal.saif.activities.tools;
 
+import android.annotation.SuppressLint;
+
 import static pro.sketchware.utility.GsonUtils.getGson;
 
 import android.animation.ObjectAnimator;
@@ -144,6 +146,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (mode.equals("editor")) {
             mode = "normal";

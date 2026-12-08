@@ -130,7 +130,7 @@ public class BlockMenuItem extends BlockCanvasView {
       TextView var2 = new TextView(this.T);
       var2.setText(this.a(var1));
       var2.setTextSize(8.0F);
-      var2.setTypeface((Typeface)null, 1);
+      var2.setTypeface(null, android.graphics.Typeface.BOLD);
       RelativeLayout.LayoutParams var4 = new RelativeLayout.LayoutParams(-2, super.G);
       int var3 = this.ca;
       var4.setMargins(var3, 0, var3, 0);

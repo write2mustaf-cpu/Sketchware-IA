@@ -35,7 +35,7 @@ public class EditorViewUtils {
    }
 
    public static void a(Context var0, EditText var1) {
-      ((InputMethodManager)var0.getSystemService("input_method")).hideSoftInputFromWindow(var1.getWindowToken(), 0);
+      ((InputMethodManager)var0.getSystemService(android.content.Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(var1.getWindowToken(), 0);
    }
 
    public static void a(View var0) {
@@ -47,7 +47,7 @@ public class EditorViewUtils {
       var0.measure(-1, -2);
       int var3 = var0.getMeasuredHeight();
       var0.getLayoutParams().height = 1;
-      var0.setVisibility(0);
+      var0.setVisibility(android.view.View.VISIBLE);
       CollapseHeightAnimation var4 = new CollapseHeightAnimation(var0, var3);
       if (var2 != null) {
          ((Animation)var4).setAnimationListener(var2);

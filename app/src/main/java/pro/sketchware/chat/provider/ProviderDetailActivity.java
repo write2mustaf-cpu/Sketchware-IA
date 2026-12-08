@@ -1,5 +1,7 @@
 package pro.sketchware.chat.provider;
 
+import android.annotation.SuppressLint;
+
 import mod.hey.studios.util.Helper;
 
 import android.content.SharedPreferences;
@@ -124,6 +126,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         saveAndFinish();
     }

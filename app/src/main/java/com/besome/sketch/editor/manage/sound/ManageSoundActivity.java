@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.manage.sound;
 
+import android.annotation.SuppressLint;
+
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
@@ -42,6 +44,7 @@ public class ManageSoundActivity extends BaseAppCompatActivity implements ViewPa
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (projectSounds.isSelecting) {
             projectSounds.setSelecting(false);

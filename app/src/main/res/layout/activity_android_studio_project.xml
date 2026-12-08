@@ -75,7 +75,7 @@
                         android:layout_marginEnd="10dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_mtrl_file"
-                        android:tint="@color/studio_text_secondary" />
+                        app:tint="@color/studio_text_secondary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -170,7 +170,7 @@
                             android:layout_height="48dp"
                             android:contentDescription="@null"
                             android:src="@drawable/ic_mtrl_folder_code"
-                            android:tint="@color/studio_text_secondary" />
+                            app:tint="@color/studio_text_secondary" />
 
                         <TextView
                             android:id="@+id/studio_empty_title"
@@ -536,7 +536,7 @@
                 android:layout_height="18dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_mtrl_search"
-                android:tint="@color/studio_text_secondary" />
+                app:tint="@color/studio_text_secondary" />
 
             <EditText
                 android:id="@+id/studio_file_search"
@@ -559,7 +559,7 @@
                 android:layout_height="18dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_mtrl_tune"
-                android:tint="@color/studio_text_secondary" />
+                app:tint="@color/studio_text_secondary" />
         </LinearLayout>
 
         <HorizontalScrollView

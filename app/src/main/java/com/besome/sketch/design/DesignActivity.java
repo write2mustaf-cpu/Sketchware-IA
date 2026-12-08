@@ -1,5 +1,6 @@
 package com.besome.sketch.design;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -452,6 +453,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (drawer.isDrawerOpen(GravityCompat.END)) {
             drawer.closeDrawer(GravityCompat.END);
@@ -649,11 +651,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         ((TabLayout) findViewById(R.id.tab_layout)).setupWithViewPager(viewPager);
 
         IntentFilter filter = new IntentFilter(BuildTask.ACTION_CANCEL_BUILD);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(buildCancelReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
-        } else {
-            registerReceiver(buildCancelReceiver, filter);
-        }
+        ContextCompat.registerReceiver(this, buildCancelReceiver, filter,
+                ContextCompat.RECEIVER_NOT_EXPORTED);
 
         AdManager.loadBanner(this, findViewById(R.id.ad_container));
     }
@@ -889,7 +888,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         menu.add(3, 4, 3, R.string.design_relations_center_horizontal).setIcon(R.drawable.ic_mtrl_align_horizontal_center).setEnabled(relations);
         menu.add(3, 5, 4, R.string.design_relations_center_vertical).setIcon(R.drawable.ic_mtrl_align_vertical_center).setEnabled(relations);
         menu.add(3, 6, 5, R.string.design_relations_clear).setIcon(R.drawable.ic_mtrl_link_off).setEnabled(relations);
-        popup.setForceShowIcon(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            popup.setForceShowIcon(true);
+        }
         // The button stays highlighted while the canvas is in Blueprint mode.
 
         popup.setOnDismissListener(m -> btnCanvasTools.setChecked(editor.isBlueprint()));

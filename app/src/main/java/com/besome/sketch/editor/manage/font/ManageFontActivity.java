@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.manage.font;
 
+import android.annotation.SuppressLint;
+
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
@@ -32,6 +34,7 @@ public class ManageFontActivity extends BaseAppCompatActivity {
     private String sc_id;
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (projectFontsFragment.isSelecting) {
             projectFontsFragment.setSelectingMode(false);

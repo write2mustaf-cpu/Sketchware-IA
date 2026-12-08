@@ -37,7 +37,7 @@ public class BlockCollectionDialog extends BlockView {
       var2.setPadding(0, 0, 0, 0);
       var2.setGravity(16);
       var2.setTextColor(-1);
-      var2.setTypeface((Typeface)null, 1);
+      var2.setTypeface(null, android.graphics.Typeface.BOLD);
       RelativeLayout.LayoutParams var5 = new RelativeLayout.LayoutParams(-2, super.G);
       var5.setMargins(0, 0, 0, 0);
       var2.setLayoutParams(var5);
@@ -220,7 +220,7 @@ public class BlockCollectionDialog extends BlockView {
 
       this.ta = this.makeLabel(super.T);
       ((RelativeLayout)this).addView(this.ta);
-      super.e = ((RelativeLayout)this).getResources().getColor(2131034294);
+      super.e = ((RelativeLayout)this).getResources().getColor(pro.sketchware.R.color.scolor_red_02);
       this.k();
    }
 }

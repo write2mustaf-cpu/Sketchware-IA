@@ -1,5 +1,7 @@
 package pro.sketchware.filemanagers;
 
+import android.annotation.SuppressLint;
+
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.NinePatch;
@@ -12,15 +14,26 @@ import java.io.OutputStream;
 import java.lang.reflect.Field;
 
 public class PngBitmapCodec {
+   @SuppressLint("SoonBlockedPrivateApi")
    public static Bitmap a(InputStream var0) throws IOException, NoSuchFieldException, IllegalAccessException {
       Bitmap var1 = BitmapFactory.decodeStream(var0);
+      if (var1 == null) {
+         throw new IOException("Unable to decode bitmap");
+      }
+      if (var1.getWidth() < 3 || var1.getHeight() < 3) {
+         return var1;
+      }
       byte[] var2 = a(var1);
       if (NinePatch.isNinePatchChunk(var2)) {
          Bitmap var3 = Bitmap.createBitmap(var1, 1, 1, var1.getWidth() - 2, var1.getHeight() - 2);
          var1.recycle();
-         Field var4 = var3.getClass().getDeclaredField("mNinePatchChunk");
-         var4.setAccessible(true);
-         var4.set(var3, var2);
+         try {
+            Field var4 = var3.getClass().getDeclaredField("mNinePatchChunk");
+            var4.setAccessible(true);
+            var4.set(var3, var2);
+         } catch (NoSuchFieldException | IllegalAccessException | RuntimeException ignored) {
+            // Android 16 blocks this hidden field; callers fall back to a regular bitmap.
+         }
          return var3;
       } else {
          return var1;

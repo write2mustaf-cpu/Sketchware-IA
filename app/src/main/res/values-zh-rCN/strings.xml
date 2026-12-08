@@ -1135,7 +1135,7 @@
     <string name="common_word_image">图像</string>
     <string name="common_word_import_all">全部导入</string>
     <string name="common_word_import">进口</string>
-    <string name="common_word_import_count">导入 %s 项目</string>
+    <string name="common_word_import_count">导入 %d 项目</string>
     <string name="common_word_information">信息</string>
     <string name="common_word_locale">语言环境</string>
     <string name="common_word_modify">调整</string>
@@ -4056,7 +4056,7 @@ ACTION_VIEW
     <string name="ui_block_manager">块管理器</string>
     <string name="ui_create_view">创建视图</string>
     <string name="ui_value_must_be_between_0_and">值必须介于 0 和 %.0f 之间</string>
-    <string name="ui_value_must_be_between_min_max">值必须介于 %.1f 和 %.1f 之间</string>
+    <string name="ui_value_must_be_between_min_max">值必须介于 %1$.1f 和 %2$.1f 之间</string>
     <string name="ui_on_all_sides">%s 各面</string>
     <string name="ui_may_slow_down_loading_blocks_in_logic_editor">可能会减慢逻辑编辑器中加载块的速度。</string>
     <string name="ui_all_variable_blocks_will_be_visible_even_if_you_">所有变量块都将可见，即使您没有它们的变量。</string>
@@ -4396,7 +4396,7 @@ ACTION_VIEW
     <string name="hint_initializer_example">初始化器，例如新文件（）（可选）</string>
     <string name="hint_keystore_algorithm_example">示例：SHA256withRSA</string>
     <string name="helper_moreblock_type_syntax">使用 (moreblockName[type|typeName] 或\nmoreblockName[type|typeName|typeCode]) 自定义 moreblock 类型(S)</string>
-    <string name="helper_m_name_without_percent">m.name（不带 % sign）</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.name（不带 % sign）</string>
     <string name="helper_custom_component_variable_name">类字段中使用的实际变量名称（例如，\'private VariableName name\'）。\n将此与组件名称保持一致，以正确利用\'附加变量\'功能。</string>
     <string name="helper_custom_component_additional_fields">允许向您的类添加多个字段。\n使用 \'###\' 作为组件名称的占位符。</string>
     <string name="helper_custom_component_initializer">使用它来初始化任何额外添加的变量。\n使用 \'###\' 作为组件名称的占位符。</string>
@@ -4536,8 +4536,8 @@ ACTION_VIEW
     <string name="game_world_width">世界宽度（0 = 匹配相机）</string>
     <string name="game_world_height">世界高度（0 = 匹配相机）</string>
     <string name="game_ambient_darkness">环境黑暗度 (%)</string>
-    <string name="game_light_day">0% 白天</string>
-    <string name="game_light_dusk">45% 黄昏</string>
+    <string name="game_light_day" formatted="false">0% 白天</string>
+    <string name="game_light_dusk" formatted="false">45% 黄昏</string>
     <string name="game_light_night">85% 夜晚</string>
     <string name="game_bounds_free_desc">免费（无世界边界）</string>
     <string name="game_bounds_solid_desc">实体世界边缘（保留在内部）</string>

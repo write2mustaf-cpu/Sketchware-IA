@@ -676,7 +676,7 @@ public class ViewPane extends RelativeLayout {
                         if (NinePatch.isNinePatchChunk(ninePatchChunk)) {
                             view.setBackground(new NinePatchDrawable(getResources(), decodedBitmap, ninePatchChunk, new Rect(), null));
                         } else {
-                            view.setBackground(new BitmapDrawable(getResources(), backgroundRes));
+                            view.setBackground(new BitmapDrawable(getResources(), decodedBitmap));
                         }
                     } else {
                         Bitmap decodeFile2 = BitmapFactory.decodeFile(backgroundRes);

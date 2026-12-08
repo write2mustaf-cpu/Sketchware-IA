@@ -248,6 +248,9 @@ public final class VoidPortLlmMessage {
         if (url.contains("{model}")) {
             url = url.replace("{model}", safePathSegment(modelName));
         }
+        if (!VoidPortUrlPolicy.isSecure(url)) {
+            throw new IllegalArgumentException("HTTPS is required for non-local provider endpoints.");
+        }
         return url;
     }
 

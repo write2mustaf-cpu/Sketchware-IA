@@ -138,6 +138,9 @@ public final class VoidPortLlmRequestService {
             body.put("stop_sequences", stops);
         }
 
+        if (!VoidPortUrlPolicy.isSecure(providerConfig.baseUrl)) {
+            throw new Exception("HTTPS is required for non-local provider endpoints.");
+        }
         Request request = new Request.Builder()
                 .url(providerConfig.baseUrl)
                 .headers(buildAnthropicHeaders(providerConfig))

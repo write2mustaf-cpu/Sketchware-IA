@@ -4,13 +4,19 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import pro.sketchware.R;
@@ -18,6 +24,10 @@ import pro.sketchware.chat.BaseAppCompatActivity;
 import pro.sketchware.chat.ChatFlowLogger;
 import pro.sketchware.chat.ChatHistoryManager;
 import pro.sketchware.chat.SecretStore;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import pro.sketchware.chat.port.AiProviderCatalog;
 import pro.sketchware.chat.port.VoidPortSettings;
 
 public final class IaSettingsActivity extends BaseAppCompatActivity {
@@ -79,6 +89,130 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
                 // No browser installed; the link is optional.
             }
         });
+
+        View addProvider = findViewById(R.id.btn_add_provider);
+        if (addProvider != null) addProvider.setOnClickListener(v -> showAddProviderDialog());
+        renderProviders();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        renderProviders();
+    }
+
+    private void renderProviders() {
+        LinearLayout container = findViewById(R.id.providers_container);
+        if (container == null || prefs == null) return;
+        container.removeAllViews();
+        JSONArray configs = VoidPortSettings.readProviderConfigs(prefs);
+        if (configs.length() == 0) {
+            TextView empty = new TextView(this);
+            empty.setText(R.string.ia_provider_none_added);
+            empty.setTextColor(getColor(R.color.chat_text_secondary));
+            empty.setPadding(0, 8, 0, 8);
+            container.addView(empty);
+            return;
+        }
+        LayoutInflater inflater = getLayoutInflater();
+        for (int i = 0; i < configs.length(); i++) {
+            JSONObject config = configs.optJSONObject(i);
+            if (config == null) continue;
+            String providerId = config.optString("id", "").trim();
+            if (providerId.isEmpty() || "kelivoin".equals(providerId)) continue;
+            String providerName = config.optString("name", providerId).trim();
+            if (providerName.isEmpty()) providerName = AiProviderCatalog.nameForId(providerId);
+            View row = inflater.inflate(R.layout.item_ai_provider_row, container, false);
+            TextView name = row.findViewById(R.id.provider_name);
+            TextView status = row.findViewById(R.id.provider_status);
+            TextView meta = row.findViewById(R.id.provider_meta);
+            ImageButton edit = row.findViewById(R.id.provider_edit);
+            ImageButton delete = row.findViewById(R.id.provider_delete);
+            name.setText(providerName);
+            List<String> models = VoidPortSettings.getProviderModels(prefs, providerId);
+            boolean requiresKey = VoidPortSettings.providerRequiresApiKey(providerId, config);
+            boolean hasKey = !VoidPortSettings.getProviderApiKey(prefs, providerId).isEmpty();
+            if (models.isEmpty()) {
+                status.setText(R.string.ia_provider_status_no_models);
+            } else if (requiresKey && !hasKey) {
+                status.setText(R.string.ia_provider_status_needs_key);
+            } else {
+                status.setText(R.string.ia_provider_status_ready);
+            }
+            String baseUrl = config.optString("baseUrl", "").trim();
+            String enabled = getString(config.optBoolean("enabled", true)
+                    ? R.string.ia_provider_enabled : R.string.ia_provider_disabled);
+            String metaText = getString(R.string.ia_provider_models_count, models.size())
+                    + " • " + enabled;
+            if (!baseUrl.isEmpty()) metaText = baseUrl + " • " + metaText;
+            meta.setText(metaText);
+            String finalName = providerName;
+            row.setOnClickListener(v -> openProvider(providerId, finalName));
+            edit.setOnClickListener(v -> openProvider(providerId, finalName));
+            delete.setOnClickListener(v -> confirmDeleteProvider(providerId, finalName));
+            container.addView(row);
+        }
+    }
+
+    private void openProvider(String providerId, String providerName) {
+        Intent intent = new Intent(this, ProviderDetailActivity.class);
+        intent.putExtra("provider_id", providerId);
+        intent.putExtra("provider_name", providerName);
+        intent.putExtra("provider_custom", !AiProviderCatalog.contains(providerId));
+        startActivity(intent);
+    }
+
+    private void confirmDeleteProvider(String providerId, String providerName) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.ia_provider_delete_title)
+                .setMessage(getString(R.string.ia_provider_delete_message) + "\n" + providerName)
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .setPositiveButton(R.string.ia_delete_provider, (dialog, which) -> {
+                    VoidPortSettings.removeProviderConfig(prefs, providerId);
+                    VoidPortSettings.ensureValidCurrentSelection(prefs);
+                    renderProviders();
+                })
+                .show();
+    }
+
+    private void showAddProviderDialog() {
+        Set<String> existing = new HashSet<>();
+        JSONArray configs = VoidPortSettings.readProviderConfigs(prefs);
+        for (int i = 0; i < configs.length(); i++) {
+            JSONObject config = configs.optJSONObject(i);
+            if (config != null) existing.add(config.optString("id", ""));
+        }
+        List<AiProviderCatalog.Definition> available = new ArrayList<>();
+        for (AiProviderCatalog.Definition definition : AiProviderCatalog.all()) {
+            if (!existing.contains(definition.id)) available.add(definition);
+        }
+        if (available.isEmpty()) {
+            new MaterialAlertDialogBuilder(this)
+                    .setMessage(R.string.ia_provider_all_added)
+                    .setPositiveButton(R.string.common_word_ok, null)
+                    .show();
+            return;
+        }
+        String[] names = new String[available.size()];
+        for (int i = 0; i < available.size(); i++) {
+            names[i] = available.get(i).name;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.ia_provider_add_title)
+                .setItems(names, (dialog, which) -> {
+                    AiProviderCatalog.Definition definition = available.get(which);
+                    JSONObject config = VoidPortSettings.defaultProviderConfig(
+                            definition.id, definition.name);
+                    try {
+                        config.put("enabled", true);
+                    } catch (Exception ignored) {
+                    }
+                    VoidPortSettings.saveProviderConfig(prefs, config);
+                    renderProviders();
+                    openProvider(definition.id, definition.name);
+                })
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
     }
 
     private void saveKey() {

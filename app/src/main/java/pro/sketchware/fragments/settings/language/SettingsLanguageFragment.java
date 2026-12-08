@@ -71,12 +71,20 @@ public class SettingsLanguageFragment extends BaseEditorFragment {
         binding.radioSystem.setChecked(language.isEmpty());
         binding.radioEnglish.setChecked(LanguageManager.LANGUAGE_ENGLISH.equals(language));
         binding.radioArabic.setChecked(LanguageManager.LANGUAGE_ARABIC.equals(language));
+        binding.radioRussian.setChecked(LanguageManager.LANGUAGE_RUSSIAN.equals(language));
+        binding.radioPortugueseBrazil.setChecked(LanguageManager.LANGUAGE_PORTUGUESE_BRAZIL.equals(language));
+        binding.radioChineseSimplified.setChecked(LanguageManager.LANGUAGE_CHINESE_SIMPLIFIED.equals(language));
+        binding.radioHindi.setChecked(LanguageManager.LANGUAGE_HINDI.equals(language));
     }
 
     private void setupClickListeners() {
         binding.cardSystem.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_SYSTEM));
         binding.cardEnglish.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_ENGLISH));
         binding.cardArabic.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_ARABIC));
+        binding.cardRussian.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_RUSSIAN));
+        binding.cardPortugueseBrazil.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_PORTUGUESE_BRAZIL));
+        binding.cardChineseSimplified.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_CHINESE_SIMPLIFIED));
+        binding.cardHindi.setOnClickListener(v -> selectLanguage(LanguageManager.LANGUAGE_HINDI));
     }
 
     private void selectLanguage(String languageTag) {

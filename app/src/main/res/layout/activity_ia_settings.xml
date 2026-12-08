@@ -25,6 +25,57 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ia_provider_manage_title"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/ia_provider_manage_subtitle"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/chat_text_secondary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_add_provider"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/ia_add_provider"
+                app:icon="@drawable/ic_mtrl_add" />
+
+            <LinearLayout
+                android:id="@+id/providers_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="16dp"
+                android:background="?attr/colorOutlineVariant" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/gemini_key_label"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/gemini_key_storage_note"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/chat_text_secondary" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/gemini_key_layout"
                 android:layout_width="match_parent"

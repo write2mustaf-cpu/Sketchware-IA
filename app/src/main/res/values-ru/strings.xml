@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language_title">Язык</string>
+    <string name="settings_language_system">Системный язык</string>
+    <string name="settings_language_system_description">Следовать языку устройства</string>
+    <string name="settings_language_english">Английский</string>
+    <string name="settings_language_arabic">Арабский</string>
+    <string name="settings_language_arabic_description">Арабский язык с направлением справа налево</string>
+    <string name="settings_language_russian">Русский</string>
+    <string name="settings_language_portuguese_brazil">Португальский (Бразилия)</string>
+    <string name="settings_language_chinese_simplified">Китайский (упрощённый)</string>
+    <string name="settings_language_hindi">Хинди</string>
+    <string name="ia_settings_title">Центр ИИ</string>
+    <string name="ia_settings_subtitle">Поставщики, API-ключи, модели и настройки чата</string>
+    <string name="ia_api_key_hint">Введите API-ключ</string>
+    <string name="ia_api_key_saved_hint">Ключ сохранён — введите новый ключ для замены</string>
+    <string name="ia_provider_manage_title">Поставщики ИИ</string>
+    <string name="ia_provider_manage_subtitle">Добавляйте поставщиков, проверяйте ключи и автоматически находите модели.</string>
+    <string name="ia_provider_add_title">Добавить поставщика ИИ</string>
+    <string name="ia_provider_no_models">Модели ещё не найдены</string>
+    <string name="ia_provider_models_count">%1$d модель(и)</string>
+    <string name="ia_provider_key_missing">Требуется API-ключ</string>
+    <string name="ia_provider_enabled">Включено</string>
+    <string name="ia_provider_disabled">Отключено</string>
+    <string name="ia_provider_delete_title">Удалить поставщика?</string>
+    <string name="ia_provider_delete_message">Поставщик, сохранённый ключ и список моделей будут удалены.</string>
+    <string name="ia_provider_added">Поставщик добавлен. Введите API-ключ и загрузите модели.</string>
+    <string name="ia_provider_all_added">Все доступные поставщики уже добавлены.</string>
+    <string name="ia_provider_none_added">Поставщики ещё не добавлены. Используйте кнопку выше.</string>
+    <string name="ia_provider_local">Локальный</string>
+    <string name="ia_provider_cloud">Облачный</string>
+    <string name="ia_provider_status_ready">Готово</string>
+    <string name="ia_provider_status_needs_key">Нужен API-ключ</string>
+    <string name="ia_provider_status_no_models">Нужны модели</string>
+    <string name="ia_provider_edit">Изменить</string>
+    <string name="ia_provider_models">Модели</string>
+    <string name="ia_provider_refresh">Обновить модели</string>
+    <string name="ia_provider_test">Проверить подключение</string>
+    <string name="ia_provider_open_failed">Не удалось открыть настройки поставщика</string>
+    <string name="ia_add_keys">Добавить ключи</string>
+    <string name="ia_saved_keys">Сохранённые ключи: %1$d</string>
+    <string name="ia_clear_keys">Удалить все ключи</string>
+    <string name="ia_keys_added">Ключи добавлены</string>
+    <string name="ia_keys_cleared">Все ключи удалены</string>
+</resources>

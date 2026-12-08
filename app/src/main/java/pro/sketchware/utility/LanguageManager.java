@@ -15,6 +15,10 @@ public final class LanguageManager {
     public static final String LANGUAGE_SYSTEM = "";
     public static final String LANGUAGE_ENGLISH = "en";
     public static final String LANGUAGE_ARABIC = "ar";
+    public static final String LANGUAGE_RUSSIAN = "ru";
+    public static final String LANGUAGE_PORTUGUESE_BRAZIL = "pt-BR";
+    public static final String LANGUAGE_CHINESE_SIMPLIFIED = "zh-CN";
+    public static final String LANGUAGE_HINDI = "hi";
 
     private static final String PREFERENCES = "app_language";
     private static final String KEY_LANGUAGE = "language_tag";
@@ -84,7 +88,7 @@ public final class LanguageManager {
                 return null;
             }
             LocaleList locales = localeManager.getApplicationLocales();
-            return locales.isEmpty() ? LANGUAGE_SYSTEM : locales.get(0).getLanguage();
+            return locales.isEmpty() ? LANGUAGE_SYSTEM : locales.get(0).toLanguageTag();
         }
     }
 }

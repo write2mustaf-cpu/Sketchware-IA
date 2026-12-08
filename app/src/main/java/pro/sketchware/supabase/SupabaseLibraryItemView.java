@@ -25,7 +25,7 @@ public class SupabaseLibraryItemView extends LibraryItemView {
         title.setText(R.string.supabase_library_title);
         description.setText(configured ? SupabaseSettings.getUrl(scId)
                 : context.getString(R.string.supabase_library_item_description));
-        enabled.setText(configured ? "ON" : "OFF");
+        enabled.setText(configured ? R.string.common_word_on : R.string.common_word_off);
         enabled.setSelected(configured);
     }
 }

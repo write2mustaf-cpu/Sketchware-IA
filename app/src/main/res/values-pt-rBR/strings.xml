@@ -4832,4 +4832,10 @@ Toque em + para criar um canal.</string>
     <string name="property_input_slider">Controle deslizante</string>
     <string name="property_indent_value">esquerda: %1$d, topo: %2$d, direita: %3$d, baixo: %4$d</string>
     <string name="property_none">Nenhum</string>
+    <string name="common_word_stop">Parar</string>
+    <string name="common_word_on">Ligado</string>
+    <string name="common_word_off">Desligado</string>
+    <string name="resources_editor_label_strings">Strings</string>
+    <string name="resources_editor_label_string">string</string>
+    <string name="view_editor_label_toolbar">Barra de ferramentas</string>
 </resources>

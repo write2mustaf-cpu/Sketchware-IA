@@ -4860,4 +4860,10 @@ Tap + to create a channel.</string>
     <string name="property_input_slider">Slider</string>
     <string name="property_indent_value">left: %1$d, top: %2$d, right: %3$d, bottom: %4$d</string>
     <string name="property_none">NONE</string>
+    <string name="common_word_stop">Stop</string>
+    <string name="common_word_on">ON</string>
+    <string name="common_word_off">OFF</string>
+    <string name="resources_editor_label_strings">Strings</string>
+    <string name="resources_editor_label_string">string</string>
+    <string name="view_editor_label_toolbar">Toolbar</string>
 </resources>

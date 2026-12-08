@@ -226,8 +226,8 @@ public class StringsTabFragment extends Fragment {
         if (binding == null) return;
         if (stringsList.isEmpty()) {
             binding.noContentLayout.setVisibility(View.VISIBLE);
-            binding.noContentTitle.setText(getString(R.string.resource_manager_no_list_title, "Strings"));
-            binding.noContentBody.setText(getString(R.string.resource_manager_no_list_body, "string"));
+            binding.noContentTitle.setText(getString(R.string.resource_manager_no_list_title, getString(R.string.resources_editor_label_strings)));
+            binding.noContentBody.setText(getString(R.string.resource_manager_no_list_body, getString(R.string.resources_editor_label_string)));
         } else {
             binding.noContentLayout.setVisibility(View.GONE);
         }

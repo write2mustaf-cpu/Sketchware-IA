@@ -27,7 +27,7 @@ public class Material3LibraryItemView extends LibraryItemView {
         description.setText(R.string.ui_modern_material_design_with_adaptive_dynamic_the);
         assert projectLibraryBean != null;
         boolean isEnabled = new Material3LibraryManager(projectLibraryBean).isMaterial3Enabled();
-        enabled.setText(isEnabled ? "ON" : "OFF");
+        enabled.setText(isEnabled ? R.string.common_word_on : R.string.common_word_off);
         enabled.setSelected(isEnabled);
     }
 }

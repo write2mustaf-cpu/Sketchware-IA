@@ -26,7 +26,7 @@ public class UnityAdsLibraryItemView extends LibraryItemView {
         description.setText(configured
                 ? context.getString(R.string.unity_ads_library_item_game_id, UnityAdsSettings.getGameId(scId))
                 : context.getString(R.string.unity_ads_library_item_description));
-        enabled.setText(configured ? "ON" : "OFF");
+        enabled.setText(configured ? R.string.common_word_on : R.string.common_word_off);
         enabled.setSelected(configured);
     }
 }

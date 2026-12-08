@@ -6,9 +6,12 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -25,10 +28,13 @@ import com.besome.sketch.editor.manage.library.LibraryItemView;
 import com.besome.sketch.help.SystemSettingActivity;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 import dev.aldi.sayuti.editor.manage.ManageLocalLibraryActivity;
@@ -53,6 +59,10 @@ import pro.sketchware.utility.SketchwareUtil;
 import pro.sketchware.utility.TranslationFunction;
 
 public class AppSettings extends BaseAppCompatActivity {
+    private final List<LibraryCategoryView> settingsCategories = new ArrayList<>();
+    private View settingsAdSlot;
+    private TextView settingsEmptyView;
+
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         enableEdgeToEdgeNoContrast();
@@ -93,6 +103,8 @@ public class AppSettings extends BaseAppCompatActivity {
     }
 
     private void setupPreferences(ViewGroup content) {
+        content.addView(createSearchField());
+
         LibraryCategoryView managersCategory = new LibraryCategoryView(this);
         managersCategory.setTitle(Helper.getResString(R.string.settings_category_managers));
 
@@ -118,11 +130,79 @@ public class AppSettings extends BaseAppCompatActivity {
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, Helper.getResString(R.string.settings_sign_apk_testkey), Helper.getResString(R.string.settings_sign_apk_testkey_description), v -> signApkFileDialog()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.main_drawer_title_system_settings), Helper.getResString(R.string.settings_system_settings_description), new ActivityLauncher(new Intent(getApplicationContext(), SystemSettingActivity.class))), false);
 
+        settingsCategories.add(managersCategory);
+        settingsCategories.add(generalCategory);
+
         // "Managers" card, then the ad between the two cards (never overlapping either),
         // then the "General" card below it.
         content.addView(managersCategory);
-        content.addView(createAdSlot());
+        settingsAdSlot = createAdSlot();
+        content.addView(settingsAdSlot);
         content.addView(generalCategory);
+        settingsEmptyView = createEmptySearchView();
+        content.addView(settingsEmptyView);
+    }
+
+    private View createSearchField() {
+        TextInputLayout layout = new TextInputLayout(this);
+        layout.setHint(Helper.getResString(R.string.settings_search_hint));
+        layout.setStartIconDrawable(R.drawable.ic_mtrl_search);
+        layout.setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT);
+        layout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        int horizontal = (int) (16 * getResources().getDisplayMetrics().density);
+        int top = (int) (8 * getResources().getDisplayMetrics().density);
+        layoutParams.setMargins(horizontal, top, horizontal, 0);
+        layout.setLayoutParams(layoutParams);
+
+        TextInputEditText input = new TextInputEditText(this);
+        input.setSingleLine(true);
+        input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        input.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        input.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterSettings(s == null ? "" : s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+        layout.addView(input);
+        return layout;
+    }
+
+    private void filterSettings(String query) {
+        String normalized = query == null ? "" : query.trim();
+        boolean hasResults = false;
+        for (LibraryCategoryView category : settingsCategories) {
+            if (category.applySearchQuery(normalized)) {
+                hasResults = true;
+            }
+        }
+        if (settingsAdSlot != null) {
+            settingsAdSlot.setVisibility(normalized.isEmpty() ? View.VISIBLE : View.GONE);
+        }
+        if (settingsEmptyView != null) {
+            settingsEmptyView.setVisibility(!normalized.isEmpty() && !hasResults ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private TextView createEmptySearchView() {
+        TextView empty = new TextView(this);
+        empty.setText(R.string.settings_search_no_results);
+        empty.setGravity(android.view.Gravity.CENTER);
+        int padding = (int) (32 * getResources().getDisplayMetrics().density);
+        empty.setPadding(0, padding, 0, padding);
+        empty.setVisibility(View.GONE);
+        return empty;
     }
 
     private View createAdSlot() {

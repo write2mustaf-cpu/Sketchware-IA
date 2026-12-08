@@ -234,11 +234,13 @@ public final class VoidPortRefreshModelService {
     }
 
     private static JSONObject fetchJson(String url) throws Exception {
+        requireSecureUrl(url);
         Request request = new Request.Builder().url(url).get().build();
         return fetchJson(request);
     }
 
     private static JSONObject fetchJson(Request request) throws Exception {
+        requireSecureUrl(request.url().toString());
         try (Response response = CLIENT.newCall(request).execute()) {
             String body = response.body() != null ? response.body().string() : "";
             if (!response.isSuccessful()) {
@@ -258,6 +260,12 @@ public final class VoidPortRefreshModelService {
 
     private static String endpoint(SharedPreferences prefs, String key, String fallback) {
         return prefs.getString(key, fallback).trim();
+    }
+
+    private static void requireSecureUrl(String url) {
+        if (!VoidPortUrlPolicy.isSecure(url)) {
+            throw new IllegalArgumentException("HTTPS is required for non-local provider endpoints.");
+        }
     }
 
     private static String modelListUrl(String baseUrl) {

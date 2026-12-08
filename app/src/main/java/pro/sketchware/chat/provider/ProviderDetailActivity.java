@@ -356,8 +356,22 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
     // ────────────────────────────────────────
 
     private void saveAndFinish() {
+        if (!validateBaseUrl()) return;
         saveProviderData();
         finish();
+    }
+
+    private boolean validateBaseUrl() {
+        String baseUrl = textOf(etBaseUrl);
+        if (baseUrl.isEmpty() || pro.sketchware.chat.port.VoidPortUrlPolicy.isSecure(baseUrl)) {
+            if (tilBaseUrl != null) tilBaseUrl.setError(null);
+            return true;
+        }
+        if (tilBaseUrl != null) {
+            tilBaseUrl.setError(getString(R.string.ia_base_url_requires_https));
+        }
+        if (etBaseUrl != null) etBaseUrl.requestFocus();
+        return false;
     }
 
     private void saveProviderData() {

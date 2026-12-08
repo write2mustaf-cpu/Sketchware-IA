@@ -613,6 +613,9 @@ public final class VoidPortMcpChannel {
             if (!name.isEmpty() && !value.isEmpty()) headers.set(name, value);
         }
 
+        if (!VoidPortUrlPolicy.isSecure(url)) {
+            throw new IllegalArgumentException("HTTPS is required for non-local MCP endpoints.");
+        }
         Request request = new Request.Builder()
                 .url(url)
                 .headers(headers.build())

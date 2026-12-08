@@ -4492,4 +4492,5 @@ Please resolve the issue before saving</string>
     <string name="ui_backup_project_id_exists">Project ID already exists</string>
     <string name="ui_backup_couldnt_unzip">Couldn\'t unzip the backup</string>
     <string name="chat_add_api_key_short">Add API key</string>
+    <string name="ia_base_url_requires_https">Use HTTPS for a public provider. HTTP is allowed only for local addresses.</string>
 </resources>

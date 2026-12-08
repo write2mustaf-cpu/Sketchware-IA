@@ -3917,4 +3917,5 @@ ACTION_VIEW
     <string name="ui_backup_project_id_exists">معرّف المشروع موجود بالفعل</string>
     <string name="ui_backup_couldnt_unzip">تعذر فك ضغط النسخة الاحتياطية</string>
     <string name="chat_add_api_key_short">أضف مفتاح API</string>
+    <string name="ia_base_url_requires_https">استخدم HTTPS لمزوّد عام. يُسمح بـ HTTP فقط للعناوين المحلية.</string>
 </resources>

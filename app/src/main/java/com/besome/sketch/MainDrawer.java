@@ -3,6 +3,9 @@ package com.besome.sketch;
 import static com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
@@ -11,16 +14,17 @@ import android.net.Uri;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.besome.sketch.help.ProgramInfoActivity;
 import com.besome.sketch.tools.NewKeyStoreActivity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 
 import pro.sketchware.editor.EditorViewUtils;
@@ -34,6 +38,8 @@ import pro.sketchware.utility.TranslationFunction;
 
 public class MainDrawer extends NavigationView {
     private static final int DEF_STYLE_RES = R.style.Widget_SketchwarePro_NavigationView_Main;
+    private static final String SHAM_CASH_ID = "963793dbb5e910b81683981b2c8fd9f6";
+    private static final String SHAM_CASH_PACKAGE = "com.shmacash.shamcash";
 
     public MainDrawer(@NonNull Context context) {
         this(context, null);
@@ -74,17 +80,11 @@ public class MainDrawer extends NavigationView {
     }
 
     private void initializeSocialLinks(@IdRes int id) {
-        if (!EditorViewUtils.a()) {
-            @StringRes int url = -1;
-            if (id == R.id.social_telegram) {
-                url = R.string.link_telegram_invite;
-            } else if (id == R.id.social_github) {
-                url = R.string.link_github_url;
-            }
-
-            if (url != -1) {
-                openUrl(getContext().getString(url));
-            }
+        if (EditorViewUtils.a()) return;
+        if (id == R.id.social_telegram) {
+            openTelegram(getContext().getString(R.string.link_telegram_invite));
+        } else if (id == R.id.social_github) {
+            openUrl(getContext().getString(R.string.link_github_url));
         }
     }
 
@@ -111,15 +111,64 @@ public class MainDrawer extends NavigationView {
             Intent intent = new Intent(activity, NewKeyStoreActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
             activity.startActivity(intent);
-        } else if (id == R.id.donate) {
-            openUrl(getContext().getString(R.string.link_donation_url));
+        } else if (id == R.id.sham_cash) {
+            showShamCashDialog();
+        }
+    }
+
+    private void showShamCashDialog() {
+        Activity activity = unwrap(getContext());
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.sham_cash_dialog_title)
+                .setMessage(activity.getString(R.string.sham_cash_dialog_message, SHAM_CASH_ID))
+                .setNegativeButton(R.string.common_word_close, null)
+                .setPositiveButton(R.string.sham_cash_copy_id, (dialog, which) -> copyShamCashId(activity));
+        Intent launch = activity.getPackageManager().getLaunchIntentForPackage(SHAM_CASH_PACKAGE);
+        if (launch != null) {
+            builder.setNeutralButton(R.string.sham_cash_open_app, (dialog, which) -> {
+                try {
+                    activity.startActivity(launch);
+                } catch (ActivityNotFoundException e) {
+                    copyShamCashId(activity);
+                }
+            });
+        }
+        builder.show();
+    }
+
+    private void copyShamCashId(Context context) {
+        ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard == null) return;
+        clipboard.setPrimaryClip(ClipData.newPlainText(
+                context.getString(R.string.sham_cash_clip_label), SHAM_CASH_ID));
+        Toast.makeText(context, R.string.sham_cash_copied, Toast.LENGTH_SHORT).show();
+    }
+
+    private void openTelegram(String url) {
+        Activity activity = unwrap(getContext());
+        if (startInPackage(activity, url, "org.telegram.messenger")) return;
+        if (startInPackage(activity, url, "org.thunderdog.challegram")) return;
+        openUrl(url);
+    }
+
+    private boolean startInPackage(Activity activity, String url, String packageName) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        intent.setPackage(packageName);
+        try {
+            activity.startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException e) {
+            return false;
         }
     }
 
     private void openUrl(String url) {
         Activity activity = unwrap(getContext());
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-        activity.startActivity(intent);
+        try {
+            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(activity, R.string.ui_no_app_to_open_link, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private Activity unwrap(Context context) {

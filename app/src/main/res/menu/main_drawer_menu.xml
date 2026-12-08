@@ -25,9 +25,9 @@
         android:icon="@drawable/ic_mtrl_settings"
         android:title="@string/common_word_settings" />
     <item
-        android:id="@+id/donate"
-        android:icon="@drawable/receive_cash_48"
-        android:title="@string/main_drawer_title_donate" />
+        android:id="@+id/sham_cash"
+        android:icon="@drawable/ic_sham_cash"
+        android:title="@string/main_drawer_title_sham_cash" />
 
     <item android:title="@string/ui_related_links">
         <menu>

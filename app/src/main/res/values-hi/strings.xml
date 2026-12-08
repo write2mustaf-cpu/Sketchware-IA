@@ -1603,8 +1603,14 @@
     <string name="invalid_icon_id">अमान्य आइकन आईडी</string>
     <string name="invalid_required_fields">कुछ आवश्यक फ़ील्ड खाली हैं</string>
     <string name="invalid_value_format">अमान्य प्रारूप</string>
-    <string name="invalid_value_max_lenth">आप अधिकतम %d अक्षरों का उपयोग कर सकते हैं</string>
-    <string name="invalid_value_min_lenth">कम से कम %d अक्षर का प्रयोग करें</string>
+    <plurals name="invalid_value_max_lenth">
+        <item quantity="one">आप अधिकतम %d अक्षरों का उपयोग कर सकते हैं</item>
+        <item quantity="other">आप अधिकतम %d अक्षरों का उपयोग कर सकते हैं</item>
+    </plurals>
+    <plurals name="invalid_value_min_lenth">
+        <item quantity="one">कम से कम %d अक्षर का प्रयोग करें</item>
+        <item quantity="other">कम से कम %d अक्षर का प्रयोग करें</item>
+    </plurals>
     <string name="invalid_value_rule_1">केवल अक्षर(a-z), संख्याएँ और विशेष वर्ण(.),(@) का उपयोग करें</string>
     <string name="invalid_value_rule_2">केवल अक्षरों (ए-जेड), संख्याओं और विशेष वर्णों (.) का उपयोग करें</string>
     <string name="invalid_value_rule_3">केवल अक्षरों (ए-जेड), संख्याओं और विशेष वर्णों (_) का उपयोग करें</string>
@@ -2660,7 +2666,10 @@ ACTION_VIEW
     <string name="ia_settings_subtitle">प्रदाता, API कुंजियाँ, मॉडल और चैट सेटिंग्स प्रबंधित करें</string>
     <string name="ia_settings_description">इस डिवाइस पर प्रदाता क्रेडेंशियल स्थानीय रूप से प्रबंधित करें।</string>
     <string name="ia_max_tokens_title">चैट अधिकतम टोकन</string>
-    <string name="ia_max_tokens_current_value">वर्तमान वैश्विक फ़ॉलबैक: %1$d टोकन</string>
+    <plurals name="ia_max_tokens_current_value">
+        <item quantity="one">वर्तमान वैश्विक फ़ॉलबैक: %1$d टोकन</item>
+        <item quantity="other">वर्तमान वैश्विक फ़ॉलबैक: %1$d टोकन</item>
+    </plurals>
     <string name="ia_max_tokens_default_value">वैश्विक फ़ॉलबैक टोकन सीमा का उपयोग करें।</string>
     <string name="ia_max_tokens_hint">फ़ॉलबैक अधिकतम टोकन मान सेट करें जिसका उपयोग तब किया जाता है जब कोई प्रदाता या मॉडल अपनी सीमा परिभाषित नहीं करता है।</string>
     <string name="ia_max_tokens_edit">संपादन करना</string>
@@ -2757,7 +2766,10 @@ ACTION_VIEW
     <string name="ia_delete_model">मॉडल हटाएँ</string>
     <string name="ia_provider_name_required">प्रदाता का नाम आवश्यक है</string>
     <string name="ia_import_provider_hint">ai-provider:v1 कोड या प्रदाता JSON चिपकाएँ</string>
-    <string name="ia_imported_providers">आयातित %1$d प्रदाता</string>
+    <plurals name="ia_imported_providers">
+        <item quantity="one">आयातित %1$d प्रदाता</item>
+        <item quantity="other">आयातित %1$d प्रदाता</item>
+    </plurals>
     <string name="ia_import_failed">आयात विफल: %1$s</string>
     <string name="ia_test_provider">परीक्षण प्रदाता</string>
     <string name="ia_testing_provider">परीक्षण प्रदाता…</string>
@@ -2951,10 +2963,16 @@ ACTION_VIEW
     <string name="chat_diff_action_reject_all">सब त्याग दो</string>
     <string name="chat_diff_accept_success">डिफ स्वीकार किया गया।</string>
     <string name="chat_diff_accept_missing">डिफ को पहले ही साफ़ कर दिया गया था।</string>
-    <string name="chat_diff_accept_all_success">स्वीकृत %1$d परिवर्तन।</string>
+    <plurals name="chat_diff_accept_all_success">
+        <item quantity="one">स्वीकृत %1$d परिवर्तन।</item>
+        <item quantity="other">स्वीकृत %1$d परिवर्तन।</item>
+    </plurals>
     <string name="chat_diff_reject_success">फ़ाइल पुनर्स्थापित की गई.</string>
     <string name="chat_diff_reject_failed">इस फ़ाइल को पुनर्स्थापित नहीं किया जा सका.</string>
-    <string name="chat_diff_reject_all_success">खारिज किए गए %1$d परिवर्तन।</string>
+    <plurals name="chat_diff_reject_all_success">
+        <item quantity="one">खारिज किए गए %1$d परिवर्तन।</item>
+        <item quantity="other">खारिज किए गए %1$d परिवर्तन।</item>
+    </plurals>
     <string name="chat_diff_reject_confirm_title">परिवर्तन अस्वीकार करें?</string>
     <string name="chat_diff_reject_confirm_message">%1$s के पिछले संस्करण को पुनर्स्थापित करें?</string>
     <string name="chat_diff_reject_all_confirm_title">सभी परिवर्तन खारिज करें?</string>
@@ -2984,7 +3002,10 @@ ACTION_VIEW
     <string name="chat_model_open_settings">एआई सेटिंग्स</string>
     <string name="chat_model_no_catalog_models">कोई कैटलॉग मॉडल नहीं. एआई सेटिंग्स में मॉडल जोड़ें या स्वचालित रूप से पहचानें।</string>
     <string name="chat_model_refresh_started">स्थानीय मॉडल प्रदाताओं को ताज़ा किया जा रहा है…</string>
-    <string name="chat_model_refresh_done">%1$s ताज़ा: %2$d मॉडल</string>
+    <plurals name="chat_model_refresh_done">
+        <item quantity="one">%1$s ताज़ा: %2$d मॉडल</item>
+        <item quantity="other">%1$s ताज़ा: %2$d मॉडल</item>
+    </plurals>
     <string name="chat_model_refresh_error">%1$s रिफ्रेश विफल: %2$s</string>
     <string name="chat_list_badge">ऐ चैट</string>
     <string name="chat_attach_content_description">संदर्भ संलग्न करें</string>
@@ -3142,7 +3163,10 @@ ACTION_VIEW
     <string name="p2p_store_sort_newest">नवीनतम</string>
     <string name="p2p_store_sort_likes">सबसे ज्यादा पसंद किया गया</string>
     <string name="p2p_store_sort_downloads">सर्वाधिक डाउनलोड किया गया</string>
-    <string name="p2p_store_results">%1$d परियोजनाएं</string>
+    <plurals name="p2p_store_results">
+        <item quantity="one">%1$d परियोजनाएं</item>
+        <item quantity="other">%1$d परियोजनाएं</item>
+    </plurals>
     <string name="p2p_store_empty_searching">साथियों की तलाश है</string>
     <string name="p2p_store_empty_searching_message">प्रोजेक्ट ऐसे दिखाई देते हैं जैसे उन्हें साझा करने वाले उपकरण नेटवर्क पर पाए जाते हैं। दोबारा देखने के लिए नीचे खींचें.</string>
     <string name="p2p_store_empty_none">कोई प्रोजेक्ट नहीं मिला</string>
@@ -3449,7 +3473,10 @@ ACTION_VIEW
     <string name="ia_custom_headers_hint">JSON हेडर</string>
     <string name="ia_custom_request_label">कस्टम अनुरोध</string>
     <string name="ia_delete_custom_selected">हटाएँ</string>
-    <string name="ia_delete_selected_confirm">%1$d कस्टम प्रदाता हटाएं? इसे असंपादित नहीं किया जा सकता है।</string>
+    <plurals name="ia_delete_selected_confirm">
+        <item quantity="one">%1$d कस्टम प्रदाता हटाएं? इसे असंपादित नहीं किया जा सकता है।</item>
+        <item quantity="other">%1$d कस्टम प्रदाता हटाएं? इसे असंपादित नहीं किया जा सकता है।</item>
+    </plurals>
     <string name="ia_export_selected">निर्यात</string>
     <string name="ia_filter_models_hint">फ़िल्टर करने के लिए मॉडल का नाम टाइप करें</string>
     <string name="ia_group_other">अन्य</string>
@@ -4870,7 +4897,10 @@ ACTION_VIEW
     <string name="ui_not_found_in_strings">strings.xml में नहीं मिला</string>
     <string name="ui_error_package_info">किसी तरह \'t को पैकेज की जानकारी नहीं मिल सकी। स्टैक ट्रेस:\n</string>
     <string name="ui_aab_saved_path">आप जेनरेट की गई, हस्ताक्षरित AAB फ़ाइल यहां पा सकते हैं:\n</string>
-    <string name="ui_attributes_count">%1$d विशेषताएँ</string>
+    <plurals name="ui_attributes_count">
+        <item quantity="one">%1$d विशेषताएँ</item>
+        <item quantity="other">%1$d विशेषताएँ</item>
+    </plurals>
     <string name="ui_edit_item">आइटम संपादित करें</string>
     <string name="ui_edit_attribute">विशेषता संपादित करें</string>
     <string name="ui_changelog_error">We\'ने कुछ गड़बड़ कर दी है, असुविधा के लिए खेद है!\n</string>

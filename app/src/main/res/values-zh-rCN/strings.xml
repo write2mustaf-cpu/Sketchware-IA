@@ -1598,8 +1598,12 @@
     <string name="invalid_icon_id">图标 ID 无效</string>
     <string name="invalid_required_fields">一些必填字段为空</string>
     <string name="invalid_value_format">格式无效</string>
-    <string name="invalid_value_max_lenth">您最多可以使用 %d 字母</string>
-    <string name="invalid_value_min_lenth">至少使用 %d 字母</string>
+    <plurals name="invalid_value_max_lenth">
+        <item quantity="other">您最多可以使用 %d 字母</item>
+    </plurals>
+    <plurals name="invalid_value_min_lenth">
+        <item quantity="other">至少使用 %d 字母</item>
+    </plurals>
     <string name="invalid_value_rule_1">只能使用字母 (a-z)、数字和特殊字符 (.)、(@)</string>
     <string name="invalid_value_rule_2">仅使用字母 (a-z)、数字和特殊字符 (.)</string>
     <string name="invalid_value_rule_3">只能使用字母 (a-z)、数字和特殊字符 (_)</string>
@@ -2654,7 +2658,9 @@ ACTION_VIEW
     <string name="ia_settings_subtitle">管理提供商、API 密钥、模型和聊天设置</string>
     <string name="ia_settings_description">在此设备上本地管理提供商凭据。</string>
     <string name="ia_max_tokens_title">聊天最大令牌数</string>
-    <string name="ia_max_tokens_current_value">当前全球后备：%1$d 代币</string>
+    <plurals name="ia_max_tokens_current_value">
+        <item quantity="other">当前全球后备：%1$d 代币</item>
+    </plurals>
     <string name="ia_max_tokens_default_value">使用全局后备令牌限制。</string>
     <string name="ia_max_tokens_hint">设置当提供程序或模型未定义其自己的限制时使用的后备最大令牌值。</string>
     <string name="ia_max_tokens_edit">编辑</string>
@@ -2750,7 +2756,9 @@ ACTION_VIEW
     <string name="ia_delete_model">删除模型</string>
     <string name="ia_provider_name_required">提供商名称为必填项</string>
     <string name="ia_import_provider_hint">粘贴 ai-provider:v1 代码或提供者 JSON</string>
-    <string name="ia_imported_providers">进口 %1$d 提供商</string>
+    <plurals name="ia_imported_providers">
+        <item quantity="other">进口 %1$d 提供商</item>
+    </plurals>
     <string name="ia_import_failed">导入失败：%1$s</string>
     <string name="ia_test_provider">测试提供商</string>
     <string name="ia_testing_provider">测试提供商…</string>
@@ -2941,10 +2949,14 @@ ACTION_VIEW
     <string name="chat_diff_action_reject_all">全部丢弃</string>
     <string name="chat_diff_accept_success">迪夫接受了。</string>
     <string name="chat_diff_accept_missing">Diff已经被清除了。</string>
-    <string name="chat_diff_accept_all_success">已接受 %1$d 变更。</string>
+    <plurals name="chat_diff_accept_all_success">
+        <item quantity="other">已接受 %1$d 变更。</item>
+    </plurals>
     <string name="chat_diff_reject_success">文件已恢复。</string>
     <string name="chat_diff_reject_failed">无法恢复该文件。</string>
-    <string name="chat_diff_reject_all_success">放弃 %1$d 更改。</string>
+    <plurals name="chat_diff_reject_all_success">
+        <item quantity="other">放弃 %1$d 更改。</item>
+    </plurals>
     <string name="chat_diff_reject_confirm_title">拒绝改变？</string>
     <string name="chat_diff_reject_confirm_message">恢复%1$s之前的版本？</string>
     <string name="chat_diff_reject_all_confirm_title">放弃所有更改？</string>
@@ -2974,7 +2986,9 @@ ACTION_VIEW
     <string name="chat_model_open_settings">人工智能设置</string>
     <string name="chat_model_no_catalog_models">没有目录型号。在 AI 设置中添加或自动检测模型。</string>
     <string name="chat_model_refresh_started">正在刷新本地模型提供商…</string>
-    <string name="chat_model_refresh_done">%1$s 更新：%2$d 型号</string>
+    <plurals name="chat_model_refresh_done">
+        <item quantity="other">%1$s 更新：%2$d 型号</item>
+    </plurals>
     <string name="chat_model_refresh_error">%1$s刷新失败：%2$s</string>
     <string name="chat_list_badge">人工智能聊天</string>
     <string name="chat_attach_content_description">附加上下文</string>
@@ -3131,7 +3145,9 @@ ACTION_VIEW
     <string name="p2p_store_sort_newest">最新</string>
     <string name="p2p_store_sort_likes">最喜欢</string>
     <string name="p2p_store_sort_downloads">下载次数最多的</string>
-    <string name="p2p_store_results">%1$d项目</string>
+    <plurals name="p2p_store_results">
+        <item quantity="other">%1$d项目</item>
+    </plurals>
     <string name="p2p_store_empty_searching">寻找同行</string>
     <string name="p2p_store_empty_searching_message">当在网络上找到共享项目的设备时，项目就会出现。拉下来再看。</string>
     <string name="p2p_store_empty_none">没有找到项目</string>
@@ -3432,7 +3448,9 @@ ACTION_VIEW
     <string name="ia_custom_headers_hint">JSON 标头</string>
     <string name="ia_custom_request_label">定制要求</string>
     <string name="ia_delete_custom_selected">删除</string>
-    <string name="ia_delete_selected_confirm">删除 %1$d 自定义提供程序？此操作无法撤消。</string>
+    <plurals name="ia_delete_selected_confirm">
+        <item quantity="other">删除 %1$d 自定义提供程序？此操作无法撤消。</item>
+    </plurals>
     <string name="ia_export_selected">出口</string>
     <string name="ia_filter_models_hint">输入要过滤的型号名称</string>
     <string name="ia_group_other">其他</string>
@@ -4849,7 +4867,9 @@ ACTION_VIEW
     <string name="ui_not_found_in_strings">在 strings.xml 中找不到</string>
     <string name="ui_error_package_info">不知怎的，\'t 无法获取包裹信息。堆栈跟踪：\n</string>
     <string name="ui_aab_saved_path">您可以在以下位置找到生成的、签名的 AAB 文件：\n</string>
-    <string name="ui_attributes_count">%1$d属性</string>
+    <plurals name="ui_attributes_count">
+        <item quantity="other">%1$d属性</item>
+    </plurals>
     <string name="ui_edit_item">编辑项目</string>
     <string name="ui_edit_attribute">编辑属性</string>
     <string name="ui_changelog_error">我们\'搞砸了一些事情，很抱歉给您带来不便！\n</string>

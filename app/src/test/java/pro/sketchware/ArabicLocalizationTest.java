@@ -23,6 +23,10 @@ public class ArabicLocalizationTest {
             "<string\\s+name=\"([^\"]+)\"([^>]*?)(?:/>|>(.*?)</string>)", Pattern.DOTALL);
     private static final Pattern PLACEHOLDER = Pattern.compile(
             "%(\\d+\\$)?[-#+ 0,(]*\\d*(\\.\\d+)?[a-zA-Z%]");
+    private static final Pattern PLURAL = Pattern.compile(
+            "<plurals\\s+name=\"([^\"]+)\"[^>]*>(.*?)</plurals>", Pattern.DOTALL);
+    private static final Pattern PLURAL_ITEM = Pattern.compile(
+            "<item\\s+quantity=\"([^\"]+)\"[^>]*>(.*?)</item>", Pattern.DOTALL);
 
     @Test
     public void everyTranslatableStringHasArabicText() throws Exception {
@@ -55,6 +59,32 @@ public class ArabicLocalizationTest {
     }
 
     @Test
+    public void everyBasePluralHasArabicCategoriesAndPlaceholders() throws Exception {
+        for (String file : FILES) {
+            Map<String, Map<String, String>> base = parsePlurals(Path.of("src/main/res/values", file));
+            Map<String, Map<String, String>> arabic = parsePlurals(Path.of("src/main/res/values-ar", file));
+            for (Map.Entry<String, Map<String, String>> entry : base.entrySet()) {
+                Map<String, String> translated = arabic.get(entry.getKey());
+                assertTrue(file + " is missing Arabic plural " + entry.getKey(), translated != null);
+                assertTrue(file + "/" + entry.getKey() + " lacks one/other",
+                        translated.containsKey("one") && translated.containsKey("other"));
+                for (Map.Entry<String, String> quantity : entry.getValue().entrySet()) {
+                    String value = translated.get(quantity.getKey());
+                    assertTrue(file + "/" + entry.getKey() + " lacks " + quantity.getKey(), value != null);
+                    if (List.of("zero", "one", "two").contains(quantity.getKey())) {
+                        // Arabic zero/one/two forms often omit the count; they must not add unknown placeholders.
+                        assertTrue(file + "/" + entry.getKey() + "/" + quantity.getKey() + " has extra placeholders",
+                                placeholders(quantity.getValue()).containsAll(placeholders(value)));
+                    } else {
+                        assertEquals(file + "/" + entry.getKey() + "/" + quantity.getKey() + " placeholders differ",
+                                placeholders(quantity.getValue()), placeholders(value));
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     public void arabicPlaceholdersMatchTheBaseString() throws Exception {
         for (String file : FILES) {
             Map<String, Item> base = parse(Path.of("src/main/res/values", file));
@@ -69,6 +99,21 @@ public class ArabicLocalizationTest {
                         placeholders(source.body), placeholders(translated.body));
             }
         }
+    }
+
+    private static Map<String, Map<String, String>> parsePlurals(Path path) throws Exception {
+        String xml = Files.readString(path);
+        Map<String, Map<String, String>> result = new LinkedHashMap<>();
+        Matcher matcher = PLURAL.matcher(xml);
+        while (matcher.find()) {
+            Map<String, String> items = new LinkedHashMap<>();
+            Matcher item = PLURAL_ITEM.matcher(matcher.group(2));
+            while (item.find()) {
+                items.put(item.group(1), item.group(2));
+            }
+            result.put(matcher.group(1), items);
+        }
+        return result;
     }
 
     private static Map<String, Item> parse(Path path) throws Exception {

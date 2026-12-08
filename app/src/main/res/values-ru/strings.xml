@@ -1613,8 +1613,18 @@
     <string name="invalid_icon_id">Неверный идентификатор значка</string>
     <string name="invalid_required_fields">Некоторые обязательные поля пусты</string>
     <string name="invalid_value_format">Неверный формат</string>
-    <string name="invalid_value_max_lenth">Вы можете использовать максимум букв %d.</string>
-    <string name="invalid_value_min_lenth">Используйте как минимум букву %d.</string>
+    <plurals name="invalid_value_max_lenth">
+        <item quantity="one">Вы можете использовать максимум букв %d.</item>
+        <item quantity="few">Вы можете использовать максимум букв %d.</item>
+        <item quantity="many">Вы можете использовать максимум букв %d.</item>
+        <item quantity="other">Вы можете использовать максимум букв %d.</item>
+    </plurals>
+    <plurals name="invalid_value_min_lenth">
+        <item quantity="one">Используйте как минимум букву %d.</item>
+        <item quantity="few">Используйте как минимум букву %d.</item>
+        <item quantity="many">Используйте как минимум букву %d.</item>
+        <item quantity="other">Используйте как минимум букву %d.</item>
+    </plurals>
     <string name="invalid_value_rule_1">Используйте только буквы (a-z), цифры и специальные символы (.),(@)</string>
     <string name="invalid_value_rule_2">Используйте только буквы (a–z), цифры и специальные символы (.).</string>
     <string name="invalid_value_rule_3">Используйте только буквы (a–z), цифры и специальные символы (_).</string>
@@ -2672,7 +2682,12 @@ ACTION_VIEW
     <string name="ia_settings_subtitle">Поставщики, API-ключи, модели и настройки чата</string>
     <string name="ia_settings_description">Управляйте учетными данными поставщика локально на этом устройстве.</string>
     <string name="ia_max_tokens_title">Максимальное количество жетонов чата</string>
-    <string name="ia_max_tokens_current_value">Текущий глобальный запасной вариант: токены %1$d.</string>
+    <plurals name="ia_max_tokens_current_value">
+        <item quantity="one">Текущий глобальный запасной вариант: токены %1$d.</item>
+        <item quantity="few">Текущий глобальный запасной вариант: токены %1$d.</item>
+        <item quantity="many">Текущий глобальный запасной вариант: токены %1$d.</item>
+        <item quantity="other">Текущий глобальный запасной вариант: токены %1$d.</item>
+    </plurals>
     <string name="ia_max_tokens_default_value">Используйте глобальный лимит резервных токенов.</string>
     <string name="ia_max_tokens_hint">Установите максимальное значение резервного токена, используемое, когда поставщик или модель не определяет свой собственный предел.</string>
     <string name="ia_max_tokens_edit">Редактировать</string>
@@ -2771,7 +2786,12 @@ ACTION_VIEW
     <string name="ia_delete_model">Удалить модель</string>
     <string name="ia_provider_name_required">Укажите имя поставщика.</string>
     <string name="ia_import_provider_hint">Вставьте код ai-provider:v1 или JSON поставщика.</string>
-    <string name="ia_imported_providers">Импортированные поставщики %1$d</string>
+    <plurals name="ia_imported_providers">
+        <item quantity="one">Импортированные поставщики %1$d</item>
+        <item quantity="few">Импортированные поставщики %1$d</item>
+        <item quantity="many">Импортированные поставщики %1$d</item>
+        <item quantity="other">Импортированные поставщики %1$d</item>
+    </plurals>
     <string name="ia_import_failed">Не удалось импортировать: %1$s.</string>
     <string name="ia_test_provider">Поставщик тестов</string>
     <string name="ia_testing_provider">Поставщик тестирования…</string>
@@ -2971,10 +2991,20 @@ ACTION_VIEW
     <string name="chat_diff_action_reject_all">Отбросить все</string>
     <string name="chat_diff_accept_success">Дифф принят.</string>
     <string name="chat_diff_accept_missing">Дифференциал уже очищен.</string>
-    <string name="chat_diff_accept_all_success">Приняты изменения %1$d.</string>
+    <plurals name="chat_diff_accept_all_success">
+        <item quantity="one">Приняты изменения %1$d.</item>
+        <item quantity="few">Приняты изменения %1$d.</item>
+        <item quantity="many">Приняты изменения %1$d.</item>
+        <item quantity="other">Приняты изменения %1$d.</item>
+    </plurals>
     <string name="chat_diff_reject_success">Файл восстановлен.</string>
     <string name="chat_diff_reject_failed">Не удалось восстановить этот файл.</string>
-    <string name="chat_diff_reject_all_success">Отброшены изменения %1$d.</string>
+    <plurals name="chat_diff_reject_all_success">
+        <item quantity="one">Отброшены изменения %1$d.</item>
+        <item quantity="few">Отброшены изменения %1$d.</item>
+        <item quantity="many">Отброшены изменения %1$d.</item>
+        <item quantity="other">Отброшены изменения %1$d.</item>
+    </plurals>
     <string name="chat_diff_reject_confirm_title">Отклонить изменения?</string>
     <string name="chat_diff_reject_confirm_message">Восстановить предыдущую версию %1$s?</string>
     <string name="chat_diff_reject_all_confirm_title">Отменить все изменения?</string>
@@ -3004,7 +3034,12 @@ ACTION_VIEW
     <string name="chat_model_open_settings">Настройки ИИ</string>
     <string name="chat_model_no_catalog_models">Нет моделей из каталога. Добавляйте или автоматически обнаруживайте модели в настройках AI.</string>
     <string name="chat_model_refresh_started">Обновление местных поставщиков моделей…</string>
-    <string name="chat_model_refresh_done">Обновление %1$s: модели %2$d</string>
+    <plurals name="chat_model_refresh_done">
+        <item quantity="one">Обновление %1$s: модели %2$d</item>
+        <item quantity="few">Обновление %1$s: модели %2$d</item>
+        <item quantity="many">Обновление %1$s: модели %2$d</item>
+        <item quantity="other">Обновление %1$s: модели %2$d</item>
+    </plurals>
     <string name="chat_model_refresh_error">Не удалось обновить %1$s: %2$s</string>
     <string name="chat_list_badge">AI чат</string>
     <string name="chat_attach_content_description">Прикрепить контекст</string>
@@ -3164,7 +3199,12 @@ ACTION_VIEW
     <string name="p2p_store_sort_newest">Новейший</string>
     <string name="p2p_store_sort_likes">Больше всего понравилось</string>
     <string name="p2p_store_sort_downloads">Самые скачиваемые</string>
-    <string name="p2p_store_results">%1$d проекты</string>
+    <plurals name="p2p_store_results">
+        <item quantity="one">%1$d проекты</item>
+        <item quantity="few">%1$d проекты</item>
+        <item quantity="many">%1$d проекты</item>
+        <item quantity="other">%1$d проекты</item>
+    </plurals>
     <string name="p2p_store_empty_searching">Ищу сверстников</string>
     <string name="p2p_store_empty_searching_message">Проекты появляются по мере того, как устройства, разделяющие их, обнаруживаются в сети. Потяните вниз, чтобы посмотреть еще раз.</string>
     <string name="p2p_store_empty_none">Проекты не найдены</string>
@@ -3483,7 +3523,12 @@ ACTION_VIEW
     <string name="ia_custom_headers_hint">JSON-заголовки</string>
     <string name="ia_custom_request_label">Индивидуальный запрос</string>
     <string name="ia_delete_custom_selected">Удалить</string>
-    <string name="ia_delete_selected_confirm">Удалить пользовательских поставщиков %1$d? Это невозможно отменить.</string>
+    <plurals name="ia_delete_selected_confirm">
+        <item quantity="one">Удалить пользовательских поставщиков %1$d? Это невозможно отменить.</item>
+        <item quantity="few">Удалить пользовательских поставщиков %1$d? Это невозможно отменить.</item>
+        <item quantity="many">Удалить пользовательских поставщиков %1$d? Это невозможно отменить.</item>
+        <item quantity="other">Удалить пользовательских поставщиков %1$d? Это невозможно отменить.</item>
+    </plurals>
     <string name="ia_export_selected">Экспорт</string>
     <string name="ia_filter_models_hint">Введите название модели для фильтрации</string>
     <string name="ia_group_other">Другой</string>
@@ -4912,7 +4957,12 @@ ACTION_VIEW
     <string name="ui_not_found_in_strings">Не найден в strings.xml</string>
     <string name="ui_error_package_info">Каким-то образом \'t не смог получить информацию о пакете. Трассировка стека: \n</string>
     <string name="ui_aab_saved_path">Вы можете найти сгенерированный подписанный файл AAB по адресу: \n.</string>
-    <string name="ui_attributes_count">Атрибуты %1$d</string>
+    <plurals name="ui_attributes_count">
+        <item quantity="one">Атрибуты %1$d</item>
+        <item quantity="few">Атрибуты %1$d</item>
+        <item quantity="many">Атрибуты %1$d</item>
+        <item quantity="other">Атрибуты %1$d</item>
+    </plurals>
     <string name="ui_edit_item">Редактировать элемент</string>
     <string name="ui_edit_attribute">Изменить атрибут</string>
     <string name="ui_changelog_error">We\'что-то напутал, извините за неудобства!\n</string>

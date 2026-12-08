@@ -1619,8 +1619,22 @@ Do you want to continue?"</string>
     <string name="invalid_icon_id">Invalid icon ID</string>
     <string name="invalid_required_fields">Some required fields are empty</string>
     <string name="invalid_value_format">Invalid format</string>
-    <string name="invalid_value_max_lenth">You can use maximum %d letters</string>
-    <string name="invalid_value_min_lenth">Use at least %d letter(s)</string>
+    <plurals name="invalid_value_max_lenth">
+        <item quantity="zero">You can use a maximum of %d letters</item>
+        <item quantity="one">You can use a maximum of %d letter</item>
+        <item quantity="two">You can use a maximum of %d letters</item>
+        <item quantity="few">You can use a maximum of %d letters</item>
+        <item quantity="many">You can use a maximum of %d letters</item>
+        <item quantity="other">You can use a maximum of %d letters</item>
+    </plurals>
+    <plurals name="invalid_value_min_lenth">
+        <item quantity="zero">Use at least %d letters</item>
+        <item quantity="one">Use at least %d letter</item>
+        <item quantity="two">Use at least %d letters</item>
+        <item quantity="few">Use at least %d letters</item>
+        <item quantity="many">Use at least %d letters</item>
+        <item quantity="other">Use at least %d letters</item>
+    </plurals>
     <string name="invalid_value_rule_1">Only use letters(a-z), numbers and Special characters(.),(@)</string>
     <string name="invalid_value_rule_2">Only use letters(a-z), numbers and Special characters(.)</string>
     <string name="invalid_value_rule_3">Only use letters(a-z), numbers and Special characters(_)</string>
@@ -2700,7 +2714,14 @@ Please try again later"</string>
     <string name="ia_settings_subtitle">Manage providers, API keys, models, and chat settings</string>
     <string name="ia_settings_description">Manage provider credentials locally on this device.</string>
     <string name="ia_max_tokens_title">Chat max tokens</string>
-    <string name="ia_max_tokens_current_value">Current global fallback: %1$d tokens</string>
+    <plurals name="ia_max_tokens_current_value">
+        <item quantity="zero">Current global fallback: %1$d tokens</item>
+        <item quantity="one">Current global fallback: %1$d token</item>
+        <item quantity="two">Current global fallback: %1$d tokens</item>
+        <item quantity="few">Current global fallback: %1$d tokens</item>
+        <item quantity="many">Current global fallback: %1$d tokens</item>
+        <item quantity="other">Current global fallback: %1$d tokens</item>
+    </plurals>
     <string name="ia_max_tokens_default_value">Use the global fallback token limit.</string>
     <string name="ia_max_tokens_hint">Set the fallback max token value used when a provider or model does not define its own limit.</string>
     <string name="ia_max_tokens_edit">Edit</string>
@@ -2803,7 +2824,14 @@ Please try again later"</string>
     <string name="ia_delete_model">Delete model</string>
     <string name="ia_provider_name_required">Provider name is required</string>
     <string name="ia_import_provider_hint">Paste ai-provider:v1 code or provider JSON</string>
-    <string name="ia_imported_providers">Imported %1$d provider(s)</string>
+    <plurals name="ia_imported_providers">
+        <item quantity="zero">Imported %1$d providers</item>
+        <item quantity="one">Imported %1$d provider</item>
+        <item quantity="two">Imported %1$d providers</item>
+        <item quantity="few">Imported %1$d providers</item>
+        <item quantity="many">Imported %1$d providers</item>
+        <item quantity="other">Imported %1$d providers</item>
+    </plurals>
     <string name="ia_import_failed">Import failed: %1$s</string>
     <string name="ia_test_provider">Test provider</string>
     <string name="ia_testing_provider">Testing provider…</string>
@@ -3010,10 +3038,24 @@ Please try again later"</string>
     <string name="chat_diff_action_reject_all">Discard all</string>
     <string name="chat_diff_accept_success">Diff accepted.</string>
     <string name="chat_diff_accept_missing">Diff was already cleared.</string>
-    <string name="chat_diff_accept_all_success">Accepted %1$d change(s).</string>
+    <plurals name="chat_diff_accept_all_success">
+        <item quantity="zero">Accepted %1$d changes.</item>
+        <item quantity="one">Accepted %1$d change.</item>
+        <item quantity="two">Accepted %1$d changes.</item>
+        <item quantity="few">Accepted %1$d changes.</item>
+        <item quantity="many">Accepted %1$d changes.</item>
+        <item quantity="other">Accepted %1$d changes.</item>
+    </plurals>
     <string name="chat_diff_reject_success">File restored.</string>
     <string name="chat_diff_reject_failed">Could not restore this file.</string>
-    <string name="chat_diff_reject_all_success">Discarded %1$d change(s).</string>
+    <plurals name="chat_diff_reject_all_success">
+        <item quantity="zero">Discarded %1$d changes.</item>
+        <item quantity="one">Discarded %1$d change.</item>
+        <item quantity="two">Discarded %1$d changes.</item>
+        <item quantity="few">Discarded %1$d changes.</item>
+        <item quantity="many">Discarded %1$d changes.</item>
+        <item quantity="other">Discarded %1$d changes.</item>
+    </plurals>
     <string name="chat_diff_reject_confirm_title">Reject changes?</string>
     <string name="chat_diff_reject_confirm_message">Restore the previous version of %1$s?</string>
     <string name="chat_diff_reject_all_confirm_title">Discard all changes?</string>
@@ -3043,7 +3085,14 @@ Please try again later"</string>
     <string name="chat_model_open_settings">AI Settings</string>
     <string name="chat_model_no_catalog_models">No catalog models. Add or auto-detect models in AI Settings.</string>
     <string name="chat_model_refresh_started">Refreshing local model providers…</string>
-    <string name="chat_model_refresh_done">%1$s refreshed: %2$d model(s)</string>
+    <plurals name="chat_model_refresh_done">
+        <item quantity="zero">%1$s refreshed: %2$d models</item>
+        <item quantity="one">%1$s refreshed: %2$d model</item>
+        <item quantity="two">%1$s refreshed: %2$d models</item>
+        <item quantity="few">%1$s refreshed: %2$d models</item>
+        <item quantity="many">%1$s refreshed: %2$d models</item>
+        <item quantity="other">%1$s refreshed: %2$d models</item>
+    </plurals>
     <string name="chat_model_refresh_error">%1$s refresh failed: %2$s</string>
     <string name="chat_list_badge">AI chat</string>
     <string name="chat_attach_content_description">Attach context</string>
@@ -3208,7 +3257,14 @@ Please try again later"</string>
     <string name="p2p_store_sort_newest">Newest</string>
     <string name="p2p_store_sort_likes">Most liked</string>
     <string name="p2p_store_sort_downloads">Most downloaded</string>
-    <string name="p2p_store_results">%1$d projects</string>
+    <plurals name="p2p_store_results">
+        <item quantity="zero">%1$d projects</item>
+        <item quantity="one">%1$d project</item>
+        <item quantity="two">%1$d projects</item>
+        <item quantity="few">%1$d projects</item>
+        <item quantity="many">%1$d projects</item>
+        <item quantity="other">%1$d projects</item>
+    </plurals>
     <string name="p2p_store_empty_searching">Looking for peers</string>
     <string name="p2p_store_empty_searching_message">Projects appear as devices sharing them are found on the network. Pull down to look again.</string>
     <string name="p2p_store_empty_none">No projects found</string>
@@ -3541,7 +3597,14 @@ Please try again later"</string>
     <string name="ia_custom_headers_hint">JSON headers</string>
     <string name="ia_custom_request_label">Custom request</string>
     <string name="ia_delete_custom_selected">Delete</string>
-    <string name="ia_delete_selected_confirm">Delete %1$d custom provider(s)? This cannot be undone.</string>
+    <plurals name="ia_delete_selected_confirm">
+        <item quantity="zero">Delete %1$d custom providers? This cannot be undone.</item>
+        <item quantity="one">Delete %1$d custom provider? This cannot be undone.</item>
+        <item quantity="two">Delete %1$d custom providers? This cannot be undone.</item>
+        <item quantity="few">Delete %1$d custom providers? This cannot be undone.</item>
+        <item quantity="many">Delete %1$d custom providers? This cannot be undone.</item>
+        <item quantity="other">Delete %1$d custom providers? This cannot be undone.</item>
+    </plurals>
     <string name="ia_export_selected">Export</string>
     <string name="ia_filter_models_hint">Type the model name to filter</string>
     <string name="ia_group_other">Other</string>
@@ -4989,7 +5052,14 @@ Tap + to create a channel.</string>
     <string name="ui_not_found_in_strings">Not found in strings.xml</string>
     <string name="ui_error_package_info">Somehow couldn\'t get package info. Stack trace:\n</string>
     <string name="ui_aab_saved_path">You can find the generated, signed AAB file at:\n</string>
-    <string name="ui_attributes_count">%1$d attributes</string>
+    <plurals name="ui_attributes_count">
+        <item quantity="zero">%1$d attributes</item>
+        <item quantity="one">%1$d attribute</item>
+        <item quantity="two">%1$d attributes</item>
+        <item quantity="few">%1$d attributes</item>
+        <item quantity="many">%1$d attributes</item>
+        <item quantity="other">%1$d attributes</item>
+    </plurals>
     <string name="ui_edit_item">Edit item</string>
     <string name="ui_edit_attribute">Edit attribute</string>
     <string name="ui_changelog_error">We\'ve messed something up, sorry for the inconvenience!\n</string>

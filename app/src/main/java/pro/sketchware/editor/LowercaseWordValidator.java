@@ -23,7 +23,7 @@ public class LowercaseWordValidator extends TextInputValidator {
     public void onTextChanged(CharSequence s, int start, int before, int count) {
         if (s.toString().trim().length() == 0) {
             b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_min_lenth, 1));
+            b.setError(a.getResources().getQuantityString(R.plurals.invalid_value_min_lenth, 1, 1));
             d = false;
         } else if (NAME_PATTERN.matcher(s.toString()).matches()) {
             b.setErrorEnabled(false);

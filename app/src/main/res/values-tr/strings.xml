@@ -1599,8 +1599,14 @@ Devam etmek istiyor musun?"</string>
     <string name="invalid_icon_id">Geçersiz simge kimliği</string>
     <string name="invalid_required_fields">Gerekli alanların bazıları boş</string>
     <string name="invalid_value_format">Geçersiz biçim</string>
-    <string name="invalid_value_max_lenth">Maksimum %d harflerini kullanabilirsiniz</string>
-    <string name="invalid_value_min_lenth">En az %d harf(ler)i kullanın</string>
+    <plurals name="invalid_value_max_lenth">
+        <item quantity="one">Maksimum %d harflerini kullanabilirsiniz</item>
+        <item quantity="other">Maksimum %d harflerini kullanabilirsiniz</item>
+    </plurals>
+    <plurals name="invalid_value_min_lenth">
+        <item quantity="one">En az %d harf(ler)i kullanın</item>
+        <item quantity="other">En az %d harf(ler)i kullanın</item>
+    </plurals>
     <string name="invalid_value_rule_1">Yalnızca harfleri(a-z), rakamları ve Özel karakterleri(.),(@) kullanın</string>
     <string name="invalid_value_rule_2">Yalnızca harfleri(a-z), rakamları ve Özel karakterleri(.) kullanın.</string>
     <string name="invalid_value_rule_3">Yalnızca harfleri (a-z), sayıları ve Özel karakterleri (_) kullanın</string>
@@ -2656,7 +2662,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ia_settings_subtitle">Sağlayıcıları, API anahtarlarını, modelleri ve sohbet ayarlarını yönetin</string>
     <string name="ia_settings_description">Sağlayıcı kimlik bilgilerini bu cihazda yerel olarak yönetin.</string>
     <string name="ia_max_tokens_title">Maksimum jeton</string>
-    <string name="ia_max_tokens_current_value">Mevcut genel yedek: %1$d jeton</string>
+    <plurals name="ia_max_tokens_current_value">
+        <item quantity="one">Mevcut genel yedek: %1$d jeton</item>
+        <item quantity="other">Mevcut genel yedek: %1$d jeton</item>
+    </plurals>
     <string name="ia_max_tokens_default_value">Genel yedek jeton sınırını kullan.</string>
     <string name="ia_max_tokens_hint">Bir sağlayıcı veya model kendi sınırını tanımlamadığında kullanılan yedek maksimum jeton değerini ayarlayın.</string>
     <string name="ia_max_tokens_edit">Düzenle</string>
@@ -2753,7 +2762,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ia_delete_model">Modeli sil</string>
     <string name="ia_provider_name_required">Sağlayıcı adı gerekli</string>
     <string name="ia_import_provider_hint">ai-provider:v1 kodunu veya sağlayıcı JSON\'unu yapıştırın</string>
-    <string name="ia_imported_providers">İçe aktarılan %1$d sağlayıcı(lar)ı</string>
+    <plurals name="ia_imported_providers">
+        <item quantity="one">İçe aktarılan %1$d sağlayıcı(lar)ı</item>
+        <item quantity="other">İçe aktarılan %1$d sağlayıcı(lar)ı</item>
+    </plurals>
     <string name="ia_import_failed">İçe aktarma başarısız oldu: %1$s</string>
     <string name="ia_test_provider">Test sağlayıcı</string>
     <string name="ia_testing_provider">Test sağlayıcısı…</string>
@@ -2947,10 +2959,16 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="chat_diff_action_reject_all">Tümünü sil</string>
     <string name="chat_diff_accept_success">Fark kabul edildi.</string>
     <string name="chat_diff_accept_missing">Fark zaten temizlendi.</string>
-    <string name="chat_diff_accept_all_success">Kabul edilen %1$d değişiklik(ler)i.</string>
+    <plurals name="chat_diff_accept_all_success">
+        <item quantity="one">Kabul edilen %1$d değişiklik(ler)i.</item>
+        <item quantity="other">Kabul edilen %1$d değişiklik(ler)i.</item>
+    </plurals>
     <string name="chat_diff_reject_success">Dosya geri yüklendi.</string>
     <string name="chat_diff_reject_failed">Bu dosya geri yüklenemedi.</string>
-    <string name="chat_diff_reject_all_success">%1$d değişiklikleri atıldı.</string>
+    <plurals name="chat_diff_reject_all_success">
+        <item quantity="one">%1$d değişiklikleri atıldı.</item>
+        <item quantity="other">%1$d değişiklikleri atıldı.</item>
+    </plurals>
     <string name="chat_diff_reject_confirm_title">Değişiklikler reddedilsin mi?</string>
     <string name="chat_diff_reject_confirm_message">%1$s\'in önceki sürümü geri yüklensin mi?</string>
     <string name="chat_diff_reject_all_confirm_title">Tüm değişiklikler silinsin mi?</string>
@@ -2980,7 +2998,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="chat_model_open_settings">Yapay Zeka Ayarları</string>
     <string name="chat_model_no_catalog_models">Katalog modeli yok. AI Ayarlarında modelleri ekleyin veya otomatik olarak algılayın.</string>
     <string name="chat_model_refresh_started">Yerel model sağlayıcılar yenileniyor…</string>
-    <string name="chat_model_refresh_done">%1$s yenilendi: %2$d modelleri</string>
+    <plurals name="chat_model_refresh_done">
+        <item quantity="one">%1$s yenilendi: %2$d modelleri</item>
+        <item quantity="other">%1$s yenilendi: %2$d modelleri</item>
+    </plurals>
     <string name="chat_model_refresh_error">%1$s yenileme başarısız oldu: %2$s</string>
     <string name="chat_list_badge">yapay zeka sohbeti</string>
     <string name="chat_attach_content_description">Bağlam ekle</string>
@@ -3138,7 +3159,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="p2p_store_sort_newest">En yeni</string>
     <string name="p2p_store_sort_likes">En çok beğenilenler</string>
     <string name="p2p_store_sort_downloads">En çok indirilenler</string>
-    <string name="p2p_store_results">%1$d projeleri</string>
+    <plurals name="p2p_store_results">
+        <item quantity="one">%1$d projeleri</item>
+        <item quantity="other">%1$d projeleri</item>
+    </plurals>
     <string name="p2p_store_empty_searching">Akranlar arıyorum</string>
     <string name="p2p_store_empty_searching_message">Projeler, onları paylaşan cihazlar ağda bulunduğunda görünür. Tekrar bakmak için aşağı çekin.</string>
     <string name="p2p_store_empty_none">Hiçbir proje bulunamadı</string>
@@ -3445,7 +3469,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ia_custom_headers_hint">JSON başlıkları</string>
     <string name="ia_custom_request_label">Özel istek</string>
     <string name="ia_delete_custom_selected">Sil</string>
-    <string name="ia_delete_selected_confirm">%1$d özel sağlayıcı(lar)ı silinsin mi? Bu geri alınamaz.</string>
+    <plurals name="ia_delete_selected_confirm">
+        <item quantity="one">%1$d özel sağlayıcı(lar)ı silinsin mi? Bu geri alınamaz.</item>
+        <item quantity="other">%1$d özel sağlayıcı(lar)ı silinsin mi? Bu geri alınamaz.</item>
+    </plurals>
     <string name="ia_export_selected">Dışa Aktar</string>
     <string name="ia_filter_models_hint">Filtrelenecek model adını yazın</string>
     <string name="ia_group_other">Diğer</string>
@@ -4866,7 +4893,10 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     <string name="ui_not_found_in_strings">strings.xml\'de bulunamadı</string>
     <string name="ui_error_package_info">Bir şekilde paket bilgisini alamadım. Yığın izleme:\n</string>
     <string name="ui_aab_saved_path">Oluşturulan, imzalanmış AAB dosyasını şu adreste bulabilirsiniz:\n</string>
-    <string name="ui_attributes_count">%1$d özellikleri</string>
+    <plurals name="ui_attributes_count">
+        <item quantity="one">%1$d özellikleri</item>
+        <item quantity="other">%1$d özellikleri</item>
+    </plurals>
     <string name="ui_edit_item">Öğeyi düzenle</string>
     <string name="ui_edit_attribute">Özelliği düzenle</string>
     <string name="ui_changelog_error">Bir şeyi berbat ettik, rahatsızlıktan dolayı özür dileriz!

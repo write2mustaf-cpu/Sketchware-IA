@@ -208,7 +208,7 @@ public class GameEventsView extends FrameLayout {
         }
 
         scene.ensureInitialized();
-        String sceneLabel = nonEmpty(scene.name, "Scene");
+        String sceneLabel = nonEmpty(scene.name, Helper.getResString(R.string.game_scene_default));
 
         if (currentCategoryId == R.id.activity) {
             GameScriptNode existingOnCreate = findScript(
@@ -218,12 +218,12 @@ public class GameEventsView extends FrameLayout {
             visibleEntries.add(new EventEntry(
                     onCreateNode,
                     null,
-                    "Scene",
+                    Helper.getResString(R.string.game_scene_default),
                     sceneLabel,
-                    "SCENE",
+                    Helper.getResString(R.string.game_badge_scene),
                     R.drawable.bg_event_type_activity,
-                    "On Start",
-                    formatBlockDescription("Runs when scene starts", onCreateNode),
+                    Helper.getResString(R.string.game_on_start),
+                    formatBlockDescription(Helper.getResString(R.string.game_runs_scene_start), onCreateNode),
                     R.drawable.ic_mtrl_code,
                     0,
                     false,
@@ -238,12 +238,12 @@ public class GameEventsView extends FrameLayout {
             visibleEntries.add(new EventEntry(
                     onUpdateNode,
                     null,
-                    "Scene",
+                    Helper.getResString(R.string.game_scene_default),
                     sceneLabel,
-                    "SCENE",
+                    Helper.getResString(R.string.game_badge_scene),
                     R.drawable.bg_event_type_activity,
-                    "On Update",
-                    formatBlockDescription("Runs every frame (60 FPS)", onUpdateNode),
+                    Helper.getResString(R.string.game_on_update),
+                    formatBlockDescription(Helper.getResString(R.string.game_runs_every_frame), onUpdateNode),
                     R.drawable.ic_mtrl_run,
                     0,
                     false,
@@ -263,17 +263,17 @@ public class GameEventsView extends FrameLayout {
                     GameObjectBean obj = resolveObject(node.targetObjectId);
                     boolean isSceneTarget = GameScriptNode.SCENE_TARGET_ID.equals(node.targetObjectId);
                     boolean missing = !isSceneTarget && obj == null;
-                    String targetType = isSceneTarget ? "Scene" : (missing ? "Removed object" : formatTypeName(obj.type));
+                    String targetType = isSceneTarget ? Helper.getResString(R.string.game_scene_default) : (missing ? Helper.getResString(R.string.game_removed_object) : formatTypeName(obj.type));
                     String targetId = isSceneTarget ? sceneLabel : (missing ? node.targetObjectId : nonEmpty(obj.name, obj.id));
-                    String eventTitle = isTouch ? "On Touch" : "On Click";
-                    String baseDesc = isTouch ? "When object is touched"
-                            : (nonEmpty(node.eventParam, "").isEmpty() ? "When button is clicked" : "Action: " + node.eventParam);
+                    String eventTitle = isTouch ? Helper.getResString(R.string.game_on_touch) : Helper.getResString(R.string.game_on_click);
+                    String baseDesc = isTouch ? Helper.getResString(R.string.game_when_touched)
+                            : (nonEmpty(node.eventParam, "").isEmpty() ? Helper.getResString(R.string.game_when_clicked) : Helper.getResString(R.string.game_action_prefix, node.eventParam));
                     visibleEntries.add(new EventEntry(
                             node,
                             obj,
                             targetType,
                             targetId,
-                            "OBJECT",
+                            Helper.getResString(R.string.game_badge_object),
                             R.drawable.bg_event_type_view,
                             eventTitle,
                             formatBlockDescription(baseDesc, node),
@@ -286,17 +286,17 @@ public class GameEventsView extends FrameLayout {
                 } else if (isObjStart || isObjUpdate) {
                     GameObjectBean obj = resolveObject(node.targetObjectId);
                     boolean missing = obj == null;
-                    String targetType = missing ? "Removed object" : formatTypeName(obj.type);
+                    String targetType = missing ? Helper.getResString(R.string.game_removed_object) : formatTypeName(obj.type);
                     String targetId = missing ? node.targetObjectId : nonEmpty(obj.name, obj.id);
                     visibleEntries.add(new EventEntry(
                             node,
                             obj,
                             targetType,
                             targetId,
-                            "OBJECT",
+                            Helper.getResString(R.string.game_badge_object),
                             R.drawable.bg_event_type_view,
-                            isObjStart ? "On Start" : "On Update",
-                            formatBlockDescription(isObjStart ? "Runs when object starts" : "Runs every frame (60 FPS)", node),
+                            isObjStart ? Helper.getResString(R.string.game_on_start) : Helper.getResString(R.string.game_on_update),
+                            formatBlockDescription(isObjStart ? Helper.getResString(R.string.game_runs_object_start) : Helper.getResString(R.string.game_runs_every_frame), node),
                             obj != null ? getObjectIconRes(obj.type)
                                     : (isObjStart ? R.drawable.ic_mtrl_code : R.drawable.ic_mtrl_run),
                             isObjStart ? R.drawable.ic_mtrl_code : R.drawable.ic_mtrl_run,
@@ -313,20 +313,20 @@ public class GameEventsView extends FrameLayout {
                     GameObjectBean obj = resolveObject(node.targetObjectId);
                     boolean missing = obj == null && !GameScriptNode.SCENE_TARGET_ID.equals(node.targetObjectId);
                     String targetType = obj != null ? formatTypeName(obj.type)
-                            : (missing ? "Removed object" : "Physics");
+                            : (missing ? Helper.getResString(R.string.game_removed_object) : Helper.getResString(R.string.game_physics));
                     String targetId = obj != null ? nonEmpty(obj.name, obj.id)
                             : (missing ? node.targetObjectId : sceneLabel);
                     String tagDesc = nonEmpty(node.eventParam, "").isEmpty()
-                            ? "Collision with any tag"
-                            : "Collision with tag: " + node.eventParam;
+                            ? Helper.getResString(R.string.game_collision_any_tag)
+                            : Helper.getResString(R.string.game_collision_with_tag, node.eventParam);
                     visibleEntries.add(new EventEntry(
                             node,
                             obj,
                             targetType,
                             targetId,
-                            "COLLISION",
+                            Helper.getResString(R.string.game_badge_collision),
                             R.drawable.bg_event_type_component,
-                            "On Collision",
+                            Helper.getResString(R.string.game_on_collision),
                             formatBlockDescription(tagDesc, node),
                             R.drawable.ic_mtrl_sensor,
                             R.drawable.ic_mtrl_sensor,
@@ -344,7 +344,7 @@ public class GameEventsView extends FrameLayout {
                     String targetType = formatTypeName(obj.type);
                     String targetId = nonEmpty(obj.name, obj.id);
                     String eventTitle = mapEventTitle(node.eventType);
-                    String baseDesc = "HUD / Camera (" + eventTitle + ")"
+                    String baseDesc = Helper.getResString(R.string.game_hud_camera_prefix, eventTitle)
                             + (nonEmpty(node.eventParam, "").isEmpty() ? "" : ": " + node.eventParam);
                     visibleEntries.add(new EventEntry(
                             node,
@@ -370,16 +370,16 @@ public class GameEventsView extends FrameLayout {
                     GameObjectBean obj = resolveObject(node.targetObjectId);
                     boolean isSceneTarget = GameScriptNode.SCENE_TARGET_ID.equals(node.targetObjectId);
                     String targetId = isSceneTarget
-                            ? nonEmpty(node.eventParam, "message")
-                            : nonEmpty(obj != null ? obj.name : node.targetObjectId, "object")
+                            ? nonEmpty(node.eventParam, Helper.getResString(R.string.game_message_fallback))
+                            : nonEmpty(obj != null ? obj.name : node.targetObjectId, Helper.getResString(R.string.game_object_fallback))
                             + (nonEmpty(node.eventParam, "").isEmpty() ? "" : " : " + node.eventParam);
-                    String baseDesc = "Global message: " + nonEmpty(node.eventParam, "(no key)");
+                    String baseDesc = Helper.getResString(R.string.game_global_message_prefix, nonEmpty(node.eventParam, Helper.getResString(R.string.game_no_key)));
                     visibleEntries.add(new EventEntry(
                             node,
                             obj,
-                            "Message",
+                            Helper.getResString(R.string.game_message),
                             targetId,
-                            "MESSAGE",
+                            Helper.getResString(R.string.game_badge_message),
                             R.drawable.bg_event_type_moreblock,
                             "onMessage",
                             formatBlockDescription(baseDesc, node),
@@ -416,15 +416,15 @@ public class GameEventsView extends FrameLayout {
 
     private String getEmptyMessageForCategory() {
         if (currentCategoryId == R.id.view) {
-            return "No touch or button events.\nTap + to add one.";
+            return Helper.getResString(R.string.game_no_touch_events);
         } else if (currentCategoryId == R.id.component) {
-            return "No collision events.\nTap + to create a detector.";
+            return Helper.getResString(R.string.game_no_collision_events);
         } else if (currentCategoryId == R.id.drawer) {
-            return "No Camera or HUD events.\nTap + to bind a control.";
+            return Helper.getResString(R.string.game_no_hud_events);
         } else if (currentCategoryId == R.id.moreblock) {
-            return "No custom messages.\nTap + to create a channel.";
+            return Helper.getResString(R.string.game_no_messages);
         }
-        return "No events in this category.";
+        return Helper.getResString(R.string.game_no_events);
     }
 
     private void showAddEventDialogForCurrentCategory() {
@@ -436,15 +436,15 @@ public class GameEventsView extends FrameLayout {
 
         if (currentCategoryId == R.id.activity) {
             String[] items = new String[]{
-                    "onCreate — On Scene Start",
-                    "onUpdate — GameLoop (60 FPS)"
+                    Helper.getResString(R.string.game_on_create_scene),
+                    Helper.getResString(R.string.game_on_update_loop)
             };
             new MaterialAlertDialogBuilder(context)
                     .setTitle(Helper.getResString(R.string.ui_scene_events))
                     .setItems(items, (d, which) -> {
                         String evType = which == 0 ? GameScriptNode.EVENT_SCENE_START : GameScriptNode.EVENT_UPDATE;
                         String evName = which == 0 ? "onCreate" : "onUpdate";
-                        createAndOpenEvent(null, evType, "", "Scene", evName);
+                        createAndOpenEvent(null, evType, "", Helper.getResString(R.string.game_scene_default), evName);
                     })
                     .setNegativeButton(R.string.common_word_cancel, null)
                     .show();
@@ -467,7 +467,7 @@ public class GameEventsView extends FrameLayout {
                         if (key.isEmpty()) {
                             key = "message_1";
                         }
-                        createAndOpenEvent(null, GameScriptNode.EVENT_MESSAGE, key, "Message", "onMessage: " + key);
+                        createAndOpenEvent(null, GameScriptNode.EVENT_MESSAGE, key, Helper.getResString(R.string.game_message), "onMessage: " + key);
                     })
                     .setNegativeButton(R.string.common_word_cancel, null)
                     .show();
@@ -493,8 +493,8 @@ public class GameEventsView extends FrameLayout {
 
         if (candidates.isEmpty()) {
             String msg = currentCategoryId == R.id.drawer
-                    ? "Add a Camera or HUD object to the scene first."
-                    : "Add at least one 2D object to the scene first.";
+                    ? Helper.getResString(R.string.game_add_camera_first)
+                    : Helper.getResString(R.string.game_add_object_first);
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return;
         }
@@ -536,7 +536,7 @@ public class GameEventsView extends FrameLayout {
             box.addView(rg);
 
             new MaterialAlertDialogBuilder(context)
-                    .setTitle(currentCategoryId == R.id.drawer ? "New HUD / Camera Event" : "New Object Event")
+                    .setTitle(currentCategoryId == R.id.drawer ? Helper.getResString(R.string.game_events_hud_title) : Helper.getResString(R.string.game_events_object_title))
                     .setView(box)
                     .setPositiveButton(R.string.ui_create_open, (d, w) -> {
                         int pos = spnObject.getSelectedItemPosition();

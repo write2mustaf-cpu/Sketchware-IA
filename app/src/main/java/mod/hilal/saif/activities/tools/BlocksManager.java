@@ -335,7 +335,7 @@ public class BlocksManager extends BaseAppCompatActivity {
         if (pallet_listmap.isEmpty()) {
             binding.paletteCount.setText(R.string.ui_no_palettes);
         } else {
-            binding.paletteCount.setText(pallet_listmap.size() + " Palettes");
+            binding.paletteCount.setText(Helper.getResString(R.string.ui_palettes_count, pallet_listmap.size()));
         }
     }
 
@@ -437,7 +437,7 @@ public class BlocksManager extends BaseAppCompatActivity {
     private void showPaletteDialog(boolean isEditing, Integer oldPosition, String oldName, String oldColor, Integer insertAtPosition) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.icon_style_white_96);
-        dialog.setTitle(!isEditing ? "Create a new palette" : "Edit palette");
+        dialog.setTitle(!isEditing ? Helper.getResString(R.string.ui_create_new_palette) : Helper.getResString(R.string.ui_edit_palette));
 
         dialogBinding = DialogPaletteBinding.inflate(getLayoutInflater());
 

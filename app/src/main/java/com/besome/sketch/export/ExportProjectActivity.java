@@ -1028,7 +1028,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity.get());
                 dialog.setIcon(R.drawable.open_box_48);
                 dialog.setTitle(Helper.getResString(R.string.ui_finished_exporting_aab));
-                dialog.setMessage("You can find the generated, signed AAB file at:\n" +
+                dialog.setMessage(Helper.getResString(R.string.ui_aab_saved_path) +
                         "/Internal storage/sketchware/signed_aab/" + aabFilename);
                 dialog.setPositiveButton(Helper.getResString(R.string.common_word_ok), null);
                 dialog.show();

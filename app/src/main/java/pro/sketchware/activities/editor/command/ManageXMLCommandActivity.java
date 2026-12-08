@@ -227,7 +227,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                     }
                 });
         dialog.show();
-        binding.title.setText(!edit ? "Add new command" : "Edit command");
+        binding.title.setText(!edit ? Helper.getResString(R.string.ui_add_new_command) : Helper.getResString(R.string.ui_edit_command));
 
         if (edit) {
             var command = commands.get(position);

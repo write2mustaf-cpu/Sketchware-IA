@@ -307,7 +307,7 @@ import pro.sketchware.utility.TranslationFunction;
 
         if (!isFolder) {
             renameOccurrencesCheckBox.setVisibility(View.VISIBLE);
-            renameOccurrencesCheckBox.setText("Rename occurrences of \"" + filesAdapter.getFileNameWoExt(position) + "\" in file");
+            renameOccurrencesCheckBox.setText(Helper.getResString(R.string.ui_rename_occurrences, filesAdapter.getFileNameWoExt(position)));
         }
         dialog.show();
 

@@ -231,9 +231,9 @@ public class GamePropertyPanelView extends LinearLayout {
     private void initializeGroupTabs(Context context) {
         layoutPropertyGroup.removeAllViews();
         groupTabViews.clear();
-        addGroupTab(context, TAB_BASIC, "Basic");
-        addGroupTab(context, TAB_PHYSICS, "Physics");
-        addGroupTab(context, TAB_EVENT, "Event");
+        addGroupTab(context, TAB_BASIC, Helper.getResString(R.string.game_tab_basic));
+        addGroupTab(context, TAB_PHYSICS, Helper.getResString(R.string.game_tab_physics));
+        addGroupTab(context, TAB_EVENT, Helper.getResString(R.string.game_tab_event));
     }
 
     private void addGroupTab(Context context, int tabIndex, String label) {
@@ -288,8 +288,8 @@ public class GamePropertyPanelView extends LinearLayout {
     private void syncSpinnerEntries() {
         spinnerEntries.clear();
         if (scene != null) {
-            String sceneName = nonEmpty(scene.name, "Scene");
-            spinnerEntries.add(new SpinnerEntry(null, "Scene: " + sceneName));
+            String sceneName = nonEmpty(scene.name, Helper.getResString(R.string.game_scene_default));
+            spinnerEntries.add(new SpinnerEntry(null, Helper.getResString(R.string.ui_scene_prefix) + sceneName));
             if (scene.objects != null) {
                 for (GameObjectBean obj : scene.objects) {
                     if (obj == null) continue;
@@ -298,7 +298,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 }
             }
         } else {
-            spinnerEntries.add(new SpinnerEntry(null, "No scene"));
+            spinnerEntries.add(new SpinnerEntry(null, Helper.getResString(R.string.game_no_scene)));
         }
 
         int targetPos = 0;
@@ -376,8 +376,8 @@ public class GamePropertyPanelView extends LinearLayout {
     }
 
     private void buildSceneBasicCards() {
-        addPropertyCard(R.drawable.ic_mtrl_edit, "Scene Name", nonEmpty(scene.name, "Scene"), 0,
-                v -> showTextInputDialog("Scene Name", nonEmpty(scene.name, ""), "e.g., Level 1", value -> {
+        addPropertyCard(R.drawable.ic_mtrl_edit, Helper.getResString(R.string.game_scene_name), nonEmpty(scene.name, Helper.getResString(R.string.game_scene_default)), 0,
+                v -> showTextInputDialog(Helper.getResString(R.string.game_scene_name), nonEmpty(scene.name, ""), Helper.getResString(R.string.game_scene_name_hint), value -> {
                     String trimmed = value == null ? "" : value.trim();
                     if (trimmed.isEmpty()) {
                         Toast.makeText(getContext(), R.string.ui_scene_name_cannot_be_empty, Toast.LENGTH_SHORT).show();
@@ -396,43 +396,43 @@ public class GamePropertyPanelView extends LinearLayout {
                 }));
 
         int bgColor = scene.backgroundColor != 0 ? scene.backgroundColor : 0xFF1A2232;
-        addPropertyCard(R.drawable.ic_mtrl_palette, "Bg Color", String.format(Locale.US, "#%06X", bgColor & 0xFFFFFF), bgColor,
-                v -> showColorPickerDialog("Scene Background Color", bgColor, false, chosen -> {
+        addPropertyCard(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.game_bg_color), String.format(Locale.US, "#%06X", bgColor & 0xFFFFFF), bgColor,
+                v -> showColorPickerDialog(Helper.getResString(R.string.game_scene_bg_color), bgColor, false, chosen -> {
                     scene.backgroundColor = chosen;
                     notifySceneChanged(false);
                 }));
 
-        addPropertyCard(R.drawable.ic_mtrl_image, "Bg Image", nonEmpty(scene.backgroundSprite, "None"), 0,
-                v -> showImagePickerDialog("Scene Background Image", scene.backgroundSprite, chosen -> {
+        addPropertyCard(R.drawable.ic_mtrl_image, Helper.getResString(R.string.game_bg_image), nonEmpty(scene.backgroundSprite, Helper.getResString(R.string.game_none)), 0,
+                v -> showImagePickerDialog(Helper.getResString(R.string.game_scene_bg_image), scene.backgroundSprite, chosen -> {
                     scene.backgroundSprite = chosen;
                     notifySceneChanged(true);
                 }));
 
-        addPropertyCard(R.drawable.ic_mtrl_music, "BGM Sound", nonEmpty(scene.bgmSound, "None"), 0,
-                v -> showSoundPickerDialog("Background Music (BGM)", scene.bgmSound, chosen -> {
+        addPropertyCard(R.drawable.ic_mtrl_music, Helper.getResString(R.string.game_bgm_sound), nonEmpty(scene.bgmSound, Helper.getResString(R.string.game_none)), 0,
+                v -> showSoundPickerDialog(Helper.getResString(R.string.game_scene_bgm), scene.bgmSound, chosen -> {
                     scene.bgmSound = chosen;
                     notifySceneChanged(false);
                 }));
 
         int worldW = Math.round(scene.getEffectiveWorldWidth(project));
         int worldH = Math.round(scene.getEffectiveWorldHeight(project));
-        addPropertyCard(R.drawable.ic_mtrl_devices, "World Size", worldW + "x" + worldH, 0,
+        addPropertyCard(R.drawable.ic_mtrl_devices, Helper.getResString(R.string.game_world_size), worldW + "x" + worldH, 0,
                 v -> showSceneWorldSizeDialog());
 
         int darkPct = Math.round(Math.max(0f, Math.min(1f, scene.ambientDarkness)) * 100f);
-        addPropertyCard(R.drawable.ic_mtrl_bulb, "Ambient Dark", darkPct + "%", 0,
+        addPropertyCard(R.drawable.ic_mtrl_bulb, Helper.getResString(R.string.game_ambient_dark), darkPct + "%", 0,
                 v -> showSceneAmbientDarknessDialog());
     }
 
     private void buildScenePhysicsCards() {
-        addPropertyCard(R.drawable.ic_mtrl_tune, "Gravity Y", formatFloat(scene.gravityY), 0,
+        addPropertyCard(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_gravity_y), formatFloat(scene.gravityY), 0,
                 v -> showSceneGravityDialog());
 
-        addPropertyCard(R.drawable.ic_mtrl_sensor, "Fall / Bounds", formatBoundsMode(scene.worldBoundsMode), 0,
+        addPropertyCard(R.drawable.ic_mtrl_sensor, Helper.getResString(R.string.game_fall_bounds), formatBoundsMode(scene.worldBoundsMode), 0,
                 v -> showSceneBoundsDialog());
 
         if (project != null) {
-            addToggleCard(R.drawable.ic_mtrl_grid, "Hitboxes", project.showDebugHitboxes ? "Visible" : "Hidden", project.showDebugHitboxes,
+            addToggleCard(R.drawable.ic_mtrl_grid, Helper.getResString(R.string.game_hitboxes), project.showDebugHitboxes ? Helper.getResString(R.string.game_visible) : Helper.getResString(R.string.game_hidden), project.showDebugHitboxes,
                     v -> {
                         project.showDebugHitboxes = !project.showDebugHitboxes;
                         notifySceneChanged(false);
@@ -442,21 +442,21 @@ public class GamePropertyPanelView extends LinearLayout {
 
     private void buildSceneEventCards() {
         addEventCard(GameScriptNode.SCENE_TARGET_ID, GameScriptNode.EVENT_SCENE_START, "",
-                R.drawable.ic_mtrl_code, "On Start",
+                R.drawable.ic_mtrl_code, Helper.getResString(R.string.game_on_start),
                 v -> openBlocks(null, GameScriptNode.EVENT_SCENE_START, ""));
 
         addEventCard(GameScriptNode.SCENE_TARGET_ID, GameScriptNode.EVENT_UPDATE, "",
-                R.drawable.ic_mtrl_run, "On Update",
+                R.drawable.ic_mtrl_run, Helper.getResString(R.string.game_on_update),
                 v -> openBlocks(null, GameScriptNode.EVENT_UPDATE, ""));
 
         addEventCard(GameScriptNode.SCENE_TARGET_ID, GameScriptNode.EVENT_MESSAGE, null,
-                R.drawable.ic_mtrl_chat, "Message", "New key",
+                R.drawable.ic_mtrl_chat, Helper.getResString(R.string.game_message), Helper.getResString(R.string.game_new_key),
                 v -> promptMessageEvent(null));
 
         for (ScriptInfo info : findParameterizedScripts(GameScriptNode.SCENE_TARGET_ID, GameScriptNode.EVENT_MESSAGE)) {
             if (!info.param.isEmpty()) {
                 addEventCard(GameScriptNode.SCENE_TARGET_ID, GameScriptNode.EVENT_MESSAGE, info.param,
-                        R.drawable.ic_mtrl_chat, "Msg: " + info.param,
+                        R.drawable.ic_mtrl_chat, Helper.getResString(R.string.game_msg_prefix, info.param),
                         v -> openBlocks(null, GameScriptNode.EVENT_MESSAGE, info.param));
             }
         }
@@ -502,8 +502,8 @@ public class GamePropertyPanelView extends LinearLayout {
                 || GameObjectBean.TYPE_HAZARD.equals(type)
                 || GameObjectBean.TYPE_DEATH_ZONE.equals(type);
 
-        addPropertyCard(R.drawable.ic_mtrl_edit, "Name", nonEmpty(selected.name, selected.id), 0,
-                v -> showTextInputDialog("Object Name", nonEmpty(selected.name, ""), "e.g., player", value -> {
+        addPropertyCard(R.drawable.ic_mtrl_edit, Helper.getResString(R.string.game_name), nonEmpty(selected.name, selected.id), 0,
+                v -> showTextInputDialog(Helper.getResString(R.string.game_object_name), nonEmpty(selected.name, ""), Helper.getResString(R.string.game_object_name_hint), value -> {
                     String trimmed = value.trim();
                     if (!trimmed.isEmpty()) {
                         pushUndo();
@@ -513,32 +513,32 @@ public class GamePropertyPanelView extends LinearLayout {
                 }));
 
         if (supportsPhysics(selected)) {
-            addPropertyCard(R.drawable.ic_mtrl_label, "Tag", nonEmpty(selected.tag, "No tag"), 0,
+            addPropertyCard(R.drawable.ic_mtrl_label, Helper.getResString(R.string.game_tag), nonEmpty(selected.tag, Helper.getResString(R.string.game_no_tag)), 0,
                     v -> showTagDialog());
         }
 
         String posSummary = String.format(Locale.US, "%d,%d\n%d×%d",
                 Math.round(selected.x), Math.round(selected.y),
                 Math.round(selected.width), Math.round(selected.height));
-        addPropertyCard(R.drawable.ic_mtrl_devices, "Pos & Size", posSummary, 0,
+        addPropertyCard(R.drawable.ic_mtrl_devices, Helper.getResString(R.string.ui_position_size), posSummary, 0,
                 v -> showBoundsDialog());
 
         if (!isLogicalMarker && !isParticles) {
-            addPropertyCard(R.drawable.ic_mtrl_rotate, "Transform",
+            addPropertyCard(R.drawable.ic_mtrl_rotate, Helper.getResString(R.string.game_transform),
                     String.format(Locale.US, "%.0f° • %d%%", selected.rotation, Math.round(clamp(selected.alpha, 0f, 1f) * 100f)),
                     0,
                     v -> showRotationAndScaleDialog());
         }
 
         if (!isLogicalMarker) {
-            addPropertyCard(R.drawable.ic_mtrl_sort, "Z-Index", String.valueOf(selected.zIndex), 0,
+            addPropertyCard(R.drawable.ic_mtrl_sort, Helper.getResString(R.string.game_z_index), String.valueOf(selected.zIndex), 0,
                     v -> showZIndexDialog());
 
             int objColor = selected.color;
-            addPropertyCard(R.drawable.ic_mtrl_palette, "Color",
-                    objColor == 0 ? "Default" : String.format(Locale.US, "#%06X", objColor & 0xFFFFFF),
+            addPropertyCard(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.game_color),
+                    objColor == 0 ? Helper.getResString(R.string.game_default) : String.format(Locale.US, "#%06X", objColor & 0xFFFFFF),
                     objColor != 0 ? objColor : 0xFF3B82F6,
-                    v -> showColorPickerDialog("Object Color", selected.color, true, chosen -> {
+                    v -> showColorPickerDialog(Helper.getResString(R.string.game_object_color), selected.color, true, chosen -> {
                         pushUndo();
                         selected.color = chosen;
                         notifySceneChanged(false);
@@ -546,8 +546,8 @@ public class GamePropertyPanelView extends LinearLayout {
         }
 
         if (supportsSprite) {
-            addPropertyCard(R.drawable.ic_mtrl_image, "Sprite", nonEmpty(selected.spriteResName, "None"), 0,
-                    v -> showImagePickerDialog("Object Sprite", selected.spriteResName, chosen -> {
+            addPropertyCard(R.drawable.ic_mtrl_image, Helper.getResString(R.string.game_sprite), nonEmpty(selected.spriteResName, Helper.getResString(R.string.game_none)), 0,
+                    v -> showImagePickerDialog(Helper.getResString(R.string.game_object_sprite), selected.spriteResName, chosen -> {
                         pushUndo();
                         selected.spriteResName = chosen;
                         notifySceneChanged(true);
@@ -555,8 +555,8 @@ public class GamePropertyPanelView extends LinearLayout {
         }
 
         if (supportsAutoSound) {
-            addPropertyCard(R.drawable.ic_mtrl_music, "Sound", nonEmpty(selected.soundResName, "None"), 0,
-                    v -> showSoundPickerDialog("Trigger / Pickup Sound", selected.soundResName, chosen -> {
+            addPropertyCard(R.drawable.ic_mtrl_music, Helper.getResString(R.string.game_sound), nonEmpty(selected.soundResName, Helper.getResString(R.string.game_none)), 0,
+                    v -> showSoundPickerDialog(Helper.getResString(R.string.game_object_sound), selected.soundResName, chosen -> {
                         pushUndo();
                         selected.soundResName = chosen;
                         notifySceneChanged(false);
@@ -564,8 +564,8 @@ public class GamePropertyPanelView extends LinearLayout {
         }
 
         if (supportsFont) {
-            addPropertyCard(R.drawable.ic_mtrl_font, "Font", nonEmpty(selected.fontResName, "Default"), 0,
-                    v -> showFontPickerDialog("Object Font", selected.fontResName, chosen -> {
+            addPropertyCard(R.drawable.ic_mtrl_font, Helper.getResString(R.string.game_font), nonEmpty(selected.fontResName, Helper.getResString(R.string.game_default)), 0,
+                    v -> showFontPickerDialog(Helper.getResString(R.string.game_object_font), selected.fontResName, chosen -> {
                         pushUndo();
                         selected.fontResName = chosen;
                         notifySceneChanged(false);
@@ -575,14 +575,14 @@ public class GamePropertyPanelView extends LinearLayout {
         buildTypeSpecificCards();
 
         if (supportsTextOrAction) {
-            String cardTitle = GameObjectBean.TYPE_HUD_DIALOG.equals(type) ? "Dialog / Speaker" : "Text / Action";
-            String textPreview = nonEmpty(selected.text, nonEmpty(selected.actionKey, "Empty"));
+            String cardTitle = GameObjectBean.TYPE_HUD_DIALOG.equals(type) ? Helper.getResString(R.string.game_dialog_speaker) : Helper.getResString(R.string.game_text_action);
+            String textPreview = nonEmpty(selected.text, nonEmpty(selected.actionKey, Helper.getResString(R.string.game_empty)));
             addPropertyCard(R.drawable.ic_mtrl_formattext, cardTitle, textPreview, 0,
                     v -> showTextAndActionDialog());
         }
 
         if (!isLogicalMarker) {
-            addToggleCard(R.drawable.ic_mtrl_visibility, "Visible", selected.visible ? "Visible" : "Hidden", selected.visible,
+            addToggleCard(R.drawable.ic_mtrl_visibility, Helper.getResString(R.string.game_visible), selected.visible ? Helper.getResString(R.string.game_visible) : Helper.getResString(R.string.game_hidden), selected.visible,
                     v -> {
                         pushUndo();
                         selected.visible = !selected.visible;
@@ -590,14 +590,14 @@ public class GamePropertyPanelView extends LinearLayout {
                     });
         }
 
-        addToggleCard(R.drawable.ic_game_lock, "Locked", selected.locked ? "Locked" : "Unlocked", selected.locked,
+        addToggleCard(R.drawable.ic_game_lock, Helper.getResString(R.string.game_locked), selected.locked ? Helper.getResString(R.string.game_locked) : Helper.getResString(R.string.game_unlocked), selected.locked,
                 v -> {
                     pushUndo();
                     selected.locked = !selected.locked;
                     notifySceneChanged(false);
                 });
 
-        addActionCard(R.drawable.ic_mtrl_content_copy, "Duplicate", false, v -> duplicateSelectedObject());
+        addActionCard(R.drawable.ic_mtrl_content_copy, Helper.getResString(R.string.game_duplicate), false, v -> duplicateSelectedObject());
     }
 
     private void buildObjectPhysicsCards() {
@@ -610,13 +610,13 @@ public class GamePropertyPanelView extends LinearLayout {
                 || GameObjectBean.TYPE_BOUNCE_PAD.equals(type);
 
         String physicsSummary = selected.physicsEnabled
-                ? (selected.isSensor ? "Sensor" : (selected.oneWay ? "One-Way" : (selected.isStatic ? "Static" : (selected.circleCollider ? "Circle" : "Dynamic"))))
-                : "Disabled";
-        addPropertyCard(R.drawable.ic_mtrl_tune, "Body Setup", physicsSummary, 0,
+                ? (selected.isSensor ? Helper.getResString(R.string.game_sensor) : (selected.oneWay ? Helper.getResString(R.string.game_one_way) : (selected.isStatic ? Helper.getResString(R.string.game_static) : (selected.circleCollider ? Helper.getResString(R.string.game_circle) : Helper.getResString(R.string.game_dynamic)))))
+                : Helper.getResString(R.string.game_disabled);
+        addPropertyCard(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_body_setup), physicsSummary, 0,
                 v -> showPhysicsDialog());
 
         if (!fixedRoleTrigger) {
-            addToggleCard(R.drawable.ic_mtrl_view_horizontal, "Static", selected.isStatic ? "Yes" : "No", selected.isStatic,
+            addToggleCard(R.drawable.ic_mtrl_view_horizontal, Helper.getResString(R.string.game_static), selected.isStatic ? Helper.getResString(R.string.game_yes) : Helper.getResString(R.string.game_no), selected.isStatic,
                     v -> {
                         pushUndo();
                         selected.isStatic = !selected.isStatic;
@@ -626,7 +626,7 @@ public class GamePropertyPanelView extends LinearLayout {
                         notifySceneChanged(false);
                     });
 
-            addToggleCard(R.drawable.ic_mtrl_sensor, "Sensor", selected.isSensor ? "Active" : "No", selected.isSensor,
+            addToggleCard(R.drawable.ic_mtrl_sensor, Helper.getResString(R.string.game_sensor), selected.isSensor ? Helper.getResString(R.string.game_active) : Helper.getResString(R.string.game_no), selected.isSensor,
                     v -> {
                         pushUndo();
                         selected.isSensor = !selected.isSensor;
@@ -639,7 +639,7 @@ public class GamePropertyPanelView extends LinearLayout {
 
         if (!selected.isStatic || GameObjectBean.TYPE_PROJECTILE.equals(type)) {
             String velLabel = "vx=" + formatFloat(selected.velocityX) + "\nvy=" + formatFloat(selected.velocityY);
-            addPropertyCard(R.drawable.ic_mtrl_swipe_horizontal, "Velocity", velLabel, 0,
+            addPropertyCard(R.drawable.ic_mtrl_swipe_horizontal, Helper.getResString(R.string.game_velocity), velLabel, 0,
                     v -> showVelocityDialog());
         }
     }
@@ -650,26 +650,26 @@ public class GamePropertyPanelView extends LinearLayout {
         boolean canCollide = supportsPhysics(selected);
 
         addEventCard(targetId, GameScriptNode.EVENT_SCENE_START, "",
-                R.drawable.ic_mtrl_code, "On Start",
+                R.drawable.ic_mtrl_code, Helper.getResString(R.string.game_on_start),
                 v -> openBlocks(selected, GameScriptNode.EVENT_SCENE_START, ""));
 
         addEventCard(targetId, GameScriptNode.EVENT_UPDATE, "",
-                R.drawable.ic_mtrl_run, "On Update",
+                R.drawable.ic_mtrl_run, Helper.getResString(R.string.game_on_update),
                 v -> openBlocks(selected, GameScriptNode.EVENT_UPDATE, ""));
 
         if (!GameObjectBean.TYPE_CAMERA.equals(type) && !GameObjectBean.TYPE_SPAWNER.equals(type)) {
             addEventCard(targetId, GameScriptNode.EVENT_TOUCH, "",
-                    R.drawable.ic_mtrl_touch, "On Touch",
+                    R.drawable.ic_mtrl_touch, Helper.getResString(R.string.game_on_touch),
                     v -> openBlocks(selected, GameScriptNode.EVENT_TOUCH, ""));
         }
 
         if (canCollide) {
             addEventCard(targetId, GameScriptNode.EVENT_COLLISION, null,
-                    R.drawable.ic_mtrl_sensor, "Collision", "Target tag",
+                    R.drawable.ic_mtrl_sensor, Helper.getResString(R.string.game_collision), Helper.getResString(R.string.game_target_tag),
                     v -> promptCollisionTag(selected));
 
             for (ScriptInfo info : findParameterizedScripts(targetId, GameScriptNode.EVENT_COLLISION)) {
-                String label = info.param.isEmpty() ? "Collision: Any" : "Collide: " + info.param;
+                String label = info.param.isEmpty() ? Helper.getResString(R.string.game_collision_any) : Helper.getResString(R.string.game_collide_prefix, info.param);
                 addEventCard(targetId, GameScriptNode.EVENT_COLLISION, info.param,
                         R.drawable.ic_mtrl_sensor, label,
                         v -> openBlocks(selected, GameScriptNode.EVENT_COLLISION, info.param));
@@ -680,7 +680,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 || GameObjectBean.TYPE_HUD_TOGGLE.equals(type)
                 || GameObjectBean.TYPE_HUD_TOUCH_AREA.equals(type);
         if (isActionHud) {
-            String clickLabel = GameObjectBean.TYPE_HUD_TOGGLE.equals(type) ? "On Toggle" : "On Click";
+            String clickLabel = GameObjectBean.TYPE_HUD_TOGGLE.equals(type) ? Helper.getResString(R.string.game_on_toggle) : Helper.getResString(R.string.game_on_click);
             addEventCard(targetId, GameScriptNode.EVENT_BUTTON, "",
                     R.drawable.ic_mtrl_button_click, clickLabel,
                     v -> openBlocks(selected, GameScriptNode.EVENT_BUTTON, ""));
@@ -688,19 +688,19 @@ public class GamePropertyPanelView extends LinearLayout {
         for (ScriptInfo info : findParameterizedScripts(targetId, GameScriptNode.EVENT_BUTTON)) {
             if (!info.param.isEmpty()) {
                 addEventCard(targetId, GameScriptNode.EVENT_BUTTON, info.param,
-                        R.drawable.ic_mtrl_button_click, "Button: " + info.param,
+                        R.drawable.ic_mtrl_button_click, Helper.getResString(R.string.game_button_prefix, info.param),
                         v -> openBlocks(selected, GameScriptNode.EVENT_BUTTON, info.param));
             }
         }
 
         addEventCard(targetId, GameScriptNode.EVENT_MESSAGE, null,
-                R.drawable.ic_mtrl_chat, "Message", "By key",
+                R.drawable.ic_mtrl_chat, Helper.getResString(R.string.game_message), Helper.getResString(R.string.game_by_key),
                 v -> promptMessageEvent(selected));
 
         for (ScriptInfo info : findParameterizedScripts(targetId, GameScriptNode.EVENT_MESSAGE)) {
             if (!info.param.isEmpty()) {
                 addEventCard(targetId, GameScriptNode.EVENT_MESSAGE, info.param,
-                        R.drawable.ic_mtrl_chat, "Msg: " + info.param,
+                        R.drawable.ic_mtrl_chat, Helper.getResString(R.string.game_msg_prefix, info.param),
                         v -> openBlocks(selected, GameScriptNode.EVENT_MESSAGE, info.param));
             }
         }
@@ -811,7 +811,7 @@ public class GamePropertyPanelView extends LinearLayout {
     private void addEventCard(String targetId, String eventType, @Nullable String eventParam,
                               @DrawableRes int iconRes, String title, OnClickListener click) {
         int blockCount = countScriptBlocks(targetId, eventType, eventParam);
-        String sub = blockCount == 1 ? "1 block" : blockCount + " blocks";
+        String sub = blockCount == 1 ? Helper.getResString(R.string.game_block_count_one) : Helper.getResString(R.string.game_block_count, blockCount);
         addEventCard(targetId, eventType, eventParam, iconRes, title, sub, click);
     }
 
@@ -843,7 +843,7 @@ public class GamePropertyPanelView extends LinearLayout {
         tvTitle.setTextColor(hasBlocks ? colorPrimary : colorOnSurface);
 
         tvSub.setVisibility(VISIBLE);
-        tvSub.setText(hasBlocks ? (blockCount == 1 ? "1 block" : blockCount + " blocks") : fallbackSub);
+        tvSub.setText(hasBlocks ? (blockCount == 1 ? Helper.getResString(R.string.game_block_count_one) : Helper.getResString(R.string.game_block_count, blockCount)) : fallbackSub);
         tvSub.setTextSize(10f);
         tvSub.setTextColor(hasBlocks ? colorPrimary : colorOnSurfaceVariant);
     }
@@ -1002,15 +1002,15 @@ public class GamePropertyPanelView extends LinearLayout {
         Context context = getContext();
         LinearLayout box = createDialogContainer(context);
 
-        EditText etX = createStyledEditText(context, formatFloat(selected.x), "Position X", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        EditText etY = createStyledEditText(context, formatFloat(selected.y), "Position Y", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        EditText etW = createStyledEditText(context, formatFloat(selected.width), "Width", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        EditText etH = createStyledEditText(context, formatFloat(selected.height), "Height", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        EditText etX = createStyledEditText(context, formatFloat(selected.x), Helper.getResString(R.string.game_position_x), InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
+        EditText etY = createStyledEditText(context, formatFloat(selected.y), Helper.getResString(R.string.game_position_y), InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
+        EditText etW = createStyledEditText(context, formatFloat(selected.width), Helper.getResString(R.string.game_width), InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        EditText etH = createStyledEditText(context, formatFloat(selected.height), Helper.getResString(R.string.game_height), InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
 
-        box.addView(labeledField(context, "Position X", etX));
-        box.addView(labeledField(context, "Position Y", etY));
-        box.addView(labeledField(context, "Width", etW));
-        box.addView(labeledField(context, "Height", etH));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_position_x), etX));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_position_y), etY));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_width), etW));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_height), etH));
 
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_position_size))
@@ -1040,7 +1040,7 @@ public class GamePropertyPanelView extends LinearLayout {
         LinearLayout box = createDialogContainer(context);
 
         TextView tvAngle = new TextView(context);
-        tvAngle.setText(String.format(Locale.US, "Rotation: %.0f°", selected.rotation));
+        tvAngle.setText(String.format(Locale.US, Helper.getResString(R.string.game_rotation_format), selected.rotation));
         tvAngle.setTextColor(colorOnSurface);
         tvAngle.setTypeface(null, Typeface.BOLD);
         box.addView(tvAngle);
@@ -1051,13 +1051,13 @@ public class GamePropertyPanelView extends LinearLayout {
         seekBar.setProgress(initAngle);
         box.addView(seekBar);
 
-        EditText etRot = createStyledEditText(context, formatFloat(selected.rotation), "Angle (degrees)",
+        EditText etRot = createStyledEditText(context, formatFloat(selected.rotation), Helper.getResString(R.string.game_angle_degrees),
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        EditText etScaleX = createStyledEditText(context, formatFloat(selected.scaleX == 0f ? 1f : selected.scaleX), "Scale X",
+        EditText etScaleX = createStyledEditText(context, formatFloat(selected.scaleX == 0f ? 1f : selected.scaleX), Helper.getResString(R.string.game_scale_x),
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        EditText etScaleY = createStyledEditText(context, formatFloat(selected.scaleY == 0f ? 1f : selected.scaleY), "Scale Y",
+        EditText etScaleY = createStyledEditText(context, formatFloat(selected.scaleY == 0f ? 1f : selected.scaleY), Helper.getResString(R.string.game_scale_y),
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        EditText etAlpha = createStyledEditText(context, formatFloat(selected.alpha <= 0f ? 1f : selected.alpha), "Opacity (0.1 - 1.0)",
+        EditText etAlpha = createStyledEditText(context, formatFloat(selected.alpha <= 0f ? 1f : selected.alpha), Helper.getResString(R.string.game_opacity_hint),
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
 
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -1078,10 +1078,10 @@ public class GamePropertyPanelView extends LinearLayout {
             }
         });
 
-        box.addView(labeledField(context, "Angle (°)", etRot));
-        box.addView(labeledField(context, "Scale X", etScaleX));
-        box.addView(labeledField(context, "Scale Y", etScaleY));
-        box.addView(labeledField(context, "Opacity (0..1)", etAlpha));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_angle), etRot));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_scale_x), etScaleX));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_scale_y), etScaleY));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_opacity), etAlpha));
 
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_rotation_scale_opacity))
@@ -1109,7 +1109,7 @@ public class GamePropertyPanelView extends LinearLayout {
     private void showZIndexDialog() {
         Context context = getContext();
         LinearLayout box = createDialogContainer(context);
-        EditText etZ = createStyledEditText(context, String.valueOf(selected.zIndex), "Z-Index Layer",
+        EditText etZ = createStyledEditText(context, String.valueOf(selected.zIndex), Helper.getResString(R.string.game_z_layer),
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
         box.addView(etZ);
 
@@ -1139,14 +1139,14 @@ public class GamePropertyPanelView extends LinearLayout {
         LinearLayout box = createDialogContainer(context);
         boolean isDialogBox = GameObjectBean.TYPE_HUD_DIALOG.equals(selected.type);
         EditText etText = createStyledEditText(context, nonEmpty(selected.text, ""),
-                isDialogBox ? "Dialogue message body" : "Visible text (HUD/Button)", InputType.TYPE_CLASS_TEXT);
+                isDialogBox ? Helper.getResString(R.string.game_dialogue_message_hint) : Helper.getResString(R.string.game_visible_text_hint), InputType.TYPE_CLASS_TEXT);
         EditText etAction = createStyledEditText(context, nonEmpty(selected.actionKey, ""),
-                isDialogBox ? "Speaker name (e.g., Hero, NPC)" : "ActionKey (e.g., jump, fire)", InputType.TYPE_CLASS_TEXT);
-        box.addView(labeledField(context, isDialogBox ? "Dialogue Text" : "Text", etText));
-        box.addView(labeledField(context, isDialogBox ? "Speaker Name" : "Action Key", etAction));
+                isDialogBox ? Helper.getResString(R.string.game_speaker_hint) : Helper.getResString(R.string.game_action_key_hint), InputType.TYPE_CLASS_TEXT);
+        box.addView(labeledField(context, isDialogBox ? Helper.getResString(R.string.game_dialogue_text) : Helper.getResString(R.string.game_text), etText));
+        box.addView(labeledField(context, isDialogBox ? Helper.getResString(R.string.game_speaker_name) : Helper.getResString(R.string.game_action_key), etAction));
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle(isDialogBox ? "Dialog Text & Speaker" : "Text & Action")
+                .setTitle(isDialogBox ? Helper.getResString(R.string.game_dialog_text_speaker) : Helper.getResString(R.string.game_text_action_title))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
                     pushUndo();
@@ -1166,8 +1166,8 @@ public class GamePropertyPanelView extends LinearLayout {
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
         EditText etVy = createStyledEditText(context, formatFloat(selected.velocityY), "0",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        box.addView(labeledField(context, "Initial Velocity X (px/s)", etVx));
-        box.addView(labeledField(context, "Initial Velocity Y (px/s)", etVy));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_initial_velocity_x), etVx));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_initial_velocity_y), etVy));
 
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_initial_velocity))
@@ -1206,8 +1206,8 @@ public class GamePropertyPanelView extends LinearLayout {
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         EditText etMax = createStyledEditText(context, formatFloat(maxVal), "100",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        box.addView(labeledField(context, "Current Value", etCur));
-        box.addView(labeledField(context, "Max Value", etMax));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_current_value), etCur));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_max_value), etMax));
 
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_hud_bar_value))
@@ -1271,9 +1271,9 @@ public class GamePropertyPanelView extends LinearLayout {
         EditText etFriction = createStyledEditText(context, formatFloat(selected.friction), "0.0 - 1.0",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
 
-        box.addView(labeledField(context, "Gravity Scale", etGrav));
-        box.addView(labeledField(context, "Bounce", etBounce));
-        box.addView(labeledField(context, "Friction", etFriction));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_gravity_scale), etGrav));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_bounce), etBounce));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_friction), etFriction));
 
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_object_2d_physics))
@@ -1303,51 +1303,51 @@ public class GamePropertyPanelView extends LinearLayout {
         switch (selected.type) {
             case GameObjectBean.TYPE_GOAL -> {
                 String targetLabel = resolveSceneTargetLabel(selected.targetScene);
-                addPropertyCard(R.drawable.ic_mtrl_next, "Target Scene", targetLabel, 0,
+                addPropertyCard(R.drawable.ic_mtrl_next, Helper.getResString(R.string.game_target_scene), targetLabel, 0,
                         v -> showGoalTargetDialog());
             }
             case GameObjectBean.TYPE_SPAWNER -> {
-                String spLabel = nonEmpty(selected.prefabName, "Choose prefab") + " (" + formatFloat(selected.cooldownSec) + "s)";
-                addPropertyCard(R.drawable.ic_mtrl_add_circle, "Spawner", spLabel, 0,
+                String spLabel = nonEmpty(selected.prefabName, Helper.getResString(R.string.game_choose_prefab)) + " (" + formatFloat(selected.cooldownSec) + "s)";
+                addPropertyCard(R.drawable.ic_mtrl_add_circle, Helper.getResString(R.string.game_spawner), spLabel, 0,
                         v -> showSpawnerConfigDialog());
             }
             case GameObjectBean.TYPE_PARALLAX_BG -> {
                 String pLabel = formatFloat(selected.parallaxX) + "x, scroll " + formatFloat(selected.moveX);
-                addPropertyCard(R.drawable.ic_mtrl_pattern, "Parallax / Scroll", pLabel, 0,
+                addPropertyCard(R.drawable.ic_mtrl_pattern, Helper.getResString(R.string.game_parallax_scroll), pLabel, 0,
                         v -> showMotionConfigDialog(true));
             }
             case GameObjectBean.TYPE_MOVING_PLATFORM -> {
                 String mLabel = "spd=" + formatFloat(selected.speed) + "\n(" + formatFloat(selected.moveX) + "," + formatFloat(selected.moveY) + ")";
-                addPropertyCard(R.drawable.ic_mtrl_swipe_horizontal, "Motion / Speed", mLabel, 0,
+                addPropertyCard(R.drawable.ic_mtrl_swipe_horizontal, Helper.getResString(R.string.game_motion_speed), mLabel, 0,
                         v -> showMotionConfigDialog(false));
             }
             case GameObjectBean.TYPE_BOUNCE_PAD -> {
-                addPropertyCard(R.drawable.ic_mtrl_arrow_up, "Bounce Power", formatFloat(selected.speed), 0,
+                addPropertyCard(R.drawable.ic_mtrl_arrow_up, Helper.getResString(R.string.game_bounce_power), formatFloat(selected.speed), 0,
                         v -> showBouncePowerDialog());
             }
             case GameObjectBean.TYPE_PROJECTILE -> {
                 String mLabel = "spd=" + formatFloat(selected.speed) + " (" + formatFloat(selected.moveX) + "," + formatFloat(selected.moveY) + ")";
-                addPropertyCard(R.drawable.ic_mtrl_swipe_horizontal, "Motion / Speed", mLabel, 0,
+                addPropertyCard(R.drawable.ic_mtrl_swipe_horizontal, Helper.getResString(R.string.game_motion_speed), mLabel, 0,
                         v -> showMotionConfigDialog(false));
-                addPropertyCard(R.drawable.ic_mtrl_star, "Damage", formatFloat(selected.damage), 0,
-                        v -> showDamageOrValueDialog("Damage"));
+                addPropertyCard(R.drawable.ic_mtrl_star, Helper.getResString(R.string.game_damage), formatFloat(selected.damage), 0,
+                        v -> showDamageOrValueDialog(Helper.getResString(R.string.game_damage)));
             }
             case GameObjectBean.TYPE_HUD_BAR -> {
-                addPropertyCard(R.drawable.ic_mtrl_progress_bar, "Bar Value", nonEmpty(selected.text, "100/100"), 0,
+                addPropertyCard(R.drawable.ic_mtrl_progress_bar, Helper.getResString(R.string.game_bar_value), nonEmpty(selected.text, "100/100"), 0,
                         v -> showHudBarValueDialog());
             }
             case GameObjectBean.TYPE_ANIMATED_SPRITE -> {
-                String fLabel = nonEmpty(selected.spriteFrames, "No frames") + " @ " + formatFloat(selected.animFps) + "fps";
-                addPropertyCard(R.drawable.ic_mtrl_animation, "Anim Frames", fLabel, 0,
+                String fLabel = nonEmpty(selected.spriteFrames, Helper.getResString(R.string.game_no_frames)) + " @ " + formatFloat(selected.animFps) + "fps";
+                addPropertyCard(R.drawable.ic_mtrl_animation, Helper.getResString(R.string.game_anim_frames), fLabel, 0,
                         v -> showAnimFramesDialog());
             }
             case GameObjectBean.TYPE_HAZARD, GameObjectBean.TYPE_COLLECTIBLE, GameObjectBean.TYPE_DEATH_ZONE -> {
-                String lbl = GameObjectBean.TYPE_COLLECTIBLE.equals(selected.type) ? "Points" : "Damage";
+                String lbl = GameObjectBean.TYPE_COLLECTIBLE.equals(selected.type) ? Helper.getResString(R.string.game_points) : Helper.getResString(R.string.game_damage);
                 addPropertyCard(R.drawable.ic_mtrl_star, lbl, formatFloat(selected.damage), 0,
                         v -> showDamageOrValueDialog(lbl));
             }
             case GameObjectBean.TYPE_HUD_TOGGLE -> {
-                addToggleCard(R.drawable.ic_mtrl_switch, "State", selected.toggled ? "ON" : "OFF", selected.toggled,
+                addToggleCard(R.drawable.ic_mtrl_switch, Helper.getResString(R.string.game_state), selected.toggled ? Helper.getResString(R.string.game_on) : Helper.getResString(R.string.game_off), selected.toggled,
                         v -> {
                             pushUndo();
                             selected.toggled = !selected.toggled;
@@ -1361,10 +1361,10 @@ public class GamePropertyPanelView extends LinearLayout {
 
     private String resolveSceneTargetLabel(@Nullable String targetScene) {
         if (targetScene == null || targetScene.trim().isEmpty() || "__next__".equals(targetScene)) {
-            return "Next Scene";
+            return Helper.getResString(R.string.game_next_scene);
         }
         if ("__prev__".equals(targetScene)) {
-            return "Previous Scene";
+            return Helper.getResString(R.string.game_previous_scene);
         }
         if (project != null && project.scenes != null) {
             for (GameScene s : project.scenes) {
@@ -1377,12 +1377,12 @@ public class GamePropertyPanelView extends LinearLayout {
     }
 
     private static String formatBoundsMode(@Nullable String mode) {
-        if (mode == null) return "Free";
+        if (mode == null) return Helper.getResString(R.string.game_bounds_free);
         return switch (mode) {
-            case GameScene.WORLD_BOUNDS_SOLID -> "Solid Edges";
-            case GameScene.WORLD_BOUNDS_RESPAWN_BOTTOM -> "Respawn Fall";
-            case GameScene.WORLD_BOUNDS_RESTART_BOTTOM -> "Restart Fall";
-            default -> "Free";
+            case GameScene.WORLD_BOUNDS_SOLID -> Helper.getResString(R.string.game_bounds_solid);
+            case GameScene.WORLD_BOUNDS_RESPAWN_BOTTOM -> Helper.getResString(R.string.game_bounds_respawn);
+            case GameScene.WORLD_BOUNDS_RESTART_BOTTOM -> Helper.getResString(R.string.game_bounds_restart);
+            default -> Helper.getResString(R.string.game_bounds_free);
         };
     }
 
@@ -1397,13 +1397,13 @@ public class GamePropertyPanelView extends LinearLayout {
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         EditText etH = createStyledEditText(context, formatFloat(scene.getEffectiveWorldHeight(project)), "720",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        box.addView(labeledField(context, "World Width (0 = Match Camera)", etW));
-        box.addView(labeledField(context, "World Height (0 = Match Camera)", etH));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_world_width), etW));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_world_height), etH));
 
         LinearLayout presets = new LinearLayout(context);
         presets.setOrientation(HORIZONTAL);
         presets.setPadding(0, dp(8), 0, 0);
-        String[] pLabels = new String[]{"Camera", "Wide 3840", "Tall 2560", "Big 2560x1920"};
+        String[] pLabels = new String[]{Helper.getResString(R.string.game_camera), Helper.getResString(R.string.game_wide), Helper.getResString(R.string.game_tall), Helper.getResString(R.string.game_big)};
         float[] pWidths = new float[]{0f, 3840f, 720f, 2560f};
         float[] pHeights = new float[]{0f, 720f, 2560f, 1920f};
         presets.setPadding(0, dp(8), 0, dp(2));
@@ -1446,7 +1446,7 @@ public class GamePropertyPanelView extends LinearLayout {
         int currentPct = Math.round(Math.max(0f, Math.min(1f, scene.ambientDarkness)) * 100f);
         EditText etPct = createStyledEditText(context, String.valueOf(currentPct), "0 - 100",
                 InputType.TYPE_CLASS_NUMBER);
-        box.addView(labeledField(context, "Ambient Darkness (%)", etPct));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_ambient_darkness), etPct));
 
         HorizontalScrollView hsv = new HorizontalScrollView(context);
         hsv.setHorizontalScrollBarEnabled(false);
@@ -1455,7 +1455,7 @@ public class GamePropertyPanelView extends LinearLayout {
         presets.setOrientation(HORIZONTAL);
         presets.setPadding(0, dp(8), 0, dp(2));
         int[] pcts = new int[]{0, 45, 85};
-        String[] labels = new String[]{"0% Day", "45% Dusk", "85% Night"};
+        String[] labels = new String[]{Helper.getResString(R.string.game_light_day), Helper.getResString(R.string.game_light_dusk), Helper.getResString(R.string.game_light_night)};
         for (int i = 0; i < pcts.length; i++) {
             int val = pcts[i];
             MaterialButton btn = createCompactOutlinedButton(context, labels[i], 11.5f);
@@ -1488,10 +1488,10 @@ public class GamePropertyPanelView extends LinearLayout {
                 GameScene.WORLD_BOUNDS_RESTART_BOTTOM
         };
         final String[] labels = new String[]{
-                "Free (No World Borders)",
-                "Solid World Edges (Keep Inside)",
-                "Respawn at Checkpoint on Fall",
-                "Restart Scene on Bottom Fall"
+                Helper.getResString(R.string.game_bounds_free_desc),
+                Helper.getResString(R.string.game_bounds_solid_desc),
+                Helper.getResString(R.string.game_bounds_respawn_desc),
+                Helper.getResString(R.string.game_bounds_restart_desc)
         };
         int checked = 0;
         for (int i = 0; i < modes.length; i++) {
@@ -1582,7 +1582,7 @@ public class GamePropertyPanelView extends LinearLayout {
         spPrefab.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, candidateLabels));
         int selIdx = Math.max(0, candidateValues.indexOf(nonEmpty(selected.prefabName, "")));
         spPrefab.setSelection(selIdx);
-        box.addView(labeledField(context, "Prefab / Object to Spawn", spPrefab));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_prefab_spawn), spPrefab));
 
         EditText etInterval = createStyledEditText(context, formatFloat(selected.cooldownSec), "1.5",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
@@ -1591,9 +1591,9 @@ public class GamePropertyPanelView extends LinearLayout {
         EditText etMoveY = createStyledEditText(context, formatFloat(selected.moveY), "180",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
 
-        box.addView(labeledField(context, "Spawn Interval (seconds, 0 = manual)", etInterval));
-        box.addView(labeledField(context, "Initial Velocity X", etMoveX));
-        box.addView(labeledField(context, "Initial Velocity Y", etMoveY));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_spawn_interval), etInterval));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_velocity_x), etMoveX));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_velocity_y), etMoveY));
 
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_spawner_emitter_config))
@@ -1630,18 +1630,18 @@ public class GamePropertyPanelView extends LinearLayout {
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
 
         if (isParallax) {
-            box.addView(labeledField(context, "Parallax Factor X (0 = fixed, 1 = world)", etParX));
-            box.addView(labeledField(context, "Parallax Factor Y (0 = fixed, 1 = world)", etParY));
-            box.addView(labeledField(context, "Auto Scroll Speed X (px/sec)", etMoveX));
-            box.addView(labeledField(context, "Auto Scroll Speed Y (px/sec)", etMoveY));
+            box.addView(labeledField(context, Helper.getResString(R.string.game_parallax_x), etParX));
+            box.addView(labeledField(context, Helper.getResString(R.string.game_parallax_y), etParY));
+            box.addView(labeledField(context, Helper.getResString(R.string.game_autoscroll_x), etMoveX));
+            box.addView(labeledField(context, Helper.getResString(R.string.game_autoscroll_y), etMoveY));
         } else {
-            box.addView(labeledField(context, GameObjectBean.TYPE_BOUNCE_PAD.equals(selected.type) ? "Bounce Speed (%)" : "Speed", etSpeed));
-            box.addView(labeledField(context, "Move / Velocity X", etMoveX));
-            box.addView(labeledField(context, "Move / Velocity Y", etMoveY));
+            box.addView(labeledField(context, GameObjectBean.TYPE_BOUNCE_PAD.equals(selected.type) ? Helper.getResString(R.string.game_bounce_speed_percent) : Helper.getResString(R.string.game_speed), etSpeed));
+            box.addView(labeledField(context, Helper.getResString(R.string.game_move_x), etMoveX));
+            box.addView(labeledField(context, Helper.getResString(R.string.game_move_y), etMoveY));
         }
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle(isParallax ? "Parallax & Auto-Scroll" : "Motion & Speed")
+                .setTitle(isParallax ? Helper.getResString(R.string.game_parallax_title) : Helper.getResString(R.string.game_motion_title))
                 .setView(sv)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
@@ -1671,11 +1671,11 @@ public class GamePropertyPanelView extends LinearLayout {
         EditText etFps = createStyledEditText(context, formatFloat(selected.animFps), "8",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
 
-        box.addView(labeledField(context, "Sprite Frames (comma-separated image names)", etFrames));
-        box.addView(labeledField(context, "Animation FPS", etFps));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_sprite_frames), etFrames));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_animation_fps), etFps));
 
-        MaterialButton btnAddFrame = createCompactOutlinedButton(context, "Append Image Frame...", 12f);
-        btnAddFrame.setOnClickListener(v -> showImagePickerDialog("Add Animation Frame", "", img -> {
+        MaterialButton btnAddFrame = createCompactOutlinedButton(context, Helper.getResString(R.string.game_append_frame), 12f);
+        btnAddFrame.setOnClickListener(v -> showImagePickerDialog(Helper.getResString(R.string.game_add_animation_frame), "", img -> {
             if (img != null && !img.isEmpty()) {
                 String cur = etFrames.getText().toString().trim();
                 etFrames.setText(cur.isEmpty() ? img : cur + "," + img);
@@ -1704,7 +1704,7 @@ public class GamePropertyPanelView extends LinearLayout {
         LinearLayout box = createDialogContainer(context);
         EditText etPower = createStyledEditText(context, formatFloat(selected.speed), "680",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        box.addView(labeledField(context, "Jump Impulse (px/sec)", etPower));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_jump_impulse), etPower));
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_bounce_pad_power))
                 .setView(box)
@@ -1723,7 +1723,7 @@ public class GamePropertyPanelView extends LinearLayout {
         LinearLayout box = createDialogContainer(context);
         EditText etVal = createStyledEditText(context, formatFloat(selected.damage), "1",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        box.addView(labeledField(context, label + " Value", etVal));
+        box.addView(labeledField(context, Helper.getResString(R.string.game_value_suffix, label), etVal));
         new MaterialAlertDialogBuilder(context)
                 .setTitle(label)
                 .setView(box)
@@ -1743,7 +1743,7 @@ public class GamePropertyPanelView extends LinearLayout {
     private void showSceneGravityDialog() {
         Context context = getContext();
         LinearLayout box = createDialogContainer(context);
-        EditText etGrav = createStyledEditText(context, formatFloat(scene.gravityY), "e.g., 980",
+        EditText etGrav = createStyledEditText(context, formatFloat(scene.gravityY), Helper.getResString(R.string.game_gravity_hint),
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
         box.addView(etGrav);
 
@@ -1753,7 +1753,7 @@ public class GamePropertyPanelView extends LinearLayout {
         LinearLayout presets = new LinearLayout(context);
         presets.setOrientation(HORIZONTAL);
         presets.setPadding(0, dp(8), 0, dp(2));
-        String[] labels = new String[]{"0 (Top-Down)", "600 (Moon)", "980 (Normal)"};
+        String[] labels = new String[]{Helper.getResString(R.string.game_gravity_topdown), Helper.getResString(R.string.game_gravity_moon), Helper.getResString(R.string.game_gravity_normal)};
         float[] values = new float[]{0f, 600f, 980f};
         for (int i = 0; i < labels.length; i++) {
             float val = values[i];
@@ -1880,7 +1880,7 @@ public class GamePropertyPanelView extends LinearLayout {
 
         final androidx.appcompat.app.AlertDialog[] dialogRef = new androidx.appcompat.app.AlertDialog[1];
 
-        list.addView(createResourceRow(context, "None (use color)", null, TextUtils.isEmpty(currentValue), v -> {
+        list.addView(createResourceRow(context, Helper.getResString(R.string.game_none_use_color), null, TextUtils.isEmpty(currentValue), v -> {
             onPicked.accept("");
             if (dialogRef[0] != null) dialogRef[0].dismiss();
         }));
@@ -1928,7 +1928,7 @@ public class GamePropertyPanelView extends LinearLayout {
 
         final androidx.appcompat.app.AlertDialog[] dialogRef = new androidx.appcompat.app.AlertDialog[1];
 
-        list.addView(createSimpleResourceRow(context, R.drawable.ic_mtrl_music, "None", TextUtils.isEmpty(currentValue), v -> {
+        list.addView(createSimpleResourceRow(context, R.drawable.ic_mtrl_music, Helper.getResString(R.string.game_none), TextUtils.isEmpty(currentValue), v -> {
             onPicked.accept("");
             if (dialogRef[0] != null) dialogRef[0].dismiss();
         }));
@@ -1973,7 +1973,7 @@ public class GamePropertyPanelView extends LinearLayout {
 
         final androidx.appcompat.app.AlertDialog[] dialogRef = new androidx.appcompat.app.AlertDialog[1];
 
-        list.addView(createSimpleResourceRow(context, R.drawable.ic_mtrl_font, "Default Font", TextUtils.isEmpty(currentValue), v -> {
+        list.addView(createSimpleResourceRow(context, R.drawable.ic_mtrl_font, Helper.getResString(R.string.game_default_font), TextUtils.isEmpty(currentValue), v -> {
             onPicked.accept("");
             if (dialogRef[0] != null) dialogRef[0].dismiss();
         }));
@@ -2120,7 +2120,7 @@ public class GamePropertyPanelView extends LinearLayout {
             return;
         }
         String defaultName = nonEmpty(selected.name, selected.id);
-        showTextInputDialog("Save as Prefab", defaultName, "Prefab name", name -> {
+        showTextInputDialog(Helper.getResString(R.string.game_save_prefab), defaultName, Helper.getResString(R.string.game_prefab_name), name -> {
             String trimmed = name.trim();
             if (trimmed.isEmpty()) {
                 return;
@@ -2168,7 +2168,7 @@ public class GamePropertyPanelView extends LinearLayout {
         String name = nonEmpty(selected.name, selected.id);
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.ui_delete_object))
-                .setMessage("Delete \"" + name + "\" and its attached scripts?")
+                .setMessage(Helper.getResString(R.string.game_delete_object_message, name))
                 .setPositiveButton(R.string.common_word_delete, (d, w) -> {
                     pushUndo();
                     scene.removeObjectCascade(selected.id);

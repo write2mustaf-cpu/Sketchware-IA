@@ -118,7 +118,7 @@ public class GameObjectsTabView extends FrameLayout {
         componentList = findViewById(R.id.component_list);
         fab = findViewById(R.id.fab);
 
-        emptyMessage.setText("No 2D objects in this scene.\nTap + to add one.");
+        emptyMessage.setText(Helper.getResString(R.string.game_no_objects));
         componentList.setLayoutManager(new LinearLayoutManager(context, RecyclerView.VERTICAL, false));
         adapter = new ObjectAdapter();
         componentList.setAdapter(adapter);
@@ -254,18 +254,18 @@ public class GameObjectsTabView extends FrameLayout {
         List<QuickEventDef> defs = new ArrayList<>();
         String type = obj != null && obj.type != null ? obj.type : GameObjectBean.TYPE_SPRITE;
         if (!GameObjectBean.TYPE_CAMERA.equals(type) && !GameObjectBean.TYPE_SPAWNER.equals(type)) {
-            defs.add(new QuickEventDef(GameScriptNode.EVENT_TOUCH, "On Touch", "On Touch", R.drawable.ic_mtrl_touch));
+            defs.add(new QuickEventDef(GameScriptNode.EVENT_TOUCH, Helper.getResString(R.string.game_on_touch), Helper.getResString(R.string.game_on_touch), R.drawable.ic_mtrl_touch));
         }
         if (GamePropertyPanelView.supportsPhysics(obj)) {
-            defs.add(new QuickEventDef(GameScriptNode.EVENT_COLLISION, "Collision", "On Collision", R.drawable.ic_mtrl_sensor));
+            defs.add(new QuickEventDef(GameScriptNode.EVENT_COLLISION, Helper.getResString(R.string.game_collision), Helper.getResString(R.string.game_on_collision), R.drawable.ic_mtrl_sensor));
         }
-        defs.add(new QuickEventDef(GameScriptNode.EVENT_UPDATE, "On Update", "On Update", R.drawable.ic_mtrl_run));
-        defs.add(new QuickEventDef(GameScriptNode.EVENT_SCENE_START, "On Start", "On Start", R.drawable.ic_mtrl_code));
+        defs.add(new QuickEventDef(GameScriptNode.EVENT_UPDATE, Helper.getResString(R.string.game_on_update), Helper.getResString(R.string.game_on_update), R.drawable.ic_mtrl_run));
+        defs.add(new QuickEventDef(GameScriptNode.EVENT_SCENE_START, Helper.getResString(R.string.game_on_start), Helper.getResString(R.string.game_on_start), R.drawable.ic_mtrl_code));
         boolean isActionHud = GameObjectBean.TYPE_HUD_BUTTON.equals(type)
                 || GameObjectBean.TYPE_HUD_TOGGLE.equals(type)
                 || GameObjectBean.TYPE_HUD_TOUCH_AREA.equals(type);
         if (isActionHud || (obj != null && findFirstScript(obj.id, GameScriptNode.EVENT_BUTTON) != null)) {
-            String clickLabel = GameObjectBean.TYPE_HUD_TOGGLE.equals(type) ? "On Toggle" : "On Click";
+            String clickLabel = GameObjectBean.TYPE_HUD_TOGGLE.equals(type) ? Helper.getResString(R.string.game_on_toggle) : Helper.getResString(R.string.game_on_click);
             defs.add(new QuickEventDef(GameScriptNode.EVENT_BUTTON, clickLabel, clickLabel, R.drawable.ic_mtrl_button_click));
         }
         return defs;

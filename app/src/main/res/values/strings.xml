@@ -4857,4 +4857,7 @@ Tap + to create a channel.</string>
     <string name="ui_changelog_error_details">(Details: Invalid data type of &quot;%1$s&quot;)</string>
     <string name="ui_drag_to_see_actions">Drag here to see the Actions</string>
     <string name="ui_edit_command">Edit command</string>
+    <string name="property_input_slider">Slider</string>
+    <string name="property_indent_value">left: %1$d, top: %2$d, right: %3$d, bottom: %4$d</string>
+    <string name="property_none">NONE</string>
 </resources>

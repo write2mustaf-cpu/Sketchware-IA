@@ -2119,7 +2119,7 @@ ACTION_VIEW
     <string name="ia_group_label">مجموعة</string>
     <string name="ia_enabled_label">ممكّن</string>
     <string name="ia_multi_key_mode_label">وضع المفاتيح المتعددة</string>
-    <string name="ia_response_api_label">واجهة برمجة تطبيقات الاستجابة (/ الردود)</string>
+    <string name="ia_response_api_label">واجهة برمجة تطبيقات الاستجابة (/responses)</string>
     <string name="ia_get_account_balance_label">الحصول على رصيد الحساب</string>
     <string name="ia_network_label">شبكة</string>
     <string name="ia_name_label">اسم</string>
@@ -2158,12 +2158,12 @@ ACTION_VIEW
     <string name="ia_provider_open_failed">تعذّر فتح إعدادات المزود</string>
     <string name="ia_api_base_url_label">عنوان URL الأساسي لواجهة برمجة التطبيقات</string>
     <string name="ia_api_path_label">مسار واجهة برمجة التطبيقات</string>
-    <string name="ia_api_path_default_hint">/الدردشة/الإكمال</string>
+    <string name="ia_api_path_default_hint">/chat/completions</string>
     <string name="ia_tab_config">التكوين</string>
     <string name="ia_tab_models">نماذج</string>
     <string name="ia_no_models_title">لا نماذج</string>
     <string name="ia_no_models_subtitle">اضغط على الأزرار أدناه لإضافة نماذج</string>
-    <string name="ia_fetch_models">أحضر</string>
+    <string name="ia_fetch_models">جلب</string>
     <string name="ia_add_model">إضافة نموذج</string>
     <string name="ia_add_model_title">إضافة نموذج</string>
     <string name="ia_tab_basic">أساسي</string>
@@ -2280,7 +2280,7 @@ ACTION_VIEW
     <string name="chat_menu_export_chat">تصدير الدردشة (.txt)</string>
     <string name="chat_menu_cancel_run">إلغاء التشغيل الحالي</string>
     <string name="chat_menu_rollback_checkpoint">التراجع عن نقطة التفتيش الأخيرة</string>
-    <string name="chat_menu_show_debug">سجل الأداء الأكثر وضوحًا</string>
+    <string name="chat_menu_show_debug">إظهار سجل الأداء</string>
     <string name="chat_menu_hide_debug">إخفاء سجل الأداء</string>
     <string name="chat_debug_enabled">تم تمكين تسجيل الأداء</string>
     <string name="chat_debug_disabled">تم تعطيل تسجيل الأداء</string>
@@ -2398,7 +2398,7 @@ ACTION_VIEW
     <string name="chat_artifacts_file_detail">+%1$d -%2$d في %3$s</string>
     <string name="chat_artifacts_tool_summary">ملخص الأداة المجمعة</string>
     <string name="chat_plan_status_pending">قيد الانتظار</string>
-    <string name="chat_plan_status_running">جري</string>
+    <string name="chat_plan_status_running">قيد التشغيل</string>
     <string name="chat_plan_status_done">منتهي</string>
     <string name="chat_threads_title">محادثات الدردشة</string>
     <string name="chat_thread_create">محادثة جديدة</string>
@@ -2446,7 +2446,7 @@ ACTION_VIEW
     <string name="chat_tool_reject">رفض</string>
     <string name="chat_tool_cancel">إلغاء</string>
     <string name="chat_tool_status_waiting_approval">في انتظار الموافقة</string>
-    <string name="chat_tool_status_running">جري</string>
+    <string name="chat_tool_status_running">قيد التشغيل</string>
     <string name="chat_tool_status_done">منتهي</string>
     <string name="chat_tool_status_error">خطأ</string>
     <string name="chat_tool_status_cancelled">تم الإلغاء</string>
@@ -2460,7 +2460,7 @@ ACTION_VIEW
     <string name="chat_cancelled_suffix">[أُلغي بواسطة المستخدم]</string>
     <string name="chat_interrupted_streaming_tool">توقفت الأداة: %1$s</string>
     <string name="chat_tool_loop_detected">خطأ: تم اكتشاف حلقة. استُدعيت هذه الأداة 3 مرات بنفس الوسائط.</string>
-    <string name="chat_tool_loop_use_read_file">استخدم read_file في get_file.</string>
+    <string name="chat_tool_loop_use_read_file">استخدم read_file بدلاً من get_file.</string>
     <string name="chat_tool_loop_use_edit_tools">لتحرير الملفات، استخدم rewrite_file أو edit_file.</string>
     <string name="chat_tool_loop_try_different">جرّب طريقة أخرى أو اطلب توضيحًا.</string>
     <string name="chat_tool_approved_message">تمت الموافقة على الأداة. تشغيل الآن.</string>
@@ -2804,7 +2804,7 @@ ACTION_VIEW
     <string name="chat_plan_complete_preparing">اكتملت الخطوات؛ إعداد الرد النهائي.</string>
     <string name="chat_plan_context_message">تظهر المراجع والملفات والصور هنا أثناء التنفيذ.</string>
     <string name="chat_plan_context_title">سياق</string>
-    <string name="chat_plan_executing">جري…</string>
+    <string name="chat_plan_executing">جارٍ التنفيذ…</string>
     <string name="chat_plan_execution_title">تنفيذ</string>
     <string name="chat_plan_finalization_title">وضع اللمسات النهائية</string>
     <string name="chat_plan_remaining_required">%1$d لا تزال الخطوة (الخطوات) المطلوبة معلقة.</string>
@@ -2829,7 +2829,7 @@ ACTION_VIEW
     <string name="chat_status_multi_agent_ready">فريق متعدد الوكلاء جاهز؛ البدء بالتنفيذ…</string>
     <string name="chat_status_preparing_multi_agent">يقوم المخطط والمهندس المعماري بتحليل المهمة ...</string>
     <string name="chat_status_waiting_user">في انتظار المستخدم</string>
-    <string name="chat_status_working">عمل…</string>
+    <string name="chat_status_working">جارٍ العمل…</string>
     <string name="chat_technical_code_label">الكود الفني: %1$s</string>
     <string name="chat_tool_group_edit">تعديل</string>
     <string name="chat_tool_group_list">قائمة</string>
@@ -2842,9 +2842,9 @@ ACTION_VIEW
     <string name="chat_tool_summary_lists">القوائم</string>
     <string name="chat_tool_summary_no_tools">لا توجد أدوات حتى الآن</string>
     <string name="chat_tool_summary_other">آخر</string>
-    <string name="chat_tool_summary_reads">قراءة</string>
-    <string name="chat_tool_summary_running">جري</string>
-    <string name="chat_tool_summary_runs">تشغيل</string>
+    <string name="chat_tool_summary_reads">قراءات</string>
+    <string name="chat_tool_summary_running">قيد التشغيل</string>
+    <string name="chat_tool_summary_runs">عمليات تشغيل</string>
     <string name="chat_tool_summary_search">عمليات البحث</string>
     <string name="chat_view_plans_action">عرض الخطط</string>
     <string name="chat_voice_recognition_unsupported">التعرف على الصوت غير مدعوم</string>
@@ -3792,7 +3792,7 @@ ACTION_VIEW
     <string name="ui_provider_deleted">تم حذف %1$s</string>
     <string name="ui_unknown_build_error">خطأ بناء غير معروف</string>
     <string name="chat_error_retry_hint">أرسل الرسالة مرة أخرى لإعادة المحاولة.</string>
-    <string name="ai_error_run_failed">فشل التشغيل قبل أن يكتمل.</string>
+    <string name="ai_error_run_failed">فشل التنفيذ قبل أن يكتمل.</string>
     <string name="ai_provider_invalid_json">أعاد المزوّد JSON غير صالح: %1$s</string>
     <string name="ai_provider_stream_error">أغلق المزوّد البث مع خطأ: %1$s</string>
     <string name="ai_provider_error_in_http_response">أعاد المزوّد خطأً داخل استجابة HTTP صالحة: %1$s</string>

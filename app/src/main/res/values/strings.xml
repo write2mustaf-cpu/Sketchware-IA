@@ -1202,7 +1202,7 @@ Please click on Settings to allow permission for Storage. Without this permissio
 ex)\"*/*\", \"image/*\", \"audio/*\", \"text/*\""</string>
     <string name="component_description_firebase_auth">Firebase Auth allows online user authentication</string>
     <string name="component_description_firebase_storage">Firebase Storage is built for app developers who need to store and serve user-generated content.</string>
-    <string name="component_description_gyrosope">"The gyroscope measures the rate of rotation in rad/s around a device's x, y, and z axis."</string>
+    <string name="component_description_gyrosope">"The gyroscope measures the rate of rotation in rad/s around a device\'s x, y, and z axis."</string>
     <string name="component_description_compass">Reports the device heading from 0 to 360 degrees.</string>
     <string name="component_description_light_sensor">Measures ambient light in lux.</string>
     <string name="component_description_proximity_sensor">Measures the distance to a nearby object in centimeters.</string>
@@ -1334,7 +1334,7 @@ Choosing a theme mode lets you personalize the app\'s appearance, notes:\n
     <string name="design_library_firebase_button_goto_firebase_database">Go To Firebase Database</string>
     <string name="design_library_firebase_button_goto_firebase_storage">Go To Firebase Storage</string>
     <string name="design_library_firebase_description">If enabled, you will be able to use Firebase DB, Auth, and Storage Components.</string>
-    <string name="design_library_firebase_description_about_firebase">"Firebase Realtime Database is Google's cloud-based NoSQL database, where you can save and sync data realtime."</string>
+    <string name="design_library_firebase_description_about_firebase">"Firebase Realtime Database is Google\'s cloud-based NoSQL database, where you can save and sync data realtime."</string>
     <string name="design_library_firebase_description_settings">Project ID, App ID, and API Key must match the values inside the Firebase Console.</string>
     <string name="design_library_firebase_description_storage">Storage Bucket URL must match the value in Firebase Storage for it to work properly.</string>
     <string name="design_library_firebase_dialog_description_confirm_uncheck_firebase">If you uncheck the option for Firebase DB, existing Firebase components will be deleted. Are you sure you want to continue?</string>
@@ -1387,7 +1387,7 @@ You must enter the API key to operate the map normally."</string>
     <string name="design_library_message_confirm_uncheck_appcompat_and_design">The existing Drawer Layout and FAB will be deleted. Would you like to continue?</string>
     <string name="design_library_message_confirm_uncheck_google_map">The existing MapView will be deleted. Would you like to continue?</string>
     <string name="design_library_message_slow_down_compilation_time">Including the library may slow down the compilation time on certain devices.</string>
-    <string name="design_library_settings_guide_tutorial">"Please refer to the tutorial if it's your first time setting up."</string>
+    <string name="design_library_settings_guide_tutorial">"Please refer to the tutorial if it\'s your first time setting up."</string>
     <string name="design_library_settings_title_enabled">Enabled</string>
     <string name="design_library_title_appcompat">AppCompat</string>
     <string name="design_library_title_appcompat_and_design">AppCompat and Design</string>
@@ -1594,7 +1594,7 @@ Do you want to continue?"</string>
     <string name="invalid_value_rule_2">Only use letters(a-z), numbers and Special characters(.)</string>
     <string name="invalid_value_rule_3">Only use letters(a-z), numbers and Special characters(_)</string>
     <string name="invalid_value_rule_4">Only use small letters(a-z), numbers and special character(_)</string>
-    <string name="invalid_value_rule_5">"Special letters(&amp;, &lt;, >, \", ') are not allowed"</string>
+    <string name="invalid_value_rule_5">"Special letters(&amp;, &lt;, >, \", \') are not allowed"</string>
     <string name="invalid_value_rule_6">Spaces aren\'t allowed</string>
     <string name="logic_block_favorites_delete_message">Are you sure you want to delete your saved block from My Collection? This action can not be undone.</string>
     <string name="logic_block_favorites_delete_title">Delete from My Collection</string>
@@ -1611,7 +1611,7 @@ Please try again after removing the blocks with this list"</string>
     <string name="logic_editor_message_currently_used_variable">"Selected variable is currently used
 Please try again after removing the blocks with this variable"</string>
     <string name="logic_editor_message_name_requied">A valid name for Moreblock is required</string>
-    <string name="logic_editor_message_reserved_keywords">"Can't use reserved keywords"</string>
+    <string name="logic_editor_message_reserved_keywords">"Can\'t use reserved keywords"</string>
     <string name="logic_editor_message_select_copy_block">Select a block you want to copy</string>
     <string name="logic_editor_message_variable_name_must_start_letter">The variable name must start with a letter</string>
     <string name="logic_editor_more_block_actionbar_title_create_more_block">Create a new More Block</string>
@@ -1780,7 +1780,7 @@ But, components should be added manually for working correctly."</string>
     <string name="logic_more_block_desc_change_block_name">The name of moreblock is duplicated. Please edit the name of moreblock.</string>
     <string name="logic_more_block_favorites_save_guide">If you save this block, you can use this block in all projects.</string>
     <string name="logic_more_block_favorites_save_title">Save More Block to My Collection</string>
-    <string name="logic_more_block_message_missed_resource_exist">"Some of the resources couldn't be added to collection. Please check the resources."</string>
+    <string name="logic_more_block_message_missed_resource_exist">"Some of the resources couldn\'t be added to collection. Please check the resources."</string>
     <string name="logic_more_block_message_resource_added">Included resources are added to collection automatically.</string>
     <string name="logic_more_block_title_add_variable_resource">Variable And Resource Add Automatically</string>
     <string name="logic_more_block_title_change_block_name">Edit Moreblock Name</string>
@@ -1821,7 +1821,7 @@ But, components should be added manually for working correctly."</string>
     <string name="manage_export_url_message_complete_extend">Expand Expiration Date Success.</string>
     <string name="manage_export_url_message_fail_extend">Expand Expiration Date Failed.</string>
     <string name="manage_export_url_message_no_url">The exported url is not existed.</string>
-    <string name="manage_export_url_popup_desc_delete_url">"The url will be deleted and the url can't be restored. Do you want to continue?"</string>
+    <string name="manage_export_url_popup_desc_delete_url">"The url will be deleted and the url can\'t be restored. Do you want to continue?"</string>
     <string name="manage_export_url_popup_desc_extend_expire">The expiration date of URL will be expanded to %s days. Do you want to continue?</string>
     <string name="manage_export_url_popup_title_delete_url">Delete URL</string>
     <string name="manage_export_url_popup_title_extend_expire">Expand URL Expiration Date</string>
@@ -1831,7 +1831,7 @@ But, components should be added manually for working correctly."</string>
     <string name="medium_url">https://t.me/SourceForging</string>
     <string name="message_compatible_chrome_brower">The following page is compatible with Google Chrome. Would you like to install Chrome?</string>
     <string name="message_device_not_support">Your device does not support this hardware. This component may not function properly</string>
-    <string name="message_device_not_supported">"This device is not supported. Google Play Services aren't installed."</string>
+    <string name="message_device_not_supported">"This device is not supported. Google Play Services aren\'t installed."</string>
     <string name="message_free_trial">Would you like to watch an advertisement to unlock the content for a single use?</string>
     <string name="message_license_expired">"License expired.
 %s"</string>
@@ -1957,14 +1957,14 @@ Do you want to continue?"</string>
     <string name="property_custom_view_listview">Custom view</string>
     <string name="property_inject">Custom attributes</string>
     <string name="property_convert">Convert</string>
-    <string name="property_description_component_intent_usage">"Follow these examples! It may result in a runtime error if you don't!
+    <string name="property_description_component_intent_usage">"Follow these examples! It may result in a runtime error if you don\'t!
 
 ACTION_CALL, ACTION_DIAL
  tel:number (tel:12345678)
 
 ACTION_VIEW
  url type (http://sketchware.io)"</string>
-    <string name="property_description_edittext_ime_options">"It does not work when single_line is 'false' and input_type is 'text'"</string>
+    <string name="property_description_edittext_ime_options">"It does not work when single_line is \'false\' and input_type is \'text\'"</string>
     <string name="property_divider_height">Divider height</string>
     <string name="property_enabled">Enabled</string>
     <string name="property_first_day_of_week">firstDayOfWeek</string>
@@ -2054,9 +2054,9 @@ ACTION_VIEW
     <string name="publish_mail_complete_title">We sent you an email!</string>
     <string name="publish_manage_no_publish_apps">Publish your first app by clicking on the FAB</string>
     <string name="publish_manage_title">Publishing Manager</string>
-    <string name="publish_message_dialog_authorization_error">"This json file's access token expired. Please select a valid json file"</string>
+    <string name="publish_message_dialog_authorization_error">"This json file\'s access token expired. Please select a valid json file"</string>
     <string name="publish_message_dialog_cannot_start_publish">Please try again after save as new</string>
-    <string name="publish_message_dialog_change_version_code">"This app's version code has changed. Do you want to sign the APK file again?"</string>
+    <string name="publish_message_dialog_change_version_code">"This app\'s version code has changed. Do you want to sign the APK file again?"</string>
     <string name="publish_message_dialog_compile_apk_failed">The compilation of the APK file is failed. Please check this project</string>
     <string name="publish_message_dialog_conflict_version_code">This version code cannot be used. If you wish to update the version code, please click on the OK button.</string>
     <string name="publish_message_dialog_default_package_name">Please use a different package name. Projects starting with \"%s\" package name can not be published</string>
@@ -2214,10 +2214,10 @@ ACTION_VIEW
     <string name="share_block_message_uploading_more_block_data">Uploading More Block Data</string>
     <string name="share_block_review_information_step_desc">Please review the information below. If they are all correct, click on \"Share\"..</string>
     <string name="share_block_review_information_step_name">Review Information</string>
-    <string name="share_block_select_favorite_block_message_favorite_block">"Please select a block you'd like to share"</string>
-    <string name="share_block_select_favorite_block_step_desc">"Select block you'd like to share"</string>
+    <string name="share_block_select_favorite_block_message_favorite_block">"Please select a block you\'d like to share"</string>
+    <string name="share_block_select_favorite_block_step_desc">"Select block you\'d like to share"</string>
     <string name="share_block_select_favorite_block_step_name">Select Block</string>
-    <string name="share_block_select_favorite_more_block_step_desc">"Select more block you'd like to share"</string>
+    <string name="share_block_select_favorite_more_block_step_desc">"Select more block you\'d like to share"</string>
     <string name="share_block_select_favorite_more_block_step_name">Select More Block</string>
     <string name="share_block_select_required_fonts_step_desc">Select font needed for this block</string>
     <string name="share_block_select_required_fonts_step_name">Select Font</string>
@@ -2229,7 +2229,7 @@ ACTION_VIEW
     <string name="share_collection_inform_message_limit_tag_count">Exceeded the number of tags that can be added</string>
     <string name="share_collection_inform_message_no_input_tag">No tag to add</string>
     <string name="share_collection_inform_message_tag_added_already">Already added tag</string>
-    <string name="share_collection_inform_message_tag_middle_sharp">"\# can't be in the middle of tag"</string>
+    <string name="share_collection_inform_message_tag_middle_sharp">"\# can\'t be in the middle of tag"</string>
     <string name="share_collection_inform_title_related_tag">Related Tag</string>
     <string name="share_collection_inform_title_tag">Tag</string>
     <string name="share_collection_information_message_desc_length">The text length is invalid. Please double check the length of your collection information.</string>
@@ -2252,8 +2252,8 @@ Please try again after adding at least one collection."</string>
     <string name="share_view_message_uploading_view_data">Uploading View Data</string>
     <string name="share_view_review_information_step_desc">Please review the information below. If they are all correct, click on \"Share\"..</string>
     <string name="share_view_review_information_step_name">Review Information</string>
-    <string name="share_view_select_favorite_view_message_favorite_view">"Please select a view you'd like to share"</string>
-    <string name="share_view_select_favorite_view_step_desc">"Select view you'd like to share"</string>
+    <string name="share_view_select_favorite_view_message_favorite_view">"Please select a view you\'d like to share"</string>
+    <string name="share_view_select_favorite_view_step_desc">"Select view you\'d like to share"</string>
     <string name="share_view_select_favorite_view_step_name">Select View</string>
     <string name="share_view_select_required_images_step_desc">Select image needed for this view</string>
     <string name="share_view_select_required_images_step_name">Select Image</string>
@@ -2273,8 +2273,8 @@ Please try again after adding at least one collection."</string>
     <string name="shared_blocks_list_message_no_data">No block data to display. :(</string>
     <string name="shared_blocks_list_title_my_shared_blocks">My Shared Block</string>
     <string name="shared_blocks_list_title_my_shared_more_blocks">My Shared More Block</string>
-    <string name="shared_blocks_list_title_other_user_shared_blocks">"%s's Shared Block"</string>
-    <string name="shared_blocks_list_title_other_user_shared_more_blocks">"%s's Shared More Block"</string>
+    <string name="shared_blocks_list_title_other_user_shared_blocks">"%s\'s Shared Block"</string>
+    <string name="shared_blocks_list_title_other_user_shared_more_blocks">"%s\'s Shared More Block"</string>
     <string name="shared_blocks_list_title_shared_blocks">Shared Block</string>
     <string name="shared_blocks_list_title_shared_more_blocks">Shared More Block</string>
     <string name="shared_collection_bookmark_list_message_no_data">No collection data added to your bookmark. :(</string>
@@ -2308,7 +2308,7 @@ Please try again later"</string>
     <string name="shared_collection_message_no_data">No data to display</string>
     <string name="shared_collection_message_no_search_keyword">Please input keyword to search</string>
     <string name="shared_collection_message_recommend_no_data">No recommendation to display</string>
-    <string name="shared_collection_message_tag_trend_no_data">"We're preparing tag trend data :)"</string>
+    <string name="shared_collection_message_tag_trend_no_data">"We\'re preparing tag trend data :)"</string>
     <string name="shared_collection_message_update_soon">This feature will be updated soon. Please wait to the next update.</string>
     <string name="shared_collection_title_recommend">Recommended Collection!</string>
     <string name="shared_collection_title_tag_trend">Collection Tag Trend!</string>
@@ -2319,13 +2319,13 @@ Please try again later"</string>
     <string name="shared_more_block_message_downloading_more_block_data">Downloading More Block Data</string>
     <string name="shared_more_block_preview_title">More Block Preview</string>
     <string name="shared_more_blocks_list_message_no_data">No more block data to display. :(</string>
-    <string name="shared_project_all_actionbar_title_editor_choice_project">"Editors' Choice Projects"</string>
+    <string name="shared_project_all_actionbar_title_editor_choice_project">"Editors\' Choice Projects"</string>
     <string name="shared_project_all_actionbar_title_my_liked_project">My Liked Projects</string>
     <string name="shared_project_all_actionbar_title_my_shared_project">My Shared Projects</string>
     <string name="shared_project_all_actionbar_title_new_project">New Projects</string>
     <string name="shared_project_all_actionbar_title_popular_project">Popular Projects</string>
-    <string name="shared_project_all_actionbar_title_who_liked_project">"%s's Shared Projects"</string>
-    <string name="shared_project_confirm_delete_project">"Are you sure you want to delete this project? You can't undo this action"</string>
+    <string name="shared_project_all_actionbar_title_who_liked_project">"%s\'s Shared Projects"</string>
+    <string name="shared_project_confirm_delete_project">"Are you sure you want to delete this project? You can\'t undo this action"</string>
     <string name="shared_project_detail_about_button_title_delete_project">Delete Project</string>
     <string name="shared_project_detail_about_button_title_edit_project">Edit Project</string>
     <string name="shared_project_detail_about_button_title_save_as_new">Save as New</string>
@@ -2357,7 +2357,7 @@ Please try again later"</string>
  Please try again later"</string>
     <string name="shared_project_detail_comment_hint_enter_comment">Enter your comment</string>
     <string name="shared_project_detail_comments_confirm_delete_comment">Are you sure you want to delete this comment?</string>
-    <string name="shared_project_detail_comments_context_menu_title">"Show %s's projets"</string>
+    <string name="shared_project_detail_comments_context_menu_title">"Show %s\'s projets"</string>
     <string name="shared_project_detail_comments_context_menu_title_comment_copy">Copy Comment</string>
     <string name="shared_project_detail_comments_context_menu_title_comment_delete">Delete Comment</string>
     <string name="shared_project_detail_comments_error_failed_delete_comment">"Deleting comment failed
@@ -2383,14 +2383,14 @@ Please try again later"</string>
     <string name="shared_project_detail_tab_title_about">About</string>
     <string name="shared_project_detail_tab_title_comments">Comments</string>
     <string name="shared_project_error_failed_generate_shareable_link">Failed to generate a shareable link</string>
-    <string name="shared_project_list_title_editor_choice">"EDITORS' CHOICE"</string>
+    <string name="shared_project_list_title_editor_choice">"EDITORS\' CHOICE"</string>
     <string name="shared_project_list_title_new">NEW</string>
     <string name="shared_project_list_title_popular">POPULAR</string>
     <string name="shared_project_message_no_shared_projects">No shared projects to display</string>
     <string name="shared_project_viewpager_button_open_project">Open Project</string>
     <string name="shared_project_viewpager_button_share_my_project">SHARE MY PROJECT</string>
     <string name="shared_project_viewpager_message_go_premium">Want your project featured?</string>
-    <string name="shared_project_viewpager_message_share_my_project">"What's your awesome project?"</string>
+    <string name="shared_project_viewpager_message_share_my_project">"What\'s your awesome project?"</string>
     <string name="shared_project_viewpager_title_trending">TRENDING</string>
     <string name="shared_search_collection_list_title">Search Result of %s</string>
     <string name="shared_view_message_downloading_view_data">Downloading View Data</string>
@@ -2404,7 +2404,7 @@ Please try again later"</string>
     <string name="shared_views_detail_title_view_detail">View Details</string>
     <string name="shared_views_list_message_no_data">No view data to display. :(</string>
     <string name="shared_views_list_title_my_shared_views">My Shared View</string>
-    <string name="shared_views_list_title_other_user_shared_views">"%s's Shared View"</string>
+    <string name="shared_views_list_title_other_user_shared_views">"%s\'s Shared View"</string>
     <string name="shared_views_list_title_shared_views">Shared View</string>
     <string name="sign_apk_desc_export_apk_file">APK file is generated. APK file is generated in the save directory below. Please check the save directory.</string>
     <string name="sign_apk_desc_generate_apk_file">Click sign button below and generate an APK file!</string>
@@ -2843,10 +2843,10 @@ Please try again later"</string>
     <string name="chat_menu_export_chat">Export chat (.txt)</string>
     <string name="chat_menu_cancel_run">Cancel Current Run</string>
     <string name="chat_menu_rollback_checkpoint">Rollback Last Checkpoint</string>
-    <string name="chat_menu_show_debug">Mostrar log de performance</string>
-    <string name="chat_menu_hide_debug">Ocultar log de performance</string>
-    <string name="chat_debug_enabled">Log de performance ativado</string>
-    <string name="chat_debug_disabled">Log de performance desativado</string>
+    <string name="chat_menu_show_debug">Show performance log</string>
+    <string name="chat_menu_hide_debug">Hide performance log</string>
+    <string name="chat_debug_enabled">Performance log enabled</string>
+    <string name="chat_debug_disabled">Performance log disabled</string>
     <string name="chat_cleared">Chat cleared</string>
     <string name="chat_nothing_to_cancel">There is no running action to cancel</string>
     <string name="chat_run_cancelled">Current execution cancelled</string>
@@ -3021,12 +3021,12 @@ Please try again later"</string>
     <string name="chat_tool_done_message">Tool completed. Continuing the response.</string>
     <string name="chat_tool_error_message">The tool finished with an error.</string>
     <string name="chat_tool_cancelled_message">Execution canceled by the user.</string>
-    <string name="chat_cancelled_suffix">[cancelado pelo usuário]</string>
-    <string name="chat_interrupted_streaming_tool">Ferramenta interrompida: %1$s</string>
-    <string name="chat_tool_loop_detected">Erro: loop detectado. Esta ferramenta foi chamada 3 vezes com os mesmos argumentos.</string>
-    <string name="chat_tool_loop_use_read_file">Use read_file em vez de get_file.</string>
-    <string name="chat_tool_loop_use_edit_tools">Para editar arquivos, use rewrite_file ou edit_file.</string>
-    <string name="chat_tool_loop_try_different">Tente outra abordagem ou peça esclarecimento.</string>
+    <string name="chat_cancelled_suffix">[cancelled by user]</string>
+    <string name="chat_interrupted_streaming_tool">Tool interrupted: %1$s</string>
+    <string name="chat_tool_loop_detected">Error: loop detected. This tool was called 3 times with the same arguments.</string>
+    <string name="chat_tool_loop_use_read_file">Use read_file instead of get_file.</string>
+    <string name="chat_tool_loop_use_edit_tools">To edit files, use rewrite_file or edit_file.</string>
+    <string name="chat_tool_loop_try_different">Try a different approach or ask for clarification.</string>
     <string name="chat_tool_approved_message">Tool approved. Running now.</string>
     <string name="chat_tool_rejected_message">Execution rejected by the user.</string>
     <string name="chat_tool_error_state">The tool did not return a successful result.</string>
@@ -4033,8 +4033,8 @@ Please try again later"</string>
     <string name="ui_couldn_t_load_font">Couldn\'t load font</string>
     <string name="ui_main_activity_cannot_be_deleted">Main activity cannot be deleted</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">Your device doesn\'t support the crop action!</string>
-    <string name="ui_n_o_foi_poss_vel_importar_o_modelo">Não foi possível importar o modelo.</string>
-    <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">O vídeo não foi concluído. Tente novamente para usar o modelo.</string>
+    <string name="ui_n_o_foi_poss_vel_importar_o_modelo">Could not import the model.</string>
+    <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">The video was not completed. Try again to use the model.</string>
     <string name="ui_exclu_do">excluído</string>
     <string name="ui_missing_file_detected">Missing file detected</string>
     <string name="ui_missing_directory_detected">Missing directory detected</string>

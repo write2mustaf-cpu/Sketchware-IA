@@ -73,7 +73,9 @@ public class ChangeLogAdapter extends RecyclerView.Adapter<ChangeLogAdapter.View
 
         holder.binding.tvVariant.setVisibility(previousIsBetaValueDiffers ? View.VISIBLE : View.GONE);
         if (previousIsBetaValueDiffers) {
-            holder.binding.tvVariant.setText(isBetaVersion ? "Beta" : "Official");
+            holder.binding.tvVariant.setText(Helper.getResString(isBetaVersion
+                    ? R.string.about_release_beta
+                    : R.string.about_release_official));
         }
 
         long releaseDate = release.getReleaseDate();

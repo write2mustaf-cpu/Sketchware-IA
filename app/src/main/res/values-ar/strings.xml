@@ -4827,4 +4827,41 @@ ACTION_VIEW
     <string name="resources_editor_label_strings">النصوص</string>
     <string name="resources_editor_label_string">نص</string>
     <string name="view_editor_label_toolbar">شريط الأدوات</string>
+    <string name="about_team_core_members">أعضاء الفريق الأساسي</string>
+    <string name="about_team_contributors">المساهمون</string>
+    <string name="about_deleted_account">حساب محذوف</string>
+    <string name="about_date_today">اليوم</string>
+    <string name="about_date_yesterday">أمس</string>
+    <string name="about_date_this_week">هذا الأسبوع</string>
+    <string name="about_date_last_week">الأسبوع الماضي</string>
+    <string name="about_date_last_month">الشهر الماضي</string>
+    <string name="about_release_beta">بيتا</string>
+    <string name="about_release_official">رسمي</string>
+    <string name="about_team_maintainer">مشرف هذا المستودع.</string>
+    <string name="about_team_contributions">%1$d مساهمة في هذا المستودع.</string>
+    <string name="chat_tool_status_analyzing_files">جارٍ تحليل ملفات المشروع…</string>
+    <string name="chat_tool_status_applying_changes">جارٍ تطبيق التغييرات على المشروع…</string>
+    <string name="chat_tool_status_running_tool">جارٍ تشغيل الأداة…</string>
+    <string name="chat_tool_status_running_named">جارٍ تشغيل %1$s…</string>
+    <string name="chat_notice_execution_stopped">تم إيقاف التنفيذ بأمان لتجنب حلقة تكرار. تم الاحتفاظ بأفضل نتيجة تم التحقق منها. السبب: %1$s</string>
+    <string name="chat_notice_task_completed">اكتملت المهمة وتم التحقق منها. الإجراءات والنتائج مسجلة أعلاه.</string>
+    <string name="chat_notice_stale_mutation">تم تجاهل التعديل السابق لأنه استخدم محتوى قديمًا. أُعيدت قراءة الملف. أنشئ edit_file أو rewrite_file جديدًا من هذا المحتوى الحالي؛ لا تُعد استخدام التعديل السابق.</string>
+    <string name="chat_error_consecutive_tool_failures">خطأ: تم بلوغ الحد الأقصى لإخفاقات الأدوات المتتالية (%1$d).</string>
+    <string name="project_create_folder_failed">تعذر إنشاء مجلد المشروع: %1$s</string>
+    <plurals name="about_date_months_ago">
+        <item quantity="zero">منذ %d شهر</item>
+        <item quantity="one">منذ %d شهر</item>
+        <item quantity="two">منذ %d شهرين</item>
+        <item quantity="few">منذ %d أشهر</item>
+        <item quantity="many">منذ %d شهرًا</item>
+        <item quantity="other">منذ %d شهر</item>
+    </plurals>
+    <plurals name="about_date_years_ago">
+        <item quantity="zero">منذ %d سنة</item>
+        <item quantity="one">منذ %d سنة</item>
+        <item quantity="two">منذ %d سنتين</item>
+        <item quantity="few">منذ %d سنوات</item>
+        <item quantity="many">منذ %d سنة</item>
+        <item quantity="other">منذ %d سنة</item>
+    </plurals>
 </resources>

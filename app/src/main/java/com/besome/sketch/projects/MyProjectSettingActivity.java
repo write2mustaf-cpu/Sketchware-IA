@@ -666,7 +666,8 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
             FileUtil.deleteFile(projectRoot.getAbsolutePath());
         }
         if (!projectRoot.exists() && !projectRoot.mkdirs()) {
-            throw new IOException("Nao foi possivel criar a pasta " + projectRoot.getAbsolutePath());
+            throw new IOException(getString(R.string.project_create_folder_failed,
+                    projectRoot.getAbsolutePath()));
         }
 
         File appBuildFile = new File(projectRoot, "app" + File.separator + "build.gradle");

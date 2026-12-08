@@ -1407,7 +1407,7 @@ Do you want to continue?"</string>
     <string name="facebook_url">aa</string>
     <string name="firebase_database_url">https://dependable-flag-825.firebaseio.com</string>
     <string name="ga_trackingId">UA-80718117-1</string>
-    <string name="ideas_url">https://t.me/sketcware_ia</string>
+    <string name="ideas_url">https://t.me/SourceForging</string>
     <string name="invalid_component">Invalid component</string>
     <string name="invalid_icon_id">Invalid icon ID</string>
     <string name="invalid_required_fields">Some required fields are empty</string>
@@ -1652,7 +1652,7 @@ But, components should be added manually for working correctly."</string>
     <string name="manage_export_url_tab_title_apk">Signed APK</string>
     <string name="manage_export_url_tab_title_data">Exported Data</string>
     <string name="manage_export_url_word_extend">Expand</string>
-    <string name="medium_url">https://t.me/sketcware_ia</string>
+    <string name="medium_url">https://t.me/SourceForging</string>
     <string name="message_compatible_chrome_brower">The following page is compatible with Google Chrome. Would you like to install Chrome?</string>
     <string name="message_device_not_support">Your device does not support this hardware. This component may not function properly</string>
     <string name="message_device_not_supported">"This device is not supported. Google Play Services aren't installed."</string>
@@ -2209,8 +2209,8 @@ Please try again later"</string>
     <string name="sign_apk_desc_generate_apk_file">Click sign button below and generate an APK file!</string>
     <string name="sign_apk_title_apk_file_save_path">Save Directory</string>
     <string name="sign_apk_title_export_apk_file">Generate APK File Complete</string>
-    <string name="slack_url_primary">https://t.me/sketcware_ia</string>
-    <string name="slack_url_secondary">https://t.me/sketcware_ia</string>
+    <string name="slack_url_primary">https://t.me/SourceForging</string>
+    <string name="slack_url_secondary">https://t.me/SourceForging</string>
     <string name="system_information_developer_options">Developer options</string>
     <string name="system_information_dpi">DPI</string>
     <string name="system_information_model_name">Model name</string>
@@ -2335,19 +2335,19 @@ Please try again later"</string>
     <string name="about_jointelegram">Join our Telegram</string>
 
     <!--  links  -->
-    <string name="link_github_release">https://github.com/FabioSilva11/Sketchware-IA/releases</string>
-    <string name="link_docs_url">https://t.me/sketcware_ia</string>
+    <string name="link_github_release">https://github.com/write2mustaf-cpu/Sketchware-IA/releases</string>
+    <string name="link_docs_url">https://t.me/SourceForging</string>
     <string name="link_youtube_url">https://youtube.com/@sketchware-ia?si=C4xJ-0xfeXxUnnB7</string>
-    <string name="link_telegram_invite">https://t.me/sketcware_ia</string>
+    <string name="link_telegram_invite">https://t.me/SourceForging</string>
     <string name="about_joindiscord">Join our Discord</string>
     <string name="title_discord_community">Discord</string>
-    <string name="link_discord_invite">https://t.me/sketcware_ia</string>
+    <string name="link_discord_invite">https://t.me/SourceForging</string>
     <string name="link_about_team">https://sketchware-pro.github.io/Sketchware-Pro/about.json</string>
-    <string name="link_about_teamm">https://raw.githubusercontent.com/FabioSilva11/Sketchware-IA/main/about.json</string>
-    <string name="link_github_commits_url"><![CDATA[https://api.github.com/repos/FabioSilva11/Sketchware-IA/commits?per_page=%s&page=%s]]></string>
+    <string name="link_about_teamm">https://raw.githubusercontent.com/write2mustaf-cpu/Sketchware-IA/main/about.json</string>
+    <string name="link_github_commits_url"><![CDATA[https://api.github.com/repos/write2mustaf-cpu/Sketchware-IA/commits?per_page=%s&page=%s]]></string>
     <string name="github_api_error_message">Something went wrong. Please wait and try again.</string>
     <string name="github_api_date_unavailable">Date unavailable</string>
-    <string name="link_github_url">https://github.com/FabioSilva11/Sketchware-IA</string>
+    <string name="link_github_url">https://github.com/write2mustaf-cpu/Sketchware-IA</string>
     <string name="change_launcher_activity_dialog_title">Launcher Activity</string>
     <string name="common_word_add_activtiy">Add Activity</string>
     <string name="delete_custom_activity_dialog_message">All features related to %1$s will be removed. Are you sure?</string>
@@ -2527,4 +2527,12 @@ Please try again later"</string>
     <string name="donation_button_cancel">Cancel</string>
     <string name="main_drawer_title_donate">Donate</string>
     <string name="link_donation_url">https://buy.stripe.com/6oU3cw0po1l90Ik52s0co00</string>
+    <string name="main_drawer_title_sham_cash">Sham Cash</string>
+    <string name="sham_cash_dialog_title">Sham Cash</string>
+    <string name="sham_cash_dialog_message">Transfer ID:\n%1$s\n\nCopy the ID and paste it in the Sham Cash app to send your support.</string>
+    <string name="sham_cash_copy_id">Copy ID</string>
+    <string name="sham_cash_open_app">Open Sham Cash</string>
+    <string name="sham_cash_copied">Sham Cash ID copied</string>
+    <string name="sham_cash_clip_label">Sham Cash ID</string>
+    <string name="ui_no_app_to_open_link">No app can open this link</string>
 </resources>

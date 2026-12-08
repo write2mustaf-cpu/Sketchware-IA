@@ -3918,4 +3918,12 @@ ACTION_VIEW
     <string name="ui_backup_couldnt_unzip">تعذر فك ضغط النسخة الاحتياطية</string>
     <string name="chat_add_api_key_short">أضف مفتاح API</string>
     <string name="ia_base_url_requires_https">استخدم HTTPS لمزوّد عام. يُسمح بـ HTTP فقط للعناوين المحلية.</string>
+    <string name="main_drawer_title_sham_cash">شام كاش</string>
+    <string name="sham_cash_dialog_title">شام كاش</string>
+    <string name="sham_cash_dialog_message">معرّف التحويل:\n%1$s\n\nانسخ المعرّف والصقه في تطبيق شام كاش لإرسال دعمك.</string>
+    <string name="sham_cash_copy_id">نسخ المعرّف</string>
+    <string name="sham_cash_open_app">فتح شام كاش</string>
+    <string name="sham_cash_copied">تم نسخ معرّف شام كاش</string>
+    <string name="sham_cash_clip_label">معرّف شام كاش</string>
+    <string name="ui_no_app_to_open_link">لا يوجد تطبيق لفتح هذا الرابط</string>
 </resources>

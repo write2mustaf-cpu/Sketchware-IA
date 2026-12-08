@@ -1,14 +1,9 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical">
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:layout_marginBottom="2dp">
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp">
 
         <TextView
             android:id="@+id/tv_spn_name"
@@ -32,4 +27,3 @@
             android:src="@drawable/ic_done_grey600_18dp"
             android:visibility="gone" />
     </RelativeLayout>
-</LinearLayout>

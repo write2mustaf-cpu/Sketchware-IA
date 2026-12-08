@@ -391,14 +391,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:background="@color/chat_surface"
-        android:orientation="vertical">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="12dp">
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
 
             <Button
                 android:id="@+id/cancel"
@@ -416,6 +411,5 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/common_word_create" />
-        </LinearLayout>
     </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

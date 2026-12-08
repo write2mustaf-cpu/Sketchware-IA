@@ -172,28 +172,20 @@
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
-
-                            <LinearLayout
+                            <HorizontalScrollView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@drawable/bg_chat_output_field"
-                                android:orientation="horizontal">
-
-                                <HorizontalScrollView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-
-                                    <TextView
-                                        android:id="@+id/sign_apk_output_path"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="match_parent"
-                                        android:gravity="center_vertical"
-                                        android:lines="1"
-                                        android:padding="8dp"
-                                        android:textColor="@color/chat_text_secondary"
-                                        android:textSize="13sp" />
-                                </HorizontalScrollView>
-                            </LinearLayout>
+                                android:background="@drawable/bg_chat_output_field">
+                                <TextView
+                                    android:id="@+id/sign_apk_output_path"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:lines="1"
+                                    android:padding="8dp"
+                                    android:textColor="@color/chat_text_secondary"
+                                    android:textSize="13sp" />
+                            </HorizontalScrollView>
                         </LinearLayout>
 
                         <com.airbnb.lottie.LottieAnimationView
@@ -288,28 +280,20 @@
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
-
-                            <LinearLayout
+                            <HorizontalScrollView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@drawable/bg_chat_output_field"
-                                android:orientation="horizontal">
-
-                                <HorizontalScrollView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-
-                                    <TextView
-                                        android:id="@+id/export_ide_output_path"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="match_parent"
-                                        android:gravity="center_vertical"
-                                        android:lines="1"
-                                        android:padding="8dp"
-                                        android:textColor="@color/chat_text_secondary"
-                                        android:textSize="13sp" />
-                                </HorizontalScrollView>
-                            </LinearLayout>
+                                android:background="@drawable/bg_chat_output_field">
+                                <TextView
+                                    android:id="@+id/export_ide_output_path"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:lines="1"
+                                    android:padding="8dp"
+                                    android:textColor="@color/chat_text_secondary"
+                                    android:textSize="13sp" />
+                            </HorizontalScrollView>
                         </LinearLayout>
 
                         <com.airbnb.lottie.LottieAnimationView
@@ -404,28 +388,20 @@
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
-
-                            <LinearLayout
+                            <HorizontalScrollView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@drawable/bg_chat_output_field"
-                                android:orientation="horizontal">
-
-                                <HorizontalScrollView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-
-                                    <TextView
-                                        android:id="@+id/export_source_output_path"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="match_parent"
-                                        android:gravity="center_vertical"
-                                        android:lines="1"
-                                        android:padding="8dp"
-                                        android:textColor="@color/chat_text_secondary"
-                                        android:textSize="13sp" />
-                                </HorizontalScrollView>
-                            </LinearLayout>
+                                android:background="@drawable/bg_chat_output_field">
+                                <TextView
+                                    android:id="@+id/export_source_output_path"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:lines="1"
+                                    android:padding="8dp"
+                                    android:textColor="@color/chat_text_secondary"
+                                    android:textSize="13sp" />
+                            </HorizontalScrollView>
 
                             <Button
                                 android:id="@+id/export_source_send_button"

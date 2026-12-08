@@ -1,19 +1,14 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:alignmentMode="alignMargins"
     android:background="@color/chat_surface"
-    android:orientation="vertical"
+    android:columnCount="2"
     android:paddingHorizontal="14dp"
     android:paddingTop="4dp"
-    android:paddingBottom="14dp">
-
-    <GridLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:alignmentMode="alignMargins"
-        android:columnCount="2"
-        android:useDefaultMargins="true">
+    android:paddingBottom="14dp"
+    android:useDefaultMargins="true">
 
         <LinearLayout
             android:id="@+id/project_type_native"
@@ -136,4 +131,3 @@
                 android:textStyle="bold" />
         </LinearLayout>
     </GridLayout>
-</LinearLayout>

@@ -4869,4 +4869,6 @@ ACTION_VIEW
     <string name="ai_language_auto">حسب لغة التطبيق</string>
     <string name="ai_language_arabic">العربية دائمًا</string>
     <string name="ai_language_english">الإنجليزية دائمًا</string>
+    <string name="settings_search_hint">ابحث في الإعدادات</string>
+    <string name="settings_search_no_results">لا توجد إعدادات مطابقة</string>
 </resources>

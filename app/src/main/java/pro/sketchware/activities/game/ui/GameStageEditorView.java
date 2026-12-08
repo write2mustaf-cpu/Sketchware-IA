@@ -170,6 +170,9 @@ public class GameStageEditorView extends View {
     private final Paint handleStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF tempRect = new RectF();
+    private final RectF objectRect = new RectF();
+    private final ArrayList<GameObjectBean> worldSorted = new ArrayList<>();
+    private final ArrayList<GameObjectBean> hudSorted = new ArrayList<>();
     private final Rect srcRect = new Rect();
     private final RectF trashRect = new RectF();
     private final RectF eventChipRect = new RectF();
@@ -565,6 +568,7 @@ public class GameStageEditorView extends View {
     }
 
     @Override
+    @SuppressLint("DrawAllocation") // dash intervals scale with zoom, so effects are regenerated when needed
     protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
 
@@ -599,8 +603,8 @@ public class GameStageEditorView extends View {
 
         // Render World pass first, then HUD pass on top (matching GameRuntimeView layer order)
         if (scene != null && scene.objects != null) {
-            ArrayList<GameObjectBean> worldSorted = new ArrayList<>();
-            ArrayList<GameObjectBean> hudSorted = new ArrayList<>();
+            worldSorted.clear();
+            hudSorted.clear();
             for (GameObjectBean obj : scene.objects) {
                 if (obj == null || !matchesLayerFilter(obj)) {
                     continue;
@@ -691,6 +695,7 @@ public class GameStageEditorView extends View {
         }
     }
 
+    @SuppressLint("DrawAllocation") // dash intervals scale with zoom, so effects are regenerated when needed
     private void drawGameObject(Canvas canvas, GameObjectBean obj) {
         float w = Math.max(MIN_OBJECT_SIZE, obj.width);
         float h = Math.max(MIN_OBJECT_SIZE, obj.height);
@@ -704,7 +709,8 @@ public class GameStageEditorView extends View {
         canvas.rotate(obj.rotation);
         canvas.scale(sx, sy);
 
-        RectF local = new RectF(-w * 0.5f, -h * 0.5f, w * 0.5f, h * 0.5f);
+        RectF local = objectRect;
+        local.set(-w * 0.5f, -h * 0.5f, w * 0.5f, h * 0.5f);
         float effectiveAlpha = obj.visible ? clamp(obj.alpha <= 0f ? 1f : obj.alpha, 0.08f, 1f) : 0.35f;
         int alpha255 = Math.round(effectiveAlpha * 255f);
 

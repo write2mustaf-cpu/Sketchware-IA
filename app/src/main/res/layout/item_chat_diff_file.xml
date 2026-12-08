@@ -46,7 +46,7 @@
             android:paddingEnd="4dp"
             android:paddingBottom="2dp"
             android:textColor="@android:color/white"
-            android:textSize="9sp"
+            android:textSize="11sp"
             android:textStyle="bold"
             tools:text="JS" />
 

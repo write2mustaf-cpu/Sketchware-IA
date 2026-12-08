@@ -111,7 +111,7 @@
                         android:paddingHorizontal="8dp"
                         android:text="@string/template_badge_sketchware"
                         android:textColor="@color/chat_text_primary"
-                        android:textSize="10sp"
+                        android:textSize="11sp"
                         android:textStyle="bold" />
 
                     <TextView

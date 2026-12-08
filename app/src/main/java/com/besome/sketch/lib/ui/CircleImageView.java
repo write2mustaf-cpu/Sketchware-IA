@@ -1,5 +1,6 @@
 package com.besome.sketch.lib.ui;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -14,6 +15,16 @@ import android.widget.ImageView;
 import androidx.appcompat.widget.AppCompatImageView;
 
 public class CircleImageView extends AppCompatImageView {
+   private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+   private final Rect rect = new Rect();
+   private final PorterDuffXfermode xfermode = new PorterDuffXfermode(Mode.SRC_IN);
+   private Bitmap sourceBitmap;
+   private Bitmap circularBitmap;
+   private Bitmap scaledBitmap;
+   private Bitmap scaledFrom;
+   private int scaledWidth;
+   private int scaledHeight;
+
    public CircleImageView(Context var1) {
       super(var1);
    }
@@ -23,19 +34,24 @@ public class CircleImageView extends AppCompatImageView {
    }
 
    public Bitmap a(Bitmap var1) {
+      if (var1 == sourceBitmap && circularBitmap != null && !circularBitmap.isRecycled()) {
+         return circularBitmap;
+      }
       Bitmap var2 = Bitmap.createBitmap(var1.getWidth(), var1.getHeight(), Config.ARGB_8888);
       Canvas var3 = new Canvas(var2);
-      Paint var4 = new Paint();
-      Rect var5 = new Rect(0, 0, var1.getWidth(), var1.getHeight());
-      var4.setAntiAlias(true);
+      rect.set(0, 0, var1.getWidth(), var1.getHeight());
       var3.drawARGB(0, 0, 0, 0);
-      var4.setColor(-16776961);
-      var3.drawCircle((float)(var1.getWidth() / 2), (float)(var1.getHeight() / 2), (float)(var1.getHeight() / 2), var4);
-      var4.setXfermode(new PorterDuffXfermode(Mode.SRC_IN));
-      var3.drawBitmap(var1, var5, var5, var4);
+      paint.setColor(-16776961);
+      paint.setXfermode(null);
+      var3.drawCircle((float)(var1.getWidth() / 2), (float)(var1.getHeight() / 2), (float)(var1.getHeight() / 2), paint);
+      paint.setXfermode(xfermode);
+      var3.drawBitmap(var1, rect, rect, paint);
+      sourceBitmap = var1;
+      circularBitmap = var2;
       return var2;
    }
 
+   @SuppressLint("DrawAllocation") // scaled bitmap is cached by source image and target size
    public void onDraw(Canvas var1) {
       BitmapDrawable var2 = (BitmapDrawable)((ImageView)this).getDrawable();
       if (var2 != null) {

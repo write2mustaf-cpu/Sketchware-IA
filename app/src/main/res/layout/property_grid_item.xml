@@ -47,7 +47,7 @@
             android:paddingEnd="4dp"
             android:singleLine="true"
             android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:visibility="gone" />
 
     </LinearLayout>

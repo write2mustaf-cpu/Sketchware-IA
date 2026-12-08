@@ -12,7 +12,7 @@
     android:singleLine="true"
     android:text="%m.view change background colour %m.color"
     android:textColor="#ffffffff"
-    android:textSize="10sp"
+    android:textSize="11sp"
     android:textStyle="bold"
     tools:background="@drawable/block_ori"
     tools:backgroundTint="#8a55d7"

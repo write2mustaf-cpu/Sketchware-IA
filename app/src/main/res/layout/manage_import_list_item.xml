@@ -36,6 +36,6 @@
         android:layout_marginTop="10dp"
         android:gravity="center"
         android:textColor="#ff000000"
-        android:textSize="10sp"
+        android:textSize="11sp"
         tools:text="some_sound" />
 </LinearLayout>

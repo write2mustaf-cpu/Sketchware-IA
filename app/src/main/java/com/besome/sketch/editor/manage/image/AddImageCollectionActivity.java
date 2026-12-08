@@ -197,8 +197,8 @@ public class AddImageCollectionActivity extends BaseDialogActivity implements Vi
 
     private void pickImage() {
         try {
-            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-            intent.setType("image/*");
+            Intent intent = new Intent(Intent.ACTION_PICK);
+            intent.setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
             startActivityForResult(Intent.createChooser(intent, TranslationManager.b().a(this, R.string.common_word_choose)), 215);
         } catch (ActivityNotFoundException unused) {
             ToastFactory.b(this, TranslationManager.b().a(this, R.string.common_error_activity_not_found), ToastFactory.TOAST_NORMAL).show();

@@ -4330,7 +4330,7 @@ Please resolve the issue before saving</string>
     <string name="ui_new_update">New Update</string>
     <string name="ui_old_version">Old Version</string>
     <string name="ui_current_version">Current Version</string>
-    <string name="ui_would_you_like_to_enable_the_new_xml_command_it_">Would you like to enable the new XML Command? It will speed up XML generation and compilation, but this change cannot be undone. Don’t worry, your previous changes with the XML Command Block will transfered here so it will remain unaffected.</string>
+    <string name="ui_would_you_like_to_enable_the_new_xml_command_it_">Would you like to enable the new XML Command? It will speed up XML generation and compilation, but this change cannot be undone. Don’t worry, your previous changes with the XML Command Block will be transferred here so it will remain unaffected.</string>
     <string name="ui_create_a_new_folder">Create a new folder</string>
     <string name="ui_enter_the_name_of_the_new_folder">Enter the name of the new folder</string>
     <string name="ui_invalid_folder_name">Invalid folder name</string>

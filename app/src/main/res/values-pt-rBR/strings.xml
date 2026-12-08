@@ -1137,6 +1137,7 @@ Clique em Configurações para permitir permissão de armazenamento. Sem esta pe
     <string name="common_word_import">Importar</string>
     <plurals name="common_word_import_count">
         <item quantity="one">Importar %d item</item>
+        <item quantity="many">Importar %d itens</item>
         <item quantity="other">Importar %d itens</item>
     </plurals>
     <string name="common_word_information">Informação</string>

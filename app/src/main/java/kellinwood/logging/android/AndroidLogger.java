@@ -69,20 +69,20 @@ public class AndroidLogger extends DefaultLogger
 	}
 
     // error, log only (no toast)
-	public void errorLO(String message, Throwable t) {
+    public void errorLO(String message, Throwable t) {
         boolean toastState = isErrorToastEnabled;
         isErrorToastEnabled = false;
-		error( message, t);
+        error(message, t);
         isErrorToastEnabled = toastState;
-	}
+    }
 
     // warn, log only (no toast)
-	public void warnLO(String message, Throwable t) {
+    public void warnLO(String message, Throwable t) {
         boolean toastState = isWarnToastEnabled;
         isWarnToastEnabled = false;
-        warn(message,t);
+        warn(message, t);
         isWarnToastEnabled = toastState;
-	}
+    }
     
     // info, log only (no toast)
 	public void infoLO(String message, Throwable t) {
@@ -118,14 +118,14 @@ public class AndroidLogger extends DefaultLogger
         }
     }
 
-	@Override
-	protected void write(String level, String category, String message, Throwable t) {
+    @Override
+    protected void write(String level, String category, String message, Throwable t) {
         super.write(level, category, formatMessage(message), t);
-		if (ERROR.equals(level) && isErrorToastEnabled) toast( message);
+        if (ERROR.equals(level) && isErrorToastEnabled) toast(message);
         else if (DEBUG.equals(level) && isDebugToastEnabled) toast(message);
-		else if (WARN.equals(level) && isWarnToastEnabled) toast(message);
-		else if (INFO.equals(level) && isInfoToastEnabled) toast( message);
-	}
+        else if (WARN.equals(level) && isWarnToastEnabled) toast(message);
+        else if (INFO.equals(level) && isInfoToastEnabled) toast(message);
+    }
 
 	@Override
 	public boolean isDebugEnabled() {

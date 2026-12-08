@@ -14,7 +14,6 @@ import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.io.InputStream
 
 class SingleCopyTask(private val context: Context, private val callback: CallBackTask) {
 
@@ -34,7 +33,7 @@ class SingleCopyTask(private val context: Context, private val callback: CallBac
         }
     }
 
-    @SuppressLint("Range")
+    @SuppressLint("Range", "Recycle") // streams and cursors are closed by use {}
     private fun copyFileInBackground(uri: Uri): Triple<String, Boolean, String> {
         var pathPlusName = ""
         var errorReason = ""
@@ -56,8 +55,6 @@ class SingleCopyTask(private val context: Context, private val callback: CallBac
             copiedFile = file
 
             val returnCursor: Cursor? = context.contentResolver.query(uri, null, null, null, null)
-            val inputStream: InputStream = context.contentResolver.openInputStream(uri)
-                ?: throw IOException(context.getString(R.string.ui_import_open_failed))
             val size = returnCursor?.use {
                 if (it.moveToFirst()) {
                     when (uri.scheme) {
@@ -80,7 +77,8 @@ class SingleCopyTask(private val context: Context, private val callback: CallBac
 
             pathPlusName = file.absolutePath
 
-            inputStream.use { input ->
+            (context.contentResolver.openInputStream(uri)
+                ?: throw IOException(context.getString(R.string.ui_import_open_failed))).use { input ->
                 BufferedInputStream(input).use { bis ->
                     FileOutputStream(file).use { fos ->
                         val data = ByteArray(8192)
@@ -120,12 +118,11 @@ class SingleCopyTask(private val context: Context, private val callback: CallBac
         private val ALLOWED_EXTENSIONS = setOf("swb", "zip")
     }
 
-    @SuppressLint("Range")
+    @SuppressLint("Range", "Recycle")
     private fun getFileName(uri: Uri): String {
         var result: String? = null
         if (uri.scheme == "content") {
-            val cursor = context.contentResolver.query(uri, null, null, null, null)
-            cursor?.use {
+            context.contentResolver.query(uri, null, null, null, null)?.use {
                 if (it.moveToFirst()) {
                     result = it.getString(it.getColumnIndex(OpenableColumns.DISPLAY_NAME))
                 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="design_drawer_menu_title_lottie">Lottie Yöneticisi</string>
     <string name="design_drawer_menu_description_lottie">Lottie animasyonlarını yönet</string>
     <string name="design_manager_lottie_hint_enter_animation_name">Animasyon adını girin</string>
@@ -2432,7 +2432,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="view_widget_favorites_delete_title">Koleksiyonumdan Sil</string>
     <string name="view_widget_favorites_image_auto_added">Widget\'ta kullanılan görseller bu projeye eklenir.</string>
     <string name="view_widget_favorites_save_guide">Kaydedilen widget\'lar Koleksiyonum\'a kaydedilir ve tüm projelerden erişilebilir.</string>
-    <string name="view_widget_favorites_save_guide_new">Bu widget\'ı kaydederseniz, bu widget widget koleksiyonuna eklenecek ve bu widget\'ta kullanılan görseller otomatik olarak görsel koleksiyonuna eklenecektir. Kaydedilen widget tüm projelerde kullanılabilir.</string>
+    <string name="view_widget_favorites_save_guide_new">Bu widget\'ı kaydederseniz, bu widget koleksiyonuna eklenecek ve bu widget\'ta kullanılan görseller otomatik olarak görsel koleksiyonuna eklenecektir. Kaydedilen widget tüm projelerde kullanılabilir.</string>
     <string name="view_widget_favorites_save_title">Widget\'ı koleksiyonuma kaydet</string>
     <string name="view_widget_delete_title">Widget\'ı Sil</string>
     <string name="view_widget_delete_description">Bu görünümü ve alt öğelerini silmek istediğinizden emin misiniz? \nGerekirse bu eylemi geri alabilirsiniz</string>
@@ -3647,7 +3647,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ui_enter_a_name">Bir ad girin</string>
     <string name="ui_enter_divider_height_value">Bölücü yükseklik değerini girin</string>
     <string name="ui_enter_icon_name">Simge adını girin</string>
-    <string name="ui_enter_imports_line_by_line">İthalatları satır satır girin</string>
+    <string name="ui_enter_imports_line_by_line" tools:ignore="Typos">İthalatları satır satır girin</string>
     <string name="ui_enter_name">Ad girin</string>
     <string name="ui_enter_padding_value">Dolgu değerini girin</string>
     <string name="ui_enter_sound_name">Ses adını girin</string>

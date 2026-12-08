@@ -3,8 +3,8 @@ package pro.sketchware.filemanagers;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
-import android.media.ExifInterface;
 import android.util.Log;
+import androidx.exifinterface.media.ExifInterface;
 import java.io.File;
 import java.io.FileOutputStream;
 public class BitmapUtils {

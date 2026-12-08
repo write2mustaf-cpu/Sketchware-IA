@@ -88,7 +88,7 @@ public class ColorPickerDialog extends PopupWindow {
     }
 
     private String getHexColor(int color) {
-        return String.format("#%06X", color);
+        return String.format(java.util.Locale.ROOT, "#%06X", color);
     }
 
     private void deleteAllSavedColors() {
@@ -271,8 +271,8 @@ public class ColorPickerDialog extends PopupWindow {
                         if (customColor.startsWith("#")) {
                             customColor = customColor.substring(1);
                         }
-                        String formattedColor = String.format("#%8s", customColor).replaceAll(" ", "F");
-                        savePickedColor(formattedColor.toUpperCase());
+                        String formattedColor = String.format(java.util.Locale.ROOT, "#%8s", customColor).replaceAll(" ", "F");
+                        savePickedColor(formattedColor.toUpperCase(java.util.Locale.ROOT));
                         notifyChanges();
                     }
                 })

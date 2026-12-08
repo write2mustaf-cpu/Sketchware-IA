@@ -18,6 +18,7 @@ package kellinwood.zipio;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 import kellinwood.logging.Logger;
 
@@ -27,7 +28,7 @@ import kellinwood.logging.Logger;
 public class ZipListingHelper
 {
 
-    static DateFormat dateFormat = new SimpleDateFormat("MM-dd-yyyy HH:mm");
+    static DateFormat dateFormat = new SimpleDateFormat("MM-dd-yyyy HH:mm", Locale.US);
     
     public static void listHeader(Logger log)
     {
@@ -40,7 +41,7 @@ public class ZipListingHelper
     {
         int ratio = 0;
         if (entry.getSize() > 0) ratio = (100 * (entry.getSize() - entry.getCompressedSize())) / entry.getSize();
-        log.debug(String.format("%8d  %6s %8d %4d%% %s  %08x  %s",
+        log.debug(String.format(java.util.Locale.ROOT, "%8d  %6s %8d %4d%% %s  %08x  %s",
                                 entry.getSize(),
                                 entry.getCompression() == 0 ? "Stored" : "Defl:N",
                                 entry.getCompressedSize(),

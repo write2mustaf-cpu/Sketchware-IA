@@ -135,7 +135,7 @@ public class PaletteSelector extends RecyclerView {
     }
 
     public boolean matchesSearch(String title) {
-        return searchValue.isEmpty() || title.toLowerCase().contains(searchValue.toLowerCase());
+        return searchValue.isEmpty() || title.toLowerCase(java.util.Locale.ROOT).contains(searchValue.toLowerCase(java.util.Locale.ROOT));
     }
 
     public void showSearchDialog() {
@@ -160,9 +160,9 @@ public class PaletteSelector extends RecyclerView {
     }
 
     private boolean canSearch(String query) {
-        String trimmedQuery = query.trim().toLowerCase();
+        String trimmedQuery = query.trim().toLowerCase(java.util.Locale.ROOT);
         return allPalettes.stream().anyMatch(palette -> {
-            String title = palette.text().toLowerCase();
+            String title = palette.text().toLowerCase(java.util.Locale.ROOT);
             return title.contains(trimmedQuery);
         });
     }

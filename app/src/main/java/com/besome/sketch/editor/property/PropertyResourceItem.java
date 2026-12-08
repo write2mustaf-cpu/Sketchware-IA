@@ -186,7 +186,7 @@ public class PropertyResourceItem extends RelativeLayout implements View.OnClick
             @Override public void beforeTextChanged(CharSequence s, int st, int c, int a) {}
             @Override public void onTextChanged(CharSequence s, int st, int b, int c) {}
             @Override public void afterTextChanged(Editable s) {
-                adapter.filter(s.toString().toLowerCase());
+                adapter.filter(s.toString().toLowerCase(java.util.Locale.ROOT));
             }
         });
 
@@ -258,7 +258,7 @@ public class PropertyResourceItem extends RelativeLayout implements View.OnClick
         public void filter(String query) {
             filteredImages.clear();
             for (String s : allImages) {
-                if (s.toLowerCase().contains(query)) {
+                if (s.toLowerCase(java.util.Locale.ROOT).contains(query)) {
                     filteredImages.add(s);
                 }
             }

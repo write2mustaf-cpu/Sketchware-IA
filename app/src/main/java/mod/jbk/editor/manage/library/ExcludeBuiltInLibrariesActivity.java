@@ -450,7 +450,7 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         public void filter(String query) {
             filteredLibraries = new ArrayList<>();
             for (BuiltInLibraries.BuiltInLibrary library : libraries) {
-                if (library.getName().toLowerCase().contains(query.toLowerCase())) {
+                if (library.getName().toLowerCase(java.util.Locale.ROOT).contains(query.toLowerCase(java.util.Locale.ROOT))) {
                     filteredLibraries.add(library);
                 }
             }

@@ -254,7 +254,7 @@ public class ComponentSourceGenerator {
             default -> "";
         };
 
-        return "case REQ_CD_" + componentName.toUpperCase() + ":\r\n" +
+        return "case REQ_CD_" + componentName.toUpperCase(java.util.Locale.ROOT) + ":\r\n" +
                 "if (_resultCode == Activity.RESULT_OK) {\r\n" +
                 componentLogic + "\r\n" +
                 onSuccessLogic + "\r\n" +
@@ -286,7 +286,7 @@ public class ComponentSourceGenerator {
     public static String a(String widgetName, boolean isViewBindingEnabled) {
         if (isViewBindingEnabled)
             widgetName = ViewBindingBuilder.generateParameterFromId(widgetName);
-        return widgetName.substring(0, 1).toUpperCase() +
+        return widgetName.substring(0, 1).toUpperCase(java.util.Locale.ROOT) +
                 widgetName.substring(1) +
                 "Adapter";
     }
@@ -295,7 +295,7 @@ public class ComponentSourceGenerator {
      * @return A component request code constant declaration
      */
     public static String getRequestCodeConstant(String componentName, int value) {
-        return "public final int REQ_CD_" + componentName.toUpperCase() + " = " + value + ";";
+        return "public final int REQ_CD_" + componentName.toUpperCase(java.util.Locale.ROOT) + " = " + value + ";";
     }
 
     public static String getEventCode(String targetId, String eventName, String eventLogic) {

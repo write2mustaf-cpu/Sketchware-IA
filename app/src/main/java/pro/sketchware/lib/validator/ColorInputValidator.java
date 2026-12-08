@@ -35,7 +35,7 @@ public class ColorInputValidator extends TextInputValidator {
         } else {
             if (hexPattern.matcher(hexCode).matches()) {
                 try {
-                    hexCode = String.format("#%8s", hexCode).replaceAll(" ", "F");
+                    hexCode = String.format(java.util.Locale.ROOT, "#%8s", hexCode).replaceAll(" ", "F");
                     colorPreview.setBackgroundColor(Color.parseColor(hexCode));
                 } catch (Exception var5) {
                     b.setErrorEnabled(true);

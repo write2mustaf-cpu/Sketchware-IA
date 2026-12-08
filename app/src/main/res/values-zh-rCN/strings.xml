@@ -1135,7 +1135,9 @@
     <string name="common_word_image">图像</string>
     <string name="common_word_import_all">全部导入</string>
     <string name="common_word_import">进口</string>
-    <string name="common_word_import_count">导入 %d 项目</string>
+    <plurals name="common_word_import_count">
+        <item quantity="other">导入 %d 项目</item>
+    </plurals>
     <string name="common_word_information">信息</string>
     <string name="common_word_locale">语言环境</string>
     <string name="common_word_modify">调整</string>
@@ -4538,7 +4540,7 @@ ACTION_VIEW
     <string name="game_ambient_darkness">环境黑暗度 (%)</string>
     <string name="game_light_day" formatted="false">0% 白天</string>
     <string name="game_light_dusk" formatted="false">45% 黄昏</string>
-    <string name="game_light_night">85% 夜晚</string>
+    <string name="game_light_night" formatted="false">85% 夜晚</string>
     <string name="game_bounds_free_desc">免费（无世界边界）</string>
     <string name="game_bounds_solid_desc">实体世界边缘（保留在内部）</string>
     <string name="game_bounds_respawn_desc">秋季在检查站重生</string>

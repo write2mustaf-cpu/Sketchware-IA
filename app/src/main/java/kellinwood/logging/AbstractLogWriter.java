@@ -2,6 +2,7 @@ package kellinwood.logging;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 /**
  * User: ken
@@ -9,11 +10,11 @@ import java.util.Date;
  */
 public abstract class AbstractLogWriter implements LogWriter {
 
-    static SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
+    static SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss", Locale.US);
 
 
     public static String format( String level, String category, String message) {
-        return String.format( "%s %5s %s: %s\n", dateFormat.format(new Date()), level, category, message);
+        return String.format(java.util.Locale.ROOT,  "%s %5s %s: %s\n", dateFormat.format(new Date()), level, category, message);
     }
 
     @Override

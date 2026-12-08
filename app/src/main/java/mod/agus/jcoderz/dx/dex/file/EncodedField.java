@@ -141,7 +141,7 @@ public final class EncodedField extends EncodedMember
         int accessFlags = getAccessFlags();
 
         if (out.annotates()) {
-            out.annotate(0, String.format("  [%x] %s", dumpSeq,
+            out.annotate(0, String.format(java.util.Locale.ROOT, "  [%x] %s", dumpSeq,
                             field.toHuman()));
             out.annotate(Leb128.unsignedLeb128Size(diff),
                     "    field_idx:    " + Hex.u4(fieldIdx));

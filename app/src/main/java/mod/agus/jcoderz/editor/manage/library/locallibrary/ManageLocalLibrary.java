@@ -148,7 +148,7 @@ public class ManageLocalLibrary {
             if (jarPath instanceof String) {
                 jars.add(new File((String) jarPath));
             } else {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_invalid_jar_path), i, localLibrary.get("name")), Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_invalid_jar_path), i, localLibrary.get("name")), Toast.LENGTH_LONG);
             }
         }
 
@@ -166,7 +166,7 @@ public class ManageLocalLibrary {
                 classpath.append(":");
                 classpath.append((String) jarPath);
             } else {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_invalid_jar_path), i, localLibrary.get("name")), Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_invalid_jar_path), i, localLibrary.get("name")), Toast.LENGTH_LONG);
             }
         }
 

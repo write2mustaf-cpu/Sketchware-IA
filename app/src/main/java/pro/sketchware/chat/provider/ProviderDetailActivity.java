@@ -806,7 +806,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.ia_delete_provider, (dialog, which) -> {
                     VoidPortSettings.removeProviderConfig(prefs, providerId);
-                    Toast.makeText(this, String.format(getString(R.string.ui_provider_deleted), providerName), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, String.format(java.util.Locale.ROOT, getString(R.string.ui_provider_deleted), providerName), Toast.LENGTH_SHORT).show();
                     finish();
                 })
                 .show();

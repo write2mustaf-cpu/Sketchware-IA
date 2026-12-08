@@ -103,7 +103,7 @@ public final class LayoutSpecExporter {
             view.put("background", layout.backgroundResColor.startsWith("?") || layout.backgroundResColor.startsWith("@")
                     ? layout.backgroundResColor : "@color/" + layout.backgroundResColor);
         } else if (layout.backgroundColor != 0xffffff && layout.backgroundColor != 0) {
-            view.put("background", String.format("#%08X", layout.backgroundColor));
+            view.put("background", String.format(java.util.Locale.ROOT, "#%08X", layout.backgroundColor));
         }
         TextBean text = bean.text;
         if (bean.getClassInfo().a("TextView") && text != null) {
@@ -117,7 +117,7 @@ public final class LayoutSpecExporter {
                 view.put("textColor", text.resTextColor.startsWith("?") || text.resTextColor.startsWith("@")
                         ? text.resTextColor : "@color/" + text.resTextColor);
             } else if (text.textColor != 0xffffff && text.textColor != 0) {
-                view.put("textColor", String.format("#%08X", text.textColor | 0xff000000));
+                view.put("textColor", String.format(java.util.Locale.ROOT, "#%08X", text.textColor | 0xff000000));
             }
         }
         if (bean.getClassInfo().a("ImageView") && bean.image != null && bean.image.resName != null

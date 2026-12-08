@@ -25,8 +25,8 @@ public class ColorBean {
 
         if (color == 0xffffff) return "NONE";
 
-        if (isWideFilling) return String.format("#%08X", color);
+        if (isWideFilling) return String.format(java.util.Locale.ROOT, "#%08X", color);
 
-        return String.format("#%06X", color & 0xffffff);
+        return String.format(java.util.Locale.ROOT, "#%06X", color & 0xffffff);
     }
 }

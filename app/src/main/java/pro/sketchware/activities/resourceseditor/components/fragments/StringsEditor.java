@@ -118,8 +118,8 @@ public class StringsEditor extends Fragment {
     public void updateNoContentLayout() {
         if (listmap.isEmpty()) {
             binding.noContentLayout.setVisibility(View.VISIBLE);
-            binding.noContentTitle.setText(String.format(Helper.getResString(R.string.resource_manager_no_list_title), "Strings"));
-            binding.noContentBody.setText(String.format(Helper.getResString(R.string.resource_manager_no_list_body), "string"));
+            binding.noContentTitle.setText(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resource_manager_no_list_title), "Strings"));
+            binding.noContentBody.setText(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resource_manager_no_list_body), "string"));
         } else {
             binding.noContentLayout.setVisibility(View.GONE);
         }
@@ -154,7 +154,7 @@ public class StringsEditor extends Fragment {
             }
 
             if (stringsEditorManager.isXmlStringsExist(listmap, key)) {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_is_already_exist), key));
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_is_already_exist), key));
                 return;
             }
             addString(key, value, Objects.requireNonNull(binding.stringHeaderInput.getText()).toString().trim());

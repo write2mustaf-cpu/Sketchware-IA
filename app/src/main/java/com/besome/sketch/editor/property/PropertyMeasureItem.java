@@ -136,7 +136,7 @@ public class PropertyMeasureItem extends RelativeLayout implements View.OnClickL
         dialog.setIcon(imgLeftIconDrawableResId);
 
         PropertyPopupMeasurementBinding binding = PropertyPopupMeasurementBinding.inflate(LayoutInflater.from(getContext()));
-        binding.tiInput.setHint(String.format(Helper.getResString(R.string.property_enter_value), Helper.getText(tvName)));
+        binding.tiInput.setHint(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.property_enter_value), Helper.getText(tvName)));
 
         MinMaxInputValidator minMaxInputValidator = new MinMaxInputValidator(getContext(), binding.tiInput, 0, 999);
 

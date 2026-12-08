@@ -45,7 +45,7 @@ public class ViewSelectorActivity extends BaseAppCompatActivity {
     private FileSelectorPopupSelectXmlBinding binding;
 
     private int getViewIcon(int i) {
-        String replace = String.format("%4s", Integer.toBinaryString(i)).replace(' ', '0');
+        String replace = String.format(java.util.Locale.ROOT, "%4s", Integer.toBinaryString(i)).replace(' ', '0');
         return getApplicationContext().getResources().getIdentifier("activity_" + replace, "drawable", getApplicationContext().getPackageName());
     }
 

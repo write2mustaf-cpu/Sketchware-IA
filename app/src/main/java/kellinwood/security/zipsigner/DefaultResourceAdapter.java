@@ -17,7 +17,7 @@ public class DefaultResourceAdapter implements ResourceAdapter {
             case GENERATING_MANIFEST -> "Generating manifest";
             case GENERATING_SIGNATURE_FILE -> "Generating signature file";
             case GENERATING_SIGNATURE_BLOCK -> "Generating signature block file";
-            case COPYING_ZIP_ENTRY -> String.format("Copying zip entry %d of %d", args[0], args[1]);
+            case COPYING_ZIP_ENTRY -> String.format(java.util.Locale.ROOT, "Copying zip entry %d of %d", args[0], args[1]);
             default -> throw new IllegalArgumentException("Unknown item " + item);
         };
 

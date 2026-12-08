@@ -105,9 +105,9 @@ public class FileUtil {
         }
 
         if (removeZero && (value - (int) value) * 10 == 0) {
-            return String.format("%d %s", (int) value, units[unitIndex]);
+            return String.format(java.util.Locale.ROOT, "%d %s", (int) value, units[unitIndex]);
         } else {
-            return String.format("%.1f %s", value, units[unitIndex]);
+            return String.format(java.util.Locale.ROOT, "%.1f %s", value, units[unitIndex]);
         }
     }
 

@@ -14,11 +14,11 @@ public class PCP implements ColorPickerDialog.b {
 
     @Override
     public void a(int color) {
-        toSetText.setText(String.format("#%08X", color));
+        toSetText.setText(String.format(java.util.Locale.ROOT, "#%08X", color));
     }
 
     @Override
     public void a(String color, int i2) {
-        toSetText.setText(String.format("#%08X", color));
+        toSetText.setText(String.format(java.util.Locale.ROOT, "#%08X", color));
     }
 }

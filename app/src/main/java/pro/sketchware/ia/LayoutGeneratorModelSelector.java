@@ -102,8 +102,8 @@ public final class LayoutGeneratorModelSelector {
      * Filters out models that are too small, specialized for other tasks, or known to be problematic.
      */
     private static boolean isSuitableForLayoutGeneration(VoidPortSettings.ModelOption option) {
-        String model = option.model.toLowerCase();
-        String provider = option.providerId.toLowerCase();
+        String model = option.model.toLowerCase(java.util.Locale.ROOT);
+        String provider = option.providerId.toLowerCase(java.util.Locale.ROOT);
 
         // Exclude very small models (nano, mini variants)
         if (model.contains("nano") || model.contains("1b") || model.contains("3b")) {

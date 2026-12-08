@@ -55,7 +55,7 @@ public class MoreblockImporterDialog extends MaterialAlertDialogBuilder {
 
             @Override
             public void afterTextChanged(Editable s) {
-                String query = s.toString().toLowerCase();
+                String query = s.toString().toLowerCase(java.util.Locale.ROOT);
                 filterList(query, beanList);
             }
         });
@@ -85,7 +85,7 @@ public class MoreblockImporterDialog extends MaterialAlertDialogBuilder {
             moreBlockCollectionList.addAll(beanList);
         } else {
             for (MoreBlockCollectionBean bean : beanList) {
-                if (bean.name.toLowerCase().contains(query) || bean.spec.toLowerCase().contains(query)) {
+                if (bean.name.toLowerCase(java.util.Locale.ROOT).contains(query) || bean.spec.toLowerCase(java.util.Locale.ROOT).contains(query)) {
                     moreBlockCollectionList.add(bean);
                 }
             }

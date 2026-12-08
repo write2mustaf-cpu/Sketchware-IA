@@ -185,7 +185,7 @@ public class DebugInfoDecoder {
 
         @Override
         public String toString() {
-            return String.format("[%x %s v%d %04x %04x %04x]",
+            return String.format(java.util.Locale.ROOT, "[%x %s v%d %04x %04x %04x]",
                     address, isStart ? "start" : "end", reg,
                     nameIndex, typeIndex, signatureIndex);
         }

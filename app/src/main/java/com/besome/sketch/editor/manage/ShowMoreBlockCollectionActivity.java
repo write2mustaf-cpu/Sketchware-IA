@@ -200,7 +200,7 @@ public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity imple
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == 12) {
             if (ImageFactory.saveBitmap(binding.editor.getChildAt(0), moreBlockName).exists()) {
-                SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_saved_image_to), moreBlockName));
+                SketchwareUtil.toast(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_saved_image_to), moreBlockName));
             } else {
                 SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_save_image));
             }

@@ -1054,7 +1054,7 @@ public final class VoidPortToolsService {
         if (path == null || path.trim().isEmpty()) {
             return null;
         }
-        String normalized = path.replace('\\', '/').trim().toLowerCase();
+        String normalized = path.replace('\\', '/').trim().toLowerCase(java.util.Locale.ROOT);
         while (normalized.endsWith("/") && normalized.length() > 1) {
             normalized = normalized.substring(0, normalized.length() - 1);
         }
@@ -1485,9 +1485,9 @@ public final class VoidPortToolsService {
                     
                     String nextPageStr = hasNextPage ? "\n\n(more on next page...)" : "";
                     String truncationInfo = hasNextPage ? 
-                        String.format("\nMore info because truncated: this file has %d lines, or %d characters.", totalNumLines, totalFileLen) : "";
+                        String.format(java.util.Locale.ROOT, "\nMore info because truncated: this file has %d lines, or %d characters.", totalNumLines, totalFileLen) : "";
                     
-                    return String.format("%s\n```\n%s\n```%s%s", fsPath, fileContents, nextPageStr, truncationInfo);
+                    return String.format(java.util.Locale.ROOT, "%s\n```\n%s\n```%s%s", fsPath, fileContents, nextPageStr, truncationInfo);
                 }
 
                 case "ls_dir": {
@@ -1527,31 +1527,31 @@ public final class VoidPortToolsService {
                     for (int i = 0; i < lines.length(); i++) {
                         int lineNum = lines.optInt(i);
                         String lineContent = (lineNum > 0 && lineNum <= allLines.length) ? allLines[lineNum - 1] : "";
-                        sb.append(String.format("Line %d:\n```\n%s\n```\n\n", lineNum, lineContent));
+                        sb.append(String.format(java.util.Locale.ROOT, "Line %d:\n```\n%s\n```\n\n", lineNum, lineContent));
                     }
                     return sb.toString().trim();
                 }
 
                 case "create_file_or_folder":
-                    return String.format("URI %s successfully created.", args.optString("uri"));
+                    return String.format(java.util.Locale.ROOT, "URI %s successfully created.", args.optString("uri"));
 
                 case "delete_file_or_folder":
-                    return String.format("URI %s successfully deleted.", args.optString("uri"));
+                    return String.format(java.util.Locale.ROOT, "URI %s successfully deleted.", args.optString("uri"));
 
                 case "edit_file":
                 case "rewrite_file":
                     // No linter runs on the phone: errors only show up when the project is compiled
 
-                    return String.format("Change successfully made to %s.", args.optString("uri"));
+                    return String.format(java.util.Locale.ROOT, "Change successfully made to %s.", args.optString("uri"));
 
                 case "move_file":
-                    return String.format("Moved %s to %s.", resObj.optString("from"), resObj.optString("to"));
+                    return String.format(java.util.Locale.ROOT, "Moved %s to %s.", resObj.optString("from"), resObj.optString("to"));
 
                 case "rename_file":
-                    return String.format("Renamed %s to %s.", resObj.optString("from"), resObj.optString("to"));
+                    return String.format(java.util.Locale.ROOT, "Renamed %s to %s.", resObj.optString("from"), resObj.optString("to"));
 
                 case "copy_file":
-                    return String.format("Copied %s to %s.", resObj.optString("from"), resObj.optString("to"));
+                    return String.format(java.util.Locale.ROOT, "Copied %s to %s.", resObj.optString("from"), resObj.optString("to"));
 
                 default:
                     return result.result;

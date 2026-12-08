@@ -98,7 +98,7 @@ public class LottieCollectionFragment extends BaseEditorFragment implements View
             return;
         }
 
-        File[] files = assetsDir.listFiles((dir, name) -> name != null && name.toLowerCase().endsWith(".json"));
+        File[] files = assetsDir.listFiles((dir, name) -> name != null && name.toLowerCase(java.util.Locale.ROOT).endsWith(".json"));
         if (files != null) {
             for (File file : files) {
                 String jsonContent = readFileContents(file.getAbsolutePath());
@@ -175,7 +175,7 @@ public class LottieCollectionFragment extends BaseEditorFragment implements View
             }
         }
         if (count > 0) {
-            btnImport.setText(getString(R.string.common_word_import_count, count).toUpperCase());
+            btnImport.setText(getResources().getQuantityString(R.plurals.common_word_import_count, count, count).toUpperCase(java.util.Locale.ROOT));
             layoutBtnImport.setVisibility(View.VISIBLE);
         } else {
             layoutBtnImport.setVisibility(View.GONE);

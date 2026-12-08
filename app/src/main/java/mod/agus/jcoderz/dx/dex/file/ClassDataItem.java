@@ -371,7 +371,7 @@ public final class ClassDataItem extends OffsettedItem {
     private static void encodeSize(mod.agus.jcoderz.dx.dex.file.DexFile file, AnnotatedOutput out,
                                    String label, int size) {
         if (out.annotates()) {
-            out.annotate(String.format("  %-21s %08x", label + "_size:",
+            out.annotate(String.format(java.util.Locale.ROOT, "  %-21s %08x", label + "_size:",
                             size));
         }
 

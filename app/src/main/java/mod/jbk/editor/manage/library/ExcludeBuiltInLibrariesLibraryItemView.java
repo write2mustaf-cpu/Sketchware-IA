@@ -28,7 +28,7 @@ public class ExcludeBuiltInLibrariesLibraryItemView extends LibraryItemView {
         title.setText(ExcludeBuiltInLibrariesActivity.getItemTitle());
         description.setText(
                 !excludingEnabled ? ExcludeBuiltInLibrariesActivity.getDefaultItemDescription()
-                        : String.format(ExcludeBuiltInLibrariesActivity.getSelectedLibrariesItemDescription(),
+                        : String.format(java.util.Locale.ROOT, ExcludeBuiltInLibrariesActivity.getSelectedLibrariesItemDescription(),
                         excludedLibraries.size(), BuiltInLibraries.KNOWN_BUILT_IN_LIBRARIES.length)
         );
         enabled.setText(excludingEnabled ? R.string.common_word_on : R.string.common_word_off);

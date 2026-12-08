@@ -42,7 +42,7 @@ public class ZioEntryInputStream extends InputStream {
         raf = entry.getZipInput().in;
         long dpos = entry.getDataPosition();
         if (dpos >= 0) {
-            if (debug) log.debug(String.format("Seeking to %d", entry.getDataPosition()));
+            if (debug) log.debug(String.format(java.util.Locale.ROOT, "Seeking to %d", entry.getDataPosition()));
             raf.seek( entry.getDataPosition());
         }
         else {
@@ -74,7 +74,7 @@ public class ZioEntryInputStream extends InputStream {
     @Override
     public int available() throws IOException {
         int available = size - offset;
-        if (debug) log.debug(String.format("Available = %d", available));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Available = %d", available));
         if (available == 0 && returnDummyByte) return 1;
         else return available;
     }
@@ -118,7 +118,7 @@ public class ZioEntryInputStream extends InputStream {
             if (monitor != null) monitor.write(b, off, numRead);
             offset += numRead;
         }
-        if (debug) log.debug(String.format("Read %d bytes for read(b,%d,%d)", numRead, off, len));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Read %d bytes for read(b,%d,%d)", numRead, off, len));
         return numRead;
     }
 
@@ -131,7 +131,7 @@ public class ZioEntryInputStream extends InputStream {
     public long skip(long n) throws IOException {
         long numToSkip = Math.min( n, available());
         raf.seek( raf.getFilePointer() + numToSkip);
-        if (debug) log.debug(String.format("Skipped %d bytes", numToSkip));                
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Skipped %d bytes", numToSkip));
         return numToSkip;
     }
 }

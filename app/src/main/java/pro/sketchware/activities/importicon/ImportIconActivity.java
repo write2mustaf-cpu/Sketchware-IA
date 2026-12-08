@@ -378,7 +378,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
     }
 
     private String sanitizeIconName(String iconName) {
-        return iconName.toLowerCase()
+        return iconName.toLowerCase(java.util.Locale.ROOT)
                 .replaceAll("[^a-z0-9_]+", "_")
                 .replaceAll("_+", "_")
                 .replaceAll("^_|_$", "");
@@ -425,7 +425,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
 
         var filteredIcons = new ArrayList<Pair<String, String>>(page.allIconPaths.size());
         for (Pair<String, String> icon : page.allIconPaths) {
-            if (icon.first.toLowerCase().contains(currentQuery.toLowerCase())) {
+            if (icon.first.toLowerCase(java.util.Locale.ROOT).contains(currentQuery.toLowerCase(java.util.Locale.ROOT))) {
                 filteredIcons.add(icon);
             }
         }
@@ -525,7 +525,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
                 @Override
                 public void a(int var1) {
                     selected_color = var1;
-                    selected_color_hex = "#" + String.format("%06X", var1 & (0x00FFFFFF));
+                    selected_color_hex = "#" + String.format(java.util.Locale.ROOT, "%06X", var1 & (0x00FFFFFF));
                     dialogBinding.selectColour.setText(selected_color_hex);
                     updateAdaptersColor();
 

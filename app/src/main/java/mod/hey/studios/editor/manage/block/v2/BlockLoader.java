@@ -72,7 +72,7 @@ public class BlockLoader {
                 }
 
             } catch (Exception e) {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_failed_to_get_custom_blocks_for_project), sc_id, e.getMessage()));
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_failed_to_get_custom_blocks_for_project), sc_id, e.getMessage()));
             }
         }
 

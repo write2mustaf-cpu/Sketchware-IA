@@ -48,7 +48,7 @@ public class MultiSuffixNameInputValidator extends TextInputValidator {
          super.b.setErrorEnabled(true);
          super.b.setError(TranslationManager.b().a(super.a, 2131625432, new Object[]{70}));
          super.d = false;
-      } else if (!var1.equals("default_image") && !"NONE".toLowerCase().equals(var1.toLowerCase())) {
+      } else if (!var1.equals("default_image") && !"NONE".toLowerCase(java.util.Locale.ROOT).equals(var1.toLowerCase(java.util.Locale.ROOT))) {
          if (this.i == 1) {
             if (!var1.equals(this.h) && this.g.indexOf(var1) >= 0) {
                super.b.setErrorEnabled(true);

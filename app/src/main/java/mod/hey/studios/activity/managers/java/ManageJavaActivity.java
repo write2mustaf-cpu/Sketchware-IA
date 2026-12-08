@@ -204,16 +204,16 @@ import pro.sketchware.utility.TranslationFunction;
                 String newFileContent;
                 int checkedChipId = dialogBinding.chipGroupTypes.getCheckedChipId();
                 if (checkedChipId == R.id.chip_java_class) {
-                    newFileContent = String.format(CLASS_TEMPLATE, packageName, name);
+                    newFileContent = String.format(java.util.Locale.ROOT, CLASS_TEMPLATE, packageName, name);
                     extension = ".java";
                 } else if (checkedChipId == R.id.chip_java_activity) {
-                    newFileContent = String.format(ACTIVITY_TEMPLATE, packageName, name);
+                    newFileContent = String.format(java.util.Locale.ROOT, ACTIVITY_TEMPLATE, packageName, name);
                     extension = ".java";
                 } else if (checkedChipId == R.id.chip_kotlin_class) {
-                    newFileContent = String.format(KT_CLASS_TEMPLATE, packageName, name);
+                    newFileContent = String.format(java.util.Locale.ROOT, KT_CLASS_TEMPLATE, packageName, name);
                     extension = ".kt";
                 } else if (checkedChipId == R.id.chip_kotlin_activity) {
-                    newFileContent = String.format(KT_ACTIVITY_TEMPLATE, packageName, name);
+                    newFileContent = String.format(java.util.Locale.ROOT, KT_ACTIVITY_TEMPLATE, packageName, name);
                     extension = ".kt";
                 } else if (checkedChipId == R.id.chip_folder) {
                     FileUtil.makeDir(new File(current_path, name).getAbsolutePath());
@@ -497,12 +497,12 @@ import pro.sketchware.utility.TranslationFunction;
                     case 2 -> {
                         frc.getJavaManifestList().add(getFullName(position));
                         FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
-                        SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_successfully_added_activity), getFileNameWoExt(position)));
+                        SketchwareUtil.toast(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_successfully_added_activity), getFileNameWoExt(position)));
                     }
                     case 1 -> {
                         if (frc.getJavaManifestList().remove(getFullName(position))) {
                             FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
-                            SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_successfully_removed_activity), getFileNameWoExt(position)));
+                            SketchwareUtil.toast(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_successfully_removed_activity), getFileNameWoExt(position)));
                         } else {
                             SketchwareUtil.toast(Helper.getResString(R.string.ui_activity_was_not_defined_in_androidmanifest));
                         }
@@ -510,12 +510,12 @@ import pro.sketchware.utility.TranslationFunction;
                     case 4 -> {
                         frc.getServiceManifestList().add(getFullName(position));
                         FileUtil.writeFile(fpu.getManifestService(sc_id), new Gson().toJson(frc.listServiceManifest));
-                        SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_successfully_added_service), getFileNameWoExt(position)));
+                        SketchwareUtil.toast(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_successfully_added_service), getFileNameWoExt(position)));
                     }
                     case 3 -> {
                         if (frc.getServiceManifestList().remove(getFullName(position))) {
                             FileUtil.writeFile(fpu.getManifestService(sc_id), new Gson().toJson(frc.listServiceManifest));
-                            SketchwareUtil.toast(String.format(Helper.getResString(R.string.ui_successfully_removed_service), getFileNameWoExt(position)));
+                            SketchwareUtil.toast(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_successfully_removed_service), getFileNameWoExt(position)));
                         } else {
                             SketchwareUtil.toast(Helper.getResString(R.string.ui_service_was_not_defined_in_androidmanifest));
                         }

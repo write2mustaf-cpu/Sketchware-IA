@@ -119,8 +119,8 @@ public class ArraysEditor extends Fragment {
     private void updateNoContentLayout() {
         if (arraysList.isEmpty()) {
             binding.noContentLayout.setVisibility(View.VISIBLE);
-            binding.noContentTitle.setText(String.format(Helper.getResString(R.string.resource_manager_no_list_title), "Arrays"));
-            binding.noContentBody.setText(String.format(Helper.getResString(R.string.resource_manager_no_list_body), "arrays"));
+            binding.noContentTitle.setText(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resource_manager_no_list_title), "Arrays"));
+            binding.noContentBody.setText(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resource_manager_no_list_body), "arrays"));
         } else {
             binding.noContentLayout.setVisibility(View.GONE);
         }
@@ -157,7 +157,7 @@ public class ArraysEditor extends Fragment {
                 return;
             }
 
-            ARRAYS_TYPES arrayType = ARRAYS_TYPES.valueOf(arrayTypeString.toUpperCase());
+            ARRAYS_TYPES arrayType = ARRAYS_TYPES.valueOf(arrayTypeString.toUpperCase(java.util.Locale.ROOT));
 
             ArrayModel array = new ArrayModel(arrayName, arrayType);
             arraysList.add(array);
@@ -208,7 +208,7 @@ public class ArraysEditor extends Fragment {
             }
 
             array.setArrayName(arrayName);
-            array.setArrayType(ARRAYS_TYPES.valueOf(arrayType.toUpperCase()));
+            array.setArrayType(ARRAYS_TYPES.valueOf(arrayType.toUpperCase(java.util.Locale.ROOT)));
             if (header.isEmpty()) {
                 notesMap.remove(position);
             } else {

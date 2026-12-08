@@ -275,7 +275,7 @@ public class CustomBlocksDialog {
     }
 
     private String getHexColor(int color) {
-        return String.format("#%06X", (0xFFFFFF & color));
+        return String.format(java.util.Locale.ROOT, "#%06X", (0xFFFFFF & color));
     }
 
     private BlockView createBlock(Context context, BlockBean blockBean) {

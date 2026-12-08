@@ -1135,7 +1135,10 @@ Clique em Configurações para permitir permissão de armazenamento. Sem esta pe
     <string name="common_word_image">Imagem</string>
     <string name="common_word_import_all">Importar tudo</string>
     <string name="common_word_import">Importar</string>
-    <string name="common_word_import_count">Importar item(s) %d</string>
+    <plurals name="common_word_import_count">
+        <item quantity="one">Importar %d item</item>
+        <item quantity="other">Importar %d itens</item>
+    </plurals>
     <string name="common_word_information">Informação</string>
     <string name="common_word_locale">Localidade</string>
     <string name="common_word_modify">Modificar</string>
@@ -4538,7 +4541,7 @@ Resolva o problema antes de salvar</string>
     <string name="game_ambient_darkness">Escuridão Ambiente (%)</string>
     <string name="game_light_day" formatted="false">0% Dia</string>
     <string name="game_light_dusk" formatted="false">45% Crepúsculo</string>
-    <string name="game_light_night">85% Noite</string>
+    <string name="game_light_night" formatted="false">85% Noite</string>
     <string name="game_bounds_free_desc">Gratuito (sem fronteiras mundiais)</string>
     <string name="game_bounds_solid_desc">Bordas do mundo sólido (mantenha-se por dentro)</string>
     <string name="game_bounds_respawn_desc">Reaparecer no Checkpoint no outono</string>

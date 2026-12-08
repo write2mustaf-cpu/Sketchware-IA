@@ -43,7 +43,7 @@ public class HexDumpEncoder
                 StringBuilder hexOut = new StringBuilder();
                 StringBuilder chrOut = new StringBuilder();
 
-                hexOut.append( String.format("%08x: ", (i/2)));
+                hexOut.append( String.format(java.util.Locale.ROOT, "%08x: ", (i/2)));
 
                 for (int j = i; j < max; j+= 2) {
                     hexOut.append( Character.valueOf( (char)hex[j]));

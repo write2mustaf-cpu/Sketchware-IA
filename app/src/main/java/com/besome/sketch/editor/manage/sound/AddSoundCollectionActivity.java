@@ -246,7 +246,7 @@ public class AddSoundCollectionActivity extends BaseDialogActivity implements Vi
                         return;
                     }
                     int currentPosition = G.getCurrentPosition() / 100;
-                    binding.currentTime.setText(String.format("%02d : %02d", currentPosition / 60, currentPosition % 60));
+                    binding.currentTime.setText(String.format(java.util.Locale.ROOT, "%02d : %02d", currentPosition / 60, currentPosition % 60));
                     binding.seek.setProgress(currentPosition / 100);
                 });
             }
@@ -276,7 +276,7 @@ public class AddSoundCollectionActivity extends BaseDialogActivity implements Vi
                 binding.seek.setMax(mediaPlayer.getDuration() / 100);
                 binding.seek.setProgress(0);
                 int duration = mediaPlayer.getDuration() / 100;
-                binding.fileLength.setText(String.format("%02d : %02d", duration / 60, duration % 60));
+                binding.fileLength.setText(String.format(java.util.Locale.ROOT, "%02d : %02d", duration / 60, duration % 60));
                 G.start();
                 s();
             });
@@ -318,7 +318,7 @@ public class AddSoundCollectionActivity extends BaseDialogActivity implements Vi
                 binding.seek.setMax(mediaPlayer.getDuration() / 100);
                 binding.seek.setProgress(0);
                 int duration = mediaPlayer.getDuration() / 100;
-                binding.fileLength.setText(String.format("%02d : %02d", duration / 60, duration % 60));
+                binding.fileLength.setText(String.format(java.util.Locale.ROOT, "%02d : %02d", duration / 60, duration % 60));
                 binding.fileName.setText(a.substring(a.lastIndexOf("/") + 1));
                 mediaPlayer.start();
                 s();

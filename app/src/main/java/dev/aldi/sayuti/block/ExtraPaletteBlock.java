@@ -1389,7 +1389,7 @@ public class ExtraPaletteBlock {
                                     if (spec instanceof String specString) {
                                         logicEditor.a(specString, getTitleBgColor());
                                     } else {
-                                        SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_custom_block_invalid_spec_type), paletteBlocks));
+                                        SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_custom_block_invalid_spec_type), paletteBlocks));
                                     }
                                 } else {
                                     Object name = map.get("name");
@@ -1403,15 +1403,15 @@ public class ExtraPaletteBlock {
                                             logicEditor.a("", typeString, "", nameString);
                                         }
                                     } else {
-                                        SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_custom_block_invalid_name_type), paletteBlocks));
+                                        SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_custom_block_invalid_name_type), paletteBlocks));
                                     }
                                 }
                             } else {
-                                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_custom_block_invalid_block_type), paletteBlocks));
+                                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_custom_block_invalid_block_type), paletteBlocks));
                             }
                         }
                     } else {
-                        SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_custom_block_invalid_palette_type), paletteBlocks));
+                        SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_custom_block_invalid_palette_type), paletteBlocks));
                     }
                 }
                 break;

@@ -446,7 +446,7 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
                     if (name instanceof String) {
                         id_detector.add((String) name);
                     } else {
-                        SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_custom_block_invalid_name), i));
+                        SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_custom_block_invalid_name), i));
                     }
                 }
                 return;

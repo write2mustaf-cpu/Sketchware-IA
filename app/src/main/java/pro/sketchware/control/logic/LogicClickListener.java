@@ -202,7 +202,7 @@ public class LogicClickListener implements View.OnClickListener {
             for (int i = 0, size = variableTypeInstances.size(); i < size; i++) {
                 String instanceName = variableTypeInstances.get(i);
 
-                if (i == 0) data.add(new Item(String.format(variableType.second, size)));
+                if (i == 0) data.add(new Item(String.format(java.util.Locale.ROOT, variableType.second, size)));
                 data.add(new Item(instanceName, R.string.logic_editor_message_currently_used_variable));
             }
         }
@@ -296,7 +296,7 @@ public class LogicClickListener implements View.OnClickListener {
             for (int i = 0, size = lists.size(); i < size; i++) {
                 String instanceName = lists.get(i);
 
-                if (i == 0) data.add(new Item(String.format(listType.second, size)));
+                if (i == 0) data.add(new Item(String.format(java.util.Locale.ROOT, listType.second, size)));
                 data.add(new Item(instanceName, R.string.logic_editor_message_currently_used_list));
             }
         }

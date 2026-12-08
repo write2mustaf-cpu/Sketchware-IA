@@ -164,7 +164,7 @@ public class ProjectFileBean extends SelectableBean implements Parcelable {
     }
 
     public static String getActivityName(String name) {
-        name = name.toLowerCase();
+        name = name.toLowerCase(java.util.Locale.ROOT);
         while (name.contains("_")) {
             int index = name.indexOf('_');
             if (index + 1 == name.length()) {

@@ -153,7 +153,7 @@ public class StringsAdapter extends RecyclerView.Adapter<StringsAdapter.ViewHold
             for (HashMap<String, Object> item : originalData) {
                 String key = (String) item.get("key");
                 String text = (String) item.get("text");
-                if (key != null && key.toLowerCase().contains(query) || text != null && text.toLowerCase().contains(query)) {
+                if (key != null && key.toLowerCase(java.util.Locale.ROOT).contains(query) || text != null && text.toLowerCase(java.util.Locale.ROOT).contains(query)) {
                     filteredData.add(item);
                 }
             }

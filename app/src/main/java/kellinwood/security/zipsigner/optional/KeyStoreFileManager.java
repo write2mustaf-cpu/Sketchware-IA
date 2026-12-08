@@ -59,7 +59,7 @@ public class KeyStoreFileManager {
         throws Exception
     {
         KeyStore ks = null;
-        if (keystorePath.toLowerCase().endsWith(".bks")) {
+        if (keystorePath.toLowerCase(java.util.Locale.ROOT).endsWith(".bks")) {
             ks = KeyStore.getInstance("bks", new BouncyCastleProvider());
         }
         else ks = new JksKeyStore();
@@ -205,7 +205,7 @@ public class KeyStoreFileManager {
 
         try {
             KeyStore ks = loadKeyStore(keystorePath, storePass);
-            if (ks instanceof JksKeyStore) newKeyName = newKeyName.toLowerCase();
+            if (ks instanceof JksKeyStore) newKeyName = newKeyName.toLowerCase(java.util.Locale.ROOT);
 
             if (ks.containsAlias(newKeyName)) throw new KeyNameConflictException();
 

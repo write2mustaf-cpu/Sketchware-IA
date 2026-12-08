@@ -69,7 +69,7 @@ public abstract class MemberIdItem extends IdItem {
         if (out.annotates()) {
             out.annotate(0, indexString() + ' ' + cst.toHuman());
             out.annotate(2, "  class_idx: " + Hex.u2(classIdx));
-            out.annotate(2, String.format("  %-10s %s", getTypoidName() + ':',
+            out.annotate(2, String.format(java.util.Locale.ROOT, "  %-10s %s", getTypoidName() + ':',
                             Hex.u2(typoidIdx)));
             out.annotate(4, "  name_idx:  " + Hex.u4(nameIdx));
         }

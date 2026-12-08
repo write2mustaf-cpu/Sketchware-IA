@@ -256,7 +256,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         binding.slider.setValue(minValue);
 
         binding.edInput.setText(isInteger ? String.valueOf((int) validCurrentValue) : String.valueOf(validCurrentValue));
-        binding.tiInput.setHint(String.format(Helper.getResString(R.string.property_enter_value), propertyName));
+        binding.tiInput.setHint(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.property_enter_value), propertyName));
 
         updateValueDisplay(binding.tvCurrentValue, validCurrentValue, isInteger);
 
@@ -312,14 +312,14 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                             binding.slider.setValue(inputValue);
                             binding.tiInput.setError(null);
                         } else {
-                            binding.tiInput.setError(String.format(Helper.getResString(R.string.ui_value_must_be_between_0_and), maxLimit));
+                            binding.tiInput.setError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_value_must_be_between_0_and), maxLimit));
                         }
                     } else {
                         if (inputValue >= minValue && inputValue <= maxValue) {
                             binding.slider.setValue(inputValue);
                             binding.tiInput.setError(null);
                         } else {
-                            binding.tiInput.setError(String.format(Helper.getResString(R.string.ui_value_must_be_between_min_max), minValue, maxValue));
+                            binding.tiInput.setError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_value_must_be_between_min_max), minValue, maxValue));
                         }
                     }
                 } catch (NumberFormatException e) {
@@ -430,7 +430,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         } else if (isInteger) {
             textView.setText(String.valueOf(Math.round(value)));
         } else {
-            textView.setText(String.format("%.2f", value));
+            textView.setText(String.format(java.util.Locale.ROOT, "%.2f", value));
         }
     }
 
@@ -543,7 +543,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
         PropertyPopupInputTextBinding binding = PropertyPopupInputTextBinding.inflate(LayoutInflater.from(getContext()));
 
-        binding.tiInput.setHint(String.format(Helper.getResString(R.string.property_enter_value), Helper.getText(tvName)));
+        binding.tiInput.setHint(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.property_enter_value), Helper.getText(tvName)));
 
         LengthRangeValidator lengthValidator;
 
@@ -707,7 +707,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         dialog.setIcon(icon);
 
         PropertyPopupInputTextBinding binding = PropertyPopupInputTextBinding.inflate(LayoutInflater.from(getContext()));
-        binding.tiInput.setHint(String.format(Helper.getResString(R.string.property_enter_value), Helper.getText(tvName)));
+        binding.tiInput.setHint(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.property_enter_value), Helper.getText(tvName)));
 
         binding.edInput.setInputType((minValue < 0)
                 ? InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED | InputType.TYPE_NUMBER_FLAG_DECIMAL
@@ -1084,7 +1084,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         }
 
         binding.tiInput.setHint(
-                String.format(Helper.getResString(R.string.property_enter_value), attr));
+                String.format(java.util.Locale.ROOT, Helper.getResString(R.string.property_enter_value), attr));
 
         builder.setView(binding.getRoot());
         builder.setPositiveButton(

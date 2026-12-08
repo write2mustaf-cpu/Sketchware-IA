@@ -2710,7 +2710,7 @@ public class AiProviderService {
     }
 
     private String geminiTypeName(String jsonSchemaType) {
-        String normalized = jsonSchemaType == null ? "" : jsonSchemaType.trim().toLowerCase();
+        String normalized = jsonSchemaType == null ? "" : jsonSchemaType.trim().toLowerCase(java.util.Locale.ROOT);
         if ("number".equals(normalized)) {
             return "NUMBER";
         }

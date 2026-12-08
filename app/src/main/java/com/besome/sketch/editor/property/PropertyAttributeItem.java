@@ -311,7 +311,7 @@ public class PropertyAttributeItem extends RelativeLayout implements View.OnClic
         picker.a(new ColorPickerDialog.b() {
             @Override
             public void a(int color) {
-                commit(String.format("#%08X", color));
+                commit(String.format(java.util.Locale.ROOT, "#%08X", color));
             }
 
             @Override

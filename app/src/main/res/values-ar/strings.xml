@@ -691,7 +691,14 @@
     <string name="common_word_image">صورة</string>
     <string name="common_word_import_all">استيراد الكل</string>
     <string name="common_word_import">استيراد</string>
-    <string name="common_word_import_count">استيراد %d من العناصر</string>
+    <plurals name="common_word_import_count">
+        <item quantity="zero">استيراد 0 عنصر</item>
+        <item quantity="one">استيراد عنصر واحد</item>
+        <item quantity="two">استيراد عنصرين</item>
+        <item quantity="few">استيراد %d عناصر</item>
+        <item quantity="many">استيراد %d عنصرًا</item>
+        <item quantity="other">استيراد %d عنصر</item>
+    </plurals>
     <string name="common_word_information">معلومات</string>
     <string name="common_word_locale">اللغة</string>
     <string name="common_word_modify">تعديل</string>
@@ -3999,7 +4006,7 @@ ACTION_VIEW
     <string name="game_ambient_darkness">الظلام المحيط (%)</string>
     <string name="game_light_day" formatted="false">0% نهار</string>
     <string name="game_light_dusk" formatted="false">45% غسق</string>
-    <string name="game_light_night">85% ليل</string>
+    <string name="game_light_night" formatted="false">85% ليل</string>
     <string name="game_bounds_free_desc">حر (بدون حدود للعالم)</string>
     <string name="game_bounds_solid_desc">حواف العالم الصلبة (البقاء بالداخل)</string>
     <string name="game_bounds_respawn_desc">إعادة الظهور عند نقطة التحقق بعد السقوط</string>

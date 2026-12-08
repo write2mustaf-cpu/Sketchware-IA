@@ -137,12 +137,12 @@ public class ProjectResourceManager {
             StringBuilder var4 = new StringBuilder();
             var4.append(this.g);
             var4.append(File.separator);
-            var4.append(var3.resFullName.toLowerCase());
+            var4.append(var3.resFullName.toLowerCase(java.util.Locale.ROOT));
             String var10 = var4.toString();
             StringBuilder var5 = new StringBuilder();
             var5.append(var1);
             var5.append(File.separator);
-            var5.append(var3.resFullName.toLowerCase());
+            var5.append(var3.resFullName.toLowerCase(java.util.Locale.ROOT));
             String var9 = var5.toString();
 
             try {
@@ -268,12 +268,12 @@ public class ProjectResourceManager {
             StringBuilder var4 = new StringBuilder();
             var4.append(this.e);
             var4.append(File.separator);
-            var4.append(var3.resFullName.toLowerCase());
+            var4.append(var3.resFullName.toLowerCase(java.util.Locale.ROOT));
             String var10 = var4.toString();
             StringBuilder var5 = new StringBuilder();
             var5.append(var1);
             var5.append(File.separator);
-            var5.append(var3.resFullName.toLowerCase());
+            var5.append(var3.resFullName.toLowerCase(java.util.Locale.ROOT));
             String var9 = var5.toString();
 
             try {
@@ -334,12 +334,12 @@ public class ProjectResourceManager {
             StringBuilder var4 = new StringBuilder();
             var4.append(this.f);
             var4.append(File.separator);
-            var4.append(var3.resFullName.toLowerCase());
+            var4.append(var3.resFullName.toLowerCase(java.util.Locale.ROOT));
             String var10 = var4.toString();
             StringBuilder var5 = new StringBuilder();
             var5.append(var1);
             var5.append(File.separator);
-            var5.append(var3.resFullName.toLowerCase());
+            var5.append(var3.resFullName.toLowerCase(java.util.Locale.ROOT));
             String var9 = var5.toString();
 
             try {

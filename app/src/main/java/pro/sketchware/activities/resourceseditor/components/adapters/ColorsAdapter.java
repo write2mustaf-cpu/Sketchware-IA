@@ -69,10 +69,10 @@ public class ColorsAdapter extends RecyclerView.Adapter<ColorsAdapter.ViewHolder
         if (newText == null || newText.isEmpty()) {
             filteredData = new ArrayList<>(originalData); // Reset to original data
         } else {
-            String filterText = newText.toLowerCase().trim();
+            String filterText = newText.toLowerCase(java.util.Locale.ROOT).trim();
             filteredData = originalData.stream()
-                    .filter(item -> item.getColorName().toLowerCase().contains(filterText) ||
-                            item.getColorValue().toLowerCase().contains(filterText))
+                    .filter(item -> item.getColorName().toLowerCase(java.util.Locale.ROOT).contains(filterText) ||
+                            item.getColorValue().toLowerCase(java.util.Locale.ROOT).contains(filterText))
                     .collect(Collectors.toCollection(ArrayList::new));
         }
         notifyDataSetChanged();

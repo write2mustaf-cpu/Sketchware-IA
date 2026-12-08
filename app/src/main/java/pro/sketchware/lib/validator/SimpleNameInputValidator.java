@@ -41,7 +41,7 @@ public class SimpleNameInputValidator extends TextInputValidator {
          super.b.setErrorEnabled(true);
          super.b.setError(TranslationManager.b().a(super.a, 2131625432, new Object[]{70}));
          super.d = false;
-      } else if (!var5.equals("default_image") && !"NONE".toLowerCase().equals(var5.toLowerCase())) {
+      } else if (!var5.equals("default_image") && !"NONE".toLowerCase(java.util.Locale.ROOT).equals(var5.toLowerCase(java.util.Locale.ROOT))) {
          if (!var5.equals(this.h) && this.g.indexOf(var5) >= 0) {
             super.b.setErrorEnabled(true);
             super.b.setError(TranslationManager.b().a(super.a, 2131624950));

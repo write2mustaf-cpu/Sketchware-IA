@@ -44,7 +44,7 @@ public class TestDevicesStepView extends LinearLayout implements ProjectLibraryD
     }
 
     private String getCurrentDeviceId() {
-        return a(Settings.Secure.getString(getContext().getContentResolver(), "android_id")).toUpperCase();
+        return a(Settings.Secure.getString(getContext().getContentResolver(), "android_id")).toUpperCase(java.util.Locale.ROOT);
     }
 
     @Override
@@ -94,7 +94,7 @@ public class TestDevicesStepView extends LinearLayout implements ProjectLibraryD
             byte[] digest = messageDigest.digest();
             StringBuilder stringBuffer = new StringBuilder();
             for (byte b : digest) {
-                stringBuffer.append(String.format("%02X", b & 0xff));
+                stringBuffer.append(String.format(java.util.Locale.ROOT, "%02X", b & 0xff));
             }
             return stringBuffer.toString();
         } catch (NoSuchAlgorithmException e) {

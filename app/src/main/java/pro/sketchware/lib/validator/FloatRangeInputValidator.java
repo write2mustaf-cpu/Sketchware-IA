@@ -30,7 +30,7 @@ public class FloatRangeInputValidator extends TextInputValidator {
       String var7 = var1.toString();
       if (var7.isEmpty()) {
          super.b.setErrorEnabled(true);
-         super.b.setError(String.format("%d ~ %d", this.f, this.g));
+         super.b.setError(String.format(java.util.Locale.ROOT, "%d ~ %d", this.f, this.g));
          super.d = false;
       } else {
          try {
@@ -40,12 +40,12 @@ public class FloatRangeInputValidator extends TextInputValidator {
                super.d = true;
             } else {
                super.b.setErrorEnabled(true);
-               super.b.setError(String.format("%d ~ %d", this.f, this.g));
+               super.b.setError(String.format(java.util.Locale.ROOT, "%d ~ %d", this.f, this.g));
                super.d = false;
             }
          } catch (NumberFormatException var6) {
             super.b.setErrorEnabled(true);
-            super.b.setError(String.format("%d ~ %d", this.f, this.g));
+            super.b.setError(String.format(java.util.Locale.ROOT, "%d ~ %d", this.f, this.g));
             super.d = false;
          }
       }

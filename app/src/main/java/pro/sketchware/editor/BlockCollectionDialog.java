@@ -7,6 +7,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class BlockCollectionDialog extends BlockView {
    public ArrayList sa;
    public TextView ta;

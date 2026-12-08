@@ -47,6 +47,7 @@ import pro.sketchware.activities.game.model.GameScriptNode;
  * 60 FPS 2D game runtime SurfaceView with fixed-step AABB/Circle physics, multi-touch HUD,
  * 2D camera with world bounds, 2D lights, transitions, particle effects, audio playback, and visual block VM.
  */
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callback {
 
     private static final float FIXED_DT = 1f / 60f;
@@ -516,6 +517,11 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     // ==================== Touch / Multi-Touch Handling ====================
 
     @Override
+    public boolean performClick() {
+        return super.performClick();
+    }
+
+    @Override
     public boolean onTouchEvent(MotionEvent event) {
         if (released) {
             return false;
@@ -545,6 +551,9 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 }
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_POINTER_UP: {
+                    if (action == MotionEvent.ACTION_UP) {
+                        performClick();
+                    }
                     int pointerId = event.getPointerId(actionIndex);
                     handlePointerUp(pointerId);
                     break;

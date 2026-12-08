@@ -44,6 +44,7 @@ import pro.sketchware.utility.FilePathUtil;
 import pro.sketchware.utility.SvgUtils;
 import pro.sketchware.utility.TranslationFunction;
 
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class PropertyResourceItem extends RelativeLayout implements View.OnClickListener {
 
     private final SvgUtils svgUtils;

@@ -40,7 +40,19 @@ public class CustomHorizontalScrollView extends HorizontalScrollView {
    }
 
    public boolean onTouchEvent(MotionEvent var1) {
-      return this.c && this.b ? super.onTouchEvent(var1) : false;
+      if (!this.c || !this.b) {
+         return false;
+      }
+      boolean handled = super.onTouchEvent(var1);
+      if (handled && var1.getAction() == MotionEvent.ACTION_UP) {
+         performClick();
+      }
+      return handled;
+   }
+
+   @Override
+   public boolean performClick() {
+      return super.performClick();
    }
 
    public void setOnScrollChangedListener(a var1) {

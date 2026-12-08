@@ -19,7 +19,13 @@ import mod.hey.studios.project.ProjectTracker;
 import pro.sketchware.core.TranslationManager;
 import pro.sketchware.filemanagers.FileTextUtils;
 
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class BlockView extends BlockCanvasView {
+   @Override
+   public boolean performClick() {
+      return super.performClick();
+   }
+
    public String T;
    public String U;
    public ArrayList<View> V;

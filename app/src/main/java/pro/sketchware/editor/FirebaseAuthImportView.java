@@ -12,6 +12,7 @@ import pro.sketchware.utility.TranslationFunction;
 
 import pro.sketchware.beans.ProjectLibraryValidator;
 
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class FirebaseAuthImportView extends LinearLayout implements ProjectLibraryValidator {
 
     private final ManageLibraryFirebaseProjectSettingsBinding binding;

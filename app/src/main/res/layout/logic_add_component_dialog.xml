@@ -106,6 +106,7 @@
         <EditText
             android:id="@+id/ed_input"
             android:layout_width="match_parent"
+            tools:ignore="LabelFor"
             android:layout_height="match_parent"
             android:imeOptions="actionDone"
             android:inputType="text"
@@ -128,6 +129,7 @@
         <EditText
             android:id="@+id/ed_input_filename"
             android:layout_width="match_parent"
+            tools:ignore="LabelFor"
             android:layout_height="match_parent"
             android:imeOptions="actionDone"
             android:inputType="text"
@@ -150,6 +152,7 @@
         <EditText
             android:id="@+id/ed_input_firebase_path"
             android:layout_width="match_parent"
+            tools:ignore="LabelFor"
             android:layout_height="match_parent"
             android:imeOptions="actionDone"
             android:inputType="text"
@@ -174,6 +177,7 @@
         <EditText
             android:id="@+id/ed_input_file_picker"
             android:layout_width="match_parent"
+            tools:ignore="LabelFor"
             android:layout_height="wrap_content"
             android:imeOptions="actionDone"
             android:inputType="text"

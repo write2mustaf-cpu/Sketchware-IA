@@ -30,7 +30,19 @@ public class CustomScrollView extends ScrollView {
    }
 
    public boolean onTouchEvent(MotionEvent var1) {
-      return this.b && this.a ? super.onTouchEvent(var1) : false;
+      if (!this.b || !this.a) {
+         return false;
+      }
+      boolean handled = super.onTouchEvent(var1);
+      if (handled && var1.getAction() == MotionEvent.ACTION_UP) {
+         performClick();
+      }
+      return handled;
+   }
+
+   @Override
+   public boolean performClick() {
+      return super.performClick();
    }
 
    public void setUseScroll(boolean var1) {

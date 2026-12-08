@@ -67,7 +67,8 @@
         android:id="@+id/layout_palette"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        tools:ignore="RelativeOverlap">
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fab_toggle_palette"

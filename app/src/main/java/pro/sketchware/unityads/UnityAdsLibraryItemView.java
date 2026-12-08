@@ -10,6 +10,7 @@ import com.besome.sketch.editor.manage.library.LibraryItemView;
 import pro.sketchware.R;
 
 /** The Unity Ads row of the library screen: ON once the project has a game ID. */
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class UnityAdsLibraryItemView extends LibraryItemView {
     private final String scId;
 

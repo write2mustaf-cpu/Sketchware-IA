@@ -1,4 +1,5 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:paddingHorizontal="20dp"
     android:paddingTop="20dp"
@@ -14,6 +15,7 @@
         <EditText
             android:id="@+id/input_res"
             android:layout_width="match_parent"
+            tools:ignore="LabelFor"
             android:layout_height="wrap_content"
             android:inputType="text"
             android:textSize="16sp" />
@@ -28,6 +30,7 @@
         <EditText
             android:id="@+id/input_attr"
             android:layout_width="match_parent"
+            tools:ignore="LabelFor"
             android:layout_height="match_parent"
             android:inputType="text"
             android:textSize="16sp" />
@@ -43,6 +46,7 @@
         <EditText
             android:id="@+id/input_value"
             android:layout_width="match_parent"
+            tools:ignore="LabelFor"
             android:layout_height="wrap_content"
             android:inputType="text"
             android:textSize="16sp" />

@@ -10,6 +10,7 @@ import com.besome.sketch.editor.manage.library.LibraryItemView;
 import pro.sketchware.R;
 
 /** The Supabase row of the library screen: ON once the project has a URL and a key. */
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class SupabaseLibraryItemView extends LibraryItemView {
     private final String scId;
 

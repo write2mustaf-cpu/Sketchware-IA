@@ -12,6 +12,7 @@ import java.util.List;
 import mod.jbk.build.BuiltInLibraries;
 import pro.sketchware.R;
 
+@android.annotation.SuppressLint("ViewConstructor") // programmatic view, never inflated from XML
 public class ExcludeBuiltInLibrariesLibraryItemView extends LibraryItemView {
     private final String sc_id;
 

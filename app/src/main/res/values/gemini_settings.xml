@@ -20,4 +20,10 @@
     <string name="gemini_clear_logs_message">This removes the local AI diagnostic logs from this device.</string>
     <string name="gemini_clear_logs_confirm">Clear</string>
     <string name="gemini_clear_logs_done">Diagnostics cleared.</string>
+    <string name="gemini_delete_all">Delete all AI data</string>
+    <string name="gemini_delete_all_title">Delete all AI data?</string>
+    <string name="gemini_delete_all_message">This deletes all AI conversations, checkpoints, API keys, models, and diagnostics on this device. This cannot be undone.</string>
+    <string name="gemini_delete_all_confirm">Delete all</string>
+    <string name="gemini_delete_all_running">Deleting AI data…</string>
+    <string name="gemini_delete_all_done">All AI data deleted.</string>
 </resources>

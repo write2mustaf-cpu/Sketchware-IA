@@ -9,12 +9,14 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import java.io.File;
 import java.util.List;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import pro.sketchware.R;
 import pro.sketchware.chat.BaseAppCompatActivity;
 import pro.sketchware.chat.ChatFlowLogger;
+import pro.sketchware.chat.ChatHistoryManager;
 import pro.sketchware.chat.SecretStore;
 import pro.sketchware.chat.port.VoidPortSettings;
 
@@ -28,6 +30,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
     private Button save;
     private Button clear;
     private Button clearLogs;
+    private Button deleteAll;
     private TextView status;
 
     @Override
@@ -43,6 +46,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
         save = findViewById(R.id.gemini_save);
         clear = findViewById(R.id.gemini_clear);
         clearLogs = findViewById(R.id.gemini_clear_logs);
+        deleteAll = findViewById(R.id.gemini_delete_all);
         status = findViewById(R.id.gemini_status);
 
         // Never render a saved key back into the UI. The field only accepts a replacement.
@@ -60,6 +64,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
         clear.setEnabled(hasSavedKey);
         clear.setOnClickListener(v -> confirmClearKey());
         clearLogs.setOnClickListener(v -> confirmClearLogs());
+        deleteAll.setOnClickListener(v -> confirmDeleteAllData());
         save.setOnClickListener(v -> saveKey());
 
         View getKey = findViewById(R.id.gemini_get_key);
@@ -141,6 +146,62 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
             }
         }
         return true;
+    }
+
+    private void confirmDeleteAllData() {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.gemini_delete_all_title)
+                .setMessage(R.string.gemini_delete_all_message)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.gemini_delete_all_confirm, (dialog, which) -> deleteAllData())
+                .show();
+    }
+
+    private void deleteAllData() {
+        deleteAll.setEnabled(false);
+        save.setEnabled(false);
+        clear.setEnabled(false);
+        clearLogs.setEnabled(false);
+        keyField.setEnabled(false);
+        status.setText(R.string.gemini_delete_all_running);
+        new Thread(() -> {
+            try {
+                ChatHistoryManager history = new ChatHistoryManager(this);
+                try {
+                    history.deleteAllHistoryBlocking();
+                } finally {
+                    history.shutdown();
+                }
+            } catch (Exception ignored) {
+            }
+            deleteRecursively(new File(getFilesDir(), "chat_checkpoints"));
+            ChatFlowLogger.clear(this);
+            deleteRecursively(new File(getFilesDir(), "void.chatThreadStorageII.json"));
+            prefs.edit().clear().apply();
+            getSharedPreferences("chat_settings", MODE_PRIVATE).edit().clear().apply();
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                keyField.setText("");
+                keyField.setEnabled(true);
+                save.setEnabled(true);
+                clear.setEnabled(false);
+                clearLogs.setEnabled(true);
+                deleteAll.setEnabled(true);
+                status.setText(R.string.gemini_delete_all_done);
+            });
+        }).start();
+    }
+
+    private static void deleteRecursively(File file) {
+        if (file == null || !file.exists()) return;
+        if (file.isDirectory()) {
+            File[] children = file.listFiles();
+            if (children != null) {
+                for (File child : children) deleteRecursively(child);
+            }
+        }
+        //noinspection ResultOfMethodCallIgnored
+        file.delete();
     }
 
     private void confirmClearLogs() {

@@ -43,6 +43,7 @@ import mod.khaled.logcat.LogReaderActivity;
 import pro.sketchware.R;
 import pro.sketchware.activities.editor.component.ManageCustomComponentActivity;
 import pro.sketchware.activities.settings.SettingsActivity;
+import pro.sketchware.chat.port.VoidPortSettings;
 import pro.sketchware.chat.provider.IaSettingsActivity;
 import pro.sketchware.databinding.ActivityAppSettingsBinding;
 import pro.sketchware.databinding.DialogSelectApkToSignBinding;
@@ -108,6 +109,10 @@ public class AppSettings extends BaseAppCompatActivity {
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings_applications, Helper.getResString(R.string.settings_app_settings), Helper.getResString(R.string.settings_app_settings_description), new ActivityLauncher(new Intent(getApplicationContext(), ConfigActivity.class))), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.settings_appearance), Helper.getResString(R.string.settings_appearance_description), openSettingsActivity(SettingsActivity.SETTINGS_APPEARANCE_FRAGMENT)), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_language, Helper.getResString(R.string.settings_language), Helper.getResString(R.string.settings_language_description), openSettingsActivity(SettingsActivity.SETTINGS_LANGUAGE_FRAGMENT)), true);
+        LibraryItemView aiLanguage = createPreference(R.drawable.ic_mtrl_language,
+                Helper.getResString(R.string.settings_ai_response_language), aiResponseLanguageSummary());
+        aiLanguage.setOnClickListener(v -> showAiResponseLanguageDialog(aiLanguage));
+        generalCategory.addLibraryItem(aiLanguage, true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.ia_settings_title), Helper.getResString(R.string.ia_settings_subtitle), new ActivityLauncher(new Intent(getApplicationContext(), IaSettingsActivity.class))), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_folder, Helper.getResString(R.string.settings_open_working_directory), Helper.getResString(R.string.settings_open_working_directory_description), v -> openWorkingDirectory()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, Helper.getResString(R.string.settings_sign_apk_testkey), Helper.getResString(R.string.settings_sign_apk_testkey_description), v -> signApkFileDialog()), true);
@@ -143,14 +148,60 @@ public class AppSettings extends BaseAppCompatActivity {
         };
     }
 
+    private LibraryItemView createPreference(int icon, String title, String desc) {
+        return createPreference(icon, title, desc, null);
+    }
+
     private LibraryItemView createPreference(int icon, String title, String desc, View.OnClickListener listener) {
         LibraryItemView preference = new LibraryItemView(this);
         preference.enabled.setVisibility(View.GONE);
         preference.icon.setImageResource(icon);
         preference.title.setText(title);
         preference.description.setText(desc);
-        preference.setOnClickListener(listener);
+        if (listener != null) {
+            preference.setOnClickListener(listener);
+        }
         return preference;
+    }
+
+    private String aiResponseLanguageSummary() {
+        String mode = VoidPortSettings.getAiResponseLanguage(this);
+        int label = switch (mode) {
+            case VoidPortSettings.AI_LANGUAGE_ARABIC -> R.string.ai_language_arabic;
+            case VoidPortSettings.AI_LANGUAGE_ENGLISH -> R.string.ai_language_english;
+            default -> R.string.ai_language_auto;
+        };
+        return getString(R.string.settings_ai_response_language_current, getString(label));
+    }
+
+    private void showAiResponseLanguageDialog(LibraryItemView preference) {
+        String current = VoidPortSettings.getAiResponseLanguage(this);
+        String[] values = {
+                VoidPortSettings.AI_LANGUAGE_AUTO,
+                VoidPortSettings.AI_LANGUAGE_ARABIC,
+                VoidPortSettings.AI_LANGUAGE_ENGLISH
+        };
+        String[] labels = {
+                getString(R.string.ai_language_auto),
+                getString(R.string.ai_language_arabic),
+                getString(R.string.ai_language_english)
+        };
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i].equals(current)) {
+                checked = i;
+                break;
+            }
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_ai_response_language)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    VoidPortSettings.setAiResponseLanguage(this, values[which]);
+                    preference.description.setText(aiResponseLanguageSummary());
+                    dialog.dismiss();
+                })
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
     }
 
     private void openWorkingDirectory() {

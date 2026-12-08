@@ -4897,4 +4897,9 @@ Tap + to create a channel.</string>
         <item quantity="one">%d year ago</item>
         <item quantity="other">%d years ago</item>
     </plurals>
+    <string name="settings_ai_response_language">AI response language</string>
+    <string name="settings_ai_response_language_current">Current: %1$s</string>
+    <string name="ai_language_auto">Follow app language</string>
+    <string name="ai_language_arabic">Always Arabic</string>
+    <string name="ai_language_english">Always English</string>
 </resources>

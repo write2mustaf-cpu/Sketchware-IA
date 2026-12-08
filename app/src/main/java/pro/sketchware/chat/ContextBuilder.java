@@ -421,7 +421,18 @@ public class ContextBuilder {
             if (context == null) {
                 return "";
             }
+            String mode = VoidPortSettings.getAiResponseLanguage(context);
+            if (VoidPortSettings.AI_LANGUAGE_ENGLISH.equals(mode)) {
+                return "The user selected English as the AI response language. Write user-facing explanations, "
+                        + "summaries, and questions in English. Keep code, file paths, identifiers, commands, "
+                        + "and technical literals unchanged.";
+            }
             String language = LanguageManager.getSavedLanguage(context);
+            if (VoidPortSettings.AI_LANGUAGE_ARABIC.equals(mode)) {
+                return "The user selected Arabic as the AI response language. Write user-facing explanations, "
+                        + "summaries, and questions in Arabic. Keep code, file paths, identifiers, commands, "
+                        + "and technical literals unchanged.";
+            }
             if (LanguageManager.LANGUAGE_ARABIC.equals(language)) {
                 return "The app UI language is Arabic. Write user-facing explanations, summaries, and questions in Arabic. "
                         + "Keep code, file paths, identifiers, commands, and technical literals unchanged. "

@@ -20,6 +20,7 @@ public final class LanguageManager {
     public static final String LANGUAGE_CHINESE_SIMPLIFIED = "zh-CN";
     public static final String LANGUAGE_HINDI = "hi";
     public static final String LANGUAGE_TURKISH = "tr";
+    public static final String DEFAULT_LANGUAGE = LANGUAGE_ARABIC;
 
     private static final String PREFERENCES = "app_language";
     private static final String KEY_LANGUAGE = "language_tag";
@@ -29,8 +30,16 @@ public final class LanguageManager {
 
     public static void applySavedLanguage(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // The framework persists per-app locales on Android 13+, including changes
-            // made from system settings, so there is nothing to reapply here.
+            // The framework persists per-app locales on Android 13+, but a fresh
+            // install has no locale yet, so seed the Arabic default once.
+            if (getPreferences(context).contains(KEY_LANGUAGE)) {
+                return;
+            }
+            String frameworkLanguage = Api33.get(context);
+            if (frameworkLanguage == null || frameworkLanguage.isEmpty()) {
+                getPreferences(context).edit().putString(KEY_LANGUAGE, DEFAULT_LANGUAGE).apply();
+                Api33.apply(context, DEFAULT_LANGUAGE);
+            }
             return;
         }
         AppCompatDelegate.setApplicationLocales(toLocales(getSavedLanguage(context)));
@@ -44,11 +53,11 @@ public final class LanguageManager {
     public static String getSavedLanguage(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             String frameworkLanguage = Api33.get(context);
-            if (frameworkLanguage != null) {
+            if (frameworkLanguage != null && !frameworkLanguage.isEmpty()) {
                 return frameworkLanguage;
             }
         }
-        return getPreferences(context).getString(KEY_LANGUAGE, LANGUAGE_SYSTEM);
+        return getPreferences(context).getString(KEY_LANGUAGE, DEFAULT_LANGUAGE);
     }
 
     private static void applyLanguage(Context context, String languageTag) {

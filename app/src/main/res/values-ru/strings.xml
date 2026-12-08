@@ -4832,4 +4832,10 @@ ACTION_VIEW
     <string name="property_input_slider">Ползунок</string>
     <string name="property_indent_value">слева: %1$d, сверху: %2$d, справа: %3$d, снизу: %4$d</string>
     <string name="property_none">Нет</string>
+    <string name="common_word_stop">Стоп</string>
+    <string name="common_word_on">Вкл.</string>
+    <string name="common_word_off">Выкл.</string>
+    <string name="resources_editor_label_strings">Строки</string>
+    <string name="resources_editor_label_string">строка</string>
+    <string name="view_editor_label_toolbar">Панель инструментов</string>
 </resources>

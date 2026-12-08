@@ -4829,4 +4829,10 @@ ACTION_VIEW
     <string name="property_input_slider">滑块</string>
     <string name="property_indent_value">左: %1$d，上: %2$d，右: %3$d，下: %4$d</string>
     <string name="property_none">无</string>
+    <string name="common_word_stop">停止</string>
+    <string name="common_word_on">开</string>
+    <string name="common_word_off">关</string>
+    <string name="resources_editor_label_strings">字符串</string>
+    <string name="resources_editor_label_string">字符串</string>
+    <string name="view_editor_label_toolbar">工具栏</string>
 </resources>

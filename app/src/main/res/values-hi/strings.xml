@@ -4824,4 +4824,10 @@ ACTION_VIEW
     <string name="property_input_slider">स्लाइडर</string>
     <string name="property_indent_value">बाएँ: %1$d, ऊपर: %2$d, दाएँ: %3$d, नीचे: %4$d</string>
     <string name="property_none">कोई नहीं</string>
+    <string name="common_word_stop">रोकें</string>
+    <string name="common_word_on">चालू</string>
+    <string name="common_word_off">बंद</string>
+    <string name="resources_editor_label_strings">स्ट्रिंग्स</string>
+    <string name="resources_editor_label_string">स्ट्रिंग</string>
+    <string name="view_editor_label_toolbar">टूलबार</string>
 </resources>

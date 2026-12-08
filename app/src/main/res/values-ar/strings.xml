@@ -4819,4 +4819,10 @@ ACTION_VIEW
     <string name="property_input_slider">شريط تمرير</string>
     <string name="property_indent_value">يسار: %1$d، أعلى: %2$d، يمين: %3$d، أسفل: %4$d</string>
     <string name="property_none">لا شيء</string>
+    <string name="common_word_stop">إيقاف</string>
+    <string name="common_word_on">مفعّل</string>
+    <string name="common_word_off">معطّل</string>
+    <string name="resources_editor_label_strings">النصوص</string>
+    <string name="resources_editor_label_string">نص</string>
+    <string name="view_editor_label_toolbar">شريط الأدوات</string>
 </resources>

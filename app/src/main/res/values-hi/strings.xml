@@ -2677,7 +2677,10 @@ ACTION_VIEW
     <string name="ia_provider_manage_subtitle">प्रदाता जोड़ें, कुंजियाँ जाँचें और मॉडल अपने आप खोजें।</string>
     <string name="ia_provider_add_title">AI प्रदाता जोड़ें</string>
     <string name="ia_provider_no_models">अभी कोई मॉडल नहीं मिला</string>
-    <string name="ia_provider_models_count">%1$d मॉडल</string>
+    <plurals name="ia_provider_models_count">
+        <item quantity="one">%1$d मॉडल</item>
+        <item quantity="other">%1$d मॉडल</item>
+    </plurals>
     <string name="ia_provider_key_missing">API कुंजी आवश्यक</string>
     <string name="ia_provider_enabled">सक्षम</string>
     <string name="ia_provider_disabled">अक्षम</string>
@@ -2743,13 +2746,19 @@ ACTION_VIEW
     <string name="ia_import_failed">आयात विफल: %1$s</string>
     <string name="ia_test_provider">परीक्षण प्रदाता</string>
     <string name="ia_testing_provider">परीक्षण प्रदाता…</string>
-    <string name="ia_provider_test_ok">कनेक्शन ठीक है. %1$d मॉडल मिले</string>
+    <plurals name="ia_provider_test_ok">
+        <item quantity="one">कनेक्शन ठीक है. %1$d मॉडल मिले</item>
+        <item quantity="other">कनेक्शन ठीक है. %1$d मॉडल मिले</item>
+    </plurals>
     <string name="ia_provider_test_failed">कनेक्शन विफल: %1$s</string>
     <string name="ia_share_provider">शेयर प्रदाता</string>
     <string name="ia_delete_provider">प्रदाता हटाएँ</string>
     <string name="ia_delete_provider_message">प्रदाताओं से %1$s हटाएं?</string>
     <string name="ia_fetching_models">%1$s से मॉडल लाये जा रहे हैं…</string>
-    <string name="ia_models_fetched">प्राप्त %1$d मॉडल</string>
+    <plurals name="ia_models_fetched">
+        <item quantity="one">प्राप्त %1$d मॉडल</item>
+        <item quantity="other">प्राप्त %1$d मॉडल</item>
+    </plurals>
     <string name="ia_fetch_models_failed">फ़ेच विफल: %1$s</string>
     <string name="ia_api_key_required">एपीआई कुंजी आवश्यक है</string>
     <string name="ia_save">सहेजें</string>
@@ -3296,14 +3305,23 @@ ACTION_VIEW
     <string name="chat_debug_enabled_message">डिबग सक्षम - सभी इंटरैक्शन के लिए मेट्रिक्स यहां दिखाए जाएंगे।</string>
     <string name="chat_diagnostic_code_label">डायग्नोस्टिक कोड: %1$s</string>
     <string name="chat_diff_action_discard_all">सब त्याग दो</string>
-    <string name="chat_diff_bulk_accept_result">%1$d परिवर्तन स्वीकार किये गये।</string>
+    <plurals name="chat_diff_bulk_accept_result">
+        <item quantity="one">%1$d परिवर्तन स्वीकार किये गये।</item>
+        <item quantity="other">%1$d परिवर्तन स्वीकार किये गये।</item>
+    </plurals>
     <string name="chat_diff_bulk_discard_confirm_message">सभी लंबित फ़ाइल परिवर्तन खारिज करें?</string>
     <string name="chat_diff_bulk_discard_confirm_title">सभी परिवर्तन त्यागें</string>
-    <string name="chat_diff_bulk_discard_result">%1$d परिवर्तन खारिज कर दिए गए।</string>
+    <plurals name="chat_diff_bulk_discard_result">
+        <item quantity="one">%1$d परिवर्तन खारिज कर दिए गए।</item>
+        <item quantity="other">%1$d परिवर्तन खारिज कर दिए गए।</item>
+    </plurals>
     <string name="chat_diff_collapse_cd">फ़ाइल अंतर को संक्षिप्त करें</string>
     <string name="chat_diff_expand_cd">फ़ाइल अंतर का विस्तार करें</string>
     <string name="chat_diff_file_row_cd">परिवर्तित फ़ाइल: %1$s. अंतर देखने के लिए टैप करें.</string>
-    <string name="chat_diff_files_changed">एजेंट ने %1$d फ़ाइल(फ़ाइलें) बदल दीं</string>
+    <plurals name="chat_diff_files_changed">
+        <item quantity="one">एजेंट ने %1$d फ़ाइल(फ़ाइलें) बदल दीं</item>
+        <item quantity="other">एजेंट ने %1$d फ़ाइल(फ़ाइलें) बदल दीं</item>
+    </plurals>
     <string name="chat_diff_kind_added">जोड़ा</string>
     <string name="chat_diff_kind_deleted">हटाए गए</string>
     <string name="chat_diff_kind_modified">संशोधित</string>
@@ -3344,7 +3362,10 @@ ACTION_VIEW
     <string name="chat_permissions_label">अनुमतियां</string>
     <string name="chat_plan_all_required_complete">सभी आवश्यक कदम पूरे कर लिए गए हैं.</string>
     <string name="chat_plan_attachment_message">अनुलग्नकों या संदर्भों के साथ संदेश.</string>
-    <string name="chat_plan_changed_files">स्थानीय परिवर्तनों के साथ %1$d फ़ाइल(फ़ाइलें)।</string>
+    <plurals name="chat_plan_changed_files">
+        <item quantity="one">स्थानीय परिवर्तनों के साथ %1$d फ़ाइल(फ़ाइलें)।</item>
+        <item quantity="other">स्थानीय परिवर्तनों के साथ %1$d फ़ाइल(फ़ाइलें)।</item>
+    </plurals>
     <string name="chat_plan_changes_title">परिवर्तन</string>
     <string name="chat_plan_complete_preparing">चरण पूरे हुए; अंतिम प्रतिक्रिया तैयार कर रहा हूँ.</string>
     <string name="chat_plan_context_message">निष्पादन के दौरान संदर्भ, फ़ाइलें और छवियां यहां दिखाई देती हैं।</string>
@@ -3352,13 +3373,19 @@ ACTION_VIEW
     <string name="chat_plan_executing">चल रहा है…</string>
     <string name="chat_plan_execution_title">कार्यान्वयन</string>
     <string name="chat_plan_finalization_title">अंतिम रूप</string>
-    <string name="chat_plan_remaining_required">%1$d आवश्यक चरण अभी भी लंबित हैं।</string>
+    <plurals name="chat_plan_remaining_required">
+        <item quantity="one">%1$d आवश्यक चरण अभी भी लंबित हैं।</item>
+        <item quantity="other">%1$d आवश्यक चरण अभी भी लंबित हैं।</item>
+    </plurals>
     <string name="chat_plan_request_title">अनुरोध</string>
     <string name="chat_plan_required_step">आवश्यक कदम</string>
     <string name="chat_plan_response_generated">प्रतिक्रिया उत्पन्न हुई</string>
     <string name="chat_plan_start_message">योजना शुरू करने के लिए एक संदेश भेजें.</string>
     <string name="chat_plan_status_failed">असफल</string>
-    <string name="chat_plan_tools_errors">समीक्षा के लिए त्रुटियों के साथ %1$d उपकरण</string>
+    <plurals name="chat_plan_tools_errors">
+        <item quantity="one">समीक्षा के लिए त्रुटियों के साथ %1$d उपकरण</item>
+        <item quantity="other">समीक्षा के लिए त्रुटियों के साथ %1$d उपकरण</item>
+    </plurals>
     <string name="chat_plan_tools_suffix">उपकरण: %1$s</string>
     <string name="chat_plan_waiting_completion">पूरा करने के लिए प्रतीक्षा</string>
     <string name="chat_plan_waiting_completion_period">पूरा करने के लिए प्रतीक्षा।</string>
@@ -4805,7 +4832,10 @@ ACTION_VIEW
     <string name="ui_rename_occurrences">फ़ाइल में "%1$s" की पुनरावृत्ति का नाम बदलें</string>
     <string name="ui_backup_naming_help">यह परिभाषित करता है कि SWB बैकअप फ़ाइलों का नाम कैसे रखा जाता है।\nउपलब्ध चर:\n - $projectName - प्रोजेक्ट का नाम\n - $versionCode - ऐप संस्करण कोड\n - $versionName - ऐप संस्करण का नाम\n - $pkgName - ऐप पैकेज का नाम\n - $timeInMs - बैकअप के दौरान समय मिलीसेकंड में\n\nउदाहरण के लिए, आप जावा दिनांक प्रारूप सिंटैक्स का भी उपयोग कर सकते हैं:\n$time(yyyy-MM-dd HHmmss)\n</string>
     <string name="ui_local_library_used_warning">यह लाइब्रेरी "%1$s" आपके प्रोजेक्ट में पहले से ही उपयोग की जा रही है। इसे हटाने से आपका प्रोजेक्ट टूट सकता है.\nक्या आप इसे हटाना जारी रखना चाहते हैं?</string>
-    <string name="ui_palettes_count">%1$d पैलेट्स</string>
+    <plurals name="ui_palettes_count">
+        <item quantity="one">%1$d पैलेट्स</item>
+        <item quantity="other">%1$d पैलेट्स</item>
+    </plurals>
     <string name="ui_edit_palette">पैलेट संपादित करें</string>
     <string name="ui_add_new_command">नया आदेश जोड़ें</string>
     <string name="ui_release_to_see_actions">कार्रवाइयां देखने के लिए रिलीज़ करें</string>
@@ -4834,4 +4864,8 @@ ACTION_VIEW
     <string name="resources_editor_label_strings">स्ट्रिंग्स</string>
     <string name="resources_editor_label_string">स्ट्रिंग</string>
     <string name="view_editor_label_toolbar">टूलबार</string>
+    <plurals name="about_team_contributions">
+        <item quantity="one">%1$d योगदान इस रिपॉज़िटरी में।</item>
+        <item quantity="other">%1$d योगदान इस रिपॉज़िटरी में।</item>
+    </plurals>
 </resources>

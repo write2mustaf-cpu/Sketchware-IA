@@ -70,7 +70,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
 
         int count = VoidPortSettings.getProviderModels(prefs, "gemini").size();
         if (count > 0) {
-            status.setText(getString(R.string.gemini_saved_models, count));
+            status.setText(getResources().getQuantityString(R.plurals.gemini_saved_models, count, count));
         } else if (hasSavedKey) {
             status.setText(R.string.gemini_key_saved_on_device);
         }
@@ -147,7 +147,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
             String baseUrl = config.optString("baseUrl", "").trim();
             String enabled = getString(config.optBoolean("enabled", true)
                     ? R.string.ia_provider_enabled : R.string.ia_provider_disabled);
-            String metaText = getString(R.string.ia_provider_models_count, models.size())
+            String metaText = getResources().getQuantityString(R.plurals.ia_provider_models_count, models.size(), models.size())
                     + " • " + enabled;
             if (!baseUrl.isEmpty()) metaText = baseUrl + " • " + metaText;
             meta.setText(metaText);
@@ -263,7 +263,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
                             return;
                         }
                         clear.setEnabled(true);
-                        finishRequest(getString(R.string.gemini_saved_models, models.size()));
+                        finishRequest(getResources().getQuantityString(R.plurals.gemini_saved_models, models.size(), models.size()));
                     } catch (org.json.JSONException e) {
                         finishRequest(getString(R.string.gemini_save_failed));
                     }

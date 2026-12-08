@@ -127,10 +127,10 @@ public final class ChatPlanManager {
                             : (errorTools > 0 ? STATUS_FAILED : STATUS_DONE)));
         }
         if (changedFiles > 0) {
-            tasks.add(new Task(context.getString(R.string.chat_plan_changes_title), context.getString(R.string.chat_plan_changed_files, changedFiles), STATUS_DONE));
+            tasks.add(new Task(context.getString(R.string.chat_plan_changes_title), context.getResources().getQuantityString(R.plurals.chat_plan_changed_files, changedFiles, changedFiles), STATUS_DONE));
         }
         tasks.add(new Task(context.getString(R.string.chat_plan_finalization_title), errorTools > 0
-                ? context.getString(R.string.chat_plan_tools_errors, errorTools)
+                ? context.getResources().getQuantityString(R.plurals.chat_plan_tools_errors, errorTools, errorTools)
                 : (hasAssistantAfterUser ? context.getString(R.string.chat_plan_response_generated) : (safeStatus.isEmpty() ? context.getString(R.string.chat_plan_waiting_completion) : safeStatus)),
                 processing ? STATUS_RUNNING : (hasAssistantAfterUser ? STATUS_DONE : STATUS_PENDING)));
         return tasks;
@@ -168,7 +168,7 @@ public final class ChatPlanManager {
             finalDetail = processing ? context.getString(R.string.chat_plan_complete_preparing)
                     : context.getString(R.string.chat_plan_all_required_complete);
         } else if (remainingCritical > 0) {
-            finalDetail = context.getString(R.string.chat_plan_remaining_required, remainingCritical);
+            finalDetail = context.getResources().getQuantityString(R.plurals.chat_plan_remaining_required, remainingCritical, remainingCritical);
         } else {
             finalDetail = safeStatus.isEmpty() ? context.getString(R.string.chat_plan_waiting_completion_period) : safeStatus;
         }

@@ -231,7 +231,7 @@ public class AboutActivity extends BaseAppCompatActivity {
                 teamMember.put("user_img", contributor.optString("avatar_url", ""));
                 teamMember.put("description", isOwner
                         ? getString(R.string.about_team_maintainer)
-                        : getString(R.string.about_team_contributions, contributions));
+                        : getResources().getQuantityString(R.plurals.about_team_contributions, contributions, contributions));
                 teamMember.put("is_core_team", isOwner);
                 teamMember.put("is_active", true);
                 result.put(teamMember);

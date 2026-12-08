@@ -121,7 +121,7 @@ public class ChatDiffFragment extends Fragment {
         List<FileChangeTracker.FileChange> changes = new ArrayList<>(allChanges.values());
         changes.sort((a, b) -> Long.compare(b.timestamp, a.timestamp));
         int count = changes.size();
-        textDiffSummary.setText(getString(R.string.chat_diff_files_changed, count));
+        textDiffSummary.setText(getResources().getQuantityString(R.plurals.chat_diff_files_changed, count, count));
         if (diffBulkActions != null) {
             diffBulkActions.setVisibility(count > 0 ? View.VISIBLE : View.GONE);
         }
@@ -543,7 +543,7 @@ public class ChatDiffFragment extends Fragment {
             }
         }
         Toast.makeText(requireContext(),
-                getString(R.string.chat_diff_bulk_accept_result, accepted),
+                getResources().getQuantityString(R.plurals.chat_diff_bulk_accept_result, accepted, accepted),
                 Toast.LENGTH_SHORT).show();
         notifyHostChanged();
     }
@@ -567,7 +567,7 @@ public class ChatDiffFragment extends Fragment {
             }
         }
         Toast.makeText(requireContext(),
-                getString(R.string.chat_diff_bulk_discard_result, discarded),
+                getResources().getQuantityString(R.plurals.chat_diff_bulk_discard_result, discarded, discarded),
                 Toast.LENGTH_SHORT).show();
         notifyHostChanged();
     }

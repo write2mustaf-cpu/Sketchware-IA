@@ -2678,7 +2678,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ia_provider_manage_subtitle">Adicione provedores, teste chaves e descubra modelos automaticamente.</string>
     <string name="ia_provider_add_title">Adicionar provedor de IA</string>
     <string name="ia_provider_no_models">Nenhum modelo descoberto ainda</string>
-    <string name="ia_provider_models_count">%1$d modelo(s)</string>
+    <plurals name="ia_provider_models_count">
+        <item quantity="one">%1$d modelo(s)</item>
+        <item quantity="other">%1$d modelo(s)</item>
+            <item quantity="many">%1$d modelo(s)</item>
+    </plurals>
     <string name="ia_provider_key_missing">Chave de API necessária</string>
     <string name="ia_provider_enabled">Ativado</string>
     <string name="ia_provider_disabled">Desativado</string>
@@ -2744,13 +2748,21 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ia_import_failed">Falha na importação: %1$s</string>
     <string name="ia_test_provider">Provedor de teste</string>
     <string name="ia_testing_provider">Provedor de testes…</string>
-    <string name="ia_provider_test_ok">Conexão OK. Modelo(s) %1$d encontrado(s)</string>
+    <plurals name="ia_provider_test_ok">
+        <item quantity="one">Conexão OK. Modelo(s) %1$d encontrado(s)</item>
+        <item quantity="other">Conexão OK. Modelo(s) %1$d encontrado(s)</item>
+            <item quantity="many">Conexão OK. Modelo(s) %1$d encontrado(s)</item>
+    </plurals>
     <string name="ia_provider_test_failed">Falha na conexão: %1$s</string>
     <string name="ia_share_provider">Provedor de compartilhamento</string>
     <string name="ia_delete_provider">Excluir provedor</string>
     <string name="ia_delete_provider_message">Excluir %1$s dos provedores?</string>
     <string name="ia_fetching_models">Buscando modelos de %1$s…</string>
-    <string name="ia_models_fetched">Modelo(s) %1$d buscado(s)</string>
+    <plurals name="ia_models_fetched">
+        <item quantity="one">Modelo(s) %1$d buscado(s)</item>
+        <item quantity="other">Modelo(s) %1$d buscado(s)</item>
+            <item quantity="many">Modelo(s) %1$d buscado(s)</item>
+    </plurals>
     <string name="ia_fetch_models_failed">Falha na busca: %1$s</string>
     <string name="ia_api_key_required">A chave de API é obrigatória</string>
     <string name="ia_save">Salvar</string>
@@ -3297,14 +3309,26 @@ Por favor, tente novamente mais tarde"</string>
     <string name="chat_debug_enabled_message">Depuração ativada — as métricas de todas as interações serão mostradas aqui.</string>
     <string name="chat_diagnostic_code_label">Código de diagnóstico: %1$s</string>
     <string name="chat_diff_action_discard_all">Descarte tudo</string>
-    <string name="chat_diff_bulk_accept_result">Alteração(ões) %1$d aceita(s).</string>
+    <plurals name="chat_diff_bulk_accept_result">
+        <item quantity="one">Alteração(ões) %1$d aceita(s).</item>
+        <item quantity="other">Alteração(ões) %1$d aceita(s).</item>
+            <item quantity="many">Alteração(ões) %1$d aceita(s).</item>
+    </plurals>
     <string name="chat_diff_bulk_discard_confirm_message">Descartar todas as alterações pendentes no arquivo?</string>
     <string name="chat_diff_bulk_discard_confirm_title">Descartar todas as alterações</string>
-    <string name="chat_diff_bulk_discard_result">Alteração(ões) %1$d descartadas.</string>
+    <plurals name="chat_diff_bulk_discard_result">
+        <item quantity="one">Alteração(ões) %1$d descartadas.</item>
+        <item quantity="other">Alteração(ões) %1$d descartadas.</item>
+            <item quantity="many">Alteração(ões) %1$d descartadas.</item>
+    </plurals>
     <string name="chat_diff_collapse_cd">Recolher comparação de arquivo</string>
     <string name="chat_diff_expand_cd">Expandir comparação de arquivo</string>
     <string name="chat_diff_file_row_cd">Arquivo alterado: %1$s. Toque para ver a diferença.</string>
-    <string name="chat_diff_files_changed">Agente alterou arquivo(s) %1$d</string>
+    <plurals name="chat_diff_files_changed">
+        <item quantity="one">Agente alterou arquivo(s) %1$d</item>
+        <item quantity="other">Agente alterou arquivo(s) %1$d</item>
+            <item quantity="many">Agente alterou arquivo(s) %1$d</item>
+    </plurals>
     <string name="chat_diff_kind_added">Adicionado</string>
     <string name="chat_diff_kind_deleted">Excluído</string>
     <string name="chat_diff_kind_modified">Modificado</string>
@@ -3345,7 +3369,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="chat_permissions_label">Permissões</string>
     <string name="chat_plan_all_required_complete">Todas as etapas necessárias foram concluídas.</string>
     <string name="chat_plan_attachment_message">Mensagem com anexos ou referências.</string>
-    <string name="chat_plan_changed_files">Arquivo(s) %1$d com alterações locais</string>
+    <plurals name="chat_plan_changed_files">
+        <item quantity="one">Arquivo(s) %1$d com alterações locais</item>
+        <item quantity="other">Arquivo(s) %1$d com alterações locais</item>
+            <item quantity="many">Arquivo(s) %1$d com alterações locais</item>
+    </plurals>
     <string name="chat_plan_changes_title">Mudanças</string>
     <string name="chat_plan_complete_preparing">Etapas concluídas; preparando a resposta final.</string>
     <string name="chat_plan_context_message">Referências, arquivos e imagens aparecem aqui durante a execução.</string>
@@ -3353,13 +3381,21 @@ Por favor, tente novamente mais tarde"</string>
     <string name="chat_plan_executing">Executando…</string>
     <string name="chat_plan_execution_title">Execução</string>
     <string name="chat_plan_finalization_title">Finalização</string>
-    <string name="chat_plan_remaining_required">%1$d etapas necessárias ainda pendentes.</string>
+    <plurals name="chat_plan_remaining_required">
+        <item quantity="one">%1$d etapas necessárias ainda pendentes.</item>
+        <item quantity="other">%1$d etapas necessárias ainda pendentes.</item>
+            <item quantity="many">%1$d etapas necessárias ainda pendentes.</item>
+    </plurals>
     <string name="chat_plan_request_title">Solicitação</string>
     <string name="chat_plan_required_step">etapa necessária</string>
     <string name="chat_plan_response_generated">Resposta gerada</string>
     <string name="chat_plan_start_message">Envie uma mensagem para iniciar um plano.</string>
     <string name="chat_plan_status_failed">Falhou</string>
-    <string name="chat_plan_tools_errors">Ferramenta(s) %1$d com erros para revisar</string>
+    <plurals name="chat_plan_tools_errors">
+        <item quantity="one">Ferramenta(s) %1$d com erros para revisar</item>
+        <item quantity="other">Ferramenta(s) %1$d com erros para revisar</item>
+            <item quantity="many">Ferramenta(s) %1$d com erros para revisar</item>
+    </plurals>
     <string name="chat_plan_tools_suffix">ferramentas: %1$s</string>
     <string name="chat_plan_waiting_completion">Aguardando a conclusão</string>
     <string name="chat_plan_waiting_completion_period">Aguardando conclusão.</string>
@@ -4806,7 +4842,11 @@ Toque em + para criar um canal.</string>
     <string name="ui_rename_occurrences">Renomear ocorrências de "%1$s" no arquivo</string>
     <string name="ui_backup_naming_help">Isso define como os arquivos de backup SWB são nomeados.\nVariáveis disponíveis:\n - $projectName - Nome do projeto\n - $versionCode - Código da versão do aplicativo\n - $versionName - Nome da versão do aplicativo\n - $pkgName - Nome do pacote do aplicativo\n - $timeInMs - Tempo durante o backup em milissegundos\n\nVocê também pode usar a sintaxe de formato de data Java, por exemplo:\n$time(yyyy-MM-dd HHmmss)\n</string>
     <string name="ui_local_library_used_warning">Esta biblioteca "%1$s" já é utilizada em seu projeto. Removê-lo pode interromper seu projeto.\nDeseja continuar removendo-o?</string>
-    <string name="ui_palettes_count">Paletes %1$d</string>
+    <plurals name="ui_palettes_count">
+        <item quantity="one">Paletes %1$d</item>
+        <item quantity="other">Paletes %1$d</item>
+            <item quantity="many">Paletes %1$d</item>
+    </plurals>
     <string name="ui_edit_palette">Editar paleta</string>
     <string name="ui_add_new_command">Adicionar novo comando</string>
     <string name="ui_release_to_see_actions">Solte para ver as ações</string>
@@ -4843,4 +4883,9 @@ Toque em + para criar um canal.</string>
     <string name="resources_editor_label_strings">Strings</string>
     <string name="resources_editor_label_string">string</string>
     <string name="view_editor_label_toolbar">Barra de ferramentas</string>
+    <plurals name="about_team_contributions">
+        <item quantity="one">%1$d contribuições neste repositório.</item>
+        <item quantity="other">%1$d contribuições neste repositório.</item>
+            <item quantity="many">%1$d contribuições neste repositório.</item>
+    </plurals>
 </resources>

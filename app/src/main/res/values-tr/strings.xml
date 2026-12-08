@@ -68,15 +68,27 @@
     <string name="studio_dependencies_manual">Tür bağımlılığı</string>
     <string name="studio_dependencies_firebase_analytics">Firebase Analytics\'i ekleyin</string>
     <string name="studio_dependencies_none">Çözülebilir Gradle bağımlılığı bulunamadı.</string>
-    <string name="studio_dependencies_detected_title">%1$d bağımlılıkları algılandı</string>
+    <plurals name="studio_dependencies_detected_title">
+        <item quantity="one">%1$d bağımlılıkları algılandı</item>
+        <item quantity="other">%1$d bağımlılıkları algılandı</item>
+    </plurals>
     <string name="studio_dependencies_detected_message">Düzenleyici bu bağımlılıkları projenin yerel kitaplık önbelleğine indirebilir:</string>
-    <string name="studio_dependencies_more_count">…ve %1$d daha fazlası</string>
+    <plurals name="studio_dependencies_more_count">
+        <item quantity="one">…ve %1$d daha fazlası</item>
+        <item quantity="other">…ve %1$d daha fazlası</item>
+    </plurals>
     <string name="studio_dependencies_download_all">Tümünü indir</string>
     <string name="studio_dependencies_download_finished">İndirilen bağımlılıklar</string>
     <string name="studio_dependencies_detected_input_hint">Algılanan bağımlılıklar</string>
-    <string name="studio_dependencies_queue_info">%1$d algılanan bağımlılıklar indirilmeye hazır.</string>
+    <plurals name="studio_dependencies_queue_info">
+        <item quantity="one">%1$d algılanan bağımlılıklar indirilmeye hazır.</item>
+        <item quantity="other">%1$d algılanan bağımlılıklar indirilmeye hazır.</item>
+    </plurals>
     <string name="studio_dependencies_confirm_batch_title">Bağımlılıklar indirilsin mi?</string>
-    <string name="studio_dependencies_download_batch_message">%1$d bağımlılıkları indirilip bu projeye eklensin mi?</string>
+    <plurals name="studio_dependencies_download_batch_message">
+        <item quantity="one">%1$d bağımlılıkları indirilip bu projeye eklensin mi?</item>
+        <item quantity="other">%1$d bağımlılıkları indirilip bu projeye eklensin mi?</item>
+    </plurals>
     <string name="studio_dependencies_downloading_item">%2$d\'in %1$d\'i indiriliyor: %3$s</string>
     <string name="studio_dependencies_invalid_format">Geçersiz bağımlılık biçimi: %1$s</string>
     <string name="studio_syntax_plain_text">Düz metin</string>
@@ -2605,7 +2617,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ai_layout_generator_reference_notes_hint">Referans görseldeki renkleri, aralıkları, simgeleri veya yapıyı açıklayın</string>
     <string name="ai_layout_generator_reference_image_none">Referans görseli seçilmedi.</string>
     <string name="ai_layout_generator_reference_image_selected">Referans görseli: %s</string>
-    <string name="ai_layout_generator_reference_images_selected">%1$d referans görselleri seçildi</string>
+    <plurals name="ai_layout_generator_reference_images_selected">
+        <item quantity="one">%1$d referans görselleri seçildi</item>
+        <item quantity="other">%1$d referans görselleri seçildi</item>
+    </plurals>
     <string name="ai_layout_generator_reference_image_select">Referans resmini seçin</string>
     <string name="ai_layout_generator_examples_title">Örnekler</string>
     <string name="ai_layout_generator_empty_prompt">Devam etmeden önce yapay zekanın ne üretmesi gerektiğini açıklayın.</string>
@@ -2814,7 +2829,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="chat_mode_detail_gather">Dosyaları okur ancak düzenleyemez</string>
     <string name="chat_mode_detail_agent">Dosyaları düzenler ve araçları kullanır</string>
     <string name="chat_wait_processing">Lütfen mevcut mesajın işlenmesini bekleyin</string>
-    <string name="chat_wait_before_sending">Başka bir mesaj göndermeden önce lütfen %1$d saniye bekleyin</string>
+    <plurals name="chat_wait_before_sending">
+        <item quantity="one">Başka bir mesaj göndermeden önce lütfen %1$d saniye bekleyin</item>
+        <item quantity="other">Başka bir mesaj göndermeden önce lütfen %1$d saniye bekleyin</item>
+    </plurals>
     <string name="chat_rate_limit_wait">Oran sınırına ulaşıldı. Tekrar denemeden önce lütfen %1$s saniye bekleyin.</string>
     <string name="chat_rate_limit_wait_generic">Oran sınırına ulaşıldı. Başka bir mesaj göndermeden önce lütfen birkaç saniye bekleyin.</string>
     <string name="chat_send_error">Mesaj gönderilirken hata oluştu: %1$s</string>
@@ -3047,7 +3065,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="manifest_manager_mode_generated">Oluşturuldu</string>
     <string name="manifest_manager_mode_custom">Özel XML</string>
     <string name="manifest_manager_status_generated">Her derlemede otomatik olarak oluşturulur.</string>
-    <string name="manifest_manager_status_custom_valid">Özel bildirim kullanımda · %1$d satırları · geçerli XML</string>
+    <plurals name="manifest_manager_status_custom_valid">
+        <item quantity="one">Özel bildirim kullanımda · %1$d satırları · geçerli XML</item>
+        <item quantity="other">Özel bildirim kullanımda · %1$d satırları · geçerli XML</item>
+    </plurals>
     <string name="manifest_manager_status_custom_invalid">Özel bildirim  derlenebilir: %1$s</string>
     <string name="manifest_manager_generating">Geçerli bildirim oluşturuluyor…</string>
     <string name="manifest_manager_generated_loaded">Özel XML\'e yüklenen oluşturulan bildirim</string>
@@ -3487,8 +3508,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="store_subtitle">Özelleştirmek için hazır bir proje seçin</string>
     <string name="store_tab_sketchware">Eskiz yazılımı</string>
     <string name="store_tab_studio">Android Stüdyosu</string>
-    <string name="store_models_count_one">%1$d modeli</string>
-    <string name="store_models_count_many">%1$d modelleri</string>
+    <plurals name="store_models_count">
+        <item quantity="one">%1$d modeli</item>
+        <item quantity="other">%1$d modelleri</item>
+    </plurals>
     <string name="store_empty_category">Bu kategoride model bulunmamaktadır.</string>
     <string name="store_empty_search">Bu aramaya uygun model bulunamadı.</string>
     <string name="store_load_error">Modeller yüklenemiyor.</string>
@@ -4626,14 +4649,18 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="game_bar_value">Çubuk Değeri</string>
     <string name="game_anim_frames">Animasyon Çerçeveleri</string>
     <string name="game_rotation_format">Döndürme: %1$.0f°</string>
-    <string name="game_block_count_one">1 blok</string>
-    <string name="game_block_count">%1$d blokları</string>
+    <plurals name="game_block_count">
+        <item quantity="one">%1$d blokları</item>
+        <item quantity="other">%1$d blokları</item>
+    </plurals>
     <string name="game_events_hud_title">Yeni HUD / Kamera Etkinliği</string>
     <string name="game_events_object_title">Yeni Nesne Etkinliği</string>
     <string name="game_no_objects">Bu sahnede 2 boyutlu nesneler yok.
 Bir tane eklemek için +\'ya dokunun.</string>
-    <string name="game_object_count_one">1 nesne</string>
-    <string name="game_object_count">%1$d nesneleri</string>
+    <plurals name="game_object_count">
+        <item quantity="one">%1$d nesneleri</item>
+        <item quantity="other">%1$d nesneleri</item>
+    </plurals>
     <string name="game_delete_scene_message">"%1$s" silinsin mi?</string>
     <string name="game_delete_object_message">"%1$s" ve ekli komut dosyaları silinsin mi?</string>
     <string name="game_no_prefabs">Kaydedilmiş prefabrik yok. Bir nesne seçin ve "Prefabrik\'i Kaydet"e dokunun.</string>

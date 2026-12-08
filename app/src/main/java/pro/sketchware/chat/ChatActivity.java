@@ -1941,7 +1941,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         if (!skipRateLimit && timeSinceLastMessage < MIN_MESSAGE_INTERVAL_MS && lastMessageTime > 0) {
             ChatFlowLogger.event("ui", "send_blocked", "rate_limit");
             long remainingSeconds = (MIN_MESSAGE_INTERVAL_MS - timeSinceLastMessage) / 1000 + 1;
-            Toast.makeText(this, getString(R.string.chat_wait_before_sending, remainingSeconds), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getResources().getQuantityString(R.plurals.chat_wait_before_sending, (int) remainingSeconds, remainingSeconds), Toast.LENGTH_SHORT).show();
             return;
         }
 

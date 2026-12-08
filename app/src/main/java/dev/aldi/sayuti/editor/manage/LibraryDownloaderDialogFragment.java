@@ -169,7 +169,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
         binding.dependencyInput.setText(queuedDependencies.get(0));
         binding.dependencyInput.setEnabled(false);
         binding.dependencyInputLayout.setHint(Helper.getResString(R.string.studio_dependencies_detected_input_hint));
-        binding.dependencyInfo.setText(getString(R.string.studio_dependencies_queue_info, queuedDependencies.size()));
+        binding.dependencyInfo.setText(getResources().getQuantityString(R.plurals.studio_dependencies_queue_info, queuedDependencies.size(), queuedDependencies.size()));
         binding.btnDownload.setText(R.string.studio_dependencies_download_all);
     }
 
@@ -230,14 +230,14 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
     }
 
     private String buildBatchConfirmationMessage() {
-        StringBuilder message = new StringBuilder(getString(R.string.studio_dependencies_download_batch_message, queuedDependencies.size()));
+        StringBuilder message = new StringBuilder(getResources().getQuantityString(R.plurals.studio_dependencies_download_batch_message, queuedDependencies.size(), queuedDependencies.size()));
         int max = Math.min(12, queuedDependencies.size());
         for (int i = 0; i < max; i++) {
             message.append('\n').append("- ").append(queuedDependencies.get(i));
         }
         int remaining = queuedDependencies.size() - max;
         if (remaining > 0) {
-            message.append('\n').append(getString(R.string.studio_dependencies_more_count, remaining));
+            message.append('\n').append(getResources().getQuantityString(R.plurals.studio_dependencies_more_count, remaining, remaining));
         }
         return message.toString();
     }
@@ -571,7 +571,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
             if (queuedDependencies.isEmpty()) {
                 binding.dependencyInfo.setText(R.string.local_library_manager_dependency_info);
             } else {
-                binding.dependencyInfo.setText(getString(R.string.studio_dependencies_queue_info, queuedDependencies.size()));
+                binding.dependencyInfo.setText(getResources().getQuantityString(R.plurals.studio_dependencies_queue_info, queuedDependencies.size(), queuedDependencies.size()));
                 binding.btnDownload.setText(R.string.studio_dependencies_download_all);
             }
 

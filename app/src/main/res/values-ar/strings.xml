@@ -67,15 +67,43 @@
     <string name="studio_dependencies_manual">نوع التبعية</string>
     <string name="studio_dependencies_firebase_analytics">أضف تحليلات Firebase</string>
     <string name="studio_dependencies_none">لم يتم العثور على تبعيات Gradle قابلة للحل.</string>
-    <string name="studio_dependencies_detected_title">%1$d تم اكتشاف التبعيات</string>
+    <plurals name="studio_dependencies_detected_title">
+        <item quantity="zero">لم يتم اكتشاف أي تبعية</item>
+        <item quantity="one">تم اكتشاف تبعية واحدة</item>
+        <item quantity="two">تم اكتشاف تبعيتين</item>
+        <item quantity="few">تم اكتشاف %1$d تبعيات</item>
+        <item quantity="many">تم اكتشاف %1$d تبعية</item>
+        <item quantity="other">تم اكتشاف %1$d تبعية</item>
+    </plurals>
     <string name="studio_dependencies_detected_message">يمكن للمحرر تنزيل هذه التبعيات في ذاكرة التخزين المؤقت للمكتبة المحلية للمشروع:</string>
-    <string name="studio_dependencies_more_count">…و%1$d أكثر</string>
+    <plurals name="studio_dependencies_more_count">
+        <item quantity="zero">…ولا توجد تبعيات أخرى</item>
+        <item quantity="one">…وتبعية واحدة أخرى</item>
+        <item quantity="two">…وتبعيتان أخريان</item>
+        <item quantity="few">…و%1$d تبعيات أخرى</item>
+        <item quantity="many">…و%1$d تبعية أخرى</item>
+        <item quantity="other">…و%1$d تبعية أخرى</item>
+    </plurals>
     <string name="studio_dependencies_download_all">تحميل الكل</string>
     <string name="studio_dependencies_download_finished">تم تنزيل التبعيات</string>
     <string name="studio_dependencies_detected_input_hint">التبعيات المكتشفة</string>
-    <string name="studio_dependencies_queue_info">%1$d التبعيات المكتشفة جاهزة للتنزيل.</string>
+    <plurals name="studio_dependencies_queue_info">
+        <item quantity="zero">لا توجد تبعيات مكتشفة جاهزة للتنزيل.</item>
+        <item quantity="one">تبعية واحدة مكتشفة جاهزة للتنزيل.</item>
+        <item quantity="two">تبعيتان مكتشفتان جاهزتان للتنزيل.</item>
+        <item quantity="few">%1$d تبعيات مكتشفة جاهزة للتنزيل.</item>
+        <item quantity="many">%1$d تبعية مكتشفة جاهزة للتنزيل.</item>
+        <item quantity="other">%1$d تبعية مكتشفة جاهزة للتنزيل.</item>
+    </plurals>
     <string name="studio_dependencies_confirm_batch_title">تحميل التبعيات؟</string>
-    <string name="studio_dependencies_download_batch_message">هل تريد تنزيل تبعيات %1$d وإضافتها إلى هذا المشروع؟</string>
+    <plurals name="studio_dependencies_download_batch_message">
+        <item quantity="zero">هل تريد تنزيل التبعيات وإضافتها إلى هذا المشروع؟</item>
+        <item quantity="one">هل تريد تنزيل تبعية واحدة وإضافتها إلى هذا المشروع؟</item>
+        <item quantity="two">هل تريد تنزيل تبعيتين وإضافتهما إلى هذا المشروع؟</item>
+        <item quantity="few">هل تريد تنزيل %1$d تبعيات وإضافتها إلى هذا المشروع؟</item>
+        <item quantity="many">هل تريد تنزيل %1$d تبعية وإضافتها إلى هذا المشروع؟</item>
+        <item quantity="other">هل تريد تنزيل %1$d تبعية وإضافتها إلى هذا المشروع؟</item>
+    </plurals>
     <string name="studio_dependencies_downloading_item">تنزيل %1$d من %2$d: %3$s</string>
     <string name="studio_dependencies_invalid_format">تنسيق التبعية غير صالح: %1$s</string>
     <string name="studio_syntax_plain_text">نص عادي</string>
@@ -2076,7 +2104,14 @@ ACTION_VIEW
     <string name="ai_layout_generator_reference_notes_hint">قم بوصف الألوان أو المسافات أو الرموز أو البنية من الصورة المرجعية</string>
     <string name="ai_layout_generator_reference_image_none">لم يتم تحديد صورة مرجعية.</string>
     <string name="ai_layout_generator_reference_image_selected">الصورة المرجعية: %s</string>
-    <string name="ai_layout_generator_reference_images_selected">%1$d تم تحديد الصور المرجعية</string>
+    <plurals name="ai_layout_generator_reference_images_selected">
+        <item quantity="zero">لم يتم تحديد صور مرجعية</item>
+        <item quantity="one">تم تحديد صورة مرجعية واحدة</item>
+        <item quantity="two">تم تحديد صورتين مرجعيتين</item>
+        <item quantity="few">تم تحديد %1$d صور مرجعية</item>
+        <item quantity="many">تم تحديد %1$d صورة مرجعية</item>
+        <item quantity="other">تم تحديد %1$d صورة مرجعية</item>
+    </plurals>
     <string name="ai_layout_generator_reference_image_select">حدد الصورة المرجعية</string>
     <string name="ai_layout_generator_examples_title">أمثلة</string>
     <string name="ai_layout_generator_empty_prompt">قم بوصف ما يجب أن ينشئه الذكاء الاصطناعي قبل المتابعة.</string>
@@ -2294,7 +2329,14 @@ ACTION_VIEW
     <string name="chat_mode_detail_gather">يقرأ الملفات، ولكن لا يستطيع تحريرها</string>
     <string name="chat_mode_detail_agent">يحرر الملفات ويستخدم الأدوات</string>
     <string name="chat_wait_processing">الرجاء الانتظار حتى تتم معالجة الرسالة الحالية</string>
-    <string name="chat_wait_before_sending">يرجى الانتظار %1$d ثانية (ثواني) قبل إرسال رسالة أخرى</string>
+    <plurals name="chat_wait_before_sending">
+        <item quantity="zero">يرجى الانتظار قبل إرسال رسالة أخرى</item>
+        <item quantity="one">يرجى الانتظار ثانية واحدة قبل إرسال رسالة أخرى</item>
+        <item quantity="two">يرجى الانتظار ثانيتين قبل إرسال رسالة أخرى</item>
+        <item quantity="few">يرجى الانتظار %1$d ثوانٍ قبل إرسال رسالة أخرى</item>
+        <item quantity="many">يرجى الانتظار %1$d ثانية قبل إرسال رسالة أخرى</item>
+        <item quantity="other">يرجى الانتظار %1$d ثانية قبل إرسال رسالة أخرى</item>
+    </plurals>
     <string name="chat_rate_limit_wait">تم الوصول إلى الحد الأقصى للسعر. يرجى الانتظار %1$s ثانية قبل المحاولة مرة أخرى.</string>
     <string name="chat_rate_limit_wait_generic">تم الوصول إلى الحد الأقصى للسعر. يرجى الانتظار بضع ثوان قبل إرسال رسالة أخرى.</string>
     <string name="chat_send_error">خطأ في إرسال الرسالة: %1$s</string>
@@ -2526,7 +2568,14 @@ ACTION_VIEW
     <string name="manifest_manager_mode_generated">تم إنشاؤها</string>
     <string name="manifest_manager_mode_custom">XML مخصص</string>
     <string name="manifest_manager_status_generated">بنيت تلقائيا على كل تجميع.</string>
-    <string name="manifest_manager_status_custom_valid">البيان المخصص قيد الاستخدام · خطوط %1$d · XML صالح</string>
+    <plurals name="manifest_manager_status_custom_valid">
+        <item quantity="zero">البيان المخصص قيد الاستخدام · لا أسطر · XML صالح</item>
+        <item quantity="one">البيان المخصص قيد الاستخدام · سطر واحد · XML صالح</item>
+        <item quantity="two">البيان المخصص قيد الاستخدام · سطران · XML صالح</item>
+        <item quantity="few">البيان المخصص قيد الاستخدام · %1$d أسطر · XML صالح</item>
+        <item quantity="many">البيان المخصص قيد الاستخدام · %1$d سطرًا · XML صالح</item>
+        <item quantity="other">البيان المخصص قيد الاستخدام · %1$d سطر · XML صالح</item>
+    </plurals>
     <string name="manifest_manager_status_custom_invalid">لا يمكن تجميع البيان المخصص: %1$s</string>
     <string name="manifest_manager_generating">جارٍ إنشاء البيان الحالي…</string>
     <string name="manifest_manager_generated_loaded">تم تحميل البيان الذي تم إنشاؤه في ملف XML المخصص</string>
@@ -2989,8 +3038,14 @@ ACTION_VIEW
     <string name="store_subtitle">اختر مشروعًا جاهزًا للتخصيص</string>
     <string name="store_tab_sketchware">أدوات الرسم</string>
     <string name="store_tab_studio">أندرويد ستوديو</string>
-    <string name="store_models_count_one">%1$d نموذج</string>
-    <string name="store_models_count_many">%1$d نماذج</string>
+    <plurals name="store_models_count">
+        <item quantity="zero">لا توجد نماذج</item>
+        <item quantity="one">نموذج واحد</item>
+        <item quantity="two">نموذجان</item>
+        <item quantity="few">%1$d نماذج</item>
+        <item quantity="many">%1$d نموذجًا</item>
+        <item quantity="other">%1$d نموذج</item>
+    </plurals>
     <string name="store_empty_category">لا توجد نماذج متاحة في هذه الفئة.</string>
     <string name="store_empty_search">لم يتم العثور على نماذج لهذا البحث.</string>
     <string name="store_load_error">تعذر تحميل النماذج.</string>
@@ -4131,14 +4186,26 @@ ACTION_VIEW
     <string name="game_bar_value">قيمة الشريط</string>
     <string name="game_anim_frames">إطارات الحركة</string>
     <string name="game_rotation_format">الدوران: %1$.0f°</string>
-    <string name="game_block_count_one">كتلة واحدة</string>
-    <string name="game_block_count">%1$d كتل</string>
+    <plurals name="game_block_count">
+        <item quantity="zero">لا توجد كتل</item>
+        <item quantity="one">كتلة واحدة</item>
+        <item quantity="two">كتلتان</item>
+        <item quantity="few">%1$d كتل</item>
+        <item quantity="many">%1$d كتلة</item>
+        <item quantity="other">%1$d كتلة</item>
+    </plurals>
     <string name="game_events_hud_title">حدث HUD / كاميرا جديد</string>
     <string name="game_events_object_title">حدث كائن جديد</string>
     <string name="game_no_objects">لا توجد كائنات ثنائية الأبعاد في هذا المشهد.
 اضغط + لإضافة واحد.</string>
-    <string name="game_object_count_one">كائن واحد</string>
-    <string name="game_object_count">%1$d كائنات</string>
+    <plurals name="game_object_count">
+        <item quantity="zero">لا توجد كائنات</item>
+        <item quantity="one">كائن واحد</item>
+        <item quantity="two">كائنان</item>
+        <item quantity="few">%1$d كائنات</item>
+        <item quantity="many">%1$d كائنًا</item>
+        <item quantity="other">%1$d كائن</item>
+    </plurals>
     <string name="game_delete_scene_message">حذف &quot;%1$s&quot;؟</string>
     <string name="game_delete_object_message">حذف &quot;%1$s&quot; وكل النصوص المرتبطة به؟</string>
     <string name="game_no_prefabs">لا توجد نماذج محفوظة. اختر كائنًا واضغط &quot;حفظ كنموذج&quot;.</string>

@@ -68,15 +68,31 @@
     <string name="studio_dependencies_manual">Dependência de tipo</string>
     <string name="studio_dependencies_firebase_analytics">Adicionar Firebase Analytics</string>
     <string name="studio_dependencies_none">Nenhuma dependência Gradle resolvível foi encontrada.</string>
-    <string name="studio_dependencies_detected_title">Dependências %1$d detectadas</string>
+    <plurals name="studio_dependencies_detected_title">
+        <item quantity="one">Dependências %1$d detectadas</item>
+        <item quantity="many">Dependências %1$d detectadas</item>
+        <item quantity="other">Dependências %1$d detectadas</item>
+    </plurals>
     <string name="studio_dependencies_detected_message">O editor pode baixar essas dependências no cache da biblioteca local do projeto:</string>
-    <string name="studio_dependencies_more_count">…e %1$d mais</string>
+    <plurals name="studio_dependencies_more_count">
+        <item quantity="one">…e %1$d mais</item>
+        <item quantity="many">…e %1$d mais</item>
+        <item quantity="other">…e %1$d mais</item>
+    </plurals>
     <string name="studio_dependencies_download_all">Baixar tudo</string>
     <string name="studio_dependencies_download_finished">Dependências baixadas</string>
     <string name="studio_dependencies_detected_input_hint">Dependências detectadas</string>
-    <string name="studio_dependencies_queue_info">As dependências detectadas pelo %1$d estão prontas para download.</string>
+    <plurals name="studio_dependencies_queue_info">
+        <item quantity="one">As dependências detectadas pelo %1$d estão prontas para download.</item>
+        <item quantity="many">As dependências detectadas pelo %1$d estão prontas para download.</item>
+        <item quantity="other">As dependências detectadas pelo %1$d estão prontas para download.</item>
+    </plurals>
     <string name="studio_dependencies_confirm_batch_title">Baixar dependências?</string>
-    <string name="studio_dependencies_download_batch_message">Baixar dependências %1$d e adicioná-las a este projeto?</string>
+    <plurals name="studio_dependencies_download_batch_message">
+        <item quantity="one">Baixar dependências %1$d e adicioná-las a este projeto?</item>
+        <item quantity="many">Baixar dependências %1$d e adicioná-las a este projeto?</item>
+        <item quantity="other">Baixar dependências %1$d e adicioná-las a este projeto?</item>
+    </plurals>
     <string name="studio_dependencies_downloading_item">Baixando %1$d de %2$d: %3$s</string>
     <string name="studio_dependencies_invalid_format">Formato de dependência inválido: %1$s</string>
     <string name="studio_syntax_plain_text">Texto simples</string>
@@ -2610,7 +2626,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ai_layout_generator_reference_notes_hint">Descreva cores, espaçamento, ícones ou estrutura da imagem de referência</string>
     <string name="ai_layout_generator_reference_image_none">Nenhuma imagem de referência selecionada.</string>
     <string name="ai_layout_generator_reference_image_selected">Imagem de referência: %s</string>
-    <string name="ai_layout_generator_reference_images_selected">Imagens de referência %1$d selecionadas</string>
+    <plurals name="ai_layout_generator_reference_images_selected">
+        <item quantity="one">Imagens de referência %1$d selecionadas</item>
+        <item quantity="many">Imagens de referência %1$d selecionadas</item>
+        <item quantity="other">Imagens de referência %1$d selecionadas</item>
+    </plurals>
     <string name="ai_layout_generator_reference_image_select">Selecione a imagem de referência</string>
     <string name="ai_layout_generator_examples_title">Exemplos</string>
     <string name="ai_layout_generator_empty_prompt">Descreva o que a IA deve gerar antes de continuar.</string>
@@ -2822,7 +2842,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="chat_mode_detail_gather">Lê arquivos, mas não pode editar</string>
     <string name="chat_mode_detail_agent">Edita arquivos e usa ferramentas</string>
     <string name="chat_wait_processing">Aguarde até que a mensagem atual seja processada</string>
-    <string name="chat_wait_before_sending">Aguarde %1$d segundo(s) antes de enviar outra mensagem</string>
+    <plurals name="chat_wait_before_sending">
+        <item quantity="one">Aguarde %1$d segundo(s) antes de enviar outra mensagem</item>
+        <item quantity="many">Aguarde %1$d segundo(s) antes de enviar outra mensagem</item>
+        <item quantity="other">Aguarde %1$d segundo(s) antes de enviar outra mensagem</item>
+    </plurals>
     <string name="chat_rate_limit_wait">Limite de taxa atingido. Aguarde %1$s segundos antes de tentar novamente.</string>
     <string name="chat_rate_limit_wait_generic">Limite de taxa atingido. Aguarde alguns segundos antes de enviar outra mensagem.</string>
     <string name="chat_send_error">Erro ao enviar mensagem: %1$s</string>
@@ -3055,7 +3079,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="manifest_manager_mode_generated">Gerado</string>
     <string name="manifest_manager_mode_custom">XML personalizado</string>
     <string name="manifest_manager_status_generated">Construído automaticamente em cada compilação.</string>
-    <string name="manifest_manager_status_custom_valid">Manifesto personalizado em uso · Linhas %1$d · XML válido</string>
+    <plurals name="manifest_manager_status_custom_valid">
+        <item quantity="one">Manifesto personalizado em uso · Linhas %1$d · XML válido</item>
+        <item quantity="many">Manifesto personalizado em uso · Linhas %1$d · XML válido</item>
+        <item quantity="other">Manifesto personalizado em uso · Linhas %1$d · XML válido</item>
+    </plurals>
     <string name="manifest_manager_status_custom_invalid">O manifesto personalizado pode\'t ser compilado: %1$s</string>
     <string name="manifest_manager_generating">Gerando o manifesto atual…</string>
     <string name="manifest_manager_generated_loaded">Manifesto gerado carregado no XML personalizado</string>
@@ -3501,8 +3529,11 @@ Por favor, tente novamente mais tarde"</string>
     <string name="store_subtitle">Escolha um projeto pronto para personalizar</string>
     <string name="store_tab_sketchware">Sketchware</string>
     <string name="store_tab_studio">Estúdio Android</string>
-    <string name="store_models_count_one">%1$d modelo</string>
-    <string name="store_models_count_many">Modelos %1$d</string>
+    <plurals name="store_models_count">
+        <item quantity="one">%1$d modelo</item>
+        <item quantity="many">Modelos %1$d</item>
+        <item quantity="other">Modelos %1$d</item>
+    </plurals>
     <string name="store_empty_category">Nenhum modelo disponível nesta categoria.</string>
     <string name="store_empty_search">Nenhum modelo encontrado para esta busca.</string>
     <string name="store_load_error">Não foi possível carregar os modelos.</string>
@@ -4640,14 +4671,20 @@ Resolva o problema antes de salvar</string>
     <string name="game_bar_value">Valor da barra</string>
     <string name="game_anim_frames">Molduras animadas</string>
     <string name="game_rotation_format">Rotação: %1$.0f°</string>
-    <string name="game_block_count_one">1 bloco</string>
-    <string name="game_block_count">Blocos %1$d</string>
+    <plurals name="game_block_count">
+        <item quantity="one">Blocos %1$d</item>
+        <item quantity="many">Blocos %1$d</item>
+        <item quantity="other">Blocos %1$d</item>
+    </plurals>
     <string name="game_events_hud_title">Novo evento de HUD/câmera</string>
     <string name="game_events_object_title">Evento de Novo Objeto</string>
     <string name="game_no_objects">Não há objetos 2D nesta cena.
 Toque em + para adicionar um.</string>
-    <string name="game_object_count_one">1 objeto</string>
-    <string name="game_object_count">Objetos %1$d</string>
+    <plurals name="game_object_count">
+        <item quantity="one">Objetos %1$d</item>
+        <item quantity="many">Objetos %1$d</item>
+        <item quantity="other">Objetos %1$d</item>
+    </plurals>
     <string name="game_delete_scene_message">Excluir "%1$s"?</string>
     <string name="game_delete_object_message">Excluir "%1$s" e seus scripts anexados?</string>
     <string name="game_no_prefabs">Não há pré-fabricados salvos. Selecione um objeto e toque em "Salvar Pré-fabricado".</string>

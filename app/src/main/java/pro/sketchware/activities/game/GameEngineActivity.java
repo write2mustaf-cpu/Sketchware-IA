@@ -515,19 +515,19 @@ public class GameEngineActivity extends BaseAppCompatActivity {
 
         bottomPopupMenu = new PopupMenu(this, btnOptions);
         bottomMenu = bottomPopupMenu.getMenu();
-        bottomMenu.add(Menu.NONE, 1, 0, "Preview Game (2D)")
+        bottomMenu.add(Menu.NONE, 1, 0, Helper.getResString(R.string.game_menu_preview))
                 .setIcon(R.drawable.ic_mtrl_circle_play)
                 .setOnMenuItemClickListener(item -> {
                     launchPlayPreview();
                     return true;
                 });
-        bottomMenu.add(Menu.NONE, 2, 1, "Build and Install APK")
+        bottomMenu.add(Menu.NONE, 2, 1, Helper.getResString(R.string.game_menu_build_install))
                 .setIcon(R.drawable.ic_mtrl_apk_install)
                 .setOnMenuItemClickListener(item -> {
                     startApkBuild();
                     return true;
                 });
-        bottomMenu.add(Menu.NONE, 3, 2, "Install Last APK")
+        bottomMenu.add(Menu.NONE, 3, 2, Helper.getResString(R.string.game_menu_install_last))
                 .setIcon(R.drawable.ic_mtrl_deployed_code)
                 .setVisible(false)
                 .setOnMenuItemClickListener(item -> {
@@ -538,7 +538,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     }
                     return true;
                 });
-        bottomMenu.add(Menu.NONE, 4, 3, "Hierarchy & Prefabs")
+        bottomMenu.add(Menu.NONE, 4, 3, Helper.getResString(R.string.game_menu_hierarchy))
                 .setIcon(R.drawable.ic_kelivo_layers)
                 .setOnMenuItemClickListener(item -> {
                     openHierarchyDialog();
@@ -550,12 +550,12 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     openEngineSettingsDialog();
                     return true;
                 });
-        bottomMenu.add(Menu.NONE, 7, 6, "Show Last Compile Error")
+        bottomMenu.add(Menu.NONE, 7, 6, Helper.getResString(R.string.game_menu_show_error))
                 .setOnMenuItemClickListener(item -> {
                     new CompileErrorSaver(scId).showLastErrors(this);
                     return true;
                 });
-        bottomMenu.add(Menu.NONE, 8, 7, "Clean Temporary Files")
+        bottomMenu.add(Menu.NONE, 8, 7, Helper.getResString(R.string.game_menu_clean))
                 .setVisible(false)
                 .setOnMenuItemClickListener(item -> {
                     if (workspace == null) {
@@ -1047,24 +1047,24 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         if (target != null && !TextUtils.isEmpty(target.name)) {
             return target.name;
         }
-        return currentScene != null && !TextUtils.isEmpty(currentScene.name) ? currentScene.name : "Scene";
+        return currentScene != null && !TextUtils.isEmpty(currentScene.name) ? currentScene.name : Helper.getResString(R.string.game_scene_default);
     }
 
     private String formatEventTitle(@Nullable String eventType, @Nullable String eventParam) {
         if (GameScriptNode.EVENT_SCENE_START.equals(eventType)) {
-            return "On Scene Start";
+            return Helper.getResString(R.string.game_on_start);
         } else if (GameScriptNode.EVENT_UPDATE.equals(eventType)) {
-            return "Every Frame (Update)";
+            return Helper.getResString(R.string.game_every_frame_update);
         } else if (GameScriptNode.EVENT_TOUCH.equals(eventType)) {
-            return "On Touch";
+            return Helper.getResString(R.string.game_on_touch);
         } else if (GameScriptNode.EVENT_COLLISION.equals(eventType)) {
-            return TextUtils.isEmpty(eventParam) ? "On Collision" : "On Collision (" + eventParam + ")";
+            return TextUtils.isEmpty(eventParam) ? Helper.getResString(R.string.game_on_collision) : Helper.getResString(R.string.game_on_collision_param, eventParam);
         } else if (GameScriptNode.EVENT_BUTTON.equals(eventType)) {
-            return TextUtils.isEmpty(eventParam) ? "On Button Pressed" : "On Button Pressed (" + eventParam + ")";
+            return TextUtils.isEmpty(eventParam) ? Helper.getResString(R.string.game_when_button) : Helper.getResString(R.string.game_when_button_param, eventParam);
         } else if (GameScriptNode.EVENT_MESSAGE.equals(eventType)) {
-            return TextUtils.isEmpty(eventParam) ? "On Message Received" : "Message: " + eventParam;
+            return TextUtils.isEmpty(eventParam) ? Helper.getResString(R.string.game_when_message) : Helper.getResString(R.string.game_when_message_param, eventParam);
         }
-        return TextUtils.isEmpty(eventType) ? "Event" : eventType;
+        return TextUtils.isEmpty(eventType) ? Helper.getResString(R.string.game_tab_event) : eventType;
     }
 
     private void openSceneManagerDialog() {
@@ -1262,7 +1262,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                 this, isRunning ? R.attr.colorOnErrorContainer : R.attr.colorSurfaceContainerLowest)));
         btnRun.setTextColor(ColorStateList.valueOf(ThemeUtils.getColor(
                 this, isRunning ? R.attr.colorOnErrorContainer : R.attr.colorSurfaceContainerLowest)));
-        btnRun.setText(isRunning ? "Stop" : "Run");
+        btnRun.setText(isRunning ? Helper.getResString(R.string.game_stop) : Helper.getResString(R.string.game_run));
         btnOptions.setEnabled(!isRunning);
         progressContainer.setVisibility(isRunning ? View.VISIBLE : View.GONE);
         if (isRunning) {
@@ -1321,7 +1321,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         private final String[] labels = new String[]{
                 getString(R.string.design_tab_title_view),
                 getString(R.string.design_tab_title_event),
-                "Objects"
+                Helper.getResString(R.string.ui_objects)
         };
 
         @Override
@@ -1373,13 +1373,13 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         volatile boolean isBuildFinished = false;
 
         void execute() {
-            updateBuildUiState(true, "Preparing game build...");
+            updateBuildUiState(true, Helper.getResString(R.string.game_build_preparing));
             buildExecutor.execute(this::runBuild);
         }
 
         void cancelBuild() {
             canceled = true;
-            onProgress("Canceling build...", -1);
+            onProgress(Helper.getResString(R.string.game_build_canceling), -1);
         }
 
         @Override
@@ -1406,7 +1406,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         private void runBuild() {
             final Context appContext = getApplicationContext();
             try {
-                onProgress("Saving 2D project...", 1);
+                onProgress(Helper.getResString(R.string.game_build_saving), 1);
                 GameProjectRepository.save(scId, gameProject);
                 persistSketchwareManagers();
                 if (canceled) {
@@ -1447,7 +1447,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     }
                 }
 
-                onProgress("Copying sprites, sounds, and fonts...", 2);
+                onProgress(Helper.getResString(R.string.game_build_copying), 2);
                 if (resourceManager != null) {
                     resourceManager.b(targetWorkspace.resDirectoryPath + File.separator + "drawable-xhdpi");
                     resourceManager.c(targetWorkspace.resDirectoryPath + File.separator + "raw");
@@ -1465,42 +1465,42 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                 targetWorkspace.f();
                 targetWorkspace.e();
 
-                onProgress("Injecting 2D runtime...", 4);
+                onProgress(Helper.getResString(R.string.game_build_injecting), 4);
                 GameApkSourceGenerator.injectGameRuntimeIntoWorkspace(scId, targetWorkspace, gameProject);
                 if (canceled) {
                     finishCancelled();
                     return;
                 }
 
-                onProgress("Preparing AAPT2...", 6);
+                onProgress(Helper.getResString(R.string.game_build_aapt2), 6);
                 builder.maybeExtractAapt2();
                 if (canceled) {
                     finishCancelled();
                     return;
                 }
 
-                onProgress("Extracting libraries...", 8);
+                onProgress(Helper.getResString(R.string.game_build_extracting), 8);
                 BuiltInLibraries.extractCompileAssets(this);
                 if (canceled) {
                     finishCancelled();
                     return;
                 }
 
-                onProgress("Compiling resources...", 11);
+                onProgress(Helper.getResString(R.string.game_build_resources), 11);
                 builder.compileResources();
                 if (canceled) {
                     finishCancelled();
                     return;
                 }
 
-                onProgress("Compiling Java code...", 14);
+                onProgress(Helper.getResString(R.string.game_build_java), 14);
                 builder.compileJavaCode();
                 if (canceled) {
                     finishCancelled();
                     return;
                 }
 
-                onProgress("Generating DEX files...", 17);
+                onProgress(Helper.getResString(R.string.game_build_dex), 17);
                 builder.createDexFilesFromClasses();
                 builder.getDexFilesReady();
                 if (canceled) {
@@ -1508,14 +1508,14 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     return;
                 }
 
-                onProgress("Building APK...", 19);
+                onProgress(Helper.getResString(R.string.game_build_apk), 19);
                 builder.buildApk();
                 if (canceled) {
                     finishCancelled();
                     return;
                 }
 
-                onProgress("Signing APK...", 21);
+                onProgress(Helper.getResString(R.string.game_build_signing), 21);
                 builder.signDebugApk();
                 if (canceled) {
                     finishCancelled();

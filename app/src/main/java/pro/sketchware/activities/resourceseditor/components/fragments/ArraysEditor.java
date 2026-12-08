@@ -242,7 +242,7 @@ public class ArraysEditor extends Fragment {
         dialog.setContentView(binding.getRoot());
         dialog.show();
 
-        binding.title.setText(array.getArrayName() + " attributes");
+        binding.title.setText(Helper.getResString(R.string.ui_named_attributes, array.getArrayName()));
 
         attributesAdapter = new PropertyInputItem.AttributesAdapter();
         attributesAdapter.setOnItemClickListener(
@@ -302,7 +302,7 @@ public class ArraysEditor extends Fragment {
             binding.itemValue.requestFocus();
         }
 
-        dialog.setTitle(isEditing ? "Edit item" : "Create new item");
+        dialog.setTitle(isEditing ? Helper.getResString(R.string.ui_edit_item) : Helper.getResString(R.string.ui_create_new_item));
 
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_save), (d, which) -> {
             String attribute = Objects.requireNonNull(binding.itemName.getText()).toString();

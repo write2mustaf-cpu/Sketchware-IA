@@ -56,8 +56,8 @@ public class ChangeLogAdapter extends RecyclerView.Adapter<ChangeLogAdapter.View
                 holder.binding.tvTitle.setText(titleText);
                 holder.binding.tvTitle.setVisibility(View.VISIBLE);
             } else {
-                holder.binding.tvTitle.setText("We've messed something up, sorry for the inconvenience!\n" +
-                        "(Details: Invalid data type of \"title\")");
+                holder.binding.tvTitle.setText(Helper.getResString(R.string.ui_changelog_error) +
+                        Helper.getResString(R.string.ui_changelog_error_details, "title"));
                 holder.binding.tvTitle.setVisibility(View.VISIBLE);
             }
         } else {
@@ -90,8 +90,8 @@ public class ChangeLogAdapter extends RecyclerView.Adapter<ChangeLogAdapter.View
             holder.binding.tvSubTitle.setText(description);
             Linkify.addLinks(holder.binding.tvSubTitle, Linkify.WEB_URLS);
         } else {
-            holder.binding.tvSubTitle.setText("We've messed something up, sorry for the inconvenience!\n" +
-                    "(Details: Invalid data type of \"description\")");
+            holder.binding.tvSubTitle.setText(Helper.getResString(R.string.ui_changelog_error) +
+                    Helper.getResString(R.string.ui_changelog_error_details, "description"));
         }
 
         boolean showingAdditionalInfo = showingAdditionalInfoPositions.contains(position);

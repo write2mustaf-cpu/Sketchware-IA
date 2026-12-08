@@ -33,8 +33,8 @@ android {
         namespace = "pro.sketchware"
         targetSdk = 36
         minSdk = 26
-        versionCode = 161
-        versionName = "9.2 Preview"
+        versionCode = 162
+        versionName = "9.3 Preview"
 
         buildConfigField("String", "GIT_HASH", "\"${gitCommitHash}\"")
     }

@@ -124,10 +124,10 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
     private void handleFab() {
         var optionsButton = binding.showOptionsButton;
         if (isInMainDirectory()) {
-            optionsButton.setText("Create new");
+            optionsButton.setText(Helper.getResString(R.string.ui_create_new));
             hideShowOptionsButton(true);
         } else {
-            optionsButton.setText("Create or import");
+            optionsButton.setText(Helper.getResString(R.string.ui_create_or_import));
         }
     }
 
@@ -193,8 +193,8 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
 
         var dialog = new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
-                .setTitle(isFolder ? "Create a new folder" : "Create a new file")
-                .setMessage("Enter a name for the new " + (isFolder ? "folder" : "file"))
+                .setTitle(isFolder ? Helper.getResString(R.string.ui_create_new_folder) : Helper.getResString(R.string.ui_create_new_file))
+                .setMessage(isFolder ? Helper.getResString(R.string.ui_enter_folder_name) : Helper.getResString(R.string.ui_enter_file_name))
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(R.string.common_word_create, null)
                 .create();
@@ -282,7 +282,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
         var inputText = dialogBinding.inputText;
 
         var dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle("Rename")
+                .setTitle(Helper.getResString(R.string.common_word_rename))
                 .setView(dialogBinding.getRoot())
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(R.string.studio_action_rename, (dialogInterface, i) -> {

@@ -285,7 +285,7 @@ final class ProviderModelFetchSheet {
                 ModelHolder modelHolder = (ModelHolder) holder;
                 modelHolder.title.setText(displayName(row.model));
                 boolean embedding = row.model.toLowerCase(Locale.US).contains("embed");
-                modelHolder.type.setText(embedding ? "Embedding" : "Chat");
+                modelHolder.type.setText(embedding ? Helper.getResString(R.string.chat_model_type_embedding) : Helper.getResString(R.string.chat_model_type_chat));
                 modelHolder.modality.setText(modalityLabel(row.model, embedding));
                 modelHolder.ability.setVisibility(embedding ? View.GONE : View.VISIBLE);
                 modelHolder.ability.setText("⚒");

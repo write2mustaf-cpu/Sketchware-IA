@@ -144,13 +144,13 @@ public class GameHierarchyDialog {
                 titleRow.addView(tvName);
 
                 if (isStart) {
-                    TextView startBadge = createPillBadge(context, "START", colorPrimary, 0xFFFFFFFF);
+                    TextView startBadge = createPillBadge(context, Helper.getResString(R.string.game_start_badge), colorPrimary, 0xFFFFFFFF);
                     LinearLayout.LayoutParams bLp = (LinearLayout.LayoutParams) startBadge.getLayoutParams();
                     bLp.setMarginStart(dp(6));
                     titleRow.addView(startBadge);
                 }
                 if (isCurrent) {
-                    TextView activeBadge = createPillBadge(context, "ACTIVE", 0xFF10B981, 0xFFFFFFFF);
+                    TextView activeBadge = createPillBadge(context, Helper.getResString(R.string.game_active_badge), 0xFF10B981, 0xFFFFFFFF);
                     LinearLayout.LayoutParams bLp = (LinearLayout.LayoutParams) activeBadge.getLayoutParams();
                     bLp.setMarginStart(dp(6));
                     titleRow.addView(activeBadge);
@@ -162,7 +162,7 @@ public class GameHierarchyDialog {
                 int worldW = Math.round(scene.getEffectiveWorldWidth(project));
                 int worldH = Math.round(scene.getEffectiveWorldHeight(project));
                 TextView tvSub = new TextView(context);
-                tvSub.setText(objCount + (objCount == 1 ? " object" : " objects") + " • " + worldW + "x" + worldH);
+                tvSub.setText((objCount == 1 ? Helper.getResString(R.string.game_object_count_one) : Helper.getResString(R.string.game_object_count, objCount)) + " • " + worldW + "x" + worldH);
                 tvSub.setTextColor(isCurrent ? colorOnPrimaryContainer : colorOnSurfaceVariant);
                 tvSub.setTextSize(11.5f);
                 textCol.addView(tvSub);
@@ -171,15 +171,15 @@ public class GameHierarchyDialog {
 
                 // Action icons: Set Start, Rename, Duplicate, Delete
                 row.addView(createIconAction(context, R.drawable.ic_game_star,
-                        isStart ? 0xFFF59E0B : colorOnSurfaceVariant, "Set as start scene", v -> {
+                        isStart ? 0xFFF59E0B : colorOnSurfaceVariant, Helper.getResString(R.string.game_set_start_scene), v -> {
                             project.startSceneId = scene.id;
                             if (callback != null) callback.onProjectUpdated();
                             rebuild[0].run();
                         }));
 
                 row.addView(createIconAction(context, R.drawable.ic_mtrl_edit,
-                        isCurrent ? colorOnPrimaryContainer : colorOnSurfaceVariant, "Rename", v ->
-                                promptText(context, "Rename Scene", nonEmpty(scene.name, ""), "Scene name", newName -> {
+                        isCurrent ? colorOnPrimaryContainer : colorOnSurfaceVariant, Helper.getResString(R.string.common_word_rename), v ->
+                                promptText(context, Helper.getResString(R.string.game_rename_scene), nonEmpty(scene.name, ""), Helper.getResString(R.string.game_scene_name), newName -> {
                                     String trimmed = newName == null ? "" : newName.trim();
                                     if (trimmed.isEmpty()) {
                                         Toast.makeText(context, R.string.ui_scene_name_cannot_be_empty, Toast.LENGTH_SHORT).show();
@@ -194,9 +194,9 @@ public class GameHierarchyDialog {
                                 })));
 
                 row.addView(createIconAction(context, R.drawable.ic_mtrl_content_copy,
-                        isCurrent ? colorOnPrimaryContainer : colorOnSurfaceVariant, "Duplicate", v -> {
+                        isCurrent ? colorOnPrimaryContainer : colorOnSurfaceVariant, Helper.getResString(R.string.game_duplicate), v -> {
                             String newId = generateUniqueSceneId(project);
-                            String newName = generateUniqueSceneName(project, nonEmpty(scene.name, "Scene") + " Copy");
+                            String newName = generateUniqueSceneName(project, nonEmpty(scene.name, Helper.getResString(R.string.game_scene_default)) + Helper.getResString(R.string.game_scene_copy_suffix));
                             GameScene copied = scene.copy(newId, newName);
                             project.scenes.add(copied);
                             if (callback != null) callback.onProjectUpdated();
@@ -205,14 +205,14 @@ public class GameHierarchyDialog {
 
                 boolean canDelete = project.scenes.size() > 1;
                 ImageView btnDel = createIconAction(context, R.drawable.ic_game_trash,
-                        canDelete ? colorError : colorOnSurfaceVariant, "Delete", v -> {
+                        canDelete ? colorError : colorOnSurfaceVariant, Helper.getResString(R.string.common_word_delete), v -> {
                             if (!canDelete) {
                                 Toast.makeText(context, R.string.ui_the_project_must_have_at_least_1_scene, Toast.LENGTH_SHORT).show();
                                 return;
                             }
                             new MaterialAlertDialogBuilder(context)
                                     .setTitle(Helper.getResString(R.string.ui_delete_scene))
-                                    .setMessage("Delete \"" + nonEmpty(scene.name, scene.id) + "\"?")
+                                    .setMessage(Helper.getResString(R.string.game_delete_scene_message, nonEmpty(scene.name, scene.id)))
                                     .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
                                         project.scenes.remove(scene);
                                         project.cleanupDeletedSceneReferences(scene.id, scene.name);
@@ -350,7 +350,7 @@ public class GameHierarchyDialog {
                     tvName.setEllipsize(TextUtils.TruncateAt.END);
                     infoCol.addView(tvName);
 
-                    String layerTag = (obj.isHud || obj.isHudType()) ? "HUD" : "World";
+                    String layerTag = (obj.isHud || obj.isHudType()) ? "HUD" : Helper.getResString(R.string.game_world);
                     TextView tvMeta = new TextView(context);
                     tvMeta.setText(String.format(Locale.US, "%s • %s • Z:%d",
                             nonEmpty(obj.type, "sprite"), layerTag, obj.zIndex));
@@ -364,7 +364,7 @@ public class GameHierarchyDialog {
 
                     // Visibility toggle
                     ImageView btnVis = createIconAction(context, R.drawable.ic_mtrl_visibility,
-                            obj.visible ? colorPrimary : colorOnSurfaceVariant, "Visibility", v -> {
+                            obj.visible ? colorPrimary : colorOnSurfaceVariant, Helper.getResString(R.string.game_visibility), v -> {
                                 obj.visible = !obj.visible;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
@@ -374,7 +374,7 @@ public class GameHierarchyDialog {
 
                     // Lock toggle
                     ImageView btnLock = createIconAction(context, R.drawable.ic_game_lock,
-                            obj.locked ? colorError : colorOnSurfaceVariant, "Lock", v -> {
+                            obj.locked ? colorError : colorOnSurfaceVariant, Helper.getResString(R.string.game_lock), v -> {
                                 obj.locked = !obj.locked;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
@@ -384,13 +384,13 @@ public class GameHierarchyDialog {
 
                     // Z-Index +1 / -1
                     row.addView(createIconAction(context, R.drawable.ic_mtrl_arrow_up,
-                            colorOnSurfaceVariant, "Bring forward", v -> {
+                            colorOnSurfaceVariant, Helper.getResString(R.string.game_bring_forward), v -> {
                                 obj.zIndex += 1;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
                             }));
                     row.addView(createIconAction(context, R.drawable.ic_mtrl_arrow_down,
-                            colorOnSurfaceVariant, "Send backward", v -> {
+                            colorOnSurfaceVariant, Helper.getResString(R.string.game_send_backward), v -> {
                                 obj.zIndex -= 1;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
@@ -398,7 +398,7 @@ public class GameHierarchyDialog {
 
                     // Duplicate
                     row.addView(createIconAction(context, R.drawable.ic_mtrl_content_copy,
-                            colorOnSurfaceVariant, "Duplicate", v -> {
+                            colorOnSurfaceVariant, Helper.getResString(R.string.game_duplicate), v -> {
                                 GameObjectBean copy = currentScene.cloneObjectWithUniqueIdentity(obj, 20f, 20f, false);
                                 currentScene.objects.add(copy);
                                 if (callback != null) callback.onSceneUpdated();
@@ -407,9 +407,9 @@ public class GameHierarchyDialog {
 
                     // Delete (with confirmation & cascade script cleanup)
                     row.addView(createIconAction(context, R.drawable.ic_game_trash,
-                            colorError, "Delete", v -> new MaterialAlertDialogBuilder(context)
+                            colorError, Helper.getResString(R.string.common_word_delete), v -> new MaterialAlertDialogBuilder(context)
                                     .setTitle(Helper.getResString(R.string.ui_delete_object))
-                                    .setMessage("Delete \"" + nonEmpty(obj.name, obj.id) + "\" and its attached scripts?")
+                                    .setMessage(Helper.getResString(R.string.game_delete_object_message, nonEmpty(obj.name, obj.id)))
                                     .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
                                         currentScene.removeObjectCascade(obj.id);
                                         if (callback != null) callback.onSceneUpdated();
@@ -449,7 +449,7 @@ public class GameHierarchyDialog {
 
             if (project.prefabs.isEmpty()) {
                 TextView emptyPrefabs = new TextView(context);
-                emptyPrefabs.setText("No saved prefabs. Select an object and tap \"Save Prefab\".");
+                emptyPrefabs.setText(Helper.getResString(R.string.game_no_prefabs));
                 emptyPrefabs.setTextColor(colorOnSurfaceVariant);
                 emptyPrefabs.setTextSize(12f);
                 emptyPrefabs.setPadding(dp(4), dp(2), dp(4), dp(6));
@@ -477,7 +477,7 @@ public class GameHierarchyDialog {
                     infoCol.setOrientation(LinearLayout.VERTICAL);
 
                     TextView tvName = new TextView(context);
-                    tvName.setText(nonEmpty(prefab.name, "Prefab"));
+                    tvName.setText(nonEmpty(prefab.name, Helper.getResString(R.string.game_prefab_fallback)));
                     tvName.setTextColor(colorOnSurface);
                     tvName.setTextSize(13f);
                     tvName.setTypeface(null, Typeface.BOLD);
@@ -491,7 +491,7 @@ public class GameHierarchyDialog {
 
                     row.addView(infoCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-                    MaterialButton btnSpawn = GamePropertyPanelView.createCompactOutlinedButton(context, "Spawn", 12f);
+                    MaterialButton btnSpawn = GamePropertyPanelView.createCompactOutlinedButton(context, Helper.getResString(R.string.game_spawn), 12f);
                     btnSpawn.setOnClickListener(v -> {
                         GameObjectBean instance = currentScene.cloneObjectWithUniqueIdentity(prefab, 0f, 0f, true);
                         int vw = project.virtualWidth > 0 ? project.virtualWidth : 1280;
@@ -510,7 +510,7 @@ public class GameHierarchyDialog {
                     row.addView(btnSpawn);
 
                     row.addView(createIconAction(context, R.drawable.ic_game_trash,
-                            colorError, "Remove prefab", v -> {
+                            colorError, Helper.getResString(R.string.game_remove_prefab), v -> {
                                 project.removePrefab(prefab.id);
                                 if (callback != null) {
                                     callback.onSceneUpdated();
@@ -599,8 +599,8 @@ public class GameHierarchyDialog {
         hsv.addView(presetRow);
         form.addView(hsv);
 
-        form.addView(createLabeledInput(context, "Virtual Width (px)", etWidth, colorOnSurfaceVariant));
-        form.addView(createLabeledInput(context, "Virtual Height (px)", etHeight, colorOnSurfaceVariant));
+        form.addView(createLabeledInput(context, Helper.getResString(R.string.game_virtual_width), etWidth, colorOnSurfaceVariant));
+        form.addView(createLabeledInput(context, Helper.getResString(R.string.game_virtual_height), etHeight, colorOnSurfaceVariant));
 
         swLandscape.setOnCheckedChangeListener((buttonView, isChecked) -> {
             int curW = parseIntClamped(etWidth.getText().toString(), 1280, 240, 4096);
@@ -702,7 +702,7 @@ public class GameHierarchyDialog {
         etName.setText(Helper.getResString(R.string.ui_level) + (project.scenes.size() + 1));
         etName.setHint(Helper.getResString(R.string.ui_new_scene_name));
         etName.setSingleLine(true);
-        box.addView(createLabeledInput(context, "Scene Name", etName, colorOnSurfaceVariant));
+        box.addView(createLabeledInput(context, Helper.getResString(R.string.game_scene_name), etName, colorOnSurfaceVariant));
 
         TextView lblPreset = new TextView(context);
         lblPreset.setText(R.string.ui_scene_preset_starts_completely_blank);
@@ -714,10 +714,10 @@ public class GameHierarchyDialog {
         box.addView(lblPreset, lpLbl);
 
         final String[] presets = new String[]{
-                "Empty Landscape (1280x720, Gravity 980)",
-                "Wide Platformer (3840x720, Respawn Fall)",
-                "Vertical Shooter (720x1280, Zero Gravity)",
-                "Top-Down RPG (2560x1920, Zero Gravity)"
+                Helper.getResString(R.string.game_template_landscape),
+                Helper.getResString(R.string.game_template_platformer),
+                Helper.getResString(R.string.game_template_shooter),
+                Helper.getResString(R.string.game_template_rpg)
         };
         Spinner spPreset = new Spinner(context);
         spPreset.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, presets));
@@ -729,7 +729,7 @@ public class GameHierarchyDialog {
                 .setPositiveButton(R.string.common_word_create, (d, w) -> {
                     String trimmed = etName.getText().toString().trim();
                     if (trimmed.isEmpty()) {
-                        trimmed = "Level " + (project.scenes.size() + 1);
+                        trimmed = Helper.getResString(R.string.game_level_prefix, project.scenes.size() + 1);
                     }
                     GameScene newScene = new GameScene();
                     newScene.id = generateUniqueSceneId(project);

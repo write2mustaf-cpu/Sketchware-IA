@@ -1370,7 +1370,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         }
         if (isCustomWidget) {
             deleteIcon.setImageDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.ic_mtrl_edit));
-            deleteText.setText(D ? "Release to see the actions" : "Drag here to see the Actions");
+            deleteText.setText(D ? Helper.getResString(R.string.ui_release_to_see_actions) : Helper.getResString(R.string.ui_drag_to_see_actions));
         } else {
             deleteIcon.setImageDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.ic_mtrl_delete));
             deleteText.setText(D ? R.string.ui_release_to_delete : R.string.ui_drag_here_to_delete);

@@ -352,7 +352,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 ? eventTitle
                 : (targetObject != null && !TextUtils.isEmpty(targetObject.name)
                         ? targetObject.name
-                        : "Current Scene");
+                        : Helper.getResString(R.string.game_current_scene));
         String resolvedSubtitle = !TextUtils.isEmpty(eventSubtitle)
                 ? eventSubtitle
                 : buildDefaultSubtitle(eventType, eventParam);
@@ -434,7 +434,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             TextView addVarBtn = paletteBlock.a(getString(R.string.ui_add_variable));
             addVarBtn.setOnClickListener(v -> showAddVariableDialog());
 
-            TextView removeVarBtn = paletteBlock.a("Remove Variable");
+            TextView removeVarBtn = paletteBlock.a(Helper.getResString(R.string.game_remove_variable));
             removeVarBtn.setOnClickListener(v -> showRemoveVariableDialog());
 
             List<String> varNames = getSortedVariableNames();
@@ -1042,7 +1042,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 ? def.paramKinds[slotIndex]
                 : (numericMode ? GameBlockCatalog.KIND_NUMBER : GameBlockCatalog.KIND_TEXT);
 
-        String hint = numericMode ? "Enter a number" : "Enter text";
+        String hint = numericMode ? Helper.getResString(R.string.game_enter_number_hint) : Helper.getResString(R.string.game_enter_text);
         String initialVal = currentVal;
         if (numericMode && !initialVal.trim().isEmpty() && !isNumericLiteral(initialVal.trim())) {
             initialVal = "";
@@ -1063,7 +1063,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 container.getPaddingRight(), dp(8));
 
         TextView tip = new TextView(this);
-        tip.setText("Tip: Drag a Variable, Sensing, or Operators block here, or tap \"Use Block\".");
+        tip.setText(Helper.getResString(R.string.game_logic_tip));
         tip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         tip.setTextColor(MaterialColors.getColor(
                 this, com.google.android.material.R.attr.colorOnSurfaceVariant, 0xFF777777));
@@ -1073,7 +1073,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         List<String> suggestions = buildExpressionSuggestions(kind);
         if (!suggestions.isEmpty()) {
             TextView header = new TextView(this);
-            header.setText(numericMode ? "Quick numbers" : "Quick text");
+            header.setText(numericMode ? Helper.getResString(R.string.game_quick_numbers) : Helper.getResString(R.string.game_quick_text));
             header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
             header.setTextColor(MaterialColors.getColor(
                     this, com.google.android.material.R.attr.colorOnSurfaceVariant, 0xFF777777));
@@ -1107,7 +1107,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle(numericMode ? "Enter number" : "Enter text")
+                .setTitle(numericMode ? Helper.getResString(R.string.game_enter_number) : Helper.getResString(R.string.game_enter_text))
                 .setView(container)
                 .setNeutralButton(R.string.ui_use_block, (d, w) ->
                         showReporterBlockPickerDialog(hostBlock, menuItem, kind))
@@ -1719,24 +1719,24 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
 
     private static String getMenuDialogTitle(@NonNull String menuName) {
         switch (menuName) {
-            case "gameObject": return "Select object";
-            case "sprite": return "Select costume";
-            case "backdrop": return "Select backdrop";
-            case "sound": return "Select sound";
-            case "scene": return "Select scene";
-            case "hud": return "Select HUD element";
-            case "prefab": return "Select prefab / object";
-            case "tag": return "Select collision tag";
-            case "action": return "Select button key";
-            case "gameVar": return "Select variable";
-            case "layer": return "Select layer";
-            case "prop": return "Select property";
-            case "mathfn": return "Select math function";
-            case "message": return "Select broadcast message";
-            case "bool": return "Select value";
-            case "transition": return "Select transition";
-            case "color": return "Select color";
-            default: return "Select";
+            case "gameObject": return Helper.getResString(R.string.game_select_object);
+            case "sprite": return Helper.getResString(R.string.game_select_costume);
+            case "backdrop": return Helper.getResString(R.string.game_select_backdrop);
+            case "sound": return Helper.getResString(R.string.game_select_sound);
+            case "scene": return Helper.getResString(R.string.game_select_scene);
+            case "hud": return Helper.getResString(R.string.game_select_hud);
+            case "prefab": return Helper.getResString(R.string.game_select_prefab);
+            case "tag": return Helper.getResString(R.string.game_select_collision_tag);
+            case "action": return Helper.getResString(R.string.game_select_button_key);
+            case "gameVar": return Helper.getResString(R.string.game_select_variable);
+            case "layer": return Helper.getResString(R.string.game_select_layer);
+            case "prop": return Helper.getResString(R.string.game_select_property);
+            case "mathfn": return Helper.getResString(R.string.game_select_math_fn);
+            case "message": return Helper.getResString(R.string.game_select_broadcast);
+            case "bool": return Helper.getResString(R.string.game_select_value);
+            case "transition": return Helper.getResString(R.string.game_select_transition);
+            case "color": return Helper.getResString(R.string.game_select_color);
+            default: return Helper.getResString(R.string.game_select_default);
         }
     }
 
@@ -1797,12 +1797,12 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
 
     private void showAddVariableDialog() {
         PropertyPopupInputTextBinding nameBinding = inflateTextInputBinding(
-                "Variable name (e.g. score)",
+                Helper.getResString(R.string.game_variable_name_hint),
                 "",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
                 true);
         PropertyPopupInputTextBinding valueBinding = inflateTextInputBinding(
-                "Initial value (default 0)",
+                Helper.getResString(R.string.game_initial_value_hint),
                 "0",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
                 true);
@@ -2071,11 +2071,11 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
 
         String title;
         if (GameScriptNode.EVENT_COLLISION.equals(eventType)) {
-            title = "Colliding Tag";
+            title = Helper.getResString(R.string.game_colliding_tag);
         } else if (GameScriptNode.EVENT_BUTTON.equals(eventType)) {
-            title = "HUD Button Key";
+            title = Helper.getResString(R.string.game_hud_button_key);
         } else {
-            title = "Broadcast Message";
+            title = Helper.getResString(R.string.game_broadcast_message);
         }
 
         PropertyPopupInputTextBinding binding = inflateTextInputBinding(
@@ -2580,32 +2580,32 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
     private String buildHatTitle() {
         String targetName = targetObject != null && !TextUtils.isEmpty(targetObject.name)
                 ? targetObject.name
-                : "Current Scene";
+                : Helper.getResString(R.string.game_current_scene);
         switch (safeString(eventType, GameScriptNode.EVENT_SCENE_START)) {
             case GameScriptNode.EVENT_SCENE_START:
                 return GameScriptNode.SCENE_TARGET_ID.equals(targetObjectId)
-                        ? "When Scene Starts"
-                        : "When " + targetName + " Starts";
+                        ? Helper.getResString(R.string.game_when_scene_starts)
+                        : Helper.getResString(R.string.game_when_starts, targetName);
             case GameScriptNode.EVENT_UPDATE:
                 return GameScriptNode.SCENE_TARGET_ID.equals(targetObjectId)
-                        ? "Every Frame (Scene)"
-                        : "Every Frame (" + targetName + ")";
+                        ? Helper.getResString(R.string.game_every_frame_scene)
+                        : Helper.getResString(R.string.game_every_frame_target, targetName);
             case GameScriptNode.EVENT_TOUCH:
-                return "When " + targetName + " Touched";
+                return Helper.getResString(R.string.game_when_touched, targetName);
             case GameScriptNode.EVENT_COLLISION:
                 return TextUtils.isEmpty(eventParam)
-                        ? "When " + targetName + " Collides"
-                        : "When " + targetName + " Collides (" + eventParam + ")";
+                        ? Helper.getResString(R.string.game_when_collides, targetName)
+                        : Helper.getResString(R.string.game_when_collides_param, targetName, eventParam);
             case GameScriptNode.EVENT_BUTTON:
                 return TextUtils.isEmpty(eventParam)
-                        ? "When Button Pressed"
-                        : "When Button (" + eventParam + ") Pressed";
+                        ? Helper.getResString(R.string.game_when_button)
+                        : Helper.getResString(R.string.game_when_button_param, eventParam);
             case GameScriptNode.EVENT_MESSAGE:
                 return TextUtils.isEmpty(eventParam)
-                        ? "When Message Received"
-                        : "When Message (" + eventParam + ") Received";
+                        ? Helper.getResString(R.string.game_when_message)
+                        : Helper.getResString(R.string.game_when_message_param, eventParam);
             default:
-                return "When " + eventType;
+                return Helper.getResString(R.string.game_when_type, eventType);
         }
     }
 
@@ -2632,22 +2632,22 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         String label;
         switch (safeString(eventType, GameScriptNode.EVENT_SCENE_START)) {
             case GameScriptNode.EVENT_SCENE_START:
-                label = "On Start";
+                label = Helper.getResString(R.string.game_on_start);
                 break;
             case GameScriptNode.EVENT_UPDATE:
-                label = "Every Frame (Update)";
+                label = Helper.getResString(R.string.game_every_frame_update);
                 break;
             case GameScriptNode.EVENT_TOUCH:
-                label = "On Touch";
+                label = Helper.getResString(R.string.game_on_touch);
                 break;
             case GameScriptNode.EVENT_COLLISION:
-                label = "On Collision";
+                label = Helper.getResString(R.string.game_on_collision);
                 break;
             case GameScriptNode.EVENT_BUTTON:
-                label = "HUD Button";
+                label = Helper.getResString(R.string.game_hud_button);
                 break;
             case GameScriptNode.EVENT_MESSAGE:
-                label = "Message";
+                label = Helper.getResString(R.string.game_message);
                 break;
             default:
                 label = eventType;

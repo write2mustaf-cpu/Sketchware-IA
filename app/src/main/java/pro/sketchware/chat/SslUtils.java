@@ -18,9 +18,15 @@ public final class SslUtils {
     private SslUtils() {
     }
 
-    /** Returns a builder with default (validated) TLS from the platform trust anchors. */
+    /**
+     * Returns a builder with validated TLS and no automatic redirects. A
+     * cross-host redirect would otherwise forward provider headers such as
+     * x-api-key to an unexpected host.
+     */
     public static OkHttpClient.Builder hardenedClientBuilder() {
-        return new OkHttpClient.Builder();
+        return new OkHttpClient.Builder()
+                .followRedirects(false)
+                .followSslRedirects(false);
     }
 
     /**

@@ -23,7 +23,10 @@ import pro.sketchware.chat.port.VoidPortSettings;
 public final class IaSettingsActivity extends BaseAppCompatActivity {
     private static final int MIN_KEY_LENGTH = 16;
 
-    private final OkHttpClient client = new OkHttpClient.Builder().followRedirects(false).build();
+    private final OkHttpClient client = new OkHttpClient.Builder()
+            .followRedirects(false)
+            .followSslRedirects(false)
+            .build();
     private SharedPreferences prefs;
     private com.google.android.material.textfield.TextInputLayout keyLayout;
     private EditText keyField;

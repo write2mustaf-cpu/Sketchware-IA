@@ -378,6 +378,8 @@ public class AiProviderService {
     private AiProviderService() {
         this.context = SketchApplication.getContext();
         this.client = new OkHttpClient.Builder()
+                .followRedirects(false)
+                .followSslRedirects(false)
                 .connectTimeout(30, TimeUnit.SECONDS)
                 // Watchdog: OkHttp's readTimeout applies to each read, i.e. the
                 // maximum silence BETWEEN stream chunks. 0 (infinite) used to leave

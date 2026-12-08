@@ -1,5 +1,6 @@
 package pro.sketchware.chat.workspace
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
@@ -74,40 +75,38 @@ class SafWorkspaceFileSystem(
         return current
     }
 
+    @SuppressLint("Recycle") // closed by use {}
     override fun readText(relativePath: String): String {
         val doc = findDocument(relativePath)
             ?: throw NoSuchFileException(java.io.File(relativePath), reason = "Document not found: $relativePath")
-        val stream = context.contentResolver.openInputStream(doc.uri)
-            ?: throw NoSuchFileException(java.io.File(relativePath), reason = "Cannot open input stream for: $relativePath")
-        return stream.use {
-            it.bufferedReader(StandardCharsets.UTF_8).readText()
-        }
+        return (context.contentResolver.openInputStream(doc.uri)
+            ?: throw NoSuchFileException(java.io.File(relativePath), reason = "Cannot open input stream for: $relativePath"))
+            .use { it.bufferedReader(StandardCharsets.UTF_8).readText() }
     }
 
+    @SuppressLint("Recycle") // closed by use {}
     override fun readBytes(relativePath: String): ByteArray {
         val doc = findDocument(relativePath)
             ?: throw NoSuchFileException(java.io.File(relativePath), reason = "Document not found: $relativePath")
-        val stream = context.contentResolver.openInputStream(doc.uri)
-            ?: throw NoSuchFileException(java.io.File(relativePath), reason = "Cannot open input stream for: $relativePath")
-        return stream.use { it.readBytes() }
+        return (context.contentResolver.openInputStream(doc.uri)
+            ?: throw NoSuchFileException(java.io.File(relativePath), reason = "Cannot open input stream for: $relativePath"))
+            .use { it.readBytes() }
     }
 
+    @SuppressLint("Recycle") // closed by use {}
     override fun writeText(relativePath: String, content: String) {
         val doc = getOrCreateDocument(relativePath, isDirectory = false)
-        val stream = context.contentResolver.openOutputStream(doc.uri, "wt")
-            ?: throw IllegalStateException("Cannot open output stream for: $relativePath")
-        stream.use {
-            it.write(content.toByteArray(StandardCharsets.UTF_8))
-        }
+        (context.contentResolver.openOutputStream(doc.uri, "wt")
+            ?: throw IllegalStateException("Cannot open output stream for: $relativePath"))
+            .use { it.write(content.toByteArray(StandardCharsets.UTF_8)) }
     }
 
+    @SuppressLint("Recycle") // closed by use {}
     override fun writeBytes(relativePath: String, data: ByteArray) {
         val doc = getOrCreateDocument(relativePath, isDirectory = false)
-        val stream = context.contentResolver.openOutputStream(doc.uri, "wt")
-            ?: throw IllegalStateException("Cannot open output stream for: $relativePath")
-        stream.use {
-            it.write(data)
-        }
+        (context.contentResolver.openOutputStream(doc.uri, "wt")
+            ?: throw IllegalStateException("Cannot open output stream for: $relativePath"))
+            .use { it.write(data) }
     }
 
     override fun createFile(relativePath: String): Boolean {

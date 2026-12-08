@@ -248,7 +248,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
             } catch (Throwable t) {
                 runOnUiThread(() -> {
                     setLoading(false);
-					Toast.makeText(ManageImageWebSearchActivity.this, R.string.common_error_an_error_occurred, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ManageImageWebSearchActivity.this, R.string.common_error_an_error_occurred, Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();

@@ -1,5 +1,6 @@
 package pro.sketchware.chat;
 
+import android.annotation.SuppressLint;
 import mod.hey.studios.util.Helper;
 
 
@@ -72,6 +73,7 @@ public class AiProviderService {
     /** Política única de retry usada por chamadas streaming e bloqueantes. */
     private static final MediaType JSON_MEDIA_TYPE = MediaType.parse("application/json");
 
+    @SuppressLint("StaticFieldLeak") // holds the application context only
     private static AiProviderService instance;
 
     private static final class HttpStatusException extends IOException {

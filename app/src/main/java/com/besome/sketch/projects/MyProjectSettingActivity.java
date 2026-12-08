@@ -1,5 +1,7 @@
 package com.besome.sketch.projects;
 
+import android.annotation.SuppressLint;
+
 import static mod.hey.studios.util.ProjectFile.getDefaultColor;
 
 import android.content.Context;
@@ -451,8 +453,8 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
     }
 
     private void pickCustomIcon(int requestCode) {
-        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        intent.setType("image/*");
+        Intent intent = new Intent(Intent.ACTION_PICK);
+        intent.setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
         startActivityForResult(Intent.createChooser(intent, Helper.getResString(R.string.common_word_choose)), requestCode);
     }
 
@@ -468,8 +470,8 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                 cropOutputFile
         );
 
-        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        intent.setType("image/*");
+        Intent intent = new Intent(Intent.ACTION_PICK);
+        intent.setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
         intent.putExtra("crop", "true");
@@ -935,6 +937,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
         }
     }
 
+    @SuppressLint("StaticFieldLeak") // task is scoped to this activity and finishes with it
     private class SaveProjectAsyncTask extends BackgroundTask {
 
         public SaveProjectAsyncTask(Context context) {

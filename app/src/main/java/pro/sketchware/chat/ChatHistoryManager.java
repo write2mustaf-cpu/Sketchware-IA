@@ -86,6 +86,14 @@ public class ChatHistoryManager {
         return sqliteStorage.containsReferenceUri(uri);
     }
 
+    public void deleteAllHistory() {
+        sqliteStorage.deleteAllHistory();
+    }
+
+    public void deleteAllHistoryBlocking() {
+        sqliteStorage.deleteAllHistoryBlocking();
+    }
+
     public void clearHistory(String scId) {
         if (scId == null) {
             return;

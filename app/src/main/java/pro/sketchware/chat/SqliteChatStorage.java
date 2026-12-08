@@ -142,6 +142,35 @@ public final class SqliteChatStorage extends SQLiteOpenHelper {
                 + "FOREIGN KEY(thread_id) REFERENCES " + TABLE_THREADS + "(id) ON DELETE CASCADE)");
     }
 
+    /** Deletes every thread and message asynchronously. */
+    public void deleteAllHistory() {
+        writeExecutor.execute(this::deleteAllHistoryBlocking);
+    }
+
+    /** Deletes every thread and message on the calling thread. */
+    public void deleteAllHistoryBlocking() {
+        storageLock.lock();
+        try {
+            SQLiteDatabase db = getWritableDatabase();
+            db.beginTransaction();
+            try {
+                db.delete(TABLE_MESSAGES, null, null);
+                db.delete(TABLE_OPERATIONS, null, null);
+                db.delete(TABLE_CONTEXT, null, null);
+                db.delete(TABLE_CURRENT, null, null);
+                db.delete(TABLE_THREADS, null, null);
+                db.setTransactionSuccessful();
+            } finally {
+                db.endTransaction();
+            }
+            notifyMessagesChanged();
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to delete all chat history", e);
+        } finally {
+            storageLock.unlock();
+        }
+    }
+
     public void shutdown() {
         writeExecutor.shutdown();
         try {

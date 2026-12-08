@@ -20,4 +20,10 @@
     <string name="gemini_clear_logs_message">سيؤدي هذا إلى حذف سجلات تشخيص الذكاء الاصطناعي المحلية من هذا الجهاز.</string>
     <string name="gemini_clear_logs_confirm">مسح</string>
     <string name="gemini_clear_logs_done">تم مسح سجلات التشخيص.</string>
+    <string name="gemini_delete_all">حذف كل بيانات الذكاء الاصطناعي</string>
+    <string name="gemini_delete_all_title">حذف كل بيانات الذكاء الاصطناعي؟</string>
+    <string name="gemini_delete_all_message">سيؤدي هذا إلى حذف جميع محادثات الذكاء الاصطناعي ونقاط الاستعادة ومفاتيح API والنماذج وسجلات التشخيص من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="gemini_delete_all_confirm">حذف الكل</string>
+    <string name="gemini_delete_all_running">جارٍ حذف بيانات الذكاء الاصطناعي…</string>
+    <string name="gemini_delete_all_done">تم حذف كل بيانات الذكاء الاصطناعي.</string>
 </resources>

@@ -56,7 +56,7 @@ public class StylesAdapter extends RecyclerView.Adapter<StylesAdapter.StyleViewH
         stylesList.clear();
 
         for (StyleModel style : originalList) {
-            if (style.getStyleName().toLowerCase().contains(newText)) {
+            if (style.getStyleName().toLowerCase(java.util.Locale.ROOT).contains(newText)) {
                 stylesList.add(style);
             }
         }

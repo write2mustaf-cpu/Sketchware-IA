@@ -71,7 +71,7 @@ public class ToolSchemaNormalizer {
             if (isValid()) {
                 return null;
             }
-            return String.format("Invalid schema at %s: %s", errorPath, errorMessage);
+            return String.format(java.util.Locale.ROOT, "Invalid schema at %s: %s", errorPath, errorMessage);
         }
     }
 

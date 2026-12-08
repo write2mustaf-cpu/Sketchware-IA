@@ -154,7 +154,7 @@ public class ManageLottieImportActivity extends BaseAppCompatActivity implements
         tv_currentnum = findViewById(R.id.tv_currentnum);
         TextView tv_totalnum = findViewById(R.id.tv_totalnum);
         TextView tv_sendbtn = findViewById(R.id.tv_sendbtn);
-        tv_sendbtn.setText(TranslationManager.b().a(getApplicationContext(), R.string.common_word_import).toUpperCase());
+        tv_sendbtn.setText(TranslationManager.b().a(getApplicationContext(), R.string.common_word_import).toUpperCase(java.util.Locale.ROOT));
         tv_sendbtn.setOnClickListener(this);
         TextView tv_samename = findViewById(R.id.tv_samename);
         tv_samename.setText(TranslationManager.b().a(getApplicationContext(), R.string.design_manager_lottie_title_apply_same_naming));

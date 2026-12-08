@@ -293,7 +293,7 @@ public class ActivityViewManagerFragment extends BaseEditorFragment {
         }
 
         private int getImageResByOptions(int options) {
-            String option = String.format("%4s", Integer.toBinaryString(options)).replace(' ', '0');
+            String option = String.format(java.util.Locale.ROOT, "%4s", Integer.toBinaryString(options)).replace(' ', '0');
             Resources resources = getContext().getResources();
             return resources.getIdentifier("activity_" + option, "drawable", getContext().getPackageName());
         }

@@ -199,7 +199,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
             if (sc_id == null || sc_id.isEmpty()) {
                 sc_id = RecentProjectsRegistry.b();
                 newProjectName = RecentProjectsRegistry.c();
-                newProjectPackageName = "com.my." + newProjectName.toLowerCase();
+                newProjectPackageName = "com.my." + newProjectName.toLowerCase(java.util.Locale.ROOT);
             }
             if (isAndroidStudioProject()) {
                 binding.toolbar.setTitle(Helper.getResString(R.string.ui_new_android_studio_project));
@@ -894,7 +894,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
     }
 
     private String toColorHex(int color) {
-        return String.format("#%06X", (0xFFFFFF & color));
+        return String.format(java.util.Locale.ROOT, "#%06X", (0xFFFFFF & color));
     }
 
     private String escapeXml(String value) {
@@ -1054,7 +1054,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                 String xmlContent = FileUtil.readFile(colorsFilePath);
                 for (int i = 0; i < themeColorKeys.length; i++) {
                     String colorName = themeColorLabels[i];
-                    String newColor = String.format("#%06X", (0xFFFFFF & projectThemeColors[i]));
+                    String newColor = String.format(java.util.Locale.ROOT, "#%06X", (0xFFFFFF & projectThemeColors[i]));
                     xmlContent = xmlContent.replaceAll("(<color\\s+name=\"" + colorName + "\">)(.*?)(</color>)", "$1" + newColor + "$3");
                 }
                 FileUtil.writeFile(colorsFilePath, xmlContent);

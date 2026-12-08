@@ -43,7 +43,7 @@ public class AudioMetadata {
             try {
                 mediaMetadataRetriever.release();
             } catch (IOException e) {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_failed_to_release_file), audio, e));
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_failed_to_release_file), audio, e));
             }
         }
     }

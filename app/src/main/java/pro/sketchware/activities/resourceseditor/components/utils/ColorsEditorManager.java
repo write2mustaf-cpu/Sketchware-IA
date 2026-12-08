@@ -128,7 +128,7 @@ public class ColorsEditorManager {
                         themedContext = new ContextThemeWrapper(context, R.style.ThemeOverlay_SketchwarePro_ViewEditor_Material3_NON_DYNAMIC_Light);
                     }
                 }
-                return String.format("#%06X", (0xFFFFFF & MaterialColors.getColor(themedContext, attrId, "getColorValue")));
+                return String.format(java.util.Locale.ROOT, "#%06X", (0xFFFFFF & MaterialColors.getColor(themedContext, attrId, "getColorValue")));
             }
         } catch (Exception ignored) {
         }
@@ -140,7 +140,7 @@ public class ColorsEditorManager {
         int colorId = context.getResources().getIdentifier(colorName, "color", "android");
         try {
             int colorInt = ContextCompat.getColor(context, colorId);
-            return String.format("#%06X", (0xFFFFFF & colorInt));
+            return String.format(java.util.Locale.ROOT, "#%06X", (0xFFFFFF & colorInt));
         } catch (Exception e) {
             return defaultHexColor;
         }
@@ -225,7 +225,7 @@ public class ColorsEditorManager {
 
                 if (!missingKeys.isEmpty()) {
                     for (String missingColor : missingKeys) {
-                        String colorHex = String.format("#%06X", MapValueUtils.a(metadata, defaultColors.get(missingColor), getDefaultColor(defaultColors.get(missingColor))) & 0xffffff);
+                        String colorHex = String.format(java.util.Locale.ROOT, "#%06X", MapValueUtils.a(metadata, defaultColors.get(missingColor), getDefaultColor(defaultColors.get(missingColor))) & 0xffffff);
                         ColorModel missingColorModel = new ColorModel(missingColor, colorHex);
                         colorOrderList.add(missingColorModel);
                         hasChanges = true;

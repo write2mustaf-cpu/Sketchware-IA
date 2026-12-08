@@ -215,19 +215,19 @@ public class WidgetsCreatorManager {
                 String widgetClass = Objects.requireNonNull(binding.addWidgetTo.getText()).toString().trim();
 
                 if (widgetTitle.isEmpty()) {
-                    binding.inputTitle.setError(String.format(Helper.getResString(R.string.var_is_required, Helper.getResString(R.string.ui_widget_title))));
+                    binding.inputTitle.setError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.var_is_required, Helper.getResString(R.string.ui_widget_title))));
                     return;
                 }
                 if (widgetName.isEmpty()) {
-                    binding.inputName.setError(String.format(Helper.getResString(R.string.var_is_required), Helper.getResString(R.string.ui_widget_class_name)));
+                    binding.inputName.setError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.var_is_required), Helper.getResString(R.string.ui_widget_class_name)));
                     return;
                 }
                 if (widgetType.isEmpty()) {
-                    binding.inputType.setError(String.format(Helper.getResString(R.string.var_is_required), "Widget type"));
+                    binding.inputType.setError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.var_is_required), "Widget type"));
                     return;
                 }
                 if (widgetClass.isEmpty()) {
-                    binding.inputClass.setError(String.format(Helper.getResString(R.string.var_is_required), "Category"));
+                    binding.inputClass.setError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.var_is_required), "Category"));
                     return;
                 }
 
@@ -312,7 +312,7 @@ public class WidgetsCreatorManager {
                 ArrayList<HashMap<String, Object>> importedWidgets = getGson().fromJson(value, listType);
 
                 if (importedWidgets.isEmpty()) {
-                    SketchwareUtil.toastError(String.format(ERROR_MESSAGE, i + 1));
+                    SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, ERROR_MESSAGE, i + 1));
                     continue;
                 }
 
@@ -327,7 +327,7 @@ public class WidgetsCreatorManager {
                 }
 
             } catch (Exception e) {
-                SketchwareUtil.toastError(String.format(ERROR_MESSAGE, i + 1));
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, ERROR_MESSAGE, i + 1));
             }
         }
 
@@ -555,7 +555,7 @@ public class WidgetsCreatorManager {
         if (lastIndex != -1) {
             input = input.substring(lastIndex + 1);
         }
-        return input.substring(0, 1).toLowerCase() + input.substring(1);
+        return input.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + input.substring(1);
     }
 
     private List<String> getSuggestions() {

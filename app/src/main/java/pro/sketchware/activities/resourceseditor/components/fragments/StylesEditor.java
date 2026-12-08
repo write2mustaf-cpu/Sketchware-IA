@@ -120,8 +120,8 @@ public class StylesEditor extends Fragment {
     private void updateNoContentLayout() {
         if (stylesList.isEmpty()) {
             binding.noContentLayout.setVisibility(View.VISIBLE);
-            binding.noContentTitle.setText(String.format(Helper.getResString(R.string.resource_manager_no_list_title), "Styles"));
-            binding.noContentBody.setText(String.format(Helper.getResString(R.string.resource_manager_no_list_body), "styles"));
+            binding.noContentTitle.setText(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resource_manager_no_list_title), "Styles"));
+            binding.noContentBody.setText(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resource_manager_no_list_body), "styles"));
         } else {
             binding.noContentLayout.setVisibility(View.GONE);
         }
@@ -142,7 +142,7 @@ public class StylesEditor extends Fragment {
             }
 
             if (stylesEditorManager.isStyleExist(stylesList, styleName)) {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_is_already_exist), styleName));
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_is_already_exist), styleName));
                 return;
             }
 

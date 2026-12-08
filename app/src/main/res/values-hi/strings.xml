@@ -1135,7 +1135,10 @@
     <string name="common_word_image">छवि</string>
     <string name="common_word_import_all">सभी आयात करें</string>
     <string name="common_word_import">आयात</string>
-    <string name="common_word_import_count">आयात %d आइटम</string>
+    <plurals name="common_word_import_count">
+        <item quantity="one">%d आइटम आयात करें</item>
+        <item quantity="other">%d आइटम आयात करें</item>
+    </plurals>
     <string name="common_word_information">जानकारी</string>
     <string name="common_word_locale">स्थान</string>
     <string name="common_word_modify">संशोधित</string>
@@ -4538,7 +4541,7 @@ ACTION_VIEW
     <string name="game_ambient_darkness">परिवेशीय अंधकार (%)</string>
     <string name="game_light_day" formatted="false">0% दिन</string>
     <string name="game_light_dusk" formatted="false">45% गोधूलि</string>
-    <string name="game_light_night">85% रात</string>
+    <string name="game_light_night" formatted="false">85% रात</string>
     <string name="game_bounds_free_desc">निःशुल्क (कोई विश्व सीमा नहीं)</string>
     <string name="game_bounds_solid_desc">ठोस विश्व किनारे (अंदर रखें)</string>
     <string name="game_bounds_respawn_desc">पतन पर चेकप्वाइंट पर प्रतिक्रिया</string>

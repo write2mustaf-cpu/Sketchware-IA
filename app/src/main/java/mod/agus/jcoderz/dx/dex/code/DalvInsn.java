@@ -322,7 +322,7 @@ public abstract class DalvInsn {
      */
     public final String identifierString() {
         if (address != -1) {
-            return String.format("%04x", address);
+            return String.format(java.util.Locale.ROOT, "%04x", address);
         }
 
         return Hex.u4(System.identityHashCode(this));

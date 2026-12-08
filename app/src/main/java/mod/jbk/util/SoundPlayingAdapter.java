@@ -192,7 +192,7 @@ public abstract class SoundPlayingAdapter<VH extends SoundPlayingAdapter.ViewHol
                         var holder = adapter.getViewHolder(position);
                         if (holder != null) {
                             int positionInS = mediaPlayer.getCurrentPosition() / 1000;
-                            holder.getCurrentPosition().setText(String.format("%d:%02d", positionInS / 60, positionInS % 60));
+                            holder.getCurrentPosition().setText(String.format(java.util.Locale.ROOT, "%d:%02d", positionInS / 60, positionInS % 60));
                             holder.getPlaybackProgress().setProgress(mediaPlayer.getCurrentPosition() / 100);
                         } else {
                             timer.cancel();

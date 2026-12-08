@@ -77,7 +77,7 @@ public class BetaChangesFragment extends Fragment {
 
         isLoading = true;
 
-        String commitsUrl = String.format(Helper.getResString(R.string.link_github_commits_url),
+        String commitsUrl = String.format(java.util.Locale.ROOT, Helper.getResString(R.string.link_github_commits_url),
                 COMMITS_PER_PAGE,
                 page);
 

@@ -89,7 +89,7 @@ public class ApkSigningManager {
             byte var5 = var8[var4];
             StringBuilder var6 = new StringBuilder();
             var6.append(var1);
-            var6.append(String.format("%02X", var5));
+            var6.append(String.format(java.util.Locale.ROOT, "%02X", var5));
             var1 = var6.toString();
          }
 

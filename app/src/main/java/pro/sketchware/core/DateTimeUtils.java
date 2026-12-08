@@ -16,7 +16,7 @@ public class DateTimeUtils {
    }
 
    public String a(String var1) {
-      SimpleDateFormat var4 = new SimpleDateFormat(var1);
+      SimpleDateFormat var4 = new SimpleDateFormat(var1, Locale.US);
       String var5;
       try {
          Date var2 = new Date();
@@ -29,7 +29,7 @@ public class DateTimeUtils {
    }
 
    public String a(String var1, String var2) {
-      SimpleDateFormat var3 = new SimpleDateFormat(var2);
+      SimpleDateFormat var3 = new SimpleDateFormat(var2, Locale.US);
 
       try {
          long var4 = var3.parse(var1).getTime();
@@ -46,14 +46,14 @@ public class DateTimeUtils {
    }
 
    public String a(String var1, String var2, String var3) {
-      SimpleDateFormat var10 = new SimpleDateFormat(var2);
+      SimpleDateFormat var10 = new SimpleDateFormat(var2, Locale.US);
       String var12;
       try {
          long var4 = var10.parse(var1).getTime();
          long var6 = (long)TimeZone.getDefault().getOffset(var4);
          Date var8 = new Date();
          var8.setTime(var4 + var6);
-         var10 = new SimpleDateFormat(var3);
+         var10 = new SimpleDateFormat(var3, Locale.US);
          var12 = var10.format(var8);
       } catch (Exception var9) {
          return var1;
@@ -75,7 +75,7 @@ public class DateTimeUtils {
    }
 
    public String b(String var1) {
-      SimpleDateFormat var2 = new SimpleDateFormat(var1);
+      SimpleDateFormat var2 = new SimpleDateFormat(var1, Locale.US);
       var2.setTimeZone(TimeZone.getTimeZone("GMT"));
 
       try {

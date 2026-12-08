@@ -1059,11 +1059,11 @@ public class ProjectWorkspaceManager {
             return FileUtil.readFile(filePath);
         }
         XmlBuilderHelper colorsFileBuilder = new XmlBuilderHelper();
-        colorsFileBuilder.addColor("colorPrimary", String.format("#%06X", colorPrimary & 0xffffff));
-        colorsFileBuilder.addColor("colorPrimaryDark", String.format("#%06X", colorPrimaryDark & 0xffffff));
-        colorsFileBuilder.addColor("colorAccent", String.format("#%06X", colorAccent & 0xffffff));
-        colorsFileBuilder.addColor("colorControlHighlight", String.format("#%06X", colorControlHighlight & 0xffffff));
-        colorsFileBuilder.addColor("colorControlNormal", String.format("#%06X", colorControlNormal & 0xffffff));
+        colorsFileBuilder.addColor("colorPrimary", String.format(java.util.Locale.ROOT, "#%06X", colorPrimary & 0xffffff));
+        colorsFileBuilder.addColor("colorPrimaryDark", String.format(java.util.Locale.ROOT, "#%06X", colorPrimaryDark & 0xffffff));
+        colorsFileBuilder.addColor("colorAccent", String.format(java.util.Locale.ROOT, "#%06X", colorAccent & 0xffffff));
+        colorsFileBuilder.addColor("colorControlHighlight", String.format(java.util.Locale.ROOT, "#%06X", colorControlHighlight & 0xffffff));
+        colorsFileBuilder.addColor("colorControlNormal", String.format(java.util.Locale.ROOT, "#%06X", colorControlNormal & 0xffffff));
         return CommandBlock.applyCommands("colors.xml", colorsFileBuilder.toCode());
     }
 
@@ -1074,7 +1074,7 @@ public class ProjectWorkspaceManager {
         }
         if (material3LibraryManager.isMaterial3Enabled()) {
             XmlBuilderHelper stylesFileBuilder = new XmlBuilderHelper();
-            stylesFileBuilder.addStyle("AppTheme", String.format("Theme.Material3.%s.NoActionBar", material3LibraryManager.getTheme()));
+            stylesFileBuilder.addStyle("AppTheme", String.format(java.util.Locale.ROOT, "Theme.Material3.%s.NoActionBar", material3LibraryManager.getTheme()));
             stylesFileBuilder.addItemToStyle("AppTheme", "android:statusBarColor", "@android:color/transparent");
             stylesFileBuilder.addItemToStyle("AppTheme", "android:navigationBarColor", "@android:color/transparent");
             stylesFileBuilder.addItemToStyle("AppTheme", "android:windowLightStatusBar", "?attr/isLightTheme");

@@ -141,7 +141,7 @@ public class LibrarySettingsImporter {
             viewHolder.appName.setText(MapValueUtils.c(projectMap, "my_app_name"));
             viewHolder.projectName.setText(MapValueUtils.c(projectMap, "my_ws_name"));
             viewHolder.pkgName.setText(MapValueUtils.c(projectMap, "my_sc_pkg_name"));
-            viewHolder.projectVersion.setText(String.format("%s(%s)", MapValueUtils.c(projectMap, "sc_ver_name"), MapValueUtils.c(projectMap, "sc_ver_code")));
+            viewHolder.projectVersion.setText(String.format(java.util.Locale.ROOT, "%s(%s)", MapValueUtils.c(projectMap, "sc_ver_name"), MapValueUtils.c(projectMap, "sc_ver_code")));
             viewHolder.imgSelected.setVisibility(ProjectMapUtils.getBoolean(projectMap, "selected") ? View.VISIBLE : View.GONE);
         }
 

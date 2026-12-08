@@ -1135,7 +1135,10 @@ Please click on Settings to allow permission for Storage. Without this permissio
     <string name="common_word_image">Image</string>
     <string name="common_word_import_all">Import all</string>
     <string name="common_word_import">Import</string>
-    <string name="common_word_import_count">Import %d Item(s)</string>
+    <plurals name="common_word_import_count">
+        <item quantity="one">Import %d item</item>
+        <item quantity="other">Import %d items</item>
+    </plurals>
     <string name="common_word_information">Information</string>
     <string name="common_word_locale">Locale</string>
     <string name="common_word_modify">Modify</string>
@@ -4576,7 +4579,7 @@ Please resolve the issue before saving</string>
     <string name="game_ambient_darkness">Ambient Darkness (%)</string>
     <string name="game_light_day" formatted="false">0% Day</string>
     <string name="game_light_dusk" formatted="false">45% Dusk</string>
-    <string name="game_light_night">85% Night</string>
+    <string name="game_light_night" formatted="false">85% Night</string>
     <string name="game_bounds_free_desc">Free (No World Borders)</string>
     <string name="game_bounds_solid_desc">Solid World Edges (Keep Inside)</string>
     <string name="game_bounds_respawn_desc">Respawn at Checkpoint on Fall</string>

@@ -179,7 +179,7 @@ public final class EncodedMethod extends EncodedMember
         }
 
         if (out.annotates()) {
-            out.annotate(0, String.format("  [%x] %s", dumpSeq,
+            out.annotate(0, String.format(java.util.Locale.ROOT, "  [%x] %s", dumpSeq,
                             method.toHuman()));
             out.annotate(Leb128.unsignedLeb128Size(diff),
                     "    method_idx:   " + mod.agus.jcoderz.dx.util.Hex.u4(methodIdx));

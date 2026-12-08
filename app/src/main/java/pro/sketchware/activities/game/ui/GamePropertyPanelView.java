@@ -2154,7 +2154,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     }
                 }
             }
-            Toast.makeText(getContext(), String.format(getContext().getString(R.string.ui_prefab_saved), trimmed), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), String.format(java.util.Locale.ROOT, getContext().getString(R.string.ui_prefab_saved), trimmed), Toast.LENGTH_SHORT).show();
             if (listener != null) {
                 listener.onPropertyChanged();
             }

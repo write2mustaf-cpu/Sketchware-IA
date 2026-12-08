@@ -459,7 +459,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
             SketchwareUtil.toast(Helper.getResString(R.string.ui_library_downloaded_successfully));
         } else {
             // Saying "successfully" here hid libraries whose code was then left out of the APK
-            SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_downloaded_but_dex_failed), String.join(", ", dexingFailures)), Toast.LENGTH_LONG);
+            SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_downloaded_but_dex_failed), String.join(", ", dexingFailures)), Toast.LENGTH_LONG);
         }
         if (getActivity() == null) return;
         dismiss();

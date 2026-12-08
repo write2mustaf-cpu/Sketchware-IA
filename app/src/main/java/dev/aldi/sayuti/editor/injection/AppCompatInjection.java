@@ -80,7 +80,7 @@ public class AppCompatInjection {
 
             for (Map<String, Object> injection : Objects.requireNonNull(projectInjections.get(projectFile.fileName))) {
                 Object value;
-                if (str.toLowerCase().equals(injection.get("type")) && (value = injection.get("value")) instanceof String) {
+                if (str.toLowerCase(java.util.Locale.ROOT).equals(injection.get("type")) && (value = injection.get("value")) instanceof String) {
                     nx.addAttributeValue((String) value);
                 }
             }

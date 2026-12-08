@@ -88,7 +88,7 @@ public class ZioEntry implements Cloneable {
         this.compressedSize = this.size;
 
         if (log.isDebugEnabled()) 
-            log.debug(String.format("Computing CRC for %s, size=%d",sourceDataFile,size));
+            log.debug(String.format(java.util.Locale.ROOT, "Computing CRC for %s, size=%d",sourceDataFile,size));
         
         // compute CRC
 
@@ -155,13 +155,13 @@ public class ZioEntry implements Cloneable {
 
         input.seek( localHeaderOffset);
 
-        if (debug) log.debug( String.format("FILE POSITION: 0x%08x", input.getFilePointer()));
+        if (debug) log.debug( String.format(java.util.Locale.ROOT, "FILE POSITION: 0x%08x", input.getFilePointer()));
 
         // 0 	4 	Local file header signature = 0x04034b50
 
         int signature = input.readInt();
         if (signature != 0x04034b50) {
-            throw new IllegalStateException( String.format("Local header not found at pos=0x%08x, file=%s", input.getFilePointer(), filename));
+            throw new IllegalStateException( String.format(java.util.Locale.ROOT, "Local header not found at pos=0x%08x, file=%s", input.getFilePointer(), filename));
         }
 
         // This method is usually called just before the data read, so
@@ -181,52 +181,52 @@ public class ZioEntry implements Cloneable {
         // 4 	2 	Version needed to extract (minimum)
 
         /* versionRequired */ tmpShort =  input.readShort();
-        if (debug) log.debug(String.format("Version required: 0x%04x", tmpShort /*versionRequired*/));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Version required: 0x%04x", tmpShort /*versionRequired*/));
 
         // 6 	2 	General purpose bit flag
 
         /* generalPurposeBits */ tmpShort = input.readShort();
-        if (debug) log.debug(String.format("General purpose bits: 0x%04x", tmpShort /* generalPurposeBits */));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "General purpose bits: 0x%04x", tmpShort /* generalPurposeBits */));
         
         // 8 	2 	Compression method
 
         /* compression */ tmpShort = input.readShort();
-        if (debug) log.debug(String.format("Compression: 0x%04x", tmpShort /* compression */));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Compression: 0x%04x", tmpShort /* compression */));
 
         // 10 	2 	File last modification time
 
         /* modificationTime */ tmpShort = input.readShort();
-        if (debug) log.debug(String.format("Modification time: 0x%04x", tmpShort /* modificationTime */));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Modification time: 0x%04x", tmpShort /* modificationTime */));
 
         // 12 	2 	File last modification date
 
         /* modificationDate */ tmpShort = input.readShort();
-        if (debug) log.debug(String.format("Modification date: 0x%04x", tmpShort /* modificationDate */));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Modification date: 0x%04x", tmpShort /* modificationDate */));
 
         // 14 	4 	CRC-32
 
         /* crc32 */ tmpInt = input.readInt();
-        if (debug) log.debug(String.format("CRC-32: 0x%04x", tmpInt /*crc32*/));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "CRC-32: 0x%04x", tmpInt /*crc32*/));
 
         // 18 	4 	Compressed size
 
         /* compressedSize*/ tmpInt = input.readInt();
-        if (debug) log.debug(String.format("Compressed size: 0x%04x", tmpInt /*compressedSize*/));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Compressed size: 0x%04x", tmpInt /*compressedSize*/));
 
         // 22 	4 	Uncompressed size
 
         /* size */ tmpInt = input.readInt();
-        if (debug) log.debug(String.format("Size: 0x%04x", tmpInt /*size*/ ));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Size: 0x%04x", tmpInt /*size*/ ));
 
         // 26 	2 	File name length (n)
 
         short fileNameLen = input.readShort();
-        if (debug) log.debug(String.format("File name length: 0x%04x", fileNameLen));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "File name length: 0x%04x", fileNameLen));
 
         // 28 	2 	Extra field length (m)
 
         short extraLen = input.readShort();
-        if (debug) log.debug(String.format("Extra length: 0x%04x", extraLen));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Extra length: 0x%04x", extraLen));
 
         // 30 	n 	File name      
 
@@ -240,7 +240,7 @@ public class ZioEntry implements Cloneable {
         // Record the file position of this entry's data.
 
         dataPosition = input.getFilePointer();
-        if (debug) log.debug(String.format("Data position: 0x%08x",dataPosition));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Data position: 0x%08x",dataPosition));
 
     }
 
@@ -255,7 +255,7 @@ public class ZioEntry implements Cloneable {
         boolean debug = log.isDebugEnabled();
         
         if (debug) {
-            log.debug( String.format("Writing local header at 0x%08x - %s", localHeaderOffset, filename));
+            log.debug( String.format(java.util.Locale.ROOT, "Writing local header at 0x%08x - %s", localHeaderOffset, filename));
         }
         
         if (entryOut != null) {
@@ -318,14 +318,14 @@ public class ZioEntry implements Cloneable {
             output.writeBytes( alignBytes, 0, numAlignBytes);
         }
 
-        if (debug) log.debug(String.format("Data position 0x%08x", output.getFilePointer()));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Data position 0x%08x", output.getFilePointer()));
         if (data != null) {
             output.writeBytes( data);
-            if (debug) log.debug(String.format("Wrote %d bytes", data.length));
+            if (debug) log.debug(String.format(java.util.Locale.ROOT, "Wrote %d bytes", data.length));
         }
         else {
 
-            if (debug) log.debug(String.format("Seeking to position 0x%08x", dataPosition));
+            if (debug) log.debug(String.format(java.util.Locale.ROOT, "Seeking to position 0x%08x", dataPosition));
             zipInput.seek( dataPosition);
             
             int bufferSize = Math.min( compressedSize, 8096);
@@ -336,10 +336,10 @@ public class ZioEntry implements Cloneable {
                 int numRead = zipInput.in.read( buffer, 0, (int)Math.min( compressedSize -  totalCount, bufferSize));  
                 if (numRead > 0) {
                     output.writeBytes(buffer, 0, numRead);
-                    if (debug) log.debug(String.format("Wrote %d bytes", numRead));
+                    if (debug) log.debug(String.format(java.util.Locale.ROOT, "Wrote %d bytes", numRead));
                     totalCount += numRead;
                 }
-                else throw new IllegalStateException(String.format("EOF reached while copying %s with %d bytes left to go", filename, compressedSize -  totalCount));
+                else throw new IllegalStateException(String.format(java.util.Locale.ROOT, "EOF reached while copying %s with %d bytes left to go", filename, compressedSize -  totalCount));
             }
         }
     }		
@@ -371,77 +371,77 @@ public class ZioEntry implements Cloneable {
         // 4    2   Version needed to extract (minimum)
 
         versionMadeBy = input.readShort();
-        if (debug) log.debug(String.format("Version made by: 0x%04x", versionMadeBy));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Version made by: 0x%04x", versionMadeBy));
 
         // 4    2   Version required
 
         versionRequired = input.readShort();
-        if (debug) log.debug(String.format("Version required: 0x%04x", versionRequired));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Version required: 0x%04x", versionRequired));
 
         // 6    2   General purpose bit flag
 
         generalPurposeBits = input.readShort();
-        if (debug) log.debug(String.format("General purpose bits: 0x%04x", generalPurposeBits));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "General purpose bits: 0x%04x", generalPurposeBits));
         // Bits 1, 2, 3, and 11 are allowed to be set (first bit is bit zero).  Any others are a problem.
 
         if ((generalPurposeBits & 0xF7F1) != 0x0000) {
-            throw new IllegalStateException("Can't handle general purpose bits == "+String.format("0x%04x",generalPurposeBits));
+            throw new IllegalStateException("Can't handle general purpose bits == "+String.format(java.util.Locale.ROOT, "0x%04x",generalPurposeBits));
         }
 
         // 8    2   Compression method
 
         compression = input.readShort();
-        if (debug) log.debug(String.format("Compression: 0x%04x", compression));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Compression: 0x%04x", compression));
 
         // 10   2   File last modification time
 
         modificationTime = input.readShort();
-        if (debug) log.debug(String.format("Modification time: 0x%04x", modificationTime));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Modification time: 0x%04x", modificationTime));
 
         // 12   2   File last modification date
 
         modificationDate = input.readShort();
-        if (debug) log.debug(String.format("Modification date: 0x%04x", modificationDate));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Modification date: 0x%04x", modificationDate));
 
         // 14   4   CRC-32
 
         crc32 = input.readInt();
-        if (debug) log.debug(String.format("CRC-32: 0x%04x", crc32));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "CRC-32: 0x%04x", crc32));
 
         // 18   4   Compressed size
 
         compressedSize = input.readInt();
-        if (debug) log.debug(String.format("Compressed size: 0x%04x", compressedSize));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Compressed size: 0x%04x", compressedSize));
 
         // 22   4   Uncompressed size
 
         size = input.readInt();
-        if (debug) log.debug(String.format("Size: 0x%04x", size));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Size: 0x%04x", size));
 
         // 26   2   File name length (n)
 
         short fileNameLen = input.readShort();
-        if (debug) log.debug(String.format("File name length: 0x%04x", fileNameLen));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "File name length: 0x%04x", fileNameLen));
 
         // 28   2   Extra field length (m)
 
         short extraLen = input.readShort();
-        if (debug) log.debug(String.format("Extra length: 0x%04x", extraLen));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Extra length: 0x%04x", extraLen));
 
         short fileCommentLen = input.readShort();
-        if (debug) log.debug(String.format("File comment length: 0x%04x", fileCommentLen));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "File comment length: 0x%04x", fileCommentLen));
 
         diskNumberStart = input.readShort();
-        if (debug) log.debug(String.format("Disk number start: 0x%04x", diskNumberStart));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Disk number start: 0x%04x", diskNumberStart));
 
         internalAttributes = input.readShort();
-        if (debug) log.debug(String.format("Internal attributes: 0x%04x", internalAttributes));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Internal attributes: 0x%04x", internalAttributes));
 
         externalAttributes = input.readInt();
-        if (debug) log.debug(String.format("External attributes: 0x%08x", externalAttributes));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "External attributes: 0x%08x", externalAttributes));
 
         localHeaderOffset = input.readInt();
-        if (debug) log.debug(String.format("Local header offset: 0x%08x", localHeaderOffset));
+        if (debug) log.debug(String.format(java.util.Locale.ROOT, "Local header offset: 0x%08x", localHeaderOffset));
 
         // 30   n   File name      
 
@@ -478,7 +478,7 @@ public class ZioEntry implements Cloneable {
         
         while (count != size) {
             int numRead = din.read( tmpdata, count, size-count);
-            if (numRead < 0) throw new IllegalStateException(String.format("Read failed, expecting %d bytes, got %d instead", size, count));
+            if (numRead < 0) throw new IllegalStateException(String.format(java.util.Locale.ROOT, "Read failed, expecting %d bytes, got %d instead", size, count));
             count += numRead;
         }
         return tmpdata;

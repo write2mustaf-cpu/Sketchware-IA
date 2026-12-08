@@ -451,7 +451,7 @@ public class BlocksManager extends BaseAppCompatActivity {
             colorPickerDialog.a(new ColorPickerDialog.b() {
                 @Override
                 public void a(int colorInt) {
-                    dialogBinding.colorEditText.setText(String.format("%06X", colorInt & 0x00FFFFFF));
+                    dialogBinding.colorEditText.setText(String.format(java.util.Locale.ROOT, "%06X", colorInt & 0x00FFFFFF));
                 }
 
                 @Override

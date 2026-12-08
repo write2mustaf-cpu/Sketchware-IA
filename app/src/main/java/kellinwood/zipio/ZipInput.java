@@ -87,7 +87,7 @@ public class ZipInput
         
         if (path.startsWith("/")) path = path.substring(1);
        
-        Pattern p = Pattern.compile( String.format("^%s([^/]+/?).*", path));
+        Pattern p = Pattern.compile( String.format(java.util.Locale.ROOT, "^%s([^/]+/?).*", path));
         
         Set<String> names = new TreeSet<String>();
         
@@ -144,8 +144,8 @@ public class ZipInput
 
             boolean debug = log.isDebugEnabled();
             if (debug) {
-                log.debug(String.format("EOCD found in %d iterations", scanIterations));
-                log.debug(String.format("Directory entries=%d, size=%d, offset=%d/0x%08x", centralEnd.totalCentralEntries,
+                log.debug(String.format(java.util.Locale.ROOT, "EOCD found in %d iterations", scanIterations));
+                log.debug(String.format(java.util.Locale.ROOT, "Directory entries=%d, size=%d, offset=%d/0x%08x", centralEnd.totalCentralEntries,
                                                 centralEnd.centralDirectorySize, centralEnd.centralStartOffset, centralEnd.centralStartOffset));
 
                 ZipListingHelper.listHeader( log);

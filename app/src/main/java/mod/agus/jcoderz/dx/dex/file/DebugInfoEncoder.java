@@ -210,7 +210,7 @@ public final class DebugInfoEncoder {
         output.writeByte(DBG_SET_PROLOGUE_END);
 
         if (annotateTo != null || debugPrint != null) {
-            annotate(1, String.format("%04x: prologue end",address));
+            annotate(1, String.format(java.util.Locale.ROOT, "%04x: prologue end",address));
         }
 
         int positionsSz = sortedPositions.size();
@@ -417,7 +417,7 @@ public final class DebugInfoEncoder {
 
         if (annotate) {
             annotate(output.getCursor() - mark,
-                    String.format("parameters_size: %04x", szParamTypes));
+                    String.format(java.util.Locale.ROOT, "parameters_size: %04x", szParamTypes));
         }
 
         /*
@@ -632,7 +632,7 @@ public final class DebugInfoEncoder {
 
         if (annotateTo != null || debugPrint != null) {
             annotate(output.getCursor() - mark,
-                    String.format("%04x: +local restart %s",
+                    String.format(java.util.Locale.ROOT, "%04x: +local restart %s",
                             address, entryAnnotationString(entry)));
         }
 
@@ -711,7 +711,7 @@ public final class DebugInfoEncoder {
 
         if (annotateTo != null || debugPrint != null) {
             annotate(output.getCursor() - mark,
-                    String.format("%04x: +local %s", address,
+                    String.format(java.util.Locale.ROOT, "%04x: +local %s", address,
                             entryAnnotationString(entry)));
         }
 
@@ -741,7 +741,7 @@ public final class DebugInfoEncoder {
 
         if (annotateTo != null || debugPrint != null) {
             annotate(output.getCursor() - mark,
-                    String.format("%04x: +localx %s", address,
+                    String.format(java.util.Locale.ROOT, "%04x: +localx %s", address,
                             entryAnnotationString(entry)));
         }
 
@@ -766,7 +766,7 @@ public final class DebugInfoEncoder {
 
         if (annotateTo != null || debugPrint != null) {
             annotate(output.getCursor() - mark,
-                    String.format("%04x: -local %s", address,
+                    String.format(java.util.Locale.ROOT, "%04x: -local %s", address,
                             entryAnnotationString(entry)));
         }
 
@@ -827,7 +827,7 @@ public final class DebugInfoEncoder {
 
         if (annotateTo != null || debugPrint != null) {
             annotate(1,
-                    String.format("%04x: line %d", address, line));
+                    String.format(java.util.Locale.ROOT, "%04x: line %d", address, line));
         }
     }
 
@@ -870,7 +870,7 @@ public final class DebugInfoEncoder {
 
         if (annotateTo != null || debugPrint != null) {
             annotate(output.getCursor() - mark,
-                    String.format("line = %d", line));
+                    String.format(java.util.Locale.ROOT, "line = %d", line));
         }
 
         if (DEBUG) {
@@ -894,7 +894,7 @@ public final class DebugInfoEncoder {
 
         if (annotateTo != null || debugPrint != null) {
             annotate(output.getCursor() - mark,
-                    String.format("%04x: advance pc", address));
+                    String.format(java.util.Locale.ROOT, "%04x: advance pc", address));
         }
 
         if (DEBUG) {

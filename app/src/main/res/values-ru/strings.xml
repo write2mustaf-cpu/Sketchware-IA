@@ -1135,7 +1135,12 @@
     <string name="common_word_image">Изображение</string>
     <string name="common_word_import_all">Импортировать все</string>
     <string name="common_word_import">Импорт</string>
-    <string name="common_word_import_count">Импортировать элементы %d</string>
+    <plurals name="common_word_import_count">
+        <item quantity="one">Импортировать %d элемент</item>
+        <item quantity="few">Импортировать %d элемента</item>
+        <item quantity="many">Импортировать %d элементов</item>
+        <item quantity="other">Импортировать %d элемента</item>
+    </plurals>
     <string name="common_word_information">Информация</string>
     <string name="common_word_locale">Языковой стандарт</string>
     <string name="common_word_modify">Изменить</string>
@@ -4538,7 +4543,7 @@ ACTION_VIEW
     <string name="game_ambient_darkness">Окружающая темнота (%)</string>
     <string name="game_light_day" formatted="false">0% День</string>
     <string name="game_light_dusk" formatted="false">45% Сумерки</string>
-    <string name="game_light_night">85% Ночь</string>
+    <string name="game_light_night" formatted="false">85% Ночь</string>
     <string name="game_bounds_free_desc">Бесплатно (без мировых границ)</string>
     <string name="game_bounds_solid_desc">Solid World Edges (держаться внутри)</string>
     <string name="game_bounds_respawn_desc">Возрождение на контрольно-пропускном пункте осенью</string>

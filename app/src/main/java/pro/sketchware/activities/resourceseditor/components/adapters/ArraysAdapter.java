@@ -53,7 +53,7 @@ public class ArraysAdapter extends RecyclerView.Adapter<ArraysAdapter.ArrayViewH
         arraysList.clear();
 
         for (ArrayModel array : originalList) {
-            if (array.getArrayName().toLowerCase().contains(newText)) {
+            if (array.getArrayName().toLowerCase(java.util.Locale.ROOT).contains(newText)) {
                 arraysList.add(array);
             }
         }

@@ -125,7 +125,7 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
                 new TabLayout.OnTabSelectedListener() {
                     @Override
                     public void onTabSelected(TabLayout.Tab tab) {
-                        var widget = tab.getTag().toString().toLowerCase();
+                        var widget = tab.getTag().toString().toLowerCase(java.util.Locale.ROOT);
                         tabSelected = widget;
                         adapter.submitList(filterInjections(widget));
                     }

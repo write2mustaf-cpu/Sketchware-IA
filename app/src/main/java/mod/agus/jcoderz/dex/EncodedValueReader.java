@@ -301,7 +301,7 @@ public final class EncodedValueReader {
     private void checkType(int expected) {
         if (peek() != expected) {
             throw new IllegalStateException(
-                    String.format("Expected %x but was %x", expected, peek()));
+                    String.format(java.util.Locale.ROOT, "Expected %x but was %x", expected, peek()));
         }
     }
 }

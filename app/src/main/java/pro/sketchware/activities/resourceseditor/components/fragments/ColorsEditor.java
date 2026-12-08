@@ -124,8 +124,8 @@ public class ColorsEditor extends Fragment {
     private void updateNoContentLayout() {
         if (colorList.isEmpty()) {
             binding.noContentLayout.setVisibility(View.VISIBLE);
-            binding.noContentTitle.setText(String.format(Helper.getResString(R.string.resource_manager_no_list_title), "Color"));
-            binding.noContentBody.setText(String.format(Helper.getResString(R.string.resource_manager_no_list_body), "color"));
+            binding.noContentTitle.setText(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resource_manager_no_list_title), "Color"));
+            binding.noContentBody.setText(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resource_manager_no_list_body), "color"));
         } else {
             binding.noContentLayout.setVisibility(View.GONE);
         }
@@ -246,7 +246,7 @@ public class ColorsEditor extends Fragment {
             colorPicker.a(new ColorPickerDialog.b() {
                 @Override
                 public void a(int colorInt) {
-                    String selectedColorHex = String.format("#%06X", colorInt & 0x00FFFFFF);
+                    String selectedColorHex = String.format(java.util.Locale.ROOT, "#%06X", colorInt & 0x00FFFFFF);
                     dialogBinding.colorPreviewCard.setCardBackgroundColor(PropertiesUtil.parseColor(selectedColorHex));
                     dialogBinding.colorValueInput.setText(selectedColorHex);
                 }
@@ -279,7 +279,7 @@ public class ColorsEditor extends Fragment {
         ColorModel newItem = new ColorModel(name, value);
         for (int i = 0; i < colorList.size(); i++) {
             if (colorList.get(i).getColorName().equals(name)) {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_is_already_exist), name));
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_is_already_exist), name));
                 return;
             }
         }

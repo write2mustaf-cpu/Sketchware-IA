@@ -248,7 +248,7 @@ public class StringsTabFragment extends Fragment {
             }
 
             if (isDuplicateKey(key, null)) {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_is_already_exist), key));
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_is_already_exist), key));
                 return;
             }
 
@@ -301,7 +301,7 @@ public class StringsTabFragment extends Fragment {
             // check duplicate among other items
 
             if (!oldKey.equals(keyInput) && isDuplicateKey(keyInput, position)) {
-                SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_is_already_exist), keyInput));
+                SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_is_already_exist), keyInput));
                 return;
             }
 

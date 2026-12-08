@@ -122,11 +122,11 @@ public class ManagePermissionActivity extends BaseAppCompatActivity {
     }
 
     private void filterList(String query) {
-        String lowerCaseQuery = query.toLowerCase();
+        String lowerCaseQuery = query.toLowerCase(java.util.Locale.ROOT);
         ArrayList<String> filtered = new ArrayList<>();
 
         for (String item : arrayList) {
-            if (item.toLowerCase().contains(lowerCaseQuery)) {
+            if (item.toLowerCase(java.util.Locale.ROOT).contains(lowerCaseQuery)) {
                 filtered.add(item);
             }
         }

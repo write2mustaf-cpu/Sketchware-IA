@@ -101,11 +101,11 @@ public class ExtraMenuBean {
                 searchInput.addTextChangedListener(new BaseTextWatcher() {
                         @Override
                         public void afterTextChanged(Editable s) {
-                                String filterText = s.toString().toLowerCase();
+                                String filterText = s.toString().toLowerCase(java.util.Locale.ROOT);
                                 for (int i = 0; i < viewGroup.getChildCount(); i++) {
                                         View childView = viewGroup.getChildAt(i);
                                         if (childView instanceof TextView textView) {
-                                                String itemText = Helper.getText(textView).toLowerCase();
+                                                String itemText = Helper.getText(textView).toLowerCase(java.util.Locale.ROOT);
                                                 if (itemText.contains(filterText)) {
                                                         textView.setVisibility(View.VISIBLE);
                                                 } else {
@@ -931,11 +931,11 @@ public class ExtraMenuBean {
                 String path = null;
                 if (menuName.equals("Assets")) {
                         mOptions.setTitle(Helper.getResString(R.string.ui_select_an_asset));
-                        path = String.format(ASSETS_PATH, sc_id);
+                        path = String.format(java.util.Locale.ROOT, ASSETS_PATH, sc_id);
                         markedPath.add(0, path + ss.getArgValue().toString());
                 } else if (menuName.equals("NativeLib")) {
                         mOptions.setTitle(Helper.getResString(R.string.ui_select_a_native_library));
-                        path = String.format(NATIVE_PATH, sc_id);
+                        path = String.format(java.util.Locale.ROOT, NATIVE_PATH, sc_id);
                         markedPath.add(0, path + ss.getArgValue().toString());
                 }
                 String[] strArr = path.split("/");

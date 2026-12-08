@@ -1027,7 +1027,7 @@ public class ManageEvent {
     }
 
     public static String buildMethodWithFallbackReturn(String template, String logicCode, String returnValue) {
-        String fallbackReturn = String.format("return %s;", returnValue);
+        String fallbackReturn = String.format(java.util.Locale.ROOT, "return %s;", returnValue);
         String finalCode;
 
         if (logicCode.isEmpty()) {
@@ -1037,7 +1037,7 @@ public class ManageEvent {
             finalCode = missingReturn ? logicCode + "\r\n" + fallbackReturn : logicCode;
         }
 
-        return String.format(template, finalCode);
+        return String.format(java.util.Locale.ROOT, template, finalCode);
     }
 
 }

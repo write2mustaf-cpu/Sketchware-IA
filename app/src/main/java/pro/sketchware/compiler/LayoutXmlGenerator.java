@@ -69,9 +69,9 @@ public class LayoutXmlGenerator {
         int alpha = (color >> 24) & 0xff;
 
         if (alpha != 0xff) {
-            return String.format("#%08X", color);
+            return String.format(java.util.Locale.ROOT, "#%08X", color);
         } else {
-            return String.format("#%06X", 0xFFFFFF & color);
+            return String.format(java.util.Locale.ROOT, "#%06X", 0xFFFFFF & color);
         }
     }
 
@@ -578,7 +578,7 @@ public class LayoutXmlGenerator {
         String resName = viewBean.image.resName;
         if (resName != null && !resName.isEmpty() && !resName.equals("NONE") &&
                 !toNotAdd.contains("app:srcCompat") && !injectHandler.contains("srcCompat")) {
-            floatingActionButtonTag.addAttribute("app", "srcCompat", "@drawable/" + resName.toLowerCase());
+            floatingActionButtonTag.addAttribute("app", "srcCompat", "@drawable/" + resName.toLowerCase(java.util.Locale.ROOT));
         }
         if (viewBean.id.equals("_fab")) {
             aci.inject(floatingActionButtonTag, "FloatingActionButton");
@@ -638,7 +638,7 @@ public class LayoutXmlGenerator {
         Set<String> toNotAdd = readAttributesToReplace(viewBean);
         String resName = viewBean.image.resName;
         if (!resName.isEmpty() && !"NONE".equals(resName)) {
-            String value = "@drawable/" + resName.toLowerCase();
+            String value = "@drawable/" + resName.toLowerCase(java.util.Locale.ROOT);
             if (nx.c().equals("FloatingActionButton")) {
                 if (!toNotAdd.contains("app:srcCompat") && !injectHandler.contains("srcCompat")) {
                     nx.addAttribute("app", "srcCompat", value);

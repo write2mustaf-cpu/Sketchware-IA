@@ -777,7 +777,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
             @Override
             public void afterTextChanged(Editable s) {
-                String query = s.toString().toLowerCase();
+                String query = s.toString().toLowerCase(java.util.Locale.ROOT);
                 adapter.filter(query);
             }
         });
@@ -1241,7 +1241,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             BlockBean blockBean = new BlockBean();
             BlockBean bean = child.getBean();
             blockBean.copy(bean);
-            blockBean.id = String.format("99%06d", Integer.valueOf(bean.id));
+            blockBean.id = String.format(java.util.Locale.ROOT, "99%06d", Integer.valueOf(bean.id));
             int i = bean.subStack1;
             if (i > 0) {
                 blockBean.subStack1 = i + 99000000;
@@ -1259,7 +1259,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 if (next.length() <= 1 || next.charAt(0) != '@') {
                     arrayList = blockBean.parameters;
                 } else {
-                    String format = String.format("99%06d", Integer.valueOf(next.substring(1)));
+                    String format = String.format(java.util.Locale.ROOT, "99%06d", Integer.valueOf(next.substring(1)));
                     arrayList = blockBean.parameters;
                     next = '@' + format;
                 }
@@ -1331,7 +1331,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 if (var1 == 0) {
                     LogicEditorActivity.this.a(ss, "Color.TRANSPARENT");
                 } else {
-                    LogicEditorActivity.this.a(ss, String.format("0x%08X", var1 & (Color.WHITE)));
+                    LogicEditorActivity.this.a(ss, String.format(java.util.Locale.ROOT, "0x%08X", var1 & (Color.WHITE)));
                 }
             }
 
@@ -2757,7 +2757,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 filteredImages.addAll(images);
             } else {
                 for (String image : images) {
-                    if (image.toLowerCase().contains(query)) {
+                    if (image.toLowerCase(java.util.Locale.ROOT).contains(query)) {
                         filteredImages.add(image);
                     }
                 }

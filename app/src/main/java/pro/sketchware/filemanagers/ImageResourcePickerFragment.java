@@ -117,7 +117,7 @@ public class ImageResourcePickerFragment extends BaseEditorFragment implements V
             }
         }
         if (count > 0) {
-            btnImport.setText(getString(R.string.common_word_import_count, count).toUpperCase());
+            btnImport.setText(getResources().getQuantityString(R.plurals.common_word_import_count, count, count).toUpperCase(java.util.Locale.ROOT));
             layoutBtnImport.setVisibility(View.VISIBLE);
         } else {
             layoutBtnImport.setVisibility(View.GONE);

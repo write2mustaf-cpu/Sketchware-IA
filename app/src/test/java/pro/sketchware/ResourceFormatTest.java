@@ -21,9 +21,9 @@ public class ResourceFormatTest {
     @Test
     public void importCountUsesIntegerPlaceholderInEveryLocale() throws Exception {
         for (String locale : LOCALES) {
-            String value = stringBody(locale, "common_word_import_count");
-            assertTrue(locale + " must use %d for the item count", value.contains("%d"));
-            assertFalse(locale + " must not use %s for the item count", value.contains("%s"));
+            String block = pluralBlock(locale, "common_word_import_count");
+            assertTrue(locale + " must use %d for the item count", block.contains("%d"));
+            assertFalse(locale + " must not use %s for the item count", block.contains("%s"));
         }
     }
 
@@ -31,7 +31,7 @@ public class ResourceFormatTest {
     public void literalPercentStringsAreMarkedAsUnformatted() throws Exception {
         for (String locale : LOCALES) {
             for (String name : List.of(
-                    "helper_m_name_without_percent", "game_light_day", "game_light_dusk")) {
+                    "helper_m_name_without_percent", "game_light_day", "game_light_dusk", "game_light_night")) {
                 String attributes = stringAttributes(locale, name);
                 assertTrue(locale + "/" + name + " must be formatted=\"false\"",
                         attributes.contains("formatted=\"false\""));
@@ -63,6 +63,15 @@ public class ResourceFormatTest {
                 "<string\\s+name=\"" + Pattern.quote(name) + "\"[^>]*>(.*?)</string>",
                 Pattern.DOTALL).matcher(xml);
         assertTrue(locale + " is missing " + name, matcher.find());
+        return matcher.group(1);
+    }
+
+    private static String pluralBlock(String locale, String name) throws Exception {
+        String xml = readStrings(locale);
+        Matcher matcher = Pattern.compile(
+                "<plurals\\s+name=\"" + Pattern.quote(name) + "\"[^>]*>(.*?)</plurals>",
+                Pattern.DOTALL).matcher(xml);
+        assertTrue(locale + " is missing plural " + name, matcher.find());
         return matcher.group(1);
     }
 

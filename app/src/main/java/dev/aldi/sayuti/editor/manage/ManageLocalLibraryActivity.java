@@ -578,7 +578,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
                 filteredLocalLibraries.addAll(localLibraries);
             } else {
                 for (LocalLibrary library : localLibraries) {
-                    if (library.getName().toLowerCase().contains(query.toLowerCase())) {
+                    if (library.getName().toLowerCase(java.util.Locale.ROOT).contains(query.toLowerCase(java.util.Locale.ROOT))) {
                         filteredLocalLibraries.add(library);
                     }
                 }

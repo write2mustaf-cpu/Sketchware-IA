@@ -79,7 +79,7 @@ public final class TableOfContents {
 
         if (!mod.agus.jcoderz.dex.DexFormat.isSupportedDexMagic(magic)) {
             String msg =
-                    String.format("Unexpected magic: [0x%02x, 0x%02x, 0x%02x, 0x%02x, "
+                    String.format(java.util.Locale.ROOT, "Unexpected magic: [0x%02x, 0x%02x, 0x%02x, 0x%02x, "
                                   + "0x%02x, 0x%02x, 0x%02x, 0x%02x]",
                                   magic[0], magic[1], magic[2], magic[3],
                                   magic[4], magic[5], magic[6], magic[7]);
@@ -240,7 +240,7 @@ public final class TableOfContents {
 
         @Override
         public String toString() {
-            return String.format("Section[type=%#x,off=%#x,size=%#x]", type, off, size);
+            return String.format(java.util.Locale.ROOT, "Section[type=%#x,off=%#x,size=%#x]", type, off, size);
         }
     }
 }

@@ -85,7 +85,7 @@ public final class TypeIdsSection extends UniformItemSection {
 
         if (sz > DexFormat.MAX_TYPE_IDX + 1) {
             throw new DexIndexOverflowException(
-                    String.format("Too many type identifiers to fit in one dex file: %1$d; max is %2$d.%n"
+                    String.format(java.util.Locale.ROOT, "Too many type identifiers to fit in one dex file: %1$d; max is %2$d.%n"
                                     + "You may try using multi-dex. If multi-dex is enabled then the list of "
                                     + "classes for the main dex list is too large.",
                             items().size(), DexFormat.MAX_MEMBER_IDX + 1));

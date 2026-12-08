@@ -253,8 +253,8 @@ public class ExtraBlocks {
         
         // ─── STRING UTILITIES ───────────────────────────────────────────────────────
 
-        arrayList.add(addBlock("stringToUpperCase", "s", "", "%s.toUpperCase()", "#9c27b0", "uppercase of %s"));
-        arrayList.add(addBlock("stringToLowerCase", "s", "", "%s.toLowerCase()", "#9c27b0", "lowercase of %s"));
+        arrayList.add(addBlock("stringToUpperCase", "s", "", "%s.toUpperCase(java.util.Locale.ROOT)", "#9c27b0", "uppercase of %s"));
+        arrayList.add(addBlock("stringToLowerCase", "s", "", "%s.toLowerCase(java.util.Locale.ROOT)", "#9c27b0", "lowercase of %s"));
         arrayList.add(addBlock("stringTrim", "s", "", "%s.trim()", "#9c27b0", "trim spaces from %s"));
         arrayList.add(addBlock("stringReverse", "s", "", "new StringBuilder(%s).reverse().toString()", "#9c27b0", "reverse string %s"));
         arrayList.add(addBlock("stringLength", "d", "", "%s.length()", "#9c27b0", "length of %s"));
@@ -273,8 +273,8 @@ public class ExtraBlocks {
         arrayList.add(addBlock("stringIsEmpty", "z", "", "%s.isEmpty()", "#9c27b0", "%s is empty"));
         arrayList.add(addBlock("stringIsNotEmpty", "z", "", "!%s.isEmpty()", "#9c27b0", "%s is not empty"));
         arrayList.add(addBlock("stringCountOccurrences", "d", "", "((%1$s.length() - %1$s.replace(%2$s, \"\").length()) / %2$s.length())", "#9c27b0", "count of %s in %s"));
-        arrayList.add(addBlock("stringPadStart", "s", "", "String.format(\"%\"+%2$s+\"s\", %1$s).replace(\" \", %3$s)", "#9c27b0", "pad start of %s to length %d with %s"));
-        arrayList.add(addBlock("stringCapitalize", "s", "", "%s.substring(0,1).toUpperCase() + %s.substring(1).toLowerCase()", "#9c27b0", "capitalize %s"));
+        arrayList.add(addBlock("stringPadStart", "s", "", "String.format(java.util.Locale.ROOT, \"%\"+%2$s+\"s\", %1$s).replace(\" \", %3$s)", "#9c27b0", "pad start of %s to length %d with %s"));
+        arrayList.add(addBlock("stringCapitalize", "s", "", "%s.substring(0,1).toUpperCase(java.util.Locale.ROOT) + %s.substring(1).toLowerCase(java.util.Locale.ROOT)", "#9c27b0", "capitalize %s"));
         arrayList.add(addBlock("stringIsNumeric", "z", "", "%s.matches(\"-?\\\\d+(\\\\.\\\\d+)?\")", "#9c27b0", "%s is numeric"));
         arrayList.add(addBlock("stringIsAlpha", "z", "", "%s.matches(\"[a-zA-Z]+\")", "#9c27b0", "%s is alphabetic only"));
         arrayList.add(addBlock("stringIsEmail", "z", "", "android.util.Patterns.EMAIL_ADDRESS.matcher(%s).matches()", "#9c27b0", "%s is valid email"));
@@ -284,10 +284,10 @@ public class ExtraBlocks {
         arrayList.add(addBlock("stringToFloat", "f", "", "Float.parseFloat(%s)", "#9c27b0", "parse %s as float"));
         arrayList.add(addBlock("intToString", "s", "", "String.valueOf(%s)", "#9c27b0", "int %d as string"));
         arrayList.add(addBlock("floatToString", "s", "", "String.valueOf(%s)", "#9c27b0", "float %f as string"));
-        arrayList.add(addBlock("stringFormat2", "s", "", "String.format(%1$s, %2$s, %3$s)", "#9c27b0", "format string %s with %s and %s"));
+        arrayList.add(addBlock("stringFormat2", "s", "", "String.format(java.util.Locale.ROOT, %1$s, %2$s, %3$s)", "#9c27b0", "format string %s with %s and %s"));
         arrayList.add(addBlock("stringBase64Encode", "s", "", "android.util.Base64.encodeToString(%s.getBytes(), android.util.Base64.NO_WRAP)", "#9c27b0", "base64 encode %s"));
         arrayList.add(addBlock("stringBase64Decode", "s", "", "new String(android.util.Base64.decode(%s, android.util.Base64.DEFAULT))", "#9c27b0", "base64 decode %s"));
-        arrayList.add(addBlock("stringMD5", "s", "", "new java.util.function.Supplier<String>(){public String get(){try{java.security.MessageDigest md=java.security.MessageDigest.getInstance(\"MD5\");byte[]b=md.digest(%s.getBytes());StringBuilder sb=new StringBuilder();for(byte x:b)sb.append(String.format(\"%02x\",x));return sb.toString();}catch(Exception e){return \"\";}}}.get()", "#9c27b0", "MD5 hash of %s"));
+        arrayList.add(addBlock("stringMD5", "s", "", "new java.util.function.Supplier<String>(){public String get(){try{java.security.MessageDigest md=java.security.MessageDigest.getInstance(\"MD5\");byte[]b=md.digest(%s.getBytes());StringBuilder sb=new StringBuilder();for(byte x:b)sb.append(String.format(java.util.Locale.ROOT, \"%02x\",x));return sb.toString();}catch(Exception e){return \"\";}}}.get()", "#9c27b0", "MD5 hash of %s"));
         arrayList.add(addBlock("getStringBetween", "s", "", "{String _s=%1$s;int _a=_s.indexOf(%2$s)+%2$s.length(),_b=_s.indexOf(%3$s,_a);(_a<0||_b<0)?\"\":_s.substring(_a,_b);}", "#9c27b0", "text in %s between %s and %s"));
         arrayList.add(addBlock("stringRemoveSpaces", "s", "", "%s.replaceAll(\"\\\\s+\",\"\")", "#9c27b0", "remove all spaces from %s"));
         arrayList.add(addBlock("stringWordCount", "d", "", "%s.trim().isEmpty()?0:%s.trim().split(\"\\\\s+\").length", "#9c27b0", "word count of %s"));
@@ -445,7 +445,7 @@ public class ExtraBlocks {
         arrayList.add(addBlock("colorGetGreen", "d", "", "android.graphics.Color.green(%s)", "#f44336", "green channel of color %d"));
         arrayList.add(addBlock("colorGetBlue", "d", "", "android.graphics.Color.blue(%s)", "#f44336", "blue channel of color %d"));
         arrayList.add(addBlock("colorGetAlpha", "d", "", "android.graphics.Color.alpha(%s)", "#f44336", "alpha channel of color %d"));
-        arrayList.add(addBlock("colorToHex", "s", "", "String.format(\"#%06X\",(0xFFFFFF & %s))", "#f44336", "color %d as hex string"));
+        arrayList.add(addBlock("colorToHex", "s", "", "String.format(java.util.Locale.ROOT, \"#%06X\",(0xFFFFFF & %s))", "#f44336", "color %d as hex string"));
         arrayList.add(addBlock("colorLighten", "d", "", "android.graphics.Color.argb(android.graphics.Color.alpha(%1$s),Math.min(255,android.graphics.Color.red(%1$s)+%2$s),Math.min(255,android.graphics.Color.green(%1$s)+%2$s),Math.min(255,android.graphics.Color.blue(%1$s)+%2$s))", "#f44336", "lighten color %d by %d"));
         arrayList.add(addBlock("colorDarken", "d", "", "android.graphics.Color.argb(android.graphics.Color.alpha(%1$s),Math.max(0,android.graphics.Color.red(%1$s)-%2$s),Math.max(0,android.graphics.Color.green(%1$s)-%2$s),Math.max(0,android.graphics.Color.blue(%1$s)-%2$s))", "#f44336", "darken color %d by %d"));
         arrayList.add(addBlock("colorSetAlpha", "d", "", "android.graphics.Color.argb(%2$s,android.graphics.Color.red(%1$s),android.graphics.Color.green(%1$s),android.graphics.Color.blue(%1$s))", "#f44336", "set alpha %d on color %d"));
@@ -557,7 +557,7 @@ public class ExtraBlocks {
         arrayList.add(addBlock("isDeviceRooted", "z", "", "new java.io.File(\"/system/app/Superuser.apk\").exists()||new java.io.File(\"/sbin/su\").exists()||new java.io.File(\"/system/bin/su\").exists()", "#b71c1c", "device is rooted"));
         arrayList.add(addBlock("isRunningOnEmulator", "z", "", "android.os.Build.FINGERPRINT.startsWith(\"generic\")||android.os.Build.MODEL.contains(\"Emulator\")||android.os.Build.MODEL.contains(\"Android SDK\")", "#b71c1c", "running on emulator"));
         arrayList.add(addBlock("generateUUID", "s", "", "java.util.UUID.randomUUID().toString()", "#b71c1c", "generate UUID"));
-        arrayList.add(addBlock("hashSHA256", "s", "", "new java.util.function.Supplier<String>(){public String get(){try{java.security.MessageDigest md=java.security.MessageDigest.getInstance(\"SHA-256\");byte[]b=md.digest(%s.getBytes(\"UTF-8\"));StringBuilder sb=new StringBuilder();for(byte x:b)sb.append(String.format(\"%02x\",x));return sb.toString();}catch(Exception e){return \"\";}}}.get()", "#b71c1c", "SHA-256 hash of %s"));
+        arrayList.add(addBlock("hashSHA256", "s", "", "new java.util.function.Supplier<String>(){public String get(){try{java.security.MessageDigest md=java.security.MessageDigest.getInstance(\"SHA-256\");byte[]b=md.digest(%s.getBytes(\"UTF-8\"));StringBuilder sb=new StringBuilder();for(byte x:b)sb.append(String.format(java.util.Locale.ROOT, \"%02x\",x));return sb.toString();}catch(Exception e){return \"\";}}}.get()", "#b71c1c", "SHA-256 hash of %s"));
         arrayList.add(addBlock("encryptXOR", "s", "", "new java.util.function.Supplier<String>(){public String get(){byte[]b=%1$s.getBytes();byte[]k=%2$s.getBytes();StringBuilder sb=new StringBuilder();for(int i=0;i<b.length;i++)sb.append((char)(b[i]^k[i%%k.length]));return android.util.Base64.encodeToString(sb.toString().getBytes(),android.util.Base64.NO_WRAP);}}.get()", "#b71c1c", "XOR encrypt %s with key %s"));
         
         // ─── MISCELLANEOUS ────────────────────────────────────────────────────────────

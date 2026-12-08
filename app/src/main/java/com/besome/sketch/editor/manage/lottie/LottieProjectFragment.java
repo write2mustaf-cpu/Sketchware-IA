@@ -188,7 +188,7 @@ public class LottieProjectFragment extends BaseEditorFragment {
         // Initialize list by scanning existing .json files in assets/lottie
 
         File dir = new File(projectLottiesDirectory);
-        File[] files = dir.listFiles((d, name) -> name != null && name.toLowerCase().endsWith(".json"));
+        File[] files = dir.listFiles((d, name) -> name != null && name.toLowerCase(java.util.Locale.ROOT).endsWith(".json"));
         if (files != null) {
             for (File file : files) {
                 String name = file.getName();

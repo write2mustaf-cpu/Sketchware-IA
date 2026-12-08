@@ -308,7 +308,7 @@ public class AddLottieActivity extends BaseDialogActivity implements View.OnClic
             String fileName = queryDisplayName(uri);
             if (fileName == null || fileName.trim().isEmpty()) {
                 fileName = "lottie_" + System.currentTimeMillis() + ".json";
-            } else if (!fileName.toLowerCase().endsWith(".json")) {
+            } else if (!fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".json")) {
                 fileName = fileName + ".json";
             }
 
@@ -375,7 +375,7 @@ public class AddLottieActivity extends BaseDialogActivity implements View.OnClic
     private void addToMyCollection(ProjectResourceBean lottie) throws ProjectSettingsStore {
         String destDir = WorkspacePathManager.a() + File.separator + "assets";
         new FileCryptoUtils().f(destDir);
-        String destName = lottie.resName.toLowerCase().endsWith(".json") ? lottie.resName : lottie.resName + ".json";
+        String destName = lottie.resName.toLowerCase(java.util.Locale.ROOT).endsWith(".json") ? lottie.resName : lottie.resName + ".json";
         File src = new File(lottie.resFullName);
         File dest = new File(destDir, destName);
         if (!src.exists()) {

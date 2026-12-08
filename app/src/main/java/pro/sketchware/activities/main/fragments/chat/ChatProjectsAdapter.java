@@ -97,9 +97,9 @@ public class ChatProjectsAdapter extends RecyclerView.Adapter<ChatProjectsAdapte
     }
 
     private boolean matchesQuery(HashMap<String, Object> projectMap, String searchQuery) {
-        searchQuery = searchQuery.toLowerCase();
+        searchQuery = searchQuery.toLowerCase(java.util.Locale.ROOT);
         for (String key : Arrays.asList("sc_id", "my_ws_name", "my_app_name", "my_sc_pkg_name")) {
-            if (MapValueUtils.c(projectMap, key).toLowerCase().contains(searchQuery)) {
+            if (MapValueUtils.c(projectMap, key).toLowerCase(java.util.Locale.ROOT).contains(searchQuery)) {
                 return true;
             }
         }

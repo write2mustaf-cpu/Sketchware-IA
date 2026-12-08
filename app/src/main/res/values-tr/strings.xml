@@ -1135,7 +1135,10 @@ Depolama iznine izin vermek için lütfen Ayarlar\'a tıklayın. Bu izin olmadan
     <string name="common_word_image">Resim</string>
     <string name="common_word_import_all">Tümünü içe aktar</string>
     <string name="common_word_import">İçe aktar</string>
-    <string name="common_word_import_count">%d Öğe İçe Aktar</string>
+    <plurals name="common_word_import_count">
+        <item quantity="one">%d Öğe İçe Aktar</item>
+        <item quantity="other">%d Öğe İçe Aktar</item>
+    </plurals>
     <string name="common_word_information">Bilgi</string>
     <string name="common_word_locale">Dil</string>
     <string name="common_word_modify">Değiştir</string>
@@ -4534,7 +4537,7 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="game_ambient_darkness">Ortam Karanlığı (%)</string>
     <string name="game_light_day" formatted="false">0% Gündüz</string>
     <string name="game_light_dusk" formatted="false">45% Alacakaranlık</string>
-    <string name="game_light_night">85% Ngece</string>
+    <string name="game_light_night" formatted="false">85% Ngece</string>
     <string name="game_bounds_free_desc">Ücretsiz (Dünya Sınırı Yok)</string>
     <string name="game_bounds_solid_desc">Sağlam Dünya Kenarları (İçeride Tutun)</string>
     <string name="game_bounds_respawn_desc">Sonbaharda Kontrol Noktasında Yeniden Doğma</string>

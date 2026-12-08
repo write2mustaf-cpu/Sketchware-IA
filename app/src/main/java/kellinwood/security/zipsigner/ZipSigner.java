@@ -203,7 +203,7 @@ public class ZipSigner
 
                 StringBuilder builder = new StringBuilder();
                 for( byte b : rawDigest) {
-                    builder.append( String.format("%02x", b));
+                    builder.append( String.format(java.util.Locale.ROOT, "%02x", b));
                 }
                 
                 String md5String = builder.toString();
@@ -214,9 +214,9 @@ public class ZipSigner
                 
                 if (debug) {
                     if (keyName != null) {
-                        log.debug(String.format("Auto-determined key=%s using md5=%s", keyName, md5String));
+                        log.debug(String.format(java.util.Locale.ROOT, "Auto-determined key=%s using md5=%s", keyName, md5String));
                     } else {
-                        log.debug(String.format("Auto key determination failed for md5=%s", md5String));
+                        log.debug(String.format(java.util.Locale.ROOT, "Auto key determination failed for md5=%s", md5String));
                     }
                 }
                 if (keyName != null) return keyName;

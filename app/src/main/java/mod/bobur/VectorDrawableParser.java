@@ -502,13 +502,13 @@ public class VectorDrawableParser {
                 if (!p.getStrokeLineCap().isEmpty()) {
                     svg
                             .append("stroke-linecap=\"")
-                            .append(p.getStrokeLineCap().toLowerCase())
+                            .append(p.getStrokeLineCap().toLowerCase(java.util.Locale.ROOT))
                             .append("\" ");
                 }
                 if (!p.getStrokeLineJoin().isEmpty()) {
                     svg
                             .append("stroke-linejoin=\"")
-                            .append(p.getStrokeLineJoin().toLowerCase())
+                            .append(p.getStrokeLineJoin().toLowerCase(java.util.Locale.ROOT))
                             .append("\" ");
                 }
                 if (!p.getStrokeMiterLimit().isEmpty()) {

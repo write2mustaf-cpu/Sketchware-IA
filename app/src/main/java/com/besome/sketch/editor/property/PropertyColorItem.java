@@ -98,7 +98,7 @@ public class PropertyColorItem extends RelativeLayout implements View.OnClickLis
         if (value == 0xffffff) {
             return "NONE";
         }
-        return String.format("#%08X", value);
+        return String.format(java.util.Locale.ROOT, "#%08X", value);
     }
 
     private boolean hasColorReference() {
@@ -157,7 +157,7 @@ public class PropertyColorItem extends RelativeLayout implements View.OnClickLis
         } else if (tvValueStr.equals("NONE") || tvValueStr.equals("TRANSPARENT")) {
             color = tvValueStr;
         } else {
-            color = Objects.requireNonNullElseGet(resValue, () -> String.format("#%06X", value));
+            color = Objects.requireNonNullElseGet(resValue, () -> String.format(java.util.Locale.ROOT, "#%06X", value));
         }
 
         ColorPickerDialog colorPicker = new ColorPickerDialog((Activity) context, color, key.equals("property_background_color"), true, sc_id);

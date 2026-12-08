@@ -83,7 +83,7 @@ public class Helper {
     }
 
     public static String getResString(@StringRes int resId, Object... formatArgs) {
-        return String.format(getResString(resId), formatArgs);
+        return String.format(java.util.Locale.ROOT, getResString(resId), formatArgs);
     }
 
     public static View.OnClickListener getBackPressedClickListener(ComponentActivity activity) {

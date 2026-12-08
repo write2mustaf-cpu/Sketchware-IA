@@ -225,7 +225,7 @@ public class ViewCodeEditorActivity extends BaseAppCompatActivity {
                     for (String attr : viewBean.parentAttributes.keySet()) {
                         String targetId = viewBean.parentAttributes.get(attr);
                         if (!detector.isLegalAttribute(targetId, attr)) {
-                            SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_circular_dependency_found), viewBean.name));
+                            SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_circular_dependency_found), viewBean.name));
                             return;
                         }
                     }

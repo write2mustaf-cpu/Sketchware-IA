@@ -124,7 +124,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
 
     private void initializeBackgroundTask(String variant) {
         this.variant = variant;
-        String baseDir = String.format("%s/files/resource/values%s/", WorkspacePathManager.b(sc_id), variant);
+        String baseDir = String.format(java.util.Locale.ROOT, "%s/files/resource/values%s/", WorkspacePathManager.b(sc_id), variant);
         stringsFilePath = baseDir + "strings.xml";
         colorsFilePath = baseDir + "colors.xml";
         stylesFilePath = baseDir + "styles.xml";
@@ -204,7 +204,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
         if (builder != null) return;
         builder = new MaterialAlertDialogBuilder(this);
         builder.setTitle(Helper.getResString(R.string.resources_manager_xml_load_failed_title))
-                .setMessage(String.format(Helper.getResString(R.string.resources_manager_xml_load_failed_message), title))
+                .setMessage(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resources_manager_xml_load_failed_message), title))
                 .setPositiveButton(R.string.ui_open_code_editor, (dialog, which) -> goToCodeEditor(title, contentPath))
                 .setNegativeButton(Helper.getResString(R.string.common_word_exit), (dialogInterface, i) -> finish())
                 .setCancelable(false)
@@ -220,7 +220,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
 
                 if (!unsavedFiles.isEmpty()) {
                     String files = formatUnsavedFilesList(unsavedFiles);
-                    String message = String.format(Helper.getResString(R.string.resources_editor_unsaved_changes_message), files);
+                    String message = String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resources_editor_unsaved_changes_message), files);
 
                     new MaterialAlertDialogBuilder(ResourcesEditorActivity.this)
                             .setTitle(Helper.getResString(R.string.common_word_warning))
@@ -315,7 +315,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
             searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
                 @Override
                 public boolean onQueryTextChange(String newText) {
-                    newText = newText.toLowerCase().trim();
+                    newText = newText.toLowerCase(java.util.Locale.ROOT).trim();
                     int currentItem = binding.viewPager.getCurrentItem();
                     if (currentItem == 0) {
                         stringsEditor.adapter.filter(newText);
@@ -455,7 +455,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
 
         if (!unsavedFiles.isEmpty()) {
             String files = formatUnsavedFilesList(unsavedFiles);
-            String message = String.format(Helper.getResString(R.string.resources_editor_unsaved_changes_message_variant_change), files);
+            String message = String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resources_editor_unsaved_changes_message_variant_change), files);
 
             new MaterialAlertDialogBuilder(this)
                     .setTitle(Helper.getResString(R.string.common_word_warning))

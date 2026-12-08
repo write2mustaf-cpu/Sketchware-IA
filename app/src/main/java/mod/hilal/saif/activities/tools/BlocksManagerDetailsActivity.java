@@ -460,7 +460,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                 if (blockName instanceof String) {
                     names.add((String) blockName);
                 } else {
-                    SketchwareUtil.toastError(String.format(Helper.getResString(R.string.ui_invalid_name_entry_custom_block_import), (i + 1)));
+                    SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_invalid_name_entry_custom_block_import), (i + 1)));
                 }
             }
             MaterialAlertDialogBuilder import_dialog = new MaterialAlertDialogBuilder(this);

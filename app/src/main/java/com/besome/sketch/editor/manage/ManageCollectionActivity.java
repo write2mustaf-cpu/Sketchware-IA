@@ -701,8 +701,8 @@ public class ManageCollectionActivity extends BaseAppCompatActivity implements V
             int soundPositionInS = bean.curSoundPosition / 1000;
 
             int totalSoundDurationInS = bean.totalSoundDuration / 1000;
-            holder.currentPosition.setText(String.format("%d:%02d", soundPositionInS / 60, soundPositionInS % 60));
-            holder.totalDuration.setText(String.format("%d:%02d", totalSoundDurationInS / 60, totalSoundDurationInS % 60));
+            holder.currentPosition.setText(String.format(java.util.Locale.ROOT, "%d:%02d", soundPositionInS / 60, soundPositionInS % 60));
+            holder.totalDuration.setText(String.format(java.util.Locale.ROOT, "%d:%02d", totalSoundDurationInS / 60, totalSoundDurationInS % 60));
             holder.checkBox.setChecked(bean.isSelected);
             holder.name.setText(bean.resName);
             boolean playing = position == soundPlayer.getNowPlayingPosition() && soundPlayer.isPlaying();
@@ -906,7 +906,7 @@ public class ManageCollectionActivity extends BaseAppCompatActivity implements V
 
                     MoreBlockCollectionBean bean = (MoreBlockCollectionBean) currentCollectionTypeItems.get(lastSelectedItemPosition);
                     new MaterialAlertDialogBuilder(ManageCollectionActivity.this)
-                            .setTitle(String.format(Helper.getResString(R.string.ui_delete_named_title), bean.name))
+                            .setTitle(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_delete_named_title), bean.name))
                             .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                                 MoreBlockCollectionManager.h().a(bean.name, false);
                                 MoreBlockCollectionManager.h().e();

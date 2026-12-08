@@ -30,7 +30,7 @@ public class PropertiesUtil {
             color = "#FFFFFFFF";
         }
         String hexColor = color.replaceFirst("#", "");
-        String formattedColor = String.format("#%8s", hexColor).replaceAll(" ", "F");
+        String formattedColor = String.format(java.util.Locale.ROOT, "#%8s", hexColor).replaceAll(" ", "F");
         return Color.parseColor(formattedColor);
     }
 

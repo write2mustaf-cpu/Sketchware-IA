@@ -227,9 +227,7 @@ public class ProjectsStoreFragment extends Fragment implements MainSearchable {
             binding.storeEmptyText.setText(R.string.store_empty_category);
         }
 
-        binding.storeCountBadge.setText(getString(
-                count == 1 ? R.string.store_models_count_one : R.string.store_models_count_many,
-                count));
+        binding.storeCountBadge.setText(getResources().getQuantityString(R.plurals.store_models_count, count, count));
     }
 
     private void onTemplateClicked(@Nullable Model model) {

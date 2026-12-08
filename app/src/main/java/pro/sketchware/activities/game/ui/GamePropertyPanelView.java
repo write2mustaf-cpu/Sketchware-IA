@@ -811,7 +811,7 @@ public class GamePropertyPanelView extends LinearLayout {
     private void addEventCard(String targetId, String eventType, @Nullable String eventParam,
                               @DrawableRes int iconRes, String title, OnClickListener click) {
         int blockCount = countScriptBlocks(targetId, eventType, eventParam);
-        String sub = blockCount == 1 ? Helper.getResString(R.string.game_block_count_one) : Helper.getResString(R.string.game_block_count, blockCount);
+        String sub = Helper.getQuantityString(R.plurals.game_block_count, blockCount, blockCount);
         addEventCard(targetId, eventType, eventParam, iconRes, title, sub, click);
     }
 
@@ -843,7 +843,7 @@ public class GamePropertyPanelView extends LinearLayout {
         tvTitle.setTextColor(hasBlocks ? colorPrimary : colorOnSurface);
 
         tvSub.setVisibility(VISIBLE);
-        tvSub.setText(hasBlocks ? (blockCount == 1 ? Helper.getResString(R.string.game_block_count_one) : Helper.getResString(R.string.game_block_count, blockCount)) : fallbackSub);
+        tvSub.setText(hasBlocks ? Helper.getQuantityString(R.plurals.game_block_count, blockCount, blockCount) : fallbackSub);
         tvSub.setTextSize(10f);
         tvSub.setTextColor(hasBlocks ? colorPrimary : colorOnSurfaceVariant);
     }

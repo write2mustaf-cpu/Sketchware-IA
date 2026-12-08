@@ -68,15 +68,23 @@
     <string name="studio_dependencies_manual">类型依赖</string>
     <string name="studio_dependencies_firebase_analytics">添加 Firebase 分析</string>
     <string name="studio_dependencies_none">未找到可解析的 Gradle 依赖项。</string>
-    <string name="studio_dependencies_detected_title">检测到 %1$d 依赖性</string>
+    <plurals name="studio_dependencies_detected_title">
+        <item quantity="other">检测到 %1$d 依赖性</item>
+    </plurals>
     <string name="studio_dependencies_detected_message">编辑器可以将这些依赖项下载到项目本地库缓存中：</string>
-    <string name="studio_dependencies_more_count">…以及 %1$d 更多</string>
+    <plurals name="studio_dependencies_more_count">
+        <item quantity="other">…以及 %1$d 更多</item>
+    </plurals>
     <string name="studio_dependencies_download_all">下载全部</string>
     <string name="studio_dependencies_download_finished">依赖项已下载</string>
     <string name="studio_dependencies_detected_input_hint">检测到的依赖关系</string>
-    <string name="studio_dependencies_queue_info">%1$d 检测到的依赖项已准备好下载。</string>
+    <plurals name="studio_dependencies_queue_info">
+        <item quantity="other">%1$d 检测到的依赖项已准备好下载。</item>
+    </plurals>
     <string name="studio_dependencies_confirm_batch_title">下载依赖项？</string>
-    <string name="studio_dependencies_download_batch_message">下载 %1$d 依赖项并将其添加到该项目中？</string>
+    <plurals name="studio_dependencies_download_batch_message">
+        <item quantity="other">下载 %1$d 依赖项并将其添加到该项目中？</item>
+    </plurals>
     <string name="studio_dependencies_downloading_item">下载%2$d的%1$d：%3$s</string>
     <string name="studio_dependencies_invalid_format">无效的依赖格式：%1$s</string>
     <string name="studio_syntax_plain_text">纯文本</string>
@@ -2608,7 +2616,9 @@ ACTION_VIEW
     <string name="ai_layout_generator_reference_notes_hint">描述参考图像的颜色、间距、图标或结构</string>
     <string name="ai_layout_generator_reference_image_none">未选择参考图像。</string>
     <string name="ai_layout_generator_reference_image_selected">参考图片：%s</string>
-    <string name="ai_layout_generator_reference_images_selected">选择 %1$d 参考图像</string>
+    <plurals name="ai_layout_generator_reference_images_selected">
+        <item quantity="other">选择 %1$d 参考图像</item>
+    </plurals>
     <string name="ai_layout_generator_reference_image_select">选择参考图像</string>
     <string name="ai_layout_generator_examples_title">示例</string>
     <string name="ai_layout_generator_empty_prompt">描述人工智能在继续之前应该生成什么。</string>
@@ -2814,7 +2824,9 @@ ACTION_VIEW
     <string name="chat_mode_detail_gather">读取文件，但不能编辑\'</string>
     <string name="chat_mode_detail_agent">编辑文件并使用工具</string>
     <string name="chat_wait_processing">请等待当前消息被处理</string>
-    <string name="chat_wait_before_sending">请等待 %1$d 秒后再发送另一条消息</string>
+    <plurals name="chat_wait_before_sending">
+        <item quantity="other">请等待 %1$d 秒后再发送另一条消息</item>
+    </plurals>
     <string name="chat_rate_limit_wait">已达到速率限制。请等待 %1$s 秒，然后重试。</string>
     <string name="chat_rate_limit_wait_generic">已达到速率限制。请等待几秒钟，然后再发送另一条消息。</string>
     <string name="chat_send_error">发送消息时出错：%1$s</string>
@@ -3047,7 +3059,9 @@ ACTION_VIEW
     <string name="manifest_manager_mode_generated">生成</string>
     <string name="manifest_manager_mode_custom">自定义 XML</string>
     <string name="manifest_manager_status_generated">在每次编译时自动构建。</string>
-    <string name="manifest_manager_status_custom_valid">使用中的自定义清单 · %1$d 行 · 有效的 XML</string>
+    <plurals name="manifest_manager_status_custom_valid">
+        <item quantity="other">使用中的自定义清单 · %1$d 行 · 有效的 XML</item>
+    </plurals>
     <string name="manifest_manager_status_custom_invalid">可以编译自定义清单\'：%1$s</string>
     <string name="manifest_manager_generating">生成当前清单…</string>
     <string name="manifest_manager_generated_loaded">生成的清单加载到自定义 XML 中</string>
@@ -3481,8 +3495,9 @@ ACTION_VIEW
     <string name="store_subtitle">选择一个现成的项目进行定制</string>
     <string name="store_tab_sketchware">素描件</string>
     <string name="store_tab_studio">安卓工作室</string>
-    <string name="store_models_count_one">%1$d型号</string>
-    <string name="store_models_count_many">%1$d型号</string>
+    <plurals name="store_models_count">
+        <item quantity="other">%1$d型号</item>
+    </plurals>
     <string name="store_empty_category">此类别中没有可用的型号。</string>
     <string name="store_empty_search">本次搜索未找到任何型号。</string>
     <string name="store_load_error">无法加载模型。</string>
@@ -4620,14 +4635,16 @@ ACTION_VIEW
     <string name="game_bar_value">酒吧价值</string>
     <string name="game_anim_frames">动画帧</string>
     <string name="game_rotation_format">旋转：%1$.0f°</string>
-    <string name="game_block_count_one">1块</string>
-    <string name="game_block_count">%1$d块</string>
+    <plurals name="game_block_count">
+        <item quantity="other">%1$d块</item>
+    </plurals>
     <string name="game_events_hud_title">新 HUD/相机事件</string>
     <string name="game_events_object_title">新对象事件</string>
     <string name="game_no_objects">该场景中没有 2D 对象。
 点击 + 添加一个。</string>
-    <string name="game_object_count_one">1 个对象</string>
-    <string name="game_object_count">%1$d 对象</string>
+    <plurals name="game_object_count">
+        <item quantity="other">%1$d 对象</item>
+    </plurals>
     <string name="game_delete_scene_message">删除“%1$s”？</string>
     <string name="game_delete_object_message">删除“%1$s”及其附加脚本？</string>
     <string name="game_no_prefabs">没有保存的预制件。选择一个对象并点击“保存预制件”。</string>

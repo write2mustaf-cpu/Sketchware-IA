@@ -68,15 +68,27 @@
     <string name="studio_dependencies_manual">निर्भरता टाइप करें</string>
     <string name="studio_dependencies_firebase_analytics">फायरबेस एनालिटिक्स जोड़ें</string>
     <string name="studio_dependencies_none">कोई समाधानयोग्य ग्रैडल निर्भरता नहीं मिली।</string>
-    <string name="studio_dependencies_detected_title">%1$d निर्भरता का पता चला</string>
+    <plurals name="studio_dependencies_detected_title">
+        <item quantity="one">%1$d निर्भरता का पता चला</item>
+        <item quantity="other">%1$d निर्भरता का पता चला</item>
+    </plurals>
     <string name="studio_dependencies_detected_message">संपादक इन निर्भरताओं को प्रोजेक्ट स्थानीय लाइब्रेरी कैश में डाउनलोड कर सकता है:</string>
-    <string name="studio_dependencies_more_count">…और %1$d और अधिक</string>
+    <plurals name="studio_dependencies_more_count">
+        <item quantity="one">…और %1$d और अधिक</item>
+        <item quantity="other">…और %1$d और अधिक</item>
+    </plurals>
     <string name="studio_dependencies_download_all">सभी डाउनलोड करें</string>
     <string name="studio_dependencies_download_finished">निर्भरताएँ डाउनलोड की गईं</string>
     <string name="studio_dependencies_detected_input_hint">निर्भरता का पता लगाया गया</string>
-    <string name="studio_dependencies_queue_info">%1$d पता लगाई गई निर्भरताएं डाउनलोड करने के लिए तैयार हैं।</string>
+    <plurals name="studio_dependencies_queue_info">
+        <item quantity="one">%1$d पता लगाई गई निर्भरताएं डाउनलोड करने के लिए तैयार हैं।</item>
+        <item quantity="other">%1$d पता लगाई गई निर्भरताएं डाउनलोड करने के लिए तैयार हैं।</item>
+    </plurals>
     <string name="studio_dependencies_confirm_batch_title">निर्भरताएँ डाउनलोड करें?</string>
-    <string name="studio_dependencies_download_batch_message">%1$d निर्भरताएँ डाउनलोड करें और उन्हें इस प्रोजेक्ट में जोड़ें?</string>
+    <plurals name="studio_dependencies_download_batch_message">
+        <item quantity="one">%1$d निर्भरताएँ डाउनलोड करें और उन्हें इस प्रोजेक्ट में जोड़ें?</item>
+        <item quantity="other">%1$d निर्भरताएँ डाउनलोड करें और उन्हें इस प्रोजेक्ट में जोड़ें?</item>
+    </plurals>
     <string name="studio_dependencies_downloading_item">%2$d का %1$d डाउनलोड करना: %3$s</string>
     <string name="studio_dependencies_invalid_format">अमान्य निर्भरता प्रारूप: %1$s</string>
     <string name="studio_syntax_plain_text">सादे पाठ</string>
@@ -2609,7 +2621,10 @@ ACTION_VIEW
     <string name="ai_layout_generator_reference_notes_hint">संदर्भ छवि से रंग, रिक्ति, चिह्न या संरचना का वर्णन करें</string>
     <string name="ai_layout_generator_reference_image_none">कोई संदर्भ छवि चयनित नहीं.</string>
     <string name="ai_layout_generator_reference_image_selected">संदर्भ छवि: %s</string>
-    <string name="ai_layout_generator_reference_images_selected">%1$d संदर्भ छवियाँ चयनित</string>
+    <plurals name="ai_layout_generator_reference_images_selected">
+        <item quantity="one">%1$d संदर्भ छवियाँ चयनित</item>
+        <item quantity="other">%1$d संदर्भ छवियाँ चयनित</item>
+    </plurals>
     <string name="ai_layout_generator_reference_image_select">संदर्भ छवि चुनें</string>
     <string name="ai_layout_generator_examples_title">उदाहरण</string>
     <string name="ai_layout_generator_empty_prompt">जारी रखने से पहले बताएं कि एआई को क्या उत्पन्न करना चाहिए।</string>
@@ -2818,7 +2833,10 @@ ACTION_VIEW
     <string name="chat_mode_detail_gather">फ़ाइलें पढ़ता है, लेकिन संपादित नहीं कर सकता</string>
     <string name="chat_mode_detail_agent">फ़ाइलें संपादित करता है और टूल का उपयोग करता है</string>
     <string name="chat_wait_processing">कृपया वर्तमान संदेश के संसाधित होने तक प्रतीक्षा करें</string>
-    <string name="chat_wait_before_sending">कृपया दूसरा संदेश भेजने से पहले %1$d सेकंड प्रतीक्षा करें</string>
+    <plurals name="chat_wait_before_sending">
+        <item quantity="one">कृपया दूसरा संदेश भेजने से पहले %1$d सेकंड प्रतीक्षा करें</item>
+        <item quantity="other">कृपया दूसरा संदेश भेजने से पहले %1$d सेकंड प्रतीक्षा करें</item>
+    </plurals>
     <string name="chat_rate_limit_wait">दर सीमा पूरी हो गई. कृपया दोबारा प्रयास करने से पहले %1$s सेकंड प्रतीक्षा करें।</string>
     <string name="chat_rate_limit_wait_generic">दर सीमा पूरी हो गई. कृपया दूसरा संदेश भेजने से पहले कुछ सेकंड प्रतीक्षा करें।</string>
     <string name="chat_send_error">संदेश भेजने में त्रुटि: %1$s</string>
@@ -3051,7 +3069,10 @@ ACTION_VIEW
     <string name="manifest_manager_mode_generated">जनरेट किया गया</string>
     <string name="manifest_manager_mode_custom">कस्टम एक्सएमएल</string>
     <string name="manifest_manager_status_generated">प्रत्येक संकलन पर स्वचालित रूप से निर्मित।</string>
-    <string name="manifest_manager_status_custom_valid">उपयोग में कस्टम मेनिफेस्ट · %1$d लाइनें · वैध XML</string>
+    <plurals name="manifest_manager_status_custom_valid">
+        <item quantity="one">उपयोग में कस्टम मेनिफेस्ट · %1$d लाइनें · वैध XML</item>
+        <item quantity="other">उपयोग में कस्टम मेनिफेस्ट · %1$d लाइनें · वैध XML</item>
+    </plurals>
     <string name="manifest_manager_status_custom_invalid">कस्टम मेनिफेस्ट can\'t संकलित किया जा सकता है: %1$s</string>
     <string name="manifest_manager_generating">वर्तमान मेनिफेस्ट जनरेट किया जा रहा है…</string>
     <string name="manifest_manager_generated_loaded">जनरेट किया गया मेनिफेस्ट कस्टम XML में लोड किया गया</string>
@@ -3491,8 +3512,10 @@ ACTION_VIEW
     <string name="store_subtitle">अनुकूलित करने के लिए एक तैयार प्रोजेक्ट चुनें</string>
     <string name="store_tab_sketchware">स्केचवेयर</string>
     <string name="store_tab_studio">एंड्रॉइड स्टूडियो</string>
-    <string name="store_models_count_one">%1$d मॉडल</string>
-    <string name="store_models_count_many">%1$d मॉडल</string>
+    <plurals name="store_models_count">
+        <item quantity="one">%1$d मॉडल</item>
+        <item quantity="other">%1$d मॉडल</item>
+    </plurals>
     <string name="store_empty_category">इस श्रेणी में कोई मॉडल उपलब्ध नहीं है.</string>
     <string name="store_empty_search">इस खोज के लिए कोई मॉडल नहीं मिला.</string>
     <string name="store_load_error">मॉडल लोड करने में असमर्थ.</string>
@@ -4630,14 +4653,18 @@ ACTION_VIEW
     <string name="game_bar_value">बार वैल्यू</string>
     <string name="game_anim_frames">एनिम फ्रेम्स</string>
     <string name="game_rotation_format">घूर्णन: %1$.0f°</string>
-    <string name="game_block_count_one">1 ब्लॉक</string>
-    <string name="game_block_count">%1$d ब्लॉक</string>
+    <plurals name="game_block_count">
+        <item quantity="one">%1$d ब्लॉक</item>
+        <item quantity="other">%1$d ब्लॉक</item>
+    </plurals>
     <string name="game_events_hud_title">नया HUD/कैमरा इवेंट</string>
     <string name="game_events_object_title">नई वस्तु घटना</string>
     <string name="game_no_objects">इस दृश्य में कोई 2D ऑब्जेक्ट नहीं है.
 एक जोड़ने के लिए + टैप करें.</string>
-    <string name="game_object_count_one">1 वस्तु</string>
-    <string name="game_object_count">%1$d ऑब्जेक्ट</string>
+    <plurals name="game_object_count">
+        <item quantity="one">%1$d ऑब्जेक्ट</item>
+        <item quantity="other">%1$d ऑब्जेक्ट</item>
+    </plurals>
     <string name="game_delete_scene_message">"%1$s" हटाएं?</string>
     <string name="game_delete_object_message">"%1$s" और इसकी संलग्न स्क्रिप्ट हटाएं?</string>
     <string name="game_no_prefabs">कोई सहेजा गया प्रीफ़ैब नहीं. किसी ऑब्जेक्ट का चयन करें और "सेव प्रीफ़ैब" पर टैप करें।</string>

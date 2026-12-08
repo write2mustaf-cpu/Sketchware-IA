@@ -162,7 +162,7 @@ public class GameHierarchyDialog {
                 int worldW = Math.round(scene.getEffectiveWorldWidth(project));
                 int worldH = Math.round(scene.getEffectiveWorldHeight(project));
                 TextView tvSub = new TextView(context);
-                tvSub.setText((objCount == 1 ? Helper.getResString(R.string.game_object_count_one) : Helper.getResString(R.string.game_object_count, objCount)) + " • " + worldW + "x" + worldH);
+                tvSub.setText(Helper.getQuantityString(R.plurals.game_object_count, objCount, objCount) + " • " + worldW + "x" + worldH);
                 tvSub.setTextColor(isCurrent ? colorOnPrimaryContainer : colorOnSurfaceVariant);
                 tvSub.setTextSize(11.5f);
                 textCol.addView(tvSub);

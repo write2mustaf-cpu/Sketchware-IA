@@ -258,7 +258,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         String error = AndroidManifestInjector.validateManifest(xml);
         if (error == null) {
             int lines = xml.isEmpty() ? 0 : xml.split("\n", -1).length;
-            setStatus(R.drawable.ic_mtrl_shield_check, R.color.chat_accent, getString(R.string.manifest_manager_status_custom_valid, lines));
+            setStatus(R.drawable.ic_mtrl_shield_check, R.color.chat_accent, getResources().getQuantityString(R.plurals.manifest_manager_status_custom_valid, lines, lines));
         } else {
             setStatus(R.drawable.ic_mtrl_info, R.color.chat_error, getString(R.string.manifest_manager_status_custom_invalid, error));
         }

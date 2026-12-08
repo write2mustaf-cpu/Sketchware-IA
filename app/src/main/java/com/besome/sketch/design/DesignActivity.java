@@ -1085,8 +1085,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                         getReferenceImageDisplayName(aiLayoutReferenceImageUris.get(0))
                 ));
             } else {
-                aiLayoutReferenceImageLabel.setText(getString(
-                        R.string.ai_layout_generator_reference_images_selected,
+                aiLayoutReferenceImageLabel.setText(getResources().getQuantityString(
+                        R.plurals.ai_layout_generator_reference_images_selected,
+                        aiLayoutReferenceImageUris.size(),
                         aiLayoutReferenceImageUris.size()
                 ));
             }

@@ -68,15 +68,35 @@
     <string name="studio_dependencies_manual">Тип зависимости</string>
     <string name="studio_dependencies_firebase_analytics">Добавьте аналитику Firebase</string>
     <string name="studio_dependencies_none">Никаких разрешимых зависимостей Gradle обнаружено не было.</string>
-    <string name="studio_dependencies_detected_title">Обнаружены зависимости %1$d</string>
+    <plurals name="studio_dependencies_detected_title">
+        <item quantity="one">Обнаружены зависимости %1$d</item>
+        <item quantity="few">Обнаружены зависимости %1$d</item>
+        <item quantity="many">Обнаружены зависимости %1$d</item>
+        <item quantity="other">Обнаружены зависимости %1$d</item>
+    </plurals>
     <string name="studio_dependencies_detected_message">Редактор может загрузить эти зависимости в кэш локальной библиотеки проекта:</string>
-    <string name="studio_dependencies_more_count">…и еще %1$d</string>
+    <plurals name="studio_dependencies_more_count">
+        <item quantity="one">…и еще %1$d</item>
+        <item quantity="few">…и еще %1$d</item>
+        <item quantity="many">…и еще %1$d</item>
+        <item quantity="other">…и еще %1$d</item>
+    </plurals>
     <string name="studio_dependencies_download_all">Скачать все</string>
     <string name="studio_dependencies_download_finished">Зависимости загружены</string>
     <string name="studio_dependencies_detected_input_hint">Обнаруженные зависимости</string>
-    <string name="studio_dependencies_queue_info">Обнаруженные %1$d зависимости готовы к загрузке.</string>
+    <plurals name="studio_dependencies_queue_info">
+        <item quantity="one">Обнаруженные %1$d зависимости готовы к загрузке.</item>
+        <item quantity="few">Обнаруженные %1$d зависимости готовы к загрузке.</item>
+        <item quantity="many">Обнаруженные %1$d зависимости готовы к загрузке.</item>
+        <item quantity="other">Обнаруженные %1$d зависимости готовы к загрузке.</item>
+    </plurals>
     <string name="studio_dependencies_confirm_batch_title">Загрузить зависимости?</string>
-    <string name="studio_dependencies_download_batch_message">Скачать зависимости %1$d и добавить их в этот проект?</string>
+    <plurals name="studio_dependencies_download_batch_message">
+        <item quantity="one">Скачать зависимости %1$d и добавить их в этот проект?</item>
+        <item quantity="few">Скачать зависимости %1$d и добавить их в этот проект?</item>
+        <item quantity="many">Скачать зависимости %1$d и добавить их в этот проект?</item>
+        <item quantity="other">Скачать зависимости %1$d и добавить их в этот проект?</item>
+    </plurals>
     <string name="studio_dependencies_downloading_item">Загрузка %1$d из %2$d: %3$s</string>
     <string name="studio_dependencies_invalid_format">Неверный формат зависимости: %1$s.</string>
     <string name="studio_syntax_plain_text">Обычный текст</string>
@@ -2611,7 +2631,12 @@ ACTION_VIEW
     <string name="ai_layout_generator_reference_notes_hint">Опишите цвета, интервалы, значки или структуру из эталонного изображения.</string>
     <string name="ai_layout_generator_reference_image_none">Эталонное изображение не выбрано.</string>
     <string name="ai_layout_generator_reference_image_selected">Справочное изображение: %s</string>
-    <string name="ai_layout_generator_reference_images_selected">Выбраны эталонные изображения %1$d</string>
+    <plurals name="ai_layout_generator_reference_images_selected">
+        <item quantity="one">Выбраны эталонные изображения %1$d</item>
+        <item quantity="few">Выбраны эталонные изображения %1$d</item>
+        <item quantity="many">Выбраны эталонные изображения %1$d</item>
+        <item quantity="other">Выбраны эталонные изображения %1$d</item>
+    </plurals>
     <string name="ai_layout_generator_reference_image_select">Выберите эталонное изображение</string>
     <string name="ai_layout_generator_examples_title">Примеры</string>
     <string name="ai_layout_generator_empty_prompt">Прежде чем продолжить, опишите, что должен сгенерировать ИИ.</string>
@@ -2826,7 +2851,12 @@ ACTION_VIEW
     <string name="chat_mode_detail_gather">Читает файлы, но не может \' редактировать</string>
     <string name="chat_mode_detail_agent">Редактирует файлы и использует инструменты</string>
     <string name="chat_wait_processing">Пожалуйста, подождите, пока текущее сообщение будет обработано.</string>
-    <string name="chat_wait_before_sending">Пожалуйста, подождите %1$d секунд, прежде чем отправлять еще одно сообщение.</string>
+    <plurals name="chat_wait_before_sending">
+        <item quantity="one">Пожалуйста, подождите %1$d секунд, прежде чем отправлять еще одно сообщение.</item>
+        <item quantity="few">Пожалуйста, подождите %1$d секунд, прежде чем отправлять еще одно сообщение.</item>
+        <item quantity="many">Пожалуйста, подождите %1$d секунд, прежде чем отправлять еще одно сообщение.</item>
+        <item quantity="other">Пожалуйста, подождите %1$d секунд, прежде чем отправлять еще одно сообщение.</item>
+    </plurals>
     <string name="chat_rate_limit_wait">Достигнут предел скорости. Пожалуйста, подождите %1$s секунд, прежде чем повторить попытку.</string>
     <string name="chat_rate_limit_wait_generic">Достигнут предел скорости. Пожалуйста, подождите несколько секунд, прежде чем отправлять еще одно сообщение.</string>
     <string name="chat_send_error">Ошибка отправки сообщения: %1$s</string>
@@ -3059,7 +3089,12 @@ ACTION_VIEW
     <string name="manifest_manager_mode_generated">Сгенерировано</string>
     <string name="manifest_manager_mode_custom">Пользовательский XML</string>
     <string name="manifest_manager_status_generated">Создается автоматически при каждой компиляции.</string>
-    <string name="manifest_manager_status_custom_valid">Используется собственный манифест · Строки %1$d · Действительный XML</string>
+    <plurals name="manifest_manager_status_custom_valid">
+        <item quantity="one">Используется собственный манифест · Строки %1$d · Действительный XML</item>
+        <item quantity="few">Используется собственный манифест · Строки %1$d · Действительный XML</item>
+        <item quantity="many">Используется собственный манифест · Строки %1$d · Действительный XML</item>
+        <item quantity="other">Используется собственный манифест · Строки %1$d · Действительный XML</item>
+    </plurals>
     <string name="manifest_manager_status_custom_invalid">Пользовательский манифест \' не ​​может быть скомпилирован: %1$s</string>
     <string name="manifest_manager_generating">Генерация текущего манифеста…</string>
     <string name="manifest_manager_generated_loaded">Сгенерированный манифест загружен в пользовательский XML.</string>
@@ -3511,8 +3546,12 @@ ACTION_VIEW
     <string name="store_subtitle">Выберите готовый проект для настройки</string>
     <string name="store_tab_sketchware">эскизы</string>
     <string name="store_tab_studio">Android-студия</string>
-    <string name="store_models_count_one">Модель %1$d</string>
-    <string name="store_models_count_many">Модели %1$d</string>
+    <plurals name="store_models_count">
+        <item quantity="one">Модель %1$d</item>
+        <item quantity="few">Модели %1$d</item>
+        <item quantity="many">Модели %1$d</item>
+        <item quantity="other">Модели %1$d</item>
+    </plurals>
     <string name="store_empty_category">В этой категории нет доступных моделей.</string>
     <string name="store_empty_search">По данному запросу модели не найдены.</string>
     <string name="store_load_error">Невозможно загрузить модели.</string>
@@ -4650,14 +4689,22 @@ ACTION_VIEW
     <string name="game_bar_value">Значение бара</string>
     <string name="game_anim_frames">Анимированные рамки</string>
     <string name="game_rotation_format">Вращение: %1$.0f°</string>
-    <string name="game_block_count_one">1 блок</string>
-    <string name="game_block_count">Блоки %1$d</string>
+    <plurals name="game_block_count">
+        <item quantity="one">Блоки %1$d</item>
+        <item quantity="few">Блоки %1$d</item>
+        <item quantity="many">Блоки %1$d</item>
+        <item quantity="other">Блоки %1$d</item>
+    </plurals>
     <string name="game_events_hud_title">Новое событие HUD/камеры</string>
     <string name="game_events_object_title">Новое событие объекта</string>
     <string name="game_no_objects">В этой сцене нет 2D-объектов.
 Нажмите +, чтобы добавить его.</string>
-    <string name="game_object_count_one">1 объект</string>
-    <string name="game_object_count">%1$d объекты</string>
+    <plurals name="game_object_count">
+        <item quantity="one">%1$d объекты</item>
+        <item quantity="few">%1$d объекты</item>
+        <item quantity="many">%1$d объекты</item>
+        <item quantity="other">%1$d объекты</item>
+    </plurals>
     <string name="game_delete_scene_message">Удалить "%1$s"?</string>
     <string name="game_delete_object_message">Удалить «%1$s» и прикрепленные к нему скрипты?</string>
     <string name="game_no_prefabs">Нет сохраненных префабов. Выберите объект и нажмите «Сохранить префаб».</string>

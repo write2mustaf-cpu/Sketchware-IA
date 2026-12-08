@@ -68,15 +68,43 @@
     <string name="studio_dependencies_manual">Type dependency</string>
     <string name="studio_dependencies_firebase_analytics">Add Firebase Analytics</string>
     <string name="studio_dependencies_none">No resolvable Gradle dependencies were found.</string>
-    <string name="studio_dependencies_detected_title">%1$d dependencies detected</string>
+    <plurals name="studio_dependencies_detected_title">
+        <item quantity="zero">%1$d dependencies detected</item>
+        <item quantity="one">%1$d dependency detected</item>
+        <item quantity="two">%1$d dependencies detected</item>
+        <item quantity="few">%1$d dependencies detected</item>
+        <item quantity="many">%1$d dependencies detected</item>
+        <item quantity="other">%1$d dependencies detected</item>
+    </plurals>
     <string name="studio_dependencies_detected_message">The editor can download these dependencies into the project local library cache:</string>
-    <string name="studio_dependencies_more_count">…and %1$d more</string>
+    <plurals name="studio_dependencies_more_count">
+        <item quantity="zero">…and %1$d more</item>
+        <item quantity="one">…and %1$d more</item>
+        <item quantity="two">…and %1$d more</item>
+        <item quantity="few">…and %1$d more</item>
+        <item quantity="many">…and %1$d more</item>
+        <item quantity="other">…and %1$d more</item>
+    </plurals>
     <string name="studio_dependencies_download_all">Download all</string>
     <string name="studio_dependencies_download_finished">Dependencies downloaded</string>
     <string name="studio_dependencies_detected_input_hint">Detected dependencies</string>
-    <string name="studio_dependencies_queue_info">%1$d detected dependencies are ready to download.</string>
+    <plurals name="studio_dependencies_queue_info">
+        <item quantity="zero">%1$d detected dependencies are ready to download.</item>
+        <item quantity="one">%1$d detected dependency is ready to download.</item>
+        <item quantity="two">%1$d detected dependencies are ready to download.</item>
+        <item quantity="few">%1$d detected dependencies are ready to download.</item>
+        <item quantity="many">%1$d detected dependencies are ready to download.</item>
+        <item quantity="other">%1$d detected dependencies are ready to download.</item>
+    </plurals>
     <string name="studio_dependencies_confirm_batch_title">Download dependencies?</string>
-    <string name="studio_dependencies_download_batch_message">Download %1$d dependencies and add them to this project?</string>
+    <plurals name="studio_dependencies_download_batch_message">
+        <item quantity="zero">Download %1$d dependencies and add them to this project?</item>
+        <item quantity="one">Download %1$d dependency and add it to this project?</item>
+        <item quantity="two">Download %1$d dependencies and add them to this project?</item>
+        <item quantity="few">Download %1$d dependencies and add them to this project?</item>
+        <item quantity="many">Download %1$d dependencies and add them to this project?</item>
+        <item quantity="other">Download %1$d dependencies and add them to this project?</item>
+    </plurals>
     <string name="studio_dependencies_downloading_item">Downloading %1$d of %2$d: %3$s</string>
     <string name="studio_dependencies_invalid_format">Invalid dependency format: %1$s</string>
     <string name="studio_syntax_plain_text">Plain text</string>
@@ -2624,7 +2652,14 @@ Please try again later"</string>
     <string name="ai_layout_generator_reference_notes_hint">Describe colors, spacing, icons, or structure from the reference image</string>
     <string name="ai_layout_generator_reference_image_none">No reference image selected.</string>
     <string name="ai_layout_generator_reference_image_selected">Reference image: %s</string>
-    <string name="ai_layout_generator_reference_images_selected">%1$d reference images selected</string>
+    <plurals name="ai_layout_generator_reference_images_selected">
+        <item quantity="zero">%1$d reference images selected</item>
+        <item quantity="one">%1$d reference image selected</item>
+        <item quantity="two">%1$d reference images selected</item>
+        <item quantity="few">%1$d reference images selected</item>
+        <item quantity="many">%1$d reference images selected</item>
+        <item quantity="other">%1$d reference images selected</item>
+    </plurals>
     <string name="ai_layout_generator_reference_image_select">Select reference image</string>
     <string name="ai_layout_generator_examples_title">Examples</string>
     <string name="ai_layout_generator_empty_prompt">Describe what the AI should generate before continuing.</string>
@@ -2853,7 +2888,14 @@ Please try again later"</string>
     <string name="chat_mode_detail_gather">Reads files, but can\'t edit</string>
     <string name="chat_mode_detail_agent">Edits files and uses tools</string>
     <string name="chat_wait_processing">Please wait for the current message to be processed</string>
-    <string name="chat_wait_before_sending">Please wait %1$d second(s) before sending another message</string>
+    <plurals name="chat_wait_before_sending">
+        <item quantity="zero">Please wait %1$d seconds before sending another message</item>
+        <item quantity="one">Please wait %1$d second before sending another message</item>
+        <item quantity="two">Please wait %1$d seconds before sending another message</item>
+        <item quantity="few">Please wait %1$d seconds before sending another message</item>
+        <item quantity="many">Please wait %1$d seconds before sending another message</item>
+        <item quantity="other">Please wait %1$d seconds before sending another message</item>
+    </plurals>
     <string name="chat_rate_limit_wait">Rate limit reached. Please wait %1$s seconds before trying again.</string>
     <string name="chat_rate_limit_wait_generic">Rate limit reached. Please wait a few seconds before sending another message.</string>
     <string name="chat_send_error">Error sending message: %1$s</string>
@@ -3086,7 +3128,14 @@ Please try again later"</string>
     <string name="manifest_manager_mode_generated">Generated</string>
     <string name="manifest_manager_mode_custom">Custom XML</string>
     <string name="manifest_manager_status_generated">Built automatically on every compilation.</string>
-    <string name="manifest_manager_status_custom_valid">Custom manifest in use · %1$d lines · valid XML</string>
+    <plurals name="manifest_manager_status_custom_valid">
+        <item quantity="zero">Custom manifest in use · %1$d lines · valid XML</item>
+        <item quantity="one">Custom manifest in use · %1$d line · valid XML</item>
+        <item quantity="two">Custom manifest in use · %1$d lines · valid XML</item>
+        <item quantity="few">Custom manifest in use · %1$d lines · valid XML</item>
+        <item quantity="many">Custom manifest in use · %1$d lines · valid XML</item>
+        <item quantity="other">Custom manifest in use · %1$d lines · valid XML</item>
+    </plurals>
     <string name="manifest_manager_status_custom_invalid">The custom manifest can\'t be compiled: %1$s</string>
     <string name="manifest_manager_generating">Generating the current manifest…</string>
     <string name="manifest_manager_generated_loaded">Generated manifest loaded into the custom XML</string>
@@ -3558,8 +3607,14 @@ Please try again later"</string>
     <string name="store_subtitle">Escolha um projeto pronto para personalizar</string>
     <string name="store_tab_sketchware">Sketchware</string>
     <string name="store_tab_studio">Android Studio</string>
-    <string name="store_models_count_one">%1$d modelo</string>
-    <string name="store_models_count_many">%1$d modelos</string>
+    <plurals name="store_models_count">
+        <item quantity="zero">%1$d models</item>
+        <item quantity="one">%1$d model</item>
+        <item quantity="two">%1$d models</item>
+        <item quantity="few">%1$d models</item>
+        <item quantity="many">%1$d models</item>
+        <item quantity="other">%1$d models</item>
+    </plurals>
     <string name="store_empty_category">Nenhum modelo disponível nesta categoria.</string>
     <string name="store_empty_search">Nenhum modelo encontrado para esta busca.</string>
     <string name="store_load_error">Não foi possível carregar os modelos.</string>
@@ -4705,14 +4760,26 @@ Please resolve the issue before saving</string>
     <string name="game_bar_value">Bar Value</string>
     <string name="game_anim_frames">Anim Frames</string>
     <string name="game_rotation_format">Rotation: %1$.0f°</string>
-    <string name="game_block_count_one">1 block</string>
-    <string name="game_block_count">%1$d blocks</string>
+    <plurals name="game_block_count">
+        <item quantity="zero">%1$d blocks</item>
+        <item quantity="one">%1$d block</item>
+        <item quantity="two">%1$d blocks</item>
+        <item quantity="few">%1$d blocks</item>
+        <item quantity="many">%1$d blocks</item>
+        <item quantity="other">%1$d blocks</item>
+    </plurals>
     <string name="game_events_hud_title">New HUD / Camera Event</string>
     <string name="game_events_object_title">New Object Event</string>
     <string name="game_no_objects">No 2D objects in this scene.
 Tap + to add one.</string>
-    <string name="game_object_count_one">1 object</string>
-    <string name="game_object_count">%1$d objects</string>
+    <plurals name="game_object_count">
+        <item quantity="zero">%1$d objects</item>
+        <item quantity="one">%1$d object</item>
+        <item quantity="two">%1$d objects</item>
+        <item quantity="few">%1$d objects</item>
+        <item quantity="many">%1$d objects</item>
+        <item quantity="other">%1$d objects</item>
+    </plurals>
     <string name="game_delete_scene_message">Delete &quot;%1$s&quot;?</string>
     <string name="game_delete_object_message">Delete &quot;%1$s&quot; and its attached scripts?</string>
     <string name="game_no_prefabs">No saved prefabs. Select an object and tap &quot;Save Prefab&quot;.</string>

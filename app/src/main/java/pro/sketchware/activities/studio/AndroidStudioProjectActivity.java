@@ -2294,7 +2294,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
 
         new MaterialAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_package)
-                .setTitle(getString(R.string.studio_dependencies_detected_title, dependencies.size()))
+                .setTitle(getResources().getQuantityString(R.plurals.studio_dependencies_detected_title, dependencies.size(), dependencies.size()))
                 .setMessage(formatDetectedDependencies(dependencies))
                 .setPositiveButton(R.string.studio_dependencies_download_all, (dialog, which) -> showDependencyDownloader(dependencies))
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -2316,7 +2316,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         }
         int remaining = dependencies.size() - max;
         if (remaining > 0) {
-            message.append('\n').append(getString(R.string.studio_dependencies_more_count, remaining));
+            message.append('\n').append(getResources().getQuantityString(R.plurals.studio_dependencies_more_count, remaining, remaining));
         }
         return message.toString();
     }

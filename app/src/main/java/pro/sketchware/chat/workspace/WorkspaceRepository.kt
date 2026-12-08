@@ -2,7 +2,7 @@ package pro.sketchware.chat.workspace
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.net.Uri
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -101,6 +101,6 @@ class WorkspaceRepository(context: Context) {
         for (w in list) {
             array.put(w.toJson())
         }
-        prefs.edit().putString(KEY_WORKSPACES, array.toString()).apply()
+        prefs.edit { putString(KEY_WORKSPACES, array.toString()) }
     }
 }

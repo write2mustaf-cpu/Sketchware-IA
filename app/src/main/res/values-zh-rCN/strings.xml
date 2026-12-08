@@ -1933,7 +1933,6 @@
     <string name="github_sync_remote_changed">上次推送后，GitHub 上的分支发生了变化。上传前重新连接或同步，以避免覆盖远程更改。</string>
     <string name="github_sync_file_too_large">文件超过 5 MB：%1$s</string>
     <string name="github_sync_snapshot_too_large">快照超过 40 MB</string>
-    <string name="github_sync_too_many_files">快照超过 %1$d 文件</string>
     <string name="github_sync_file_too_large_to_read">文件太大</string>
     <string name="github_sync_file_read_failed">读取%1$s失败</string>
     <string name="github_sync_token_required">在 GitHub 设置中配置令牌</string>
@@ -3130,7 +3129,6 @@ ACTION_VIEW
     <string name="p2p_store_network_title">P2P网络</string>
     <string name="p2p_store_starting">启动 P2P 网络…</string>
     <string name="p2p_store_start_failed">P2P网络无法启动\'：%1$s</string>
-    <string name="p2p_store_status">%1$d DHT节点·%2$d用户·%3$s</string>
     <string name="p2p_store_status_sharing">分享</string>
     <string name="p2p_store_status_not_sharing">不分享</string>
     <string name="p2p_store_status_waiting_wifi">等待 Wi-Fi（仅 Wi-Fi 已开启）</string>
@@ -3175,7 +3173,6 @@ ACTION_VIEW
     <string name="p2p_store_unpublish">取消发布</string>
     <string name="p2p_store_unpublish_confirm">停止发布 \"%1$s\" 吗？已经拥有它的同行会保留其副本，但商店会将其显示为已删除。</string>
     <string name="p2p_store_progress_waiting">正在寻找拥有此版本的同行…</string>
-    <string name="p2p_store_progress">%1$d%% · %2$d 同级 · %3$s/s</string>
     <string name="p2p_store_verifying">验证并导入…</string>
     <string name="p2p_store_imported">作为项目 %1$s 导入</string>
     <string name="p2p_store_download_failed">下载失败：%1$s</string>

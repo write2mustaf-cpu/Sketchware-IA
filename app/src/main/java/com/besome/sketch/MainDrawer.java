@@ -64,7 +64,7 @@ public class MainDrawer extends NavigationView {
                                 false, layoutDirection == LAYOUT_DIRECTION_RTL, false))
                 .applyToView(this);
 
-        ViewGroup headerView = (ViewGroup) LayoutInflater.from(context).inflate(R.layout.main_drawer_header, null);
+        ViewGroup headerView = (ViewGroup) LayoutInflater.from(context).inflate(R.layout.main_drawer_header, this, false);
         headerView.findViewById(R.id.status_bar_overlapper).setMinimumHeight(UI.getStatusBarHeight(context));
 
         addHeaderView(headerView);

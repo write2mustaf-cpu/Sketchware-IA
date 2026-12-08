@@ -1947,7 +1947,6 @@ Porém, os componentes devem ser adicionados manualmente para funcionar corretam
     <string name="github_sync_remote_changed">O branch mudou no GitHub após o último push. Reconecte ou sincronize antes de fazer upload para evitar a substituição de alterações remotas.</string>
     <string name="github_sync_file_too_large">O arquivo excede 5 MB: %1$s</string>
     <string name="github_sync_snapshot_too_large">O instantâneo excede 40 MB</string>
-    <string name="github_sync_too_many_files">O instantâneo excede os arquivos %1$d</string>
     <string name="github_sync_file_too_large_to_read">O arquivo é muito grande</string>
     <string name="github_sync_file_read_failed">Falha ao ler %1$s</string>
     <string name="github_sync_token_required">Configure um token nas configurações do GitHub</string>
@@ -3166,7 +3165,6 @@ Por favor, tente novamente mais tarde"</string>
     <string name="p2p_store_network_title">Rede P2P</string>
     <string name="p2p_store_starting">Iniciando a rede P2P…</string>
     <string name="p2p_store_start_failed">A rede P2P não pôde ser iniciada: %1$s</string>
-    <string name="p2p_store_status">Nós %1$d DHT · Usuários %2$d · %3$s</string>
     <string name="p2p_store_status_sharing">compartilhamento</string>
     <string name="p2p_store_status_not_sharing">não compartilhando</string>
     <string name="p2p_store_status_waiting_wifi">Aguardando Wi-Fi (somente Wi-Fi está ativado)</string>
@@ -3213,7 +3211,6 @@ Por favor, tente novamente mais tarde"</string>
     <string name="p2p_store_unpublish">Cancelar publicação</string>
     <string name="p2p_store_unpublish_confirm">Parar de publicar \"%1$s\"? Os pares que já o possuem mantêm suas cópias, mas a loja irá mostrá-lo como removido.</string>
     <string name="p2p_store_progress_waiting">Procurando por pares que tenham esta versão…</string>
-    <string name="p2p_store_progress">%1$d%% · Pares %2$d · %3$s/s</string>
     <string name="p2p_store_verifying">Verificando e importando…</string>
     <string name="p2p_store_imported">Importado como projeto %1$s</string>
     <string name="p2p_store_download_failed">Falha no download: %1$s</string>

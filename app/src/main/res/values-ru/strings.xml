@@ -1954,7 +1954,6 @@
     <string name="github_sync_remote_changed">Ветка изменилась на GitHub после последнего нажатия. Переподключитесь или синхронизируйте перед загрузкой, чтобы избежать перезаписи удаленных изменений.</string>
     <string name="github_sync_file_too_large">Размер файла превышает 5 МБ: %1$s</string>
     <string name="github_sync_snapshot_too_large">Размер снимка превышает 40 МБ.</string>
-    <string name="github_sync_too_many_files">Снимок превышает размер файлов %1$d</string>
     <string name="github_sync_file_too_large_to_read">Файл слишком большой</string>
     <string name="github_sync_file_read_failed">Не удалось прочитать %1$s.</string>
     <string name="github_sync_token_required">Настройте токен в настройках GitHub.</string>
@@ -3184,7 +3183,6 @@ ACTION_VIEW
     <string name="p2p_store_network_title">P2P-сеть</string>
     <string name="p2p_store_starting">Запускаем P2P-сеть…</string>
     <string name="p2p_store_start_failed">P2P-сеть не может запуститься\': %1$s</string>
-    <string name="p2p_store_status">%1$d Узлы DHT · Пользователи %2$d · %3$s</string>
     <string name="p2p_store_status_sharing">делиться</string>
     <string name="p2p_store_status_not_sharing">не делюсь</string>
     <string name="p2p_store_status_waiting_wifi">Ожидание Wi-Fi (включен только Wi-Fi)</string>
@@ -3232,7 +3230,6 @@ ACTION_VIEW
     <string name="p2p_store_unpublish">Отменить публикацию</string>
     <string name="p2p_store_unpublish_confirm">Прекратить публикацию \"%1$s\"? Пиры, у которых он уже есть, сохраняют свои копии, но в магазине они будут отображаться как удаленные.</string>
     <string name="p2p_store_progress_waiting">Ищем коллег, у которых есть эта версия…</string>
-    <string name="p2p_store_progress">%1$d%% · Пиры %2$d · %3$s/s</string>
     <string name="p2p_store_verifying">Проверка и импорт…</string>
     <string name="p2p_store_imported">Импортировано как проект %1$s.</string>
     <string name="p2p_store_download_failed">Загрузка не удалась: %1$s</string>

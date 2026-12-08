@@ -55,13 +55,17 @@ import pro.sketchware.databinding.ActivityAppSettingsBinding;
 import pro.sketchware.databinding.DialogSelectApkToSignBinding;
 import pro.sketchware.utility.AdManager;
 import pro.sketchware.utility.FileUtil;
+import pro.sketchware.utility.LanguageManager;
 import pro.sketchware.utility.SketchwareUtil;
 import pro.sketchware.utility.TranslationFunction;
+import pro.sketchware.utility.theme.ThemeManager;
 
 public class AppSettings extends BaseAppCompatActivity {
     private final List<LibraryCategoryView> settingsCategories = new ArrayList<>();
     private View settingsAdSlot;
     private TextView settingsEmptyView;
+    private LibraryItemView languagePreference;
+    private LibraryItemView appearancePreference;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -119,8 +123,10 @@ public class AppSettings extends BaseAppCompatActivity {
         generalCategory.setTitle(Helper.getResString(R.string.settings_category_general));
 
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings_applications, Helper.getResString(R.string.settings_app_settings), Helper.getResString(R.string.settings_app_settings_description), new ActivityLauncher(new Intent(getApplicationContext(), ConfigActivity.class))), true);
-        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.settings_appearance), Helper.getResString(R.string.settings_appearance_description), openSettingsActivity(SettingsActivity.SETTINGS_APPEARANCE_FRAGMENT)), true);
-        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_language, Helper.getResString(R.string.settings_language), Helper.getResString(R.string.settings_language_description), openSettingsActivity(SettingsActivity.SETTINGS_LANGUAGE_FRAGMENT)), true);
+        appearancePreference = createPreference(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.settings_appearance), appearanceSummary(), openSettingsActivity(SettingsActivity.SETTINGS_APPEARANCE_FRAGMENT));
+        generalCategory.addLibraryItem(appearancePreference, true);
+        languagePreference = createPreference(R.drawable.ic_mtrl_language, Helper.getResString(R.string.settings_language), languageSummary(), openSettingsActivity(SettingsActivity.SETTINGS_LANGUAGE_FRAGMENT));
+        generalCategory.addLibraryItem(languagePreference, true);
         LibraryItemView aiLanguage = createPreference(R.drawable.ic_mtrl_language,
                 Helper.getResString(R.string.settings_ai_response_language), aiResponseLanguageSummary());
         aiLanguage.setOnClickListener(v -> showAiResponseLanguageDialog(aiLanguage));
@@ -130,17 +136,56 @@ public class AppSettings extends BaseAppCompatActivity {
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, Helper.getResString(R.string.settings_sign_apk_testkey), Helper.getResString(R.string.settings_sign_apk_testkey_description), v -> signApkFileDialog()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.main_drawer_title_system_settings), Helper.getResString(R.string.settings_system_settings_description), new ActivityLauncher(new Intent(getApplicationContext(), SystemSettingActivity.class))), false);
 
-        settingsCategories.add(managersCategory);
         settingsCategories.add(generalCategory);
+        settingsCategories.add(managersCategory);
 
-        // "Managers" card, then the ad between the two cards (never overlapping either),
-        // then the "General" card below it.
+        // Most-used preferences first, manager tools second, ad last so it never splits a card.
+        content.addView(generalCategory);
         content.addView(managersCategory);
         settingsAdSlot = createAdSlot();
         content.addView(settingsAdSlot);
-        content.addView(generalCategory);
         settingsEmptyView = createEmptySearchView();
         content.addView(settingsEmptyView);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        refreshPreferenceSummaries();
+    }
+
+    private void refreshPreferenceSummaries() {
+        if (appearancePreference != null) {
+            appearancePreference.description.setText(appearanceSummary());
+        }
+        if (languagePreference != null) {
+            languagePreference.description.setText(languageSummary());
+        }
+    }
+
+    private String languageSummary() {
+        String language = LanguageManager.getSavedLanguage(this);
+        int label = switch (language) {
+            case LanguageManager.LANGUAGE_ENGLISH -> R.string.settings_language_english;
+            case LanguageManager.LANGUAGE_ARABIC -> R.string.settings_language_arabic;
+            case LanguageManager.LANGUAGE_RUSSIAN -> R.string.settings_language_russian;
+            case LanguageManager.LANGUAGE_PORTUGUESE_BRAZIL -> R.string.settings_language_portuguese_brazil;
+            case LanguageManager.LANGUAGE_CHINESE_SIMPLIFIED -> R.string.settings_language_chinese_simplified;
+            case LanguageManager.LANGUAGE_HINDI -> R.string.settings_language_hindi;
+            case LanguageManager.LANGUAGE_TURKISH -> R.string.settings_language_turkish;
+            default -> R.string.settings_language_system;
+        };
+        return getString(R.string.settings_current_value, getString(label));
+    }
+
+    private String appearanceSummary() {
+        int theme = ThemeManager.getCurrentTheme(this);
+        int label = switch (theme) {
+            case ThemeManager.THEME_LIGHT -> R.string.ui_light;
+            case ThemeManager.THEME_DARK -> R.string.ui_dark;
+            default -> R.string.ui_system_default;
+        };
+        return getString(R.string.settings_current_value, getString(label));
     }
 
     private View createSearchField() {
@@ -251,7 +296,7 @@ public class AppSettings extends BaseAppCompatActivity {
             case VoidPortSettings.AI_LANGUAGE_ENGLISH -> R.string.ai_language_english;
             default -> R.string.ai_language_auto;
         };
-        return getString(R.string.settings_ai_response_language_current, getString(label));
+        return getString(R.string.settings_current_value, getString(label));
     }
 
     private void showAiResponseLanguageDialog(LibraryItemView preference) {

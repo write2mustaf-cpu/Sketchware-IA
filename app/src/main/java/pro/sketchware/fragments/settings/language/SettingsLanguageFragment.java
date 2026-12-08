@@ -10,13 +10,17 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.card.MaterialCardView;
+
 import pro.sketchware.databinding.FragmentSettingsLanguageBinding;
 import pro.sketchware.editor.BaseEditorFragment;
 import pro.sketchware.utility.LanguageManager;
+import pro.sketchware.utility.ThemeUtils;
 
 public class SettingsLanguageFragment extends BaseEditorFragment {
 
     private FragmentSettingsLanguageBinding binding;
+    private MaterialCardView[] languageCards;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -28,6 +32,7 @@ public class SettingsLanguageFragment extends BaseEditorFragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         setupToolbar();
+        configureLanguageCards();
         showCurrentLanguage();
         setupClickListeners();
 
@@ -66,9 +71,18 @@ public class SettingsLanguageFragment extends BaseEditorFragment {
         });
     }
 
+    private void configureLanguageCards() {
+        languageCards = new MaterialCardView[]{
+                binding.cardSystem, binding.cardEnglish, binding.cardArabic, binding.cardRussian,
+                binding.cardPortugueseBrazil, binding.cardChineseSimplified, binding.cardHindi,
+                binding.cardTurkish
+        };
+    }
+
     private void showCurrentLanguage() {
         String language = LanguageManager.getSavedLanguage(requireContext());
-        binding.radioSystem.setChecked(language.isEmpty());
+        boolean system = language.isEmpty();
+        binding.radioSystem.setChecked(system);
         binding.radioEnglish.setChecked(LanguageManager.LANGUAGE_ENGLISH.equals(language));
         binding.radioArabic.setChecked(LanguageManager.LANGUAGE_ARABIC.equals(language));
         binding.radioRussian.setChecked(LanguageManager.LANGUAGE_RUSSIAN.equals(language));
@@ -76,6 +90,26 @@ public class SettingsLanguageFragment extends BaseEditorFragment {
         binding.radioChineseSimplified.setChecked(LanguageManager.LANGUAGE_CHINESE_SIMPLIFIED.equals(language));
         binding.radioHindi.setChecked(LanguageManager.LANGUAGE_HINDI.equals(language));
         binding.radioTurkish.setChecked(LanguageManager.LANGUAGE_TURKISH.equals(language));
+
+        highlightSelectedCard(switch (language) {
+            case LanguageManager.LANGUAGE_ENGLISH -> binding.cardEnglish;
+            case LanguageManager.LANGUAGE_ARABIC -> binding.cardArabic;
+            case LanguageManager.LANGUAGE_RUSSIAN -> binding.cardRussian;
+            case LanguageManager.LANGUAGE_PORTUGUESE_BRAZIL -> binding.cardPortugueseBrazil;
+            case LanguageManager.LANGUAGE_CHINESE_SIMPLIFIED -> binding.cardChineseSimplified;
+            case LanguageManager.LANGUAGE_HINDI -> binding.cardHindi;
+            case LanguageManager.LANGUAGE_TURKISH -> binding.cardTurkish;
+            default -> binding.cardSystem;
+        });
+    }
+
+    private void highlightSelectedCard(MaterialCardView selected) {
+        int primary = ThemeUtils.getColor(requireContext(), androidx.appcompat.R.attr.colorPrimary);
+        int strokeWidth = (int) (2 * getResources().getDisplayMetrics().density);
+        for (MaterialCardView card : languageCards) {
+            card.setStrokeColor(primary);
+            card.setStrokeWidth(card == selected ? strokeWidth : 0);
+        }
     }
 
     private void setupClickListeners() {

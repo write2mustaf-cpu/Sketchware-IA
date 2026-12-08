@@ -145,6 +145,10 @@ public final class VoidPortSettings {
 
     private static synchronized void initializeGemini(SharedPreferences prefs) {
         if (prefs.getBoolean("gemini_only_v1", false)) return;
+        if (readProviderConfigs(prefs).length() > 0) {
+            prefs.edit().putBoolean("gemini_only_v1", true).apply();
+            return;
+        }
         String keyPref = providerPrefKey("gemini", "api_key");
         String key = prefs.getString(keyPref, prefs.getString("gemini_api_key", ""));
         JSONObject previous = getProviderConfigObject(prefs, "gemini");
@@ -161,23 +165,23 @@ public final class VoidPortSettings {
     public static void saveGeminiCatalog(SharedPreferences prefs, String key, List<String> models)
             throws org.json.JSONException {
         if (models.isEmpty()) throw new IllegalArgumentException("Empty Gemini catalog");
-        JSONObject config = defaultProviderConfig("gemini", "Gemini");
+        JSONObject config = getProviderConfigObject(prefs, "gemini");
+        if (config == null) config = defaultProviderConfig("gemini", "Gemini");
         config.put("enabled", true);
+        config.put("apiKey", key);
         config.put("models", new JSONArray(models));
+        saveProviderConfig(prefs, config);
         String selected = prefs.getString(PREF_CURRENT_MODEL, "");
         prefs.edit().putString(providerPrefKey("gemini", "api_key"), key)
-                .putString(PREF_PROVIDER_CONFIGS, new JSONArray().put(config).toString())
                 .putString(PREF_CURRENT_PROVIDER, "gemini")
                 .putString(PREF_CURRENT_MODEL, models.contains(selected) ? selected : models.get(0)).apply();
     }
 
     public static void clearGeminiKey(SharedPreferences prefs) {
+        removeProviderConfig(prefs, "gemini");
         prefs.edit()
                 .remove(providerPrefKey("gemini", "api_key"))
-                .remove(PREF_PROVIDER_CONFIGS)
-                .remove(PREF_CUSTOM_MODELS)
                 .remove(PREF_CURRENT_MODEL)
-                .putString(PREF_CURRENT_PROVIDER, "gemini")
                 .apply();
     }
 
@@ -281,8 +285,8 @@ public final class VoidPortSettings {
 
         List<ModelOption> options = getVisibleModelOptions(prefs);
         if (options.isEmpty()) {
-            if (!"gemini".equals(provider) || !"".equals(model)) {
-                prefs.edit().putString(PREF_CURRENT_PROVIDER, "gemini").remove(PREF_CURRENT_MODEL).apply();
+            if (!"".equals(provider) || !"".equals(model)) {
+                prefs.edit().remove(PREF_CURRENT_PROVIDER).remove(PREF_CURRENT_MODEL).apply();
             }
             return;
         }
@@ -306,13 +310,41 @@ public final class VoidPortSettings {
         return false;
     }
 
+    public static String getProviderApiKey(SharedPreferences prefs, String providerId) {
+        if (prefs == null || providerId == null || providerId.trim().isEmpty()) return "";
+        JSONObject config = getProviderConfigObject(prefs, providerId);
+        if (config != null) {
+            String stored = config.optString("apiKey", "").trim();
+            if (!stored.isEmpty()) return stored;
+            JSONArray keys = config.optJSONArray("apiKeys");
+            for (int i = 0; keys != null && i < keys.length(); i++) {
+                JSONObject item = keys.optJSONObject(i);
+                if (item != null && item.optBoolean("enabled", true)) {
+                    String key = item.optString("key", "").trim();
+                    if (!key.isEmpty()) return key;
+                }
+            }
+            return "";
+        }
+        String direct = prefs.getString(providerPrefKey(providerId, "api_key"), "");
+        return direct == null ? "" : direct.trim();
+    }
+
     public static boolean isProviderSupportedInChat(String providerId) {
-        return "gemini".equals(providerId);
+        if (AiProviderCatalog.contains(providerId)) return true;
+        if (providerId == null) return false;
+        return providerId.startsWith("custom_")
+                || "vllm".equals(providerId)
+                || "litellm".equals(providerId)
+                || "openai_compatible".equals(providerId);
     }
 
     public static boolean isProviderConfigured(SharedPreferences prefs, String providerId) {
-        return "gemini".equals(providerId) && !getProviderModels(prefs, providerId).isEmpty()
-                && !prefs.getString(providerPrefKey("gemini", "api_key"), "").isEmpty();
+        JSONObject config = getProviderConfigObject(prefs, providerId);
+        if (config == null || !config.optBoolean("enabled", true)) return false;
+        if (getProviderModels(prefs, providerId).isEmpty()) return false;
+        return !providerRequiresApiKey(providerId, config)
+                || !getProviderApiKey(prefs, providerId).isEmpty();
     }
 
     public static boolean hasUsableApiKey(JSONObject config) {
@@ -332,28 +364,46 @@ public final class VoidPortSettings {
     }
 
     public static boolean providerRequiresApiKey(String providerId, JSONObject config) {
+        AiProviderCatalog.Definition definition = AiProviderCatalog.find(providerId);
+        if (definition != null) return !definition.local;
         String id = providerId == null ? "" : providerId.trim().toLowerCase(Locale.US);
         return !("ollama".equals(id) || "vllm".equals(id) || "lm_studio".equals(id));
     }
 
     public static boolean isProviderAllowedByPlan(SharedPreferences prefs, String providerId) {
-        return "gemini".equals(providerId);
+        return isProviderConfigured(prefs, providerId);
     }
 
     public static boolean isLocalProvider(String providerId) {
-        return "vllm".equals(providerId) || "lm_studio".equals(providerId);
+        AiProviderCatalog.Definition definition = AiProviderCatalog.find(providerId);
+        return definition != null ? definition.local
+                : "vllm".equals(providerId) || "lm_studio".equals(providerId);
     }
 
     public static List<ProviderGroup> getAllProviderGroups(SharedPreferences prefs) {
-        return List.of(new ProviderGroup("gemini", "gemini", "Gemini", false, getProviderModels(prefs, "gemini")));
+        return getProviderConfigGroups(prefs);
     }
 
     public static List<ProviderGroup> getCatalogProviderGroups() {
-        return List.of(new ProviderGroup("gemini", "gemini", "Gemini", false, new ArrayList<>()));
+        List<ProviderGroup> groups = new ArrayList<>();
+        for (AiProviderCatalog.Definition definition : AiProviderCatalog.all()) {
+            groups.add(new ProviderGroup(definition.id, definition.id, definition.name,
+                    definition.local, new ArrayList<>()));
+        }
+        return groups;
     }
 
     public static List<ProviderCardSpec> getProviderCards() {
-        return List.of(provider("gemini", "Gemini", "https://aistudio.google.com/apikey"));
+        List<ProviderCardSpec> cards = new ArrayList<>();
+        for (AiProviderCatalog.Definition definition : AiProviderCatalog.all()) {
+            cards.add(new ProviderCardSpec(definition.id, definition.name, definition.group,
+                    definition.helpUrl, false)
+                    .addField("API Key", providerPrefKey(definition.id, "api_key"), "",
+                            true, providerPrefKey(definition.id, "enabled"))
+                    .addField("Base URL", providerPrefKey(definition.id, "base_url"),
+                            definition.baseUrl, false, null));
+        }
+        return cards;
     }
 
     private static ProviderCardSpec provider(String id, String name, String helpUrl) {
@@ -601,8 +651,12 @@ public final class VoidPortSettings {
     public static String providerTypeForId(String providerId) {
         if (providerId == null) return "openai";
         String id = providerId.trim().toLowerCase(Locale.US);
+        String catalogType = AiProviderCatalog.typeForId(id);
+        if (catalogType != null) return catalogType;
         if (id.contains("gemini") || id.contains("google")) return "gemini";
         if (id.contains("claude") || id.contains("anthropic")) return "anthropic";
+        if (id.contains("ollama")) return "ollama";
+        if (id.contains("lm_studio") || id.contains("lmstudio")) return "lm_studio";
         return "openai";
     }
 
@@ -611,11 +665,13 @@ public final class VoidPortSettings {
         try {
             String id = providerId == null ? "" : providerId.trim();
             String type = providerTypeForId(id);
+            String catalogBase = AiProviderCatalog.baseUrlForId(id);
             config.put("id", id);
             config.put("enabled", defaultEnabledForProvider(id));
-            config.put("name", displayName == null || displayName.trim().isEmpty() ? id : displayName.trim());
+            config.put("name", displayName == null || displayName.trim().isEmpty()
+                    ? AiProviderCatalog.nameForId(id) : displayName.trim());
             config.put("apiKey", "");
-            config.put("baseUrl", defaultBaseForProviderType(id));
+            config.put("baseUrl", catalogBase == null ? defaultBaseForProviderType(id) : catalogBase);
             config.put("providerType", type);
             config.put("chatPath", "openai".equals(type) ? "/chat/completions" : "");
             config.put("useResponseApi", false);
@@ -632,7 +688,8 @@ public final class VoidPortSettings {
             config.put("proxyPassword", "");
             config.put("multiKeyEnabled", false);
             config.put("apiKeys", new JSONArray());
-            config.put("group", "other");
+            AiProviderCatalog.Definition definition = AiProviderCatalog.find(id);
+            config.put("group", definition == null ? "other" : definition.group);
             if ("siliconflow".equals(id)) {
                 config.put("models", new JSONArray().put("THUDM/GLM-4-9B-0414").put("Qwen/Qwen3-8B"));
             }

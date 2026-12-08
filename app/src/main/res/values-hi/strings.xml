@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_system_description">डिवाइस की भाषा का पालन करें</string>
+    <string name="settings_language_english">अंग्रेज़ी</string>
+    <string name="settings_language_arabic">अरबी</string>
+    <string name="settings_language_arabic_description">अरबी भाषा और दाएँ से बाएँ लेआउट</string>
+    <string name="settings_language_russian">रूसी</string>
+    <string name="settings_language_portuguese_brazil">पुर्तगाली (ब्राज़ील)</string>
+    <string name="settings_language_chinese_simplified">सरलीकृत चीनी</string>
+    <string name="settings_language_hindi">हिन्दी</string>
+    <string name="ia_settings_title">AI केंद्र</string>
+    <string name="ia_settings_subtitle">प्रदाता, API कुंजियाँ, मॉडल और चैट सेटिंग्स प्रबंधित करें</string>
+    <string name="ia_api_key_hint">API कुंजी दर्ज करें</string>
+    <string name="ia_api_key_saved_hint">कुंजी सहेजी गई — बदलने के लिए नई कुंजी दर्ज करें</string>
+    <string name="ia_provider_manage_title">AI प्रदाता</string>
+    <string name="ia_provider_manage_subtitle">प्रदाता जोड़ें, कुंजियाँ जाँचें और मॉडल अपने आप खोजें।</string>
+    <string name="ia_provider_add_title">AI प्रदाता जोड़ें</string>
+    <string name="ia_provider_no_models">अभी कोई मॉडल नहीं मिला</string>
+    <string name="ia_provider_models_count">%1$d मॉडल</string>
+    <string name="ia_provider_key_missing">API कुंजी आवश्यक</string>
+    <string name="ia_provider_enabled">सक्षम</string>
+    <string name="ia_provider_disabled">अक्षम</string>
+    <string name="ia_provider_delete_title">प्रदाता हटाएँ?</string>
+    <string name="ia_provider_delete_message">इससे प्रदाता, सहेजी गई कुंजी और मॉडल सूची हट जाएगी।</string>
+    <string name="ia_provider_added">प्रदाता जोड़ा गया। API कुंजी दर्ज करें और मॉडल प्राप्त करें।</string>
+    <string name="ia_provider_all_added">सभी उपलब्ध प्रदाता पहले से जोड़े गए हैं।</string>
+    <string name="ia_provider_none_added">अभी कोई प्रदाता नहीं जोड़ा गया। ऊपर का बटन उपयोग करें।</string>
+    <string name="ia_provider_local">स्थानीय</string>
+    <string name="ia_provider_cloud">क्लाउड</string>
+    <string name="ia_provider_status_ready">तैयार</string>
+    <string name="ia_provider_status_needs_key">API कुंजी चाहिए</string>
+    <string name="ia_provider_status_no_models">मॉडल चाहिए</string>
+    <string name="ia_provider_edit">संपादित करें</string>
+    <string name="ia_provider_models">मॉडल</string>
+    <string name="ia_provider_refresh">मॉडल रीफ़्रेश करें</string>
+    <string name="ia_provider_test">कनेक्शन जाँचें</string>
+    <string name="ia_provider_open_failed">प्रदाता सेटिंग्स नहीं खोल सके</string>
+    <string name="ia_add_keys">कुंजियाँ जोड़ें</string>
+    <string name="ia_saved_keys">सहेजी गई कुंजियाँ: %1$d</string>
+    <string name="ia_clear_keys">सभी कुंजियाँ साफ़ करें</string>
+    <string name="ia_keys_added">कुंजियाँ जोड़ी गईं</string>
+    <string name="ia_keys_cleared">सभी कुंजियाँ साफ़ कर दी गईं</string>
+</resources>

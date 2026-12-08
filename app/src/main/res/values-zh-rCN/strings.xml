@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_system">系统默认</string>
+    <string name="settings_language_system_description">跟随设备语言</string>
+    <string name="settings_language_english">英语</string>
+    <string name="settings_language_arabic">阿拉伯语</string>
+    <string name="settings_language_arabic_description">使用阿拉伯语并从右到左布局</string>
+    <string name="settings_language_russian">俄语</string>
+    <string name="settings_language_portuguese_brazil">葡萄牙语（巴西）</string>
+    <string name="settings_language_chinese_simplified">简体中文</string>
+    <string name="settings_language_hindi">印地语</string>
+    <string name="ia_settings_title">AI 中心</string>
+    <string name="ia_settings_subtitle">管理提供商、API 密钥、模型和聊天设置</string>
+    <string name="ia_api_key_hint">输入 API 密钥</string>
+    <string name="ia_api_key_saved_hint">密钥已保存 — 输入新密钥以替换</string>
+    <string name="ia_provider_manage_title">AI 提供商</string>
+    <string name="ia_provider_manage_subtitle">添加提供商、测试密钥并自动发现模型。</string>
+    <string name="ia_provider_add_title">添加 AI 提供商</string>
+    <string name="ia_provider_no_models">尚未发现模型</string>
+    <string name="ia_provider_models_count">%1$d 个模型</string>
+    <string name="ia_provider_key_missing">需要 API 密钥</string>
+    <string name="ia_provider_enabled">已启用</string>
+    <string name="ia_provider_disabled">已停用</string>
+    <string name="ia_provider_delete_title">删除提供商？</string>
+    <string name="ia_provider_delete_message">这将删除提供商、已保存的密钥和模型列表。</string>
+    <string name="ia_provider_added">已添加提供商。请输入 API 密钥并获取模型。</string>
+    <string name="ia_provider_all_added">所有可用提供商均已添加。</string>
+    <string name="ia_provider_none_added">尚未添加提供商。请使用上方按钮。</string>
+    <string name="ia_provider_local">本地</string>
+    <string name="ia_provider_cloud">云端</string>
+    <string name="ia_provider_status_ready">就绪</string>
+    <string name="ia_provider_status_needs_key">需要 API 密钥</string>
+    <string name="ia_provider_status_no_models">需要模型</string>
+    <string name="ia_provider_edit">编辑</string>
+    <string name="ia_provider_models">模型</string>
+    <string name="ia_provider_refresh">刷新模型</string>
+    <string name="ia_provider_test">测试连接</string>
+    <string name="ia_provider_open_failed">无法打开提供商设置</string>
+    <string name="ia_add_keys">添加密钥</string>
+    <string name="ia_saved_keys">已保存的密钥：%1$d</string>
+    <string name="ia_clear_keys">清除所有密钥</string>
+    <string name="ia_keys_added">密钥已添加</string>
+    <string name="ia_keys_cleared">所有密钥已清除</string>
+</resources>

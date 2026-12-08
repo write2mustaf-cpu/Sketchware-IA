@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_system">Padrão do sistema</string>
+    <string name="settings_language_system_description">Seguir o idioma do dispositivo</string>
+    <string name="settings_language_english">Inglês</string>
+    <string name="settings_language_arabic">Árabe</string>
+    <string name="settings_language_arabic_description">Usar árabe com layout da direita para a esquerda</string>
+    <string name="settings_language_russian">Russo</string>
+    <string name="settings_language_portuguese_brazil">Português (Brasil)</string>
+    <string name="settings_language_chinese_simplified">Chinês simplificado</string>
+    <string name="settings_language_hindi">Hindi</string>
+    <string name="ia_settings_title">Central de IA</string>
+    <string name="ia_settings_subtitle">Provedores, chaves de API, modelos e configurações do chat</string>
+    <string name="ia_api_key_hint">Digite a chave de API</string>
+    <string name="ia_api_key_saved_hint">Chave salva — digite uma nova chave para substituir</string>
+    <string name="ia_provider_manage_title">Provedores de IA</string>
+    <string name="ia_provider_manage_subtitle">Adicione provedores, teste chaves e descubra modelos automaticamente.</string>
+    <string name="ia_provider_add_title">Adicionar provedor de IA</string>
+    <string name="ia_provider_no_models">Nenhum modelo descoberto ainda</string>
+    <string name="ia_provider_models_count">%1$d modelo(s)</string>
+    <string name="ia_provider_key_missing">Chave de API necessária</string>
+    <string name="ia_provider_enabled">Ativado</string>
+    <string name="ia_provider_disabled">Desativado</string>
+    <string name="ia_provider_delete_title">Excluir provedor?</string>
+    <string name="ia_provider_delete_message">Isto remove o provedor, a chave salva e a lista de modelos.</string>
+    <string name="ia_provider_added">Provedor adicionado. Digite a chave de API e busque os modelos.</string>
+    <string name="ia_provider_all_added">Todos os provedores disponíveis já foram adicionados.</string>
+    <string name="ia_provider_none_added">Nenhum provedor adicionado. Use o botão acima.</string>
+    <string name="ia_provider_local">Local</string>
+    <string name="ia_provider_cloud">Nuvem</string>
+    <string name="ia_provider_status_ready">Pronto</string>
+    <string name="ia_provider_status_needs_key">Precisa de chave de API</string>
+    <string name="ia_provider_status_no_models">Precisa de modelos</string>
+    <string name="ia_provider_edit">Editar</string>
+    <string name="ia_provider_models">Modelos</string>
+    <string name="ia_provider_refresh">Atualizar modelos</string>
+    <string name="ia_provider_test">Testar conexão</string>
+    <string name="ia_provider_open_failed">Não foi possível abrir as configurações do provedor</string>
+    <string name="ia_add_keys">Adicionar chaves</string>
+    <string name="ia_saved_keys">Chaves salvas: %1$d</string>
+    <string name="ia_clear_keys">Limpar todas as chaves</string>
+    <string name="ia_keys_added">Chaves adicionadas</string>
+    <string name="ia_keys_cleared">Todas as chaves foram limpas</string>
+</resources>

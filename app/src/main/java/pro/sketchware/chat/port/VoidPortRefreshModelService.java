@@ -163,7 +163,7 @@ public final class VoidPortRefreshModelService {
     }
 
     private static List<String> fetchGeminiModels(SharedPreferences prefs) throws Exception {
-        VoidPortLlmMessage.ProviderConfig config = VoidPortLlmMessage.resolveProviderConfig(prefs, "gemini");
+        VoidPortLlmMessage.ProviderConfig config = VoidPortLlmMessage.resolveProviderConfigForDiscovery(prefs, "gemini");
         if (config == null || config.apiKey.isEmpty()) {
             throw new Exception("Chave da API Gemini não configurada");
         }
@@ -197,21 +197,33 @@ public final class VoidPortRefreshModelService {
 
     private static List<String> fetchModelsForProvider(SharedPreferences prefs, String providerId) throws Exception {
         if ("ollama".equals(providerId)) {
-            return fetchOllamaModels(endpoint(prefs, "local_provider_ollama_url", "http://127.0.0.1:11434"));
+            String configured = prefs.getString("local_provider_ollama_url", "");
+            if (configured == null || configured.trim().isEmpty()) {
+                JSONObject config = VoidPortSettings.getProviderConfigObject(prefs, "ollama");
+                configured = config == null ? "" : config.optString("baseUrl", "");
+            }
+            return fetchOllamaModels(configured == null || configured.trim().isEmpty()
+                    ? "http://127.0.0.1:11434" : configured.trim());
         }
         if ("gemini".equals(providerId)) {
             return fetchGeminiModels(prefs);
         }
-        VoidPortLlmMessage.ProviderConfig config = VoidPortLlmMessage.resolveProviderConfig(prefs, providerId);
-        if (config == null || config.baseUrl.isEmpty()) {
-            throw new Exception("URL base não configurada para " + providerId);
+        JSONObject rawConfig = VoidPortSettings.getProviderConfigObject(prefs, providerId);
+        String baseUrl = rawConfig == null ? "" : rawConfig.optString("baseUrl", "").trim();
+        if (baseUrl.isEmpty()) {
+            String catalogBase = AiProviderCatalog.baseUrlForId(providerId);
+            baseUrl = catalogBase == null
+                    ? VoidPortSettings.defaultBaseForProviderType(providerId) : catalogBase;
         }
-        Request.Builder request = new Request.Builder().url(modelListUrl(config.baseUrl)).get();
-        if (!config.apiKey.isEmpty() && config.family == VoidPortLlmMessage.ProviderFamily.ANTHROPIC) {
-            request.header("x-api-key", config.apiKey);
+        if (baseUrl.isEmpty()) throw new Exception("URL base não configurada para " + providerId);
+        String apiKey = VoidPortSettings.getProviderApiKey(prefs, providerId);
+        String type = rawConfig == null ? "" : VoidPortSettings.providerType(rawConfig);
+        Request.Builder request = new Request.Builder().url(modelListUrl(baseUrl)).get();
+        if (!apiKey.isEmpty() && "anthropic".equals(type)) {
+            request.header("x-api-key", apiKey);
             request.header("anthropic-version", "2023-06-01");
-        } else if (!config.apiKey.isEmpty()) {
-            request.header("Authorization", "Bearer " + config.apiKey);
+        } else if (!apiKey.isEmpty()) {
+            request.header("Authorization", "Bearer " + apiKey);
         }
         return fetchOpenAiCompatibleModels(request.build());
     }

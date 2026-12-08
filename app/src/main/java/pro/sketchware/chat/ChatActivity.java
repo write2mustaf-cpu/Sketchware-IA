@@ -906,7 +906,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 bindModelIcon(btnModelSelector instanceof ImageView ? (ImageView) btnModelSelector : null,
                         iconProvider, currentModel, true);
             } else {
-                boolean configured = AiChatSettingsHelper.isProviderConfigured(prefs, "gemini");
+                boolean configured = !VoidPortSettings.getVisibleModelOptions(prefs).isEmpty();
                 textCurrentModel.setText(configured
                         ? R.string.chat_no_models_available_short
                         : R.string.chat_add_api_key_short);

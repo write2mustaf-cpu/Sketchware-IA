@@ -72,7 +72,12 @@ public final class VoidPortLlmMessage {
     }
 
     public static ProviderConfig resolveProviderConfig(SharedPreferences prefs, String providerId) {
-        if (!"gemini".equals(providerId) || !VoidPortSettings.isProviderConfigured(prefs, providerId)) return null;
+        if (!VoidPortSettings.isProviderConfigured(prefs, providerId)) return null;
+        return resolveProviderConfigForDiscovery(prefs, providerId);
+    }
+
+    /** Builds the endpoint used by key tests and model discovery, before any model is selected. */
+    public static ProviderConfig resolveProviderConfigForDiscovery(SharedPreferences prefs, String providerId) {
         JSONObject config = VoidPortSettings.getProviderConfigObject(prefs, providerId);
         if (config == null) {
             String displayName = providerId;
@@ -116,10 +121,12 @@ public final class VoidPortLlmMessage {
         String type = VoidPortSettings.providerType(config);
         String baseUrl = config.optString("baseUrl", "");
         if (baseUrl == null || baseUrl.trim().isEmpty()) {
-            baseUrl = VoidPortSettings.defaultBaseForProviderType(providerId);
+            String catalogBase = AiProviderCatalog.baseUrlForId(providerId);
+            baseUrl = catalogBase == null
+                    ? VoidPortSettings.defaultBaseForProviderType(providerId) : catalogBase;
         }
         String chatPath = config.optString("chatPath", VoidPortSettings.defaultChatPathForProviderType(type));
-        String apiKey = prefs.getString(VoidPortSettings.providerPrefKey("gemini", "api_key"), "");
+        String apiKey = VoidPortSettings.getProviderApiKey(prefs, providerId);
         JSONObject headers = readHeadersJson(config.optString("headers", "{}"));
 
         if ("gemini".equals(type)) {

@@ -299,8 +299,10 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         String configuredBaseUrl = config.optString("baseUrl", "").trim();
 
         etProviderName.setText(configuredName.isEmpty() ? providerName : configuredName);
-        etApiKey.setText(config.optString("apiKey", ""));
-        etApiKey.setSelection(etApiKey.getText().length());
+        etApiKey.setText("");
+        etApiKey.setHint(VoidPortSettings.hasUsableApiKey(config)
+                ? getString(R.string.ia_api_key_saved_hint)
+                : getString(R.string.ia_api_key_hint));
         etBaseUrl.setText(configuredBaseUrl.isEmpty()
                 ? VoidPortSettings.defaultBaseForProviderType(providerId)
                 : configuredBaseUrl);
@@ -386,9 +388,12 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
             boolean credentialReady = !VoidPortSettings.providerRequiresApiKey(providerId, config)
                     || hasCurrentCredential();
             config.put("enabled", switchEnabled.isChecked() && credentialReady);
-            config.put("apiKey", textOf(etApiKey));
+            String typedKey = textOf(etApiKey);
+            if (!typedKey.isEmpty()) config.put("apiKey", typedKey);
             config.put("baseUrl", textOf(etBaseUrl));
-            config.put("chatPath", "openai".equals(providerType) ? "/chat/completions" : "");
+            if (!config.has("chatPath")) {
+                config.put("chatPath", "openai".equals(providerType) ? "/chat/completions" : "");
+            }
             config.put("multiKeyEnabled", switchMultiKey.isChecked());
             config.put("vertexAI", "gemini".equals(providerType) && switchVertexAi.isChecked());
             config.put("location", textOf(etVertexLocation));
@@ -496,31 +501,39 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         TextInputEditText input = dialogView.findViewById(R.id.dialog_edit_text);
         input.setHint(Helper.getResString(R.string.ia_multi_key_dialog_hint));
         input.setSingleLine(false);
-        input.setMinLines(5);
+        input.setMinLines(3);
+        input.setText("");
         JSONObject config = VoidPortSettings.getProviderConfigObject(prefs, providerId);
         JSONArray keys = config == null ? null : config.optJSONArray("apiKeys");
-        StringBuilder existing = new StringBuilder();
+        StringBuilder masked = new StringBuilder();
+        int savedCount = 0;
         for (int i = 0; keys != null && i < keys.length(); i++) {
             JSONObject item = keys.optJSONObject(i);
             String key = item == null ? "" : item.optString("key", "").trim();
             if (key.isEmpty()) continue;
-            if (existing.length() > 0) existing.append('\n');
-            existing.append(key);
+            if (masked.length() > 0) masked.append('\n');
+            masked.append(maskKey(key));
+            savedCount++;
         }
-        input.setText(existing.toString());
-        new MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ia_manage_keys_label))
                 .setView(dialogView)
                 .setNegativeButton(R.string.common_word_cancel, null)
-                .setPositiveButton(R.string.common_word_ok, (dialog, which) -> {
+                .setPositiveButton(R.string.ia_add_keys, (dialog, which) -> {
                     JSONObject current = VoidPortSettings.getProviderConfigObject(prefs, providerId);
                     if (current == null) current = VoidPortSettings.defaultProviderConfig(providerId, providerName);
-                    JSONArray next = new JSONArray();
+                    JSONArray next = current.optJSONArray("apiKeys");
+                    if (next == null) next = new JSONArray();
+                    java.util.Set<String> existing = new java.util.HashSet<>();
+                    for (int i = 0; i < next.length(); i++) {
+                        JSONObject item = next.optJSONObject(i);
+                        if (item != null) existing.add(item.optString("key", "").trim());
+                    }
                     String raw = input.getText() == null ? "" : input.getText().toString();
-                    int position = 1;
+                    int position = next.length() + 1;
                     for (String line : raw.split("\\r?\\n")) {
                         String key = line.trim();
-                        if (key.isEmpty()) continue;
+                        if (key.isEmpty() || existing.contains(key)) continue;
                         JSONObject item = new JSONObject();
                         try {
                             item.put("id", "key_" + position);
@@ -528,6 +541,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
                             item.put("key", key);
                             item.put("enabled", true);
                             next.put(item);
+                            existing.add(key);
                             position++;
                         } catch (Exception ignored) {
                         }
@@ -538,8 +552,30 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
                     } catch (Exception ignored) {
                     }
                     VoidPortSettings.saveProviderConfig(prefs, current);
-                })
-                .show();
+                    Toast.makeText(this, R.string.ia_keys_added, Toast.LENGTH_SHORT).show();
+                });
+        if (savedCount > 0) {
+            builder.setMessage(getString(R.string.ia_saved_keys, savedCount) + "\n" + masked);
+            builder.setNeutralButton(R.string.ia_clear_keys, (dialog, which) -> {
+                JSONObject current = VoidPortSettings.getProviderConfigObject(prefs, providerId);
+                if (current == null) return;
+                try {
+                    current.put("apiKeys", new JSONArray());
+                    current.put("apiKey", "");
+                    current.put("multiKeyEnabled", false);
+                } catch (Exception ignored) {
+                }
+                VoidPortSettings.saveProviderConfig(prefs, current);
+                Toast.makeText(this, R.string.ia_keys_cleared, Toast.LENGTH_SHORT).show();
+            });
+        }
+        builder.show();
+    }
+
+    private static String maskKey(String key) {
+        if (key == null || key.isEmpty()) return "••••";
+        if (key.length() <= 8) return "••••" + key.substring(key.length() - Math.min(2, key.length()));
+        return key.substring(0, 4) + "••••••" + key.substring(key.length() - 4);
     }
 
     private void showNetworkSettings() {
@@ -582,14 +618,18 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         content.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(20 * getResources().getDisplayMetrics().density);
         content.setPadding(padding, 0, padding, 0);
+        TextInputEditText path = new TextInputEditText(this);
+        path.setHint(Helper.getResString(R.string.ia_chat_path_hint));
         TextInputEditText headers = new TextInputEditText(this);
         headers.setHint(Helper.getResString(R.string.ia_custom_headers_hint));
         TextInputEditText body = new TextInputEditText(this);
         body.setHint(Helper.getResString(R.string.ia_custom_body_hint));
         body.setMinLines(3);
         JSONObject config = VoidPortSettings.getProviderConfigObject(prefs, providerId);
+        path.setText(config == null ? "" : config.optString("chatPath", ""));
         headers.setText(config == null ? "{}" : config.optString("headers", "{}"));
         body.setText(config == null ? "{}" : config.optString("customBodyJson", "{}"));
+        content.addView(path, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         content.addView(headers, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         content.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         new MaterialAlertDialogBuilder(this)
@@ -603,6 +643,9 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
                         new JSONObject(textOf(body));
                         JSONObject current = VoidPortSettings.getProviderConfigObject(prefs, providerId);
                         if (current == null) current = VoidPortSettings.defaultProviderConfig(providerId, providerName);
+                        String chatPath = textOf(path);
+                        if (!chatPath.isEmpty() && !chatPath.startsWith("/")) chatPath = "/" + chatPath;
+                        current.put("chatPath", chatPath);
                         current.put("headers", textOf(headers));
                         current.put("customBodyJson", textOf(body));
                         VoidPortSettings.saveProviderConfig(prefs, current);
@@ -714,7 +757,17 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         Toast.makeText(this, R.string.ia_testing_provider, Toast.LENGTH_SHORT).show();
         VoidPortRefreshModelService.refreshProviderAsync(this, providerId, false, result -> {
             if (result.state == VoidPortRefreshModelService.RefreshState.FINISHED) {
-                Toast.makeText(this, getString(R.string.ia_provider_test_ok), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.ia_provider_test_ok, result.models.size()),
+                        Toast.LENGTH_SHORT).show();
+                if (!result.models.isEmpty()) {
+                    ProviderModelFetchSheet.show(this, providerId, providerName,
+                            result.models, modelList, selected -> {
+                                modelList.clear();
+                                modelList.addAll(selected);
+                                VoidPortSettings.setProviderModels(prefs, providerId, modelList);
+                                updateModelsList();
+                            });
+                }
             } else {
                 Toast.makeText(this, getString(R.string.ia_fetch_models_failed, result.error), Toast.LENGTH_LONG).show();
             }

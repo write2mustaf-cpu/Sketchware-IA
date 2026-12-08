@@ -1853,7 +1853,7 @@ Porém, os componentes devem ser adicionados manualmente para funcionar corretam
     <string name="myprojects_list_menu_title_create_a_new_project">Novo Projeto</string>
     <string name="myprojects_list_menu_title_delete">Excluir</string>
     <string name="myprojects_list_menu_title_settings">Contexto</string>
-    <string name="myprojects_list_menu_title_sign_export">Sign/Export</string>
+    <string name="myprojects_list_menu_title_sign_export">Assinar/Exportar</string>
     <string name="myprojects_settings_actionbar_title_new_projet">Novo Projeto</string>
     <string name="myprojects_settings_actionbar_title_project_settings">Configurações do projeto</string>
     <string name="myprojects_settings_button_create_app">Criar aplicativo</string>
@@ -2467,7 +2467,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="component_description_fb_admin">OneSignal é líder de mercado em engajamento do cliente, potencializando push móvel, web push, e-mail e mensagens no aplicativo</string>
     <string name="component_description_fb_ads_banner">Banner de anúncios do Facebook é usado para exibir um banner de anúncio com anúncios do Facebook</string>
     <string name="component_description_fb_ads_interstitial">O intersticial de anúncios do Facebook é usado para exibir anúncios intersticiais com anúncios do Facebook</string>
-    <string name="design_drawer_menu_androidmanifest">Gerenciador de manifesto Android</string>
+    <string name="design_drawer_menu_androidmanifest">Gerenciador do AndroidManifest</string>
     <string name="design_drawer_menu_androidmanifest_subtitle">Modificar AndroidManifest</string>
     <string name="design_drawer_menu_proguard">Gerenciador de redução de código</string>
     <string name="design_drawer_menu_proguard_subtitle">Minimize/ofusque seu aplicativo com R8/ProGuard</string>
@@ -3085,7 +3085,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="project_options_pin">Fixar projeto</string>
     <string name="project_options_unpin">Liberar projeto</string>
     <string name="project_options_backup">Projeto de backup</string>
-    <string name="project_options_export_sign">Export/Sign</string>
+    <string name="project_options_export_sign">Exportar/Assinar</string>
     <string name="project_options_change_settings">Alterar configurações do projeto</string>
     <string name="project_options_configuration">Configuração do projeto</string>
     <string name="project_options_delete">Excluir projeto</string>
@@ -4534,9 +4534,9 @@ Resolva o problema antes de salvar</string>
     <string name="game_world_width">Largura mundial (0 = câmera correspondente)</string>
     <string name="game_world_height">Altura Mundial (0 = Câmera da Correspondência)</string>
     <string name="game_ambient_darkness">Escuridão Ambiente (%)</string>
-    <string name="game_light_day">0% Day</string>
-    <string name="game_light_dusk">45% Dusk</string>
-    <string name="game_light_night">85% Night</string>
+    <string name="game_light_day">0% Dia</string>
+    <string name="game_light_dusk">45% Crepúsculo</string>
+    <string name="game_light_night">85% Noite</string>
     <string name="game_bounds_free_desc">Gratuito (sem fronteiras mundiais)</string>
     <string name="game_bounds_solid_desc">Bordas do mundo sólido (mantenha-se por dentro)</string>
     <string name="game_bounds_respawn_desc">Reaparecer no Checkpoint no outono</string>

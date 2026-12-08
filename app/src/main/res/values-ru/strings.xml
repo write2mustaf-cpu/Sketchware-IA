@@ -1853,7 +1853,7 @@
     <string name="myprojects_list_menu_title_create_a_new_project">Новый проект</string>
     <string name="myprojects_list_menu_title_delete">Удалить</string>
     <string name="myprojects_list_menu_title_settings">Параметр</string>
-    <string name="myprojects_list_menu_title_sign_export">Sign/Export</string>
+    <string name="myprojects_list_menu_title_sign_export">Подписать/экспортировать</string>
     <string name="myprojects_settings_actionbar_title_new_projet">Новый проект</string>
     <string name="myprojects_settings_actionbar_title_project_settings">Настройки проекта</string>
     <string name="myprojects_settings_button_create_app">Создать приложение</string>
@@ -2467,7 +2467,7 @@ ACTION_VIEW
     <string name="component_description_fb_admin">OneSignal — лидер рынка в сфере взаимодействия с клиентами, обеспечивающий мобильные push-уведомления, веб-push, электронную почту и сообщения в приложениях.</string>
     <string name="component_description_fb_ads_banner">Рекламный баннер Facebook используется для отображения рекламного баннера с рекламой Facebook.</string>
     <string name="component_description_fb_ads_interstitial">Facebook Ads Interstitial используется для отображения промежуточной рекламы вместе с рекламой Facebook.</string>
-    <string name="design_drawer_menu_androidmanifest">AndroidManifest Manager</string>
+    <string name="design_drawer_menu_androidmanifest">Менеджер AndroidManifest</string>
     <string name="design_drawer_menu_androidmanifest_subtitle">Изменить AndroidManifest</string>
     <string name="design_drawer_menu_proguard">Менеджер по сокращению кода</string>
     <string name="design_drawer_menu_proguard_subtitle">Сверните/запутайте свое приложение с помощью R8/ProGuard</string>
@@ -3085,7 +3085,7 @@ ACTION_VIEW
     <string name="project_options_pin">Закрепить проект</string>
     <string name="project_options_unpin">Открепить проект</string>
     <string name="project_options_backup">Резервное копирование проекта</string>
-    <string name="project_options_export_sign">Export/Sign</string>
+    <string name="project_options_export_sign">Экспорт/подпись</string>
     <string name="project_options_change_settings">Изменить настройки проекта</string>
     <string name="project_options_configuration">Конфигурация проекта</string>
     <string name="project_options_delete">Удалить проект</string>
@@ -4534,9 +4534,9 @@ ACTION_VIEW
     <string name="game_world_width">Ширина мира (0 = соответствовать камере)</string>
     <string name="game_world_height">Высота мира (0 = соответствовать камере)</string>
     <string name="game_ambient_darkness">Окружающая темнота (%)</string>
-    <string name="game_light_day">0% Day</string>
-    <string name="game_light_dusk">45% Dуск</string>
-    <string name="game_light_night">85% Night</string>
+    <string name="game_light_day">0% День</string>
+    <string name="game_light_dusk">45% Сумерки</string>
+    <string name="game_light_night">85% Ночь</string>
     <string name="game_bounds_free_desc">Бесплатно (без мировых границ)</string>
     <string name="game_bounds_solid_desc">Solid World Edges (держаться внутри)</string>
     <string name="game_bounds_respawn_desc">Возрождение на контрольно-пропускном пункте осенью</string>

@@ -2144,7 +2144,14 @@ ACTION_VIEW
     <string name="ia_provider_manage_subtitle">أضف المزودين واختبر المفاتيح واكتشف النماذج تلقائيًا.</string>
     <string name="ia_provider_add_title">إضافة مزود ذكاء اصطناعي</string>
     <string name="ia_provider_no_models">لم تُكتشف نماذج بعد</string>
-    <string name="ia_provider_models_count">%1$d نموذج</string>
+    <plurals name="ia_provider_models_count">
+        <item quantity="zero">لا توجد نماذج</item>
+        <item quantity="one">نموذج واحد</item>
+        <item quantity="two">نموذجان</item>
+        <item quantity="few">%1$d نماذج</item>
+        <item quantity="many">%1$d نموذجًا</item>
+        <item quantity="other">%1$d نموذج</item>
+    </plurals>
     <string name="ia_provider_key_missing">مفتاح API مطلوب</string>
     <string name="ia_provider_enabled">مفعّل</string>
     <string name="ia_provider_disabled">معطّل</string>
@@ -2210,13 +2217,27 @@ ACTION_VIEW
     <string name="ia_import_failed">فشل الاستيراد: %1$s</string>
     <string name="ia_test_provider">مزود الاختبار</string>
     <string name="ia_testing_provider">مزود الاختبار…</string>
-    <string name="ia_provider_test_ok">الاتصال موافق. تم العثور على %1$d نموذج (نماذج)</string>
+    <plurals name="ia_provider_test_ok">
+        <item quantity="zero">الاتصال ناجح. لم يتم العثور على نماذج</item>
+        <item quantity="one">الاتصال ناجح. تم العثور على نموذج واحد</item>
+        <item quantity="two">الاتصال ناجح. تم العثور على نموذجين</item>
+        <item quantity="few">الاتصال ناجح. تم العثور على %1$d نماذج</item>
+        <item quantity="many">الاتصال ناجح. تم العثور على %1$d نموذجًا</item>
+        <item quantity="other">الاتصال ناجح. تم العثور على %1$d نموذج</item>
+    </plurals>
     <string name="ia_provider_test_failed">فشل الاتصال: %1$s</string>
     <string name="ia_share_provider">مزود المشاركة</string>
     <string name="ia_delete_provider">حذف الموفر</string>
     <string name="ia_delete_provider_message">هل تريد حذف %1$s من مقدمي الخدمة؟</string>
     <string name="ia_fetching_models">جلب النماذج من %1$s…</string>
-    <string name="ia_models_fetched">تم جلب %1$d النموذج (النماذج)</string>
+    <plurals name="ia_models_fetched">
+        <item quantity="zero">لم يتم جلب أي نموذج</item>
+        <item quantity="one">تم جلب نموذج واحد</item>
+        <item quantity="two">تم جلب نموذجين</item>
+        <item quantity="few">تم جلب %1$d نماذج</item>
+        <item quantity="many">تم جلب %1$d نموذجًا</item>
+        <item quantity="other">تم جلب %1$d نموذج</item>
+    </plurals>
     <string name="ia_fetch_models_failed">فشل الجلب: %1$s</string>
     <string name="ia_api_key_required">مفتاح API مطلوب</string>
     <string name="ia_save">حفظ</string>
@@ -2758,14 +2779,35 @@ ACTION_VIEW
     <string name="chat_debug_enabled_message">تم تمكين تصحيح الأخطاء - سيتم عرض مقاييس جميع التفاعلات هنا.</string>
     <string name="chat_diagnostic_code_label">رمز التشخيص: %1$s</string>
     <string name="chat_diff_action_discard_all">تجاهل الكل</string>
-    <string name="chat_diff_bulk_accept_result">%1$d تم قبول التغيير (التغييرات).</string>
+    <plurals name="chat_diff_bulk_accept_result">
+        <item quantity="zero">لم يتم قبول أي تغيير.</item>
+        <item quantity="one">تم قبول تغيير واحد.</item>
+        <item quantity="two">تم قبول تغييرين.</item>
+        <item quantity="few">تم قبول %1$d تغييرات.</item>
+        <item quantity="many">تم قبول %1$d تغييرًا.</item>
+        <item quantity="other">تم قبول %1$d تغيير.</item>
+    </plurals>
     <string name="chat_diff_bulk_discard_confirm_message">هل تريد تجاهل جميع تغييرات الملفات المعلقة؟</string>
     <string name="chat_diff_bulk_discard_confirm_title">تجاهل كافة التغييرات</string>
-    <string name="chat_diff_bulk_discard_result">%1$d تم تجاهل التغيير (التغييرات).</string>
+    <plurals name="chat_diff_bulk_discard_result">
+        <item quantity="zero">لم يتم تجاهل أي تغيير.</item>
+        <item quantity="one">تم تجاهل تغيير واحد.</item>
+        <item quantity="two">تم تجاهل تغييرين.</item>
+        <item quantity="few">تم تجاهل %1$d تغييرات.</item>
+        <item quantity="many">تم تجاهل %1$d تغييرًا.</item>
+        <item quantity="other">تم تجاهل %1$d تغيير.</item>
+    </plurals>
     <string name="chat_diff_collapse_cd">طي فرق الملف</string>
     <string name="chat_diff_expand_cd">قم بتوسيع فرق الملف</string>
     <string name="chat_diff_file_row_cd">تم تغيير الملف: %1$s. انقر لعرض الفرق.</string>
-    <string name="chat_diff_files_changed">قام الوكيل بتغيير %1$d ملف (ملفات)</string>
+    <plurals name="chat_diff_files_changed">
+        <item quantity="zero">لم يغيّر الوكيل أي ملف</item>
+        <item quantity="one">قام الوكيل بتغيير ملف واحد</item>
+        <item quantity="two">قام الوكيل بتغيير ملفين</item>
+        <item quantity="few">قام الوكيل بتغيير %1$d ملفات</item>
+        <item quantity="many">قام الوكيل بتغيير %1$d ملفًا</item>
+        <item quantity="other">قام الوكيل بتغيير %1$d ملف</item>
+    </plurals>
     <string name="chat_diff_kind_added">تمت الإضافة</string>
     <string name="chat_diff_kind_deleted">تم الحذف</string>
     <string name="chat_diff_kind_modified">معدل</string>
@@ -2806,7 +2848,14 @@ ACTION_VIEW
     <string name="chat_permissions_label">الأذونات</string>
     <string name="chat_plan_all_required_complete">تم الانتهاء من جميع الخطوات المطلوبة.</string>
     <string name="chat_plan_attachment_message">رسالة تحتوي على مرفقات أو مراجع.</string>
-    <string name="chat_plan_changed_files">%1$d ملف (ملفات) تحتوي على تغييرات محلية</string>
+    <plurals name="chat_plan_changed_files">
+        <item quantity="zero">لا توجد ملفات تحتوي على تغييرات محلية</item>
+        <item quantity="one">ملف واحد يحتوي على تغييرات محلية</item>
+        <item quantity="two">ملفان يحتويان على تغييرات محلية</item>
+        <item quantity="few">%1$d ملفات تحتوي على تغييرات محلية</item>
+        <item quantity="many">%1$d ملفًا يحتوي على تغييرات محلية</item>
+        <item quantity="other">%1$d ملف يحتوي على تغييرات محلية</item>
+    </plurals>
     <string name="chat_plan_changes_title">التغييرات</string>
     <string name="chat_plan_complete_preparing">اكتملت الخطوات؛ إعداد الرد النهائي.</string>
     <string name="chat_plan_context_message">تظهر المراجع والملفات والصور هنا أثناء التنفيذ.</string>
@@ -2814,13 +2863,27 @@ ACTION_VIEW
     <string name="chat_plan_executing">جارٍ التنفيذ…</string>
     <string name="chat_plan_execution_title">تنفيذ</string>
     <string name="chat_plan_finalization_title">وضع اللمسات النهائية</string>
-    <string name="chat_plan_remaining_required">%1$d لا تزال الخطوة (الخطوات) المطلوبة معلقة.</string>
+    <plurals name="chat_plan_remaining_required">
+        <item quantity="zero">لا توجد خطوات مطلوبة معلقة.</item>
+        <item quantity="one">لا تزال خطوة مطلوبة واحدة معلقة.</item>
+        <item quantity="two">لا تزال خطوتان مطلوبتان معلقتان.</item>
+        <item quantity="few">لا تزال %1$d خطوات مطلوبة معلقة.</item>
+        <item quantity="many">لا تزال %1$d خطوة مطلوبة معلقة.</item>
+        <item quantity="other">لا تزال %1$d خطوة مطلوبة معلقة.</item>
+    </plurals>
     <string name="chat_plan_request_title">طلب</string>
     <string name="chat_plan_required_step">الخطوة المطلوبة</string>
     <string name="chat_plan_response_generated">تم إنشاء الاستجابة</string>
     <string name="chat_plan_start_message">أرسل رسالة لبدء الخطة.</string>
     <string name="chat_plan_status_failed">فشل</string>
-    <string name="chat_plan_tools_errors">%1$d الأداة (الأدوات) التي بها أخطاء يجب مراجعتها</string>
+    <plurals name="chat_plan_tools_errors">
+        <item quantity="zero">لا توجد أدوات بها أخطاء</item>
+        <item quantity="one">أداة واحدة بها أخطاء يجب مراجعتها</item>
+        <item quantity="two">أداتان بهما أخطاء يجب مراجعتهما</item>
+        <item quantity="few">%1$d أدوات بها أخطاء يجب مراجعتها</item>
+        <item quantity="many">%1$d أداة بها أخطاء يجب مراجعتها</item>
+        <item quantity="other">%1$d أداة بها أخطاء يجب مراجعتها</item>
+    </plurals>
     <string name="chat_plan_tools_suffix">الأدوات: %1$s</string>
     <string name="chat_plan_waiting_completion">في انتظار الانتهاء</string>
     <string name="chat_plan_waiting_completion_period">في انتظار الانتهاء.</string>
@@ -4270,7 +4333,14 @@ ACTION_VIEW
     <string name="ui_rename_occurrences">إعادة تسمية كل تكرارات &quot;%1$s&quot; في الملف</string>
     <string name="ui_backup_naming_help">يحدد هذا كيفية تسمية ملفات نسخ SWB الاحتياطية.\nالمتغيرات المتاحة:\n - $projectName - اسم المشروع\n - $versionCode - رمز إصدار التطبيق\n - $versionName - اسم إصدار التطبيق\n - $pkgName - اسم حزمة التطبيق\n - $timeInMs - وقت النسخ الاحتياطي بالمللي ثانية\n\nيمكنك أيضًا استخدام صيغة تنسيق التاريخ في Java، مثال:\n$time(yyyy-MM-dd HHmmss)\n</string>
     <string name="ui_local_library_used_warning">هذه المكتبة &quot;%1$s&quot; مستخدمة بالفعل في مشروعك. قد تؤدي إزالتها إلى تعطيل مشروعك.\nهل تريد متابعة الإزالة؟</string>
-    <string name="ui_palettes_count">%1$d لوحات</string>
+    <plurals name="ui_palettes_count">
+        <item quantity="zero">لا توجد لوحات</item>
+        <item quantity="one">لوحة واحدة</item>
+        <item quantity="two">لوحتان</item>
+        <item quantity="few">%1$d لوحات</item>
+        <item quantity="many">%1$d لوحة</item>
+        <item quantity="other">%1$d لوحة</item>
+    </plurals>
     <string name="ui_edit_palette">تعديل لوحة الألوان</string>
     <string name="ui_add_new_command">إضافة أمر جديد</string>
     <string name="ui_release_to_see_actions">أفلت لعرض الإجراءات</string>
@@ -4844,7 +4914,14 @@ ACTION_VIEW
     <string name="about_release_beta">بيتا</string>
     <string name="about_release_official">رسمي</string>
     <string name="about_team_maintainer">مشرف هذا المستودع.</string>
-    <string name="about_team_contributions">%1$d مساهمة في هذا المستودع.</string>
+    <plurals name="about_team_contributions">
+        <item quantity="zero">لا توجد مساهمات في هذا المستودع.</item>
+        <item quantity="one">مساهمة واحدة في هذا المستودع.</item>
+        <item quantity="two">مساهمتان في هذا المستودع.</item>
+        <item quantity="few">%1$d مساهمات في هذا المستودع.</item>
+        <item quantity="many">%1$d مساهمة في هذا المستودع.</item>
+        <item quantity="other">%1$d مساهمة في هذا المستودع.</item>
+    </plurals>
     <string name="chat_tool_status_analyzing_files">جارٍ تحليل ملفات المشروع…</string>
     <string name="chat_tool_status_applying_changes">جارٍ تطبيق التغييرات على المشروع…</string>
     <string name="chat_tool_status_running_tool">جارٍ تشغيل الأداة…</string>

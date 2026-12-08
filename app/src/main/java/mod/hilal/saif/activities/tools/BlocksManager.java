@@ -335,7 +335,7 @@ public class BlocksManager extends BaseAppCompatActivity {
         if (pallet_listmap.isEmpty()) {
             binding.paletteCount.setText(R.string.ui_no_palettes);
         } else {
-            binding.paletteCount.setText(Helper.getResString(R.string.ui_palettes_count, pallet_listmap.size()));
+            binding.paletteCount.setText(Helper.getQuantityString(R.plurals.ui_palettes_count, pallet_listmap.size(), pallet_listmap.size()));
         }
     }
 

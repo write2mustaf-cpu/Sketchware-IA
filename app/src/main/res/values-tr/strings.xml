@@ -2673,7 +2673,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ia_provider_manage_subtitle">Sağlayıcıları ekleyin, anahtarları test edin ve modelleri otomatik olarak keşfedin.</string>
     <string name="ia_provider_add_title">Yapay zeka sağlayıcısı ekle</string>
     <string name="ia_provider_no_models">Henüz model keşfedilmedi</string>
-    <string name="ia_provider_models_count">%1$d model</string>
+    <plurals name="ia_provider_models_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="other">%1$d model</item>
+    </plurals>
     <string name="ia_provider_key_missing">API anahtarı gerekli</string>
     <string name="ia_provider_enabled">Etkin</string>
     <string name="ia_provider_disabled">Devre dışı</string>
@@ -2739,13 +2742,19 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ia_import_failed">İçe aktarma başarısız oldu: %1$s</string>
     <string name="ia_test_provider">Test sağlayıcı</string>
     <string name="ia_testing_provider">Test sağlayıcısı…</string>
-    <string name="ia_provider_test_ok">Bağlantı tamam. %1$d model(ler)i bulundu</string>
+    <plurals name="ia_provider_test_ok">
+        <item quantity="one">Bağlantı tamam. %1$d model(ler)i bulundu</item>
+        <item quantity="other">Bağlantı tamam. %1$d model(ler)i bulundu</item>
+    </plurals>
     <string name="ia_provider_test_failed">Bağlantı başarısız oldu: %1$s</string>
     <string name="ia_share_provider">Sağlayıcıyı paylaş</string>
     <string name="ia_delete_provider">Sağlayıcıyı sil</string>
     <string name="ia_delete_provider_message">%1$s sağlayıcılardan silinsin mi?</string>
     <string name="ia_fetching_models">%1$s\'ten modeller getiriliyor…</string>
-    <string name="ia_models_fetched">%1$d model(ler)i getirildi</string>
+    <plurals name="ia_models_fetched">
+        <item quantity="one">%1$d model(ler)i getirildi</item>
+        <item quantity="other">%1$d model(ler)i getirildi</item>
+    </plurals>
     <string name="ia_fetch_models_failed">Getirme başarısız oldu: %1$s</string>
     <string name="ia_api_key_required">API anahtarı gerekli</string>
     <string name="ia_save">Kaydet</string>
@@ -3292,14 +3301,23 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="chat_debug_enabled_message">Hata ayıklama etkin — tüm etkileşimlere ilişkin ölçümler burada gösterilecektir.</string>
     <string name="chat_diagnostic_code_label">Teşhis kodu: %1$s</string>
     <string name="chat_diff_action_discard_all">Tümünü sil</string>
-    <string name="chat_diff_bulk_accept_result">%1$d değişiklik(ler)i kabul edildi.</string>
+    <plurals name="chat_diff_bulk_accept_result">
+        <item quantity="one">%1$d değişiklik(ler)i kabul edildi.</item>
+        <item quantity="other">%1$d değişiklik(ler)i kabul edildi.</item>
+    </plurals>
     <string name="chat_diff_bulk_discard_confirm_message">Bekleyen tüm dosya değişiklikleri silinsin mi?</string>
     <string name="chat_diff_bulk_discard_confirm_title">Tüm değişiklikleri iptal et</string>
-    <string name="chat_diff_bulk_discard_result">%1$d değişiklik(ler)i atıldı.</string>
+    <plurals name="chat_diff_bulk_discard_result">
+        <item quantity="one">%1$d değişiklik(ler)i atıldı.</item>
+        <item quantity="other">%1$d değişiklik(ler)i atıldı.</item>
+    </plurals>
     <string name="chat_diff_collapse_cd">Dosya farkını daralt</string>
     <string name="chat_diff_expand_cd">Dosya farkını genişlet</string>
     <string name="chat_diff_file_row_cd">Değiştirilen dosya: %1$s. Farkı görüntülemek için dokunun.</string>
-    <string name="chat_diff_files_changed">Temsilci %1$d dosyalarını değiştirdi</string>
+    <plurals name="chat_diff_files_changed">
+        <item quantity="one">Temsilci %1$d dosyalarını değiştirdi</item>
+        <item quantity="other">Temsilci %1$d dosyalarını değiştirdi</item>
+    </plurals>
     <string name="chat_diff_kind_added">Eklendi</string>
     <string name="chat_diff_kind_deleted">Silindi</string>
     <string name="chat_diff_kind_modified">Değiştirildi</string>
@@ -3340,7 +3358,10 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="chat_permissions_label">İzinler</string>
     <string name="chat_plan_all_required_complete">Gerekli tüm adımlar tamamlandı.</string>
     <string name="chat_plan_attachment_message">Ekleri veya referansları olan mesaj.</string>
-    <string name="chat_plan_changed_files">Yerel değişikliklerle %1$d dosyası/dosyaları</string>
+    <plurals name="chat_plan_changed_files">
+        <item quantity="one">Yerel değişikliklerle %1$d dosyası/dosyaları</item>
+        <item quantity="other">Yerel değişikliklerle %1$d dosyası/dosyaları</item>
+    </plurals>
     <string name="chat_plan_changes_title">Değişiklikler</string>
     <string name="chat_plan_complete_preparing">Tamamlanan adımlar; Nihai yanıt hazırlanıyor.</string>
     <string name="chat_plan_context_message">Referanslar, dosyalar ve resimler yürütme sırasında burada görünür.</string>
@@ -3348,13 +3369,19 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="chat_plan_executing">Çalışıyor…</string>
     <string name="chat_plan_execution_title">Yürütme</string>
     <string name="chat_plan_finalization_title">Sonuçlandırma</string>
-    <string name="chat_plan_remaining_required">%1$d gerekli adım(lar) hala beklemede.</string>
+    <plurals name="chat_plan_remaining_required">
+        <item quantity="one">%1$d gerekli adım(lar) hala beklemede.</item>
+        <item quantity="other">%1$d gerekli adım(lar) hala beklemede.</item>
+    </plurals>
     <string name="chat_plan_request_title">İstek</string>
     <string name="chat_plan_required_step">gerekli adım</string>
     <string name="chat_plan_response_generated">Yanıt oluşturuldu</string>
     <string name="chat_plan_start_message">Bir plan başlatmak için mesaj gönderin.</string>
     <string name="chat_plan_status_failed">Başarısız</string>
-    <string name="chat_plan_tools_errors">İncelenecek hataları olan %1$d araç(lar)ı</string>
+    <plurals name="chat_plan_tools_errors">
+        <item quantity="one">İncelenecek hataları olan %1$d araç(lar)ı</item>
+        <item quantity="other">İncelenecek hataları olan %1$d araç(lar)ı</item>
+    </plurals>
     <string name="chat_plan_tools_suffix">araçlar: %1$s</string>
     <string name="chat_plan_waiting_completion">Tamamlanması bekleniyor</string>
     <string name="chat_plan_waiting_completion_period">Tamamlanması bekleniyor.</string>
@@ -4801,7 +4828,10 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     <string name="ui_rename_occurrences">Dosyadaki "%1$s" oluşumlarını yeniden adlandırın</string>
     <string name="ui_backup_naming_help">Bu, SWB yedekleme dosyalarının nasıl adlandırılacağını tanımlar.\nKullanılabilir değişkenler:\n - $projectName - Proje adı\n - $versionCode - Uygulama sürümü kodu\n - $versionName - Uygulama sürümü adı\n - $pkgName - Uygulama paketi adı\n - $timeInMs - Yedekleme sırasındaki süre milisaniye\n\nAyrıca Java tarih biçimi sözdizimini de kullanabilirsiniz, örneğin:\n$zaman(yyyy-AA-gg HHmmss)\n</string>
     <string name="ui_local_library_used_warning">Bu kütüphane "%1$s" projenizde zaten kullanılıyor. Bunu kaldırmak projenizi bozabilir.\nKaldırmaya devam etmek istiyor musunuz?</string>
-    <string name="ui_palettes_count">%1$d Paletler</string>
+    <plurals name="ui_palettes_count">
+        <item quantity="one">%1$d Paletler</item>
+        <item quantity="other">%1$d Paletler</item>
+    </plurals>
     <string name="ui_edit_palette">Paleti düzenle</string>
     <string name="ui_add_new_command">Yeni komut ekle</string>
     <string name="ui_release_to_see_actions">Eylemleri görmek için bırakın</string>
@@ -4838,4 +4868,8 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     
     
     
+    <plurals name="about_team_contributions">
+        <item quantity="one">Bu depoda %1$d katkı.</item>
+        <item quantity="other">Bu depoda %1$d katkı.</item>
+    </plurals>
 </resources>

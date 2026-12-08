@@ -2699,7 +2699,14 @@ Please try again later"</string>
     <string name="ia_provider_manage_subtitle">Add providers, test keys, and discover models automatically.</string>
     <string name="ia_provider_add_title">Add AI provider</string>
     <string name="ia_provider_no_models">No models discovered yet</string>
-    <string name="ia_provider_models_count">%1$d model(s)</string>
+    <plurals name="ia_provider_models_count">
+        <item quantity="zero">%1$d models</item>
+        <item quantity="one">%1$d model</item>
+        <item quantity="two">%1$d models</item>
+        <item quantity="few">%1$d models</item>
+        <item quantity="many">%1$d models</item>
+        <item quantity="other">%1$d models</item>
+    </plurals>
     <string name="ia_provider_key_missing">API key required</string>
     <string name="ia_provider_enabled">Enabled</string>
     <string name="ia_provider_disabled">Disabled</string>
@@ -2765,13 +2772,27 @@ Please try again later"</string>
     <string name="ia_import_failed">Import failed: %1$s</string>
     <string name="ia_test_provider">Test provider</string>
     <string name="ia_testing_provider">Testing provider…</string>
-    <string name="ia_provider_test_ok">Connection OK. Found %1$d model(s)</string>
+    <plurals name="ia_provider_test_ok">
+        <item quantity="zero">Connection OK. Found %1$d models</item>
+        <item quantity="one">Connection OK. Found %1$d model</item>
+        <item quantity="two">Connection OK. Found %1$d models</item>
+        <item quantity="few">Connection OK. Found %1$d models</item>
+        <item quantity="many">Connection OK. Found %1$d models</item>
+        <item quantity="other">Connection OK. Found %1$d models</item>
+    </plurals>
     <string name="ia_provider_test_failed">Connection failed: %1$s</string>
     <string name="ia_share_provider">Share provider</string>
     <string name="ia_delete_provider">Delete provider</string>
     <string name="ia_delete_provider_message">Delete %1$s from providers?</string>
     <string name="ia_fetching_models">Fetching models from %1$s…</string>
-    <string name="ia_models_fetched">Fetched %1$d model(s)</string>
+    <plurals name="ia_models_fetched">
+        <item quantity="zero">Fetched %1$d models</item>
+        <item quantity="one">Fetched %1$d model</item>
+        <item quantity="two">Fetched %1$d models</item>
+        <item quantity="few">Fetched %1$d models</item>
+        <item quantity="many">Fetched %1$d models</item>
+        <item quantity="other">Fetched %1$d models</item>
+    </plurals>
     <string name="ia_fetch_models_failed">Fetch failed: %1$s</string>
     <string name="ia_api_key_required">API key is required</string>
     <string name="ia_save">Save</string>
@@ -3324,14 +3345,35 @@ Please try again later"</string>
     <string name="chat_debug_enabled_message">Debug enabled — metrics for all interactions will be shown here.</string>
     <string name="chat_diagnostic_code_label">Diagnostic code: %1$s</string>
     <string name="chat_diff_action_discard_all">Discard all</string>
-    <string name="chat_diff_bulk_accept_result">%1$d change(s) accepted.</string>
+    <plurals name="chat_diff_bulk_accept_result">
+        <item quantity="zero">%1$d changes accepted.</item>
+        <item quantity="one">%1$d change accepted.</item>
+        <item quantity="two">%1$d changes accepted.</item>
+        <item quantity="few">%1$d changes accepted.</item>
+        <item quantity="many">%1$d changes accepted.</item>
+        <item quantity="other">%1$d changes accepted.</item>
+    </plurals>
     <string name="chat_diff_bulk_discard_confirm_message">Discard all pending file changes?</string>
     <string name="chat_diff_bulk_discard_confirm_title">Discard all changes</string>
-    <string name="chat_diff_bulk_discard_result">%1$d change(s) discarded.</string>
+    <plurals name="chat_diff_bulk_discard_result">
+        <item quantity="zero">%1$d changes discarded.</item>
+        <item quantity="one">%1$d change discarded.</item>
+        <item quantity="two">%1$d changes discarded.</item>
+        <item quantity="few">%1$d changes discarded.</item>
+        <item quantity="many">%1$d changes discarded.</item>
+        <item quantity="other">%1$d changes discarded.</item>
+    </plurals>
     <string name="chat_diff_collapse_cd">Collapse file diff</string>
     <string name="chat_diff_expand_cd">Expand file diff</string>
     <string name="chat_diff_file_row_cd">Changed file: %1$s. Tap to view the diff.</string>
-    <string name="chat_diff_files_changed">Agent changed %1$d file(s)</string>
+    <plurals name="chat_diff_files_changed">
+        <item quantity="zero">Agent changed %1$d files</item>
+        <item quantity="one">Agent changed %1$d file</item>
+        <item quantity="two">Agent changed %1$d files</item>
+        <item quantity="few">Agent changed %1$d files</item>
+        <item quantity="many">Agent changed %1$d files</item>
+        <item quantity="other">Agent changed %1$d files</item>
+    </plurals>
     <string name="chat_diff_kind_added">Added</string>
     <string name="chat_diff_kind_deleted">Deleted</string>
     <string name="chat_diff_kind_modified">Modified</string>
@@ -3372,7 +3414,14 @@ Please try again later"</string>
     <string name="chat_permissions_label">Permissions</string>
     <string name="chat_plan_all_required_complete">All required steps have been completed.</string>
     <string name="chat_plan_attachment_message">Message with attachments or references.</string>
-    <string name="chat_plan_changed_files">%1$d file(s) with local changes</string>
+    <plurals name="chat_plan_changed_files">
+        <item quantity="zero">%1$d files with local changes</item>
+        <item quantity="one">%1$d file with local changes</item>
+        <item quantity="two">%1$d files with local changes</item>
+        <item quantity="few">%1$d files with local changes</item>
+        <item quantity="many">%1$d files with local changes</item>
+        <item quantity="other">%1$d files with local changes</item>
+    </plurals>
     <string name="chat_plan_changes_title">Changes</string>
     <string name="chat_plan_complete_preparing">Steps completed; preparing final response.</string>
     <string name="chat_plan_context_message">References, files, and images appear here during execution.</string>
@@ -3380,13 +3429,27 @@ Please try again later"</string>
     <string name="chat_plan_executing">Running…</string>
     <string name="chat_plan_execution_title">Execution</string>
     <string name="chat_plan_finalization_title">Finalization</string>
-    <string name="chat_plan_remaining_required">%1$d required step(s) still pending.</string>
+    <plurals name="chat_plan_remaining_required">
+        <item quantity="zero">%1$d required steps still pending.</item>
+        <item quantity="one">%1$d required step still pending.</item>
+        <item quantity="two">%1$d required steps still pending.</item>
+        <item quantity="few">%1$d required steps still pending.</item>
+        <item quantity="many">%1$d required steps still pending.</item>
+        <item quantity="other">%1$d required steps still pending.</item>
+    </plurals>
     <string name="chat_plan_request_title">Request</string>
     <string name="chat_plan_required_step">required step</string>
     <string name="chat_plan_response_generated">Response generated</string>
     <string name="chat_plan_start_message">Send a message to start a plan.</string>
     <string name="chat_plan_status_failed">Failed</string>
-    <string name="chat_plan_tools_errors">%1$d tool(s) with errors to review</string>
+    <plurals name="chat_plan_tools_errors">
+        <item quantity="zero">%1$d tools with errors to review</item>
+        <item quantity="one">%1$d tool with errors to review</item>
+        <item quantity="two">%1$d tools with errors to review</item>
+        <item quantity="few">%1$d tools with errors to review</item>
+        <item quantity="many">%1$d tools with errors to review</item>
+        <item quantity="other">%1$d tools with errors to review</item>
+    </plurals>
     <string name="chat_plan_tools_suffix">tools: %1$s</string>
     <string name="chat_plan_waiting_completion">Waiting for completion</string>
     <string name="chat_plan_waiting_completion_period">Waiting for completion.</string>
@@ -4844,7 +4907,14 @@ Tap + to create a channel.</string>
     <string name="ui_rename_occurrences">Rename occurrences of &quot;%1$s&quot; in file</string>
     <string name="ui_backup_naming_help">This defines how SWB backup files get named.\nAvailable variables:\n - $projectName - Project name\n - $versionCode - App version code\n - $versionName - App version name\n - $pkgName - App package name\n - $timeInMs - Time during backup in milliseconds\n\nYou can also use Java date format syntax, for example:\n$time(yyyy-MM-dd HHmmss)\n</string>
     <string name="ui_local_library_used_warning">This library &quot;%1$s&quot; is already used in your project. Removing it may break your project.\nDo you want to continue removing it?</string>
-    <string name="ui_palettes_count">%1$d Palettes</string>
+    <plurals name="ui_palettes_count">
+        <item quantity="zero">%1$d Palettes</item>
+        <item quantity="one">%1$d Palette</item>
+        <item quantity="two">%1$d Palettes</item>
+        <item quantity="few">%1$d Palettes</item>
+        <item quantity="many">%1$d Palettes</item>
+        <item quantity="other">%1$d Palettes</item>
+    </plurals>
     <string name="ui_edit_palette">Edit palette</string>
     <string name="ui_add_new_command">Add new command</string>
     <string name="ui_release_to_see_actions">Release to see the actions</string>
@@ -4882,7 +4952,14 @@ Tap + to create a channel.</string>
     <string name="about_release_beta" tools:ignore="MissingTranslation">Beta</string>
     <string name="about_release_official" tools:ignore="MissingTranslation">Official</string>
     <string name="about_team_maintainer" tools:ignore="MissingTranslation">Maintainer of this repository.</string>
-    <string name="about_team_contributions" tools:ignore="MissingTranslation">%1$d contributions in this repository.</string>
+    <plurals name="about_team_contributions">
+        <item quantity="zero">%1$d contributions in this repository.</item>
+        <item quantity="one">%1$d contribution in this repository.</item>
+        <item quantity="two">%1$d contributions in this repository.</item>
+        <item quantity="few">%1$d contributions in this repository.</item>
+        <item quantity="many">%1$d contributions in this repository.</item>
+        <item quantity="other">%1$d contributions in this repository.</item>
+    </plurals>
     <string name="chat_tool_status_analyzing_files" tools:ignore="MissingTranslation">Analyzing project files…</string>
     <string name="chat_tool_status_applying_changes" tools:ignore="MissingTranslation">Applying project changes…</string>
     <string name="chat_tool_status_running_tool" tools:ignore="MissingTranslation">Running tool…</string>

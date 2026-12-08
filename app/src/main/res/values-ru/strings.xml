@@ -1138,7 +1138,7 @@
     <plurals name="common_word_import_count">
         <item quantity="one">Импортировать %d элемент</item>
         <item quantity="few">Импортировать %d элемента</item>
-        <item quantity="many">Импортировать %d элементов</item>
+        <item quantity="many">Импортировать %d элемента</item>
         <item quantity="other">Импортировать %d элемента</item>
     </plurals>
     <string name="common_word_information">Информация</string>
@@ -2679,7 +2679,12 @@ ACTION_VIEW
     <string name="ia_provider_manage_subtitle">Добавляйте поставщиков, проверяйте ключи и автоматически находите модели.</string>
     <string name="ia_provider_add_title">Добавить поставщика ИИ</string>
     <string name="ia_provider_no_models">Модели ещё не найдены</string>
-    <string name="ia_provider_models_count">%1$d модель(и)</string>
+    <plurals name="ia_provider_models_count">
+        <item quantity="one">%1$d модель(и)</item>
+        <item quantity="few">%1$d модель(и)</item>
+        <item quantity="many">%1$d модель(и)</item>
+        <item quantity="other">%1$d модель(и)</item>
+    </plurals>
     <string name="ia_provider_key_missing">Требуется API-ключ</string>
     <string name="ia_provider_enabled">Включено</string>
     <string name="ia_provider_disabled">Отключено</string>
@@ -2745,13 +2750,23 @@ ACTION_VIEW
     <string name="ia_import_failed">Не удалось импортировать: %1$s.</string>
     <string name="ia_test_provider">Поставщик тестов</string>
     <string name="ia_testing_provider">Поставщик тестирования…</string>
-    <string name="ia_provider_test_ok">Соединение в порядке. Найдены модели %1$d.</string>
+    <plurals name="ia_provider_test_ok">
+        <item quantity="one">Соединение в порядке. Найдены модели %1$d.</item>
+        <item quantity="few">Соединение в порядке. Найдены модели %1$d.</item>
+        <item quantity="many">Соединение в порядке. Найдены модели %1$d.</item>
+        <item quantity="other">Соединение в порядке. Найдены модели %1$d.</item>
+    </plurals>
     <string name="ia_provider_test_failed">Не удалось подключиться: %1$s</string>
     <string name="ia_share_provider">Поставщик акций</string>
     <string name="ia_delete_provider">Удалить провайдера</string>
     <string name="ia_delete_provider_message">Удалить %1$s из провайдеров?</string>
     <string name="ia_fetching_models">Загрузка моделей из %1$s…</string>
-    <string name="ia_models_fetched">Получены модели %1$d.</string>
+    <plurals name="ia_models_fetched">
+        <item quantity="one">Получены модели %1$d.</item>
+        <item quantity="few">Получены модели %1$d.</item>
+        <item quantity="many">Получены модели %1$d.</item>
+        <item quantity="other">Получены модели %1$d.</item>
+    </plurals>
     <string name="ia_fetch_models_failed">Не удалось получить: %1$s.</string>
     <string name="ia_api_key_required">Требуется ключ API</string>
     <string name="ia_save">Сохранить</string>
@@ -3298,14 +3313,29 @@ ACTION_VIEW
     <string name="chat_debug_enabled_message">Отладка включена — здесь будут показаны метрики для всех взаимодействий.</string>
     <string name="chat_diagnostic_code_label">Диагностический код: %1$s</string>
     <string name="chat_diff_action_discard_all">Отбросить все</string>
-    <string name="chat_diff_bulk_accept_result">Изменения %1$d приняты.</string>
+    <plurals name="chat_diff_bulk_accept_result">
+        <item quantity="one">Изменения %1$d приняты.</item>
+        <item quantity="few">Изменения %1$d приняты.</item>
+        <item quantity="many">Изменения %1$d приняты.</item>
+        <item quantity="other">Изменения %1$d приняты.</item>
+    </plurals>
     <string name="chat_diff_bulk_discard_confirm_message">Отменить все ожидающие изменения файлов?</string>
     <string name="chat_diff_bulk_discard_confirm_title">Отменить все изменения</string>
-    <string name="chat_diff_bulk_discard_result">Изменения %1$d отменены.</string>
+    <plurals name="chat_diff_bulk_discard_result">
+        <item quantity="one">Изменения %1$d отменены.</item>
+        <item quantity="few">Изменения %1$d отменены.</item>
+        <item quantity="many">Изменения %1$d отменены.</item>
+        <item quantity="other">Изменения %1$d отменены.</item>
+    </plurals>
     <string name="chat_diff_collapse_cd">Свернуть разницу в файле</string>
     <string name="chat_diff_expand_cd">Развернуть файл diff</string>
     <string name="chat_diff_file_row_cd">Измененный файл: %1$s. Нажмите, чтобы просмотреть разницу.</string>
-    <string name="chat_diff_files_changed">Агент изменил файл(ы) %1$d.</string>
+    <plurals name="chat_diff_files_changed">
+        <item quantity="one">Агент изменил файл(ы) %1$d.</item>
+        <item quantity="few">Агент изменил файл(ы) %1$d.</item>
+        <item quantity="many">Агент изменил файл(ы) %1$d.</item>
+        <item quantity="other">Агент изменил файл(ы) %1$d.</item>
+    </plurals>
     <string name="chat_diff_kind_added">Добавлен</string>
     <string name="chat_diff_kind_deleted">Удалено</string>
     <string name="chat_diff_kind_modified">Модифицированный</string>
@@ -3346,7 +3376,12 @@ ACTION_VIEW
     <string name="chat_permissions_label">Разрешения</string>
     <string name="chat_plan_all_required_complete">Все необходимые шаги выполнены.</string>
     <string name="chat_plan_attachment_message">Сообщение с вложениями или ссылками.</string>
-    <string name="chat_plan_changed_files">Файл(ы) %1$d с локальными изменениями</string>
+    <plurals name="chat_plan_changed_files">
+        <item quantity="one">Файл(ы) %1$d с локальными изменениями</item>
+        <item quantity="few">Файл(ы) %1$d с локальными изменениями</item>
+        <item quantity="many">Файл(ы) %1$d с локальными изменениями</item>
+        <item quantity="other">Файл(ы) %1$d с локальными изменениями</item>
+    </plurals>
     <string name="chat_plan_changes_title">Изменения</string>
     <string name="chat_plan_complete_preparing">Шаги выполнены; подготовка окончательного ответа.</string>
     <string name="chat_plan_context_message">Ссылки, файлы и изображения появляются здесь во время выполнения.</string>
@@ -3354,13 +3389,23 @@ ACTION_VIEW
     <string name="chat_plan_executing">Выполняется…</string>
     <string name="chat_plan_execution_title">Выполнение</string>
     <string name="chat_plan_finalization_title">Завершение</string>
-    <string name="chat_plan_remaining_required">Требуемые шаги %1$d все еще ожидаются.</string>
+    <plurals name="chat_plan_remaining_required">
+        <item quantity="one">Требуемые шаги %1$d все еще ожидаются.</item>
+        <item quantity="few">Требуемые шаги %1$d все еще ожидаются.</item>
+        <item quantity="many">Требуемые шаги %1$d все еще ожидаются.</item>
+        <item quantity="other">Требуемые шаги %1$d все еще ожидаются.</item>
+    </plurals>
     <string name="chat_plan_request_title">Запрос</string>
     <string name="chat_plan_required_step">необходимый шаг</string>
     <string name="chat_plan_response_generated">Ответ создан</string>
     <string name="chat_plan_start_message">Отправьте сообщение, чтобы начать план.</string>
     <string name="chat_plan_status_failed">Не удалось</string>
-    <string name="chat_plan_tools_errors">Инструмент(ы) %1$d с ошибками для проверки</string>
+    <plurals name="chat_plan_tools_errors">
+        <item quantity="one">Инструмент(ы) %1$d с ошибками для проверки</item>
+        <item quantity="few">Инструмент(ы) %1$d с ошибками для проверки</item>
+        <item quantity="many">Инструмент(ы) %1$d с ошибками для проверки</item>
+        <item quantity="other">Инструмент(ы) %1$d с ошибками для проверки</item>
+    </plurals>
     <string name="chat_plan_tools_suffix">инструменты: %1$s</string>
     <string name="chat_plan_waiting_completion">Ожидание завершения</string>
     <string name="chat_plan_waiting_completion_period">Ждем завершения.</string>
@@ -4807,7 +4852,12 @@ ACTION_VIEW
     <string name="ui_rename_occurrences">Переименуйте вхождения «%1$s» в файле.</string>
     <string name="ui_backup_naming_help">Это определяет, как именуются файлы резервных копий SWB. \nДоступные переменные: \n - $projectName - имя проекта \n - $versionCode - код версии приложения \n - $versionName - имя версии приложения \n - $pkgName - имя пакета приложения \n - $timeInMs - время во время резервного копирования в миллисекунды\n\nВы также можете использовать синтаксис формата даты Java, например: \n$time(гггг-ММ-дд ЧЧммсс)\n</string>
     <string name="ui_local_library_used_warning">Эта библиотека «%1$s» уже используется в вашем проекте. Удаление может привести к поломке вашего проекта. \nХотите продолжить удаление?</string>
-    <string name="ui_palettes_count">%1$d Поддоны</string>
+    <plurals name="ui_palettes_count">
+        <item quantity="one">%1$d Поддоны</item>
+        <item quantity="few">%1$d Поддоны</item>
+        <item quantity="many">%1$d Поддоны</item>
+        <item quantity="other">%1$d Поддоны</item>
+    </plurals>
     <string name="ui_edit_palette">Редактировать палитру</string>
     <string name="ui_add_new_command">Добавить новую команду</string>
     <string name="ui_release_to_see_actions">Отпустите, чтобы увидеть действия</string>
@@ -4844,4 +4894,10 @@ ACTION_VIEW
     <string name="resources_editor_label_strings">Строки</string>
     <string name="resources_editor_label_string">строка</string>
     <string name="view_editor_label_toolbar">Панель инструментов</string>
+    <plurals name="about_team_contributions">
+        <item quantity="one">%1$d вклад в этот репозиторий.</item>
+        <item quantity="few">%1$d вклад в этот репозиторий.</item>
+        <item quantity="many">%1$d вклад в этот репозиторий.</item>
+        <item quantity="other">%1$d вклад в этот репозиторий.</item>
+    </plurals>
 </resources>

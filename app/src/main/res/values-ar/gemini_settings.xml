@@ -4,7 +4,14 @@
     <string name="gemini_save">حفظ</string>
     <string name="gemini_key_required">أدخل مفتاح Gemini API.</string>
     <string name="gemini_loading_models">جارٍ الاستعلام عن النماذج المتاحة…</string>
-    <string name="gemini_saved_models">%1$d نماذج متاحة في الدردشة.</string>
+    <plurals name="gemini_saved_models">
+        <item quantity="zero">لا توجد نماذج متاحة في الدردشة.</item>
+        <item quantity="one">نموذج واحد متاح في الدردشة.</item>
+        <item quantity="two">نموذجان متاحان في الدردشة.</item>
+        <item quantity="few">%1$d نماذج متاحة في الدردشة.</item>
+        <item quantity="many">%1$d نموذجًا متاحًا في الدردشة.</item>
+        <item quantity="other">%1$d نموذج متاح في الدردشة.</item>
+    </plurals>
     <string name="gemini_save_failed">تعذر الحفظ. تحقق من المفتاح والاتصال والوصول إلى النماذج وحاول مرة أخرى.</string>
     <string name="gemini_key_saved_on_device">يوجد مفتاح محفوظ على هذا الجهاز. أدخل مفتاحًا جديدًا لاستبداله.</string>
     <string name="gemini_key_invalid">أدخل مفتاح API صالحًا.</string>

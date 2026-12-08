@@ -719,7 +719,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         VoidPortSettings.setProviderModels(prefs, providerId, modelList);
 
         updateModelsList();
-        Toast.makeText(this, getString(R.string.ia_models_fetched, 1), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getResources().getQuantityString(R.plurals.ia_models_fetched, 1, 1), Toast.LENGTH_SHORT).show();
     }
 
     private void removeModel(String modelId) {
@@ -735,7 +735,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         VoidPortRefreshModelService.refreshProviderAsync(this, providerId, false, result -> {
             if (result.state == VoidPortRefreshModelService.RefreshState.FINISHED) {
                 if (result.models.isEmpty()) {
-                    Toast.makeText(this, getString(R.string.ia_models_fetched, 0), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getResources().getQuantityString(R.plurals.ia_models_fetched, 0, 0), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 ProviderModelFetchSheet.show(this, providerId, providerName,
@@ -760,7 +760,7 @@ public final class ProviderDetailActivity extends BaseAppCompatActivity {
         Toast.makeText(this, R.string.ia_testing_provider, Toast.LENGTH_SHORT).show();
         VoidPortRefreshModelService.refreshProviderAsync(this, providerId, false, result -> {
             if (result.state == VoidPortRefreshModelService.RefreshState.FINISHED) {
-                Toast.makeText(this, getString(R.string.ia_provider_test_ok, result.models.size()),
+                Toast.makeText(this, getResources().getQuantityString(R.plurals.ia_provider_test_ok, result.models.size(), result.models.size()),
                         Toast.LENGTH_SHORT).show();
                 if (!result.models.isEmpty()) {
                     ProviderModelFetchSheet.show(this, providerId, providerName,

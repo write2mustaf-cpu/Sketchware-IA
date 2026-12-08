@@ -21,6 +21,7 @@ import android.widget.TextView;
 
 import androidx.activity.ComponentActivity;
 import androidx.annotation.NonNull;
+import androidx.annotation.PluralsRes;
 import androidx.annotation.StringRes;
 
 import com.google.android.material.textfield.TextInputEditText;
@@ -84,6 +85,11 @@ public class Helper {
 
     public static String getResString(@StringRes int resId, Object... formatArgs) {
         return String.format(java.util.Locale.ROOT, getResString(resId), formatArgs);
+    }
+
+    public static String getQuantityString(@PluralsRes int resId, int quantity, Object... formatArgs) {
+        Context context = getContext();
+        return context == null ? "" : context.getResources().getQuantityString(resId, quantity, formatArgs);
     }
 
     public static View.OnClickListener getBackPressedClickListener(ComponentActivity activity) {

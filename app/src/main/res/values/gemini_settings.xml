@@ -4,7 +4,14 @@
     <string name="gemini_save" tools:ignore="MissingTranslation">Save</string>
     <string name="gemini_key_required" tools:ignore="MissingTranslation">Enter the Gemini API key.</string>
     <string name="gemini_loading_models" tools:ignore="MissingTranslation">Checking available models…</string>
-    <string name="gemini_saved_models" tools:ignore="MissingTranslation">%1$d models available in chat.</string>
+    <plurals name="gemini_saved_models" tools:ignore="MissingTranslation">
+        <item quantity="zero">%1$d models available in chat.</item>
+        <item quantity="one">%1$d model available in chat.</item>
+        <item quantity="two">%1$d models available in chat.</item>
+        <item quantity="few">%1$d models available in chat.</item>
+        <item quantity="many">%1$d models available in chat.</item>
+        <item quantity="other">%1$d models available in chat.</item>
+    </plurals>
     <string name="gemini_save_failed" tools:ignore="MissingTranslation">Could not save. Check the key, connection, and model access, then try again.</string>
     <string name="gemini_key_saved_on_device" tools:ignore="MissingTranslation">A key is saved on this device. Enter a new key to replace it.</string>
     <string name="gemini_key_invalid" tools:ignore="MissingTranslation">Enter a valid API key.</string>

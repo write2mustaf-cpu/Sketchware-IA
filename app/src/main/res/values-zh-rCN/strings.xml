@@ -2676,7 +2676,9 @@ ACTION_VIEW
     <string name="ia_provider_manage_subtitle">添加提供商、测试密钥并自动发现模型。</string>
     <string name="ia_provider_add_title">添加 AI 提供商</string>
     <string name="ia_provider_no_models">尚未发现模型</string>
-    <string name="ia_provider_models_count">%1$d 个模型</string>
+    <plurals name="ia_provider_models_count">
+        <item quantity="other">%1$d 个模型</item>
+    </plurals>
     <string name="ia_provider_key_missing">需要 API 密钥</string>
     <string name="ia_provider_enabled">已启用</string>
     <string name="ia_provider_disabled">已停用</string>
@@ -2742,13 +2744,17 @@ ACTION_VIEW
     <string name="ia_import_failed">导入失败：%1$s</string>
     <string name="ia_test_provider">测试提供商</string>
     <string name="ia_testing_provider">测试提供商…</string>
-    <string name="ia_provider_test_ok">连接正常。找到 %1$d 型号</string>
+    <plurals name="ia_provider_test_ok">
+        <item quantity="other">连接正常。找到 %1$d 型号</item>
+    </plurals>
     <string name="ia_provider_test_failed">连接失败：%1$s</string>
     <string name="ia_share_provider">共享提供商</string>
     <string name="ia_delete_provider">删除提供商</string>
     <string name="ia_delete_provider_message">从提供商中删除 %1$s 吗？</string>
     <string name="ia_fetching_models">正在从 %1$s 获取模型…</string>
-    <string name="ia_models_fetched">已获取 %1$d 模型</string>
+    <plurals name="ia_models_fetched">
+        <item quantity="other">已获取 %1$d 模型</item>
+    </plurals>
     <string name="ia_fetch_models_failed">获取失败：%1$s</string>
     <string name="ia_api_key_required">需要 API 密钥</string>
     <string name="ia_save">保存</string>
@@ -3295,14 +3301,20 @@ ACTION_VIEW
     <string name="chat_debug_enabled_message">启用调试 - 所有交互的指标将在此处显示。</string>
     <string name="chat_diagnostic_code_label">诊断代码：%1$s</string>
     <string name="chat_diff_action_discard_all">全部丢弃</string>
-    <string name="chat_diff_bulk_accept_result">%1$d 变更已接受。</string>
+    <plurals name="chat_diff_bulk_accept_result">
+        <item quantity="other">%1$d 变更已接受。</item>
+    </plurals>
     <string name="chat_diff_bulk_discard_confirm_message">放弃所有挂起的文件更改？</string>
     <string name="chat_diff_bulk_discard_confirm_title">放弃所有更改</string>
-    <string name="chat_diff_bulk_discard_result">%1$d 更改被丢弃。</string>
+    <plurals name="chat_diff_bulk_discard_result">
+        <item quantity="other">%1$d 更改被丢弃。</item>
+    </plurals>
     <string name="chat_diff_collapse_cd">折叠文件差异</string>
     <string name="chat_diff_expand_cd">展开文件差异</string>
     <string name="chat_diff_file_row_cd">更改的文件：%1$s。点击查看差异。</string>
-    <string name="chat_diff_files_changed">代理更改了 %1$d 文件</string>
+    <plurals name="chat_diff_files_changed">
+        <item quantity="other">代理更改了 %1$d 文件</item>
+    </plurals>
     <string name="chat_diff_kind_added">额外</string>
     <string name="chat_diff_kind_deleted">已删除</string>
     <string name="chat_diff_kind_modified">修改的</string>
@@ -3343,7 +3355,9 @@ ACTION_VIEW
     <string name="chat_permissions_label">权限</string>
     <string name="chat_plan_all_required_complete">所有必需的步骤均已完成。</string>
     <string name="chat_plan_attachment_message">带有附件或参考文献的消息。</string>
-    <string name="chat_plan_changed_files">具有本地更改的 %1$d 文件</string>
+    <plurals name="chat_plan_changed_files">
+        <item quantity="other">具有本地更改的 %1$d 文件</item>
+    </plurals>
     <string name="chat_plan_changes_title">变化</string>
     <string name="chat_plan_complete_preparing">步骤已完成；准备最终回应。</string>
     <string name="chat_plan_context_message">执行期间参考、文件和图像出现在此处。</string>
@@ -3351,13 +3365,17 @@ ACTION_VIEW
     <string name="chat_plan_executing">正在运行…</string>
     <string name="chat_plan_execution_title">执行</string>
     <string name="chat_plan_finalization_title">最终确定</string>
-    <string name="chat_plan_remaining_required">%1$d 所需的步骤仍待处理。</string>
+    <plurals name="chat_plan_remaining_required">
+        <item quantity="other">%1$d 所需的步骤仍待处理。</item>
+    </plurals>
     <string name="chat_plan_request_title">请求</string>
     <string name="chat_plan_required_step">所需步骤</string>
     <string name="chat_plan_response_generated">生成响应</string>
     <string name="chat_plan_start_message">发送消息以开始计划。</string>
     <string name="chat_plan_status_failed">失败</string>
-    <string name="chat_plan_tools_errors">%1$d 工具有错误需要检查</string>
+    <plurals name="chat_plan_tools_errors">
+        <item quantity="other">%1$d 工具有错误需要检查</item>
+    </plurals>
     <string name="chat_plan_tools_suffix">工具：%1$s</string>
     <string name="chat_plan_waiting_completion">等待完成</string>
     <string name="chat_plan_waiting_completion_period">等待完成。</string>
@@ -4804,7 +4822,9 @@ ACTION_VIEW
     <string name="ui_rename_occurrences">重命名文件中出现的“%1$s”</string>
     <string name="ui_backup_naming_help">这定义了 SWB 备份文件的命名方式。\n可用变量：\n - $projectName - 项目名称\n - $versionCode - 应用程序版本代码\n - $versionName - 应用程序版本名称\n - $pkgName - 应用程序包名称\n - $timeInMs - 备份期间的时间毫秒\n\n也可以使用Java日期格式语法，例如：\n$time(yyyy-MM-dd HHmmss)\n</string>
     <string name="ui_local_library_used_warning">该库“%1$s”已在您的项目中使用。删除它可能会破坏您的项目。\n您想继续删除它吗？</string>
-    <string name="ui_palettes_count">%1$d托盘</string>
+    <plurals name="ui_palettes_count">
+        <item quantity="other">%1$d托盘</item>
+    </plurals>
     <string name="ui_edit_palette">编辑调色板</string>
     <string name="ui_add_new_command">添加新命令</string>
     <string name="ui_release_to_see_actions">松开即可查看操作</string>
@@ -4838,4 +4858,7 @@ ACTION_VIEW
     <string name="resources_editor_label_strings">字符串</string>
     <string name="resources_editor_label_string">字符串</string>
     <string name="view_editor_label_toolbar">工具栏</string>
+    <plurals name="about_team_contributions">
+        <item quantity="other">此仓库中有 %1$d 项贡献。</item>
+    </plurals>
 </resources>

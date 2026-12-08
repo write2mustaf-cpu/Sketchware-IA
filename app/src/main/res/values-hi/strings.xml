@@ -1940,7 +1940,6 @@
     <string name="github_sync_remote_changed">अंतिम पुश के बाद GitHub पर शाखा बदल गई। दूरस्थ परिवर्तनों को ओवरराइट करने से बचने के लिए अपलोड करने से पहले पुनः कनेक्ट या सिंक्रोनाइज़ करें।</string>
     <string name="github_sync_file_too_large">फ़ाइल 5 एमबी से अधिक है: %1$s</string>
     <string name="github_sync_snapshot_too_large">स्नैपशॉट 40 एमबी से अधिक है</string>
-    <string name="github_sync_too_many_files">स्नैपशॉट %1$d फ़ाइलों से अधिक है</string>
     <string name="github_sync_file_too_large_to_read">फ़ाइल बहुत बड़ी है</string>
     <string name="github_sync_file_read_failed">%1$s पढ़ने में विफल</string>
     <string name="github_sync_token_required">GitHub सेटिंग्स में एक टोकन कॉन्फ़िगर करें</string>
@@ -3148,7 +3147,6 @@ ACTION_VIEW
     <string name="p2p_store_network_title">पी2पी नेटवर्क</string>
     <string name="p2p_store_starting">पी2पी नेटवर्क शुरू हो रहा है…</string>
     <string name="p2p_store_start_failed">P2P नेटवर्क प्रारंभ नहीं हो सका: %1$s</string>
-    <string name="p2p_store_status">%1$d DHT नोड्स · %2$d उपयोगकर्ता · %3$s</string>
     <string name="p2p_store_status_sharing">बंटवारे</string>
     <string name="p2p_store_status_not_sharing">साझा नहीं कर रहा हूँ</string>
     <string name="p2p_store_status_waiting_wifi">वाई-फ़ाई की प्रतीक्षा में (केवल वाई-फ़ाई चालू है)</string>
@@ -3194,7 +3192,6 @@ ACTION_VIEW
     <string name="p2p_store_unpublish">अप्रकाशित करें</string>
     <string name="p2p_store_unpublish_confirm">\"%1$s\" का प्रकाशन बंद करें? जिन साथियों के पास पहले से ही यह है, वे अपनी प्रतियां रखते हैं, लेकिन स्टोर इसे हटाए गए के रूप में दिखाएगा।</string>
     <string name="p2p_store_progress_waiting">ऐसे साथियों की तलाश है जिनके पास यह संस्करण है…</string>
-    <string name="p2p_store_progress">%1$d%% · %2$d सहकर्मी · %3$s/s</string>
     <string name="p2p_store_verifying">सत्यापन और आयात…</string>
     <string name="p2p_store_imported">प्रोजेक्ट %1$s के रूप में आयातित</string>
     <string name="p2p_store_download_failed">डाउनलोड विफल: %1$s</string>

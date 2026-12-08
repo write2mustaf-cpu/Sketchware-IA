@@ -742,7 +742,7 @@
     <string name="block_not_head">not</string>
     <string name="block_not_tail" />
     <string name="block_objectanimator_cancel_head" />
-    <string name="block_objectanimator_cancel_tail">cancel</string>
+    <string name="block_objectanimator_cancel_tail" tools:ignore="ButtonCase">cancel</string>
     <string name="block_objectanimator_is_running_head" />
     <string name="block_objectanimator_is_running_tail">is running</string>
     <string name="block_objectanimator_set_duration_body_1">set duration</string>
@@ -1034,7 +1034,7 @@
     <string name="block_timer_after_head" />
     <string name="block_timer_after_tail">ms</string>
     <string name="block_timer_cancel_head" />
-    <string name="block_timer_cancel_tail">cancel</string>
+    <string name="block_timer_cancel_tail" tools:ignore="ButtonCase">cancel</string>
     <string name="block_timer_every_body_1">after</string>
     <string name="block_timer_every_body_2">ms for every</string>
     <string name="block_timer_every_head" />
@@ -1969,7 +1969,6 @@ But, components should be added manually for working correctly."</string>
     <string name="github_sync_remote_changed">The branch changed on GitHub after the last push. Reconnect or synchronize before uploading to avoid overwriting remote changes.</string>
     <string name="github_sync_file_too_large">File exceeds 5 MB: %1$s</string>
     <string name="github_sync_snapshot_too_large">Snapshot exceeds 40 MB</string>
-    <string name="github_sync_too_many_files">Snapshot exceeds %1$d files</string>
     <string name="github_sync_file_too_large_to_read">File is too large</string>
     <string name="github_sync_file_read_failed">Failed to read %1$s</string>
     <string name="github_sync_token_required">Configure a token in GitHub Settings</string>
@@ -3242,7 +3241,6 @@ Please try again later"</string>
     <string name="p2p_store_network_title">P2P network</string>
     <string name="p2p_store_starting">Starting the P2P network…</string>
     <string name="p2p_store_start_failed">The P2P network couldn\'t start: %1$s</string>
-    <string name="p2p_store_status">%1$d DHT nodes · %2$d users · %3$s</string>
     <string name="p2p_store_status_sharing">sharing</string>
     <string name="p2p_store_status_not_sharing">not sharing</string>
     <string name="p2p_store_status_waiting_wifi">Waiting for Wi-Fi (Wi-Fi only is on)</string>
@@ -3292,7 +3290,6 @@ Please try again later"</string>
     <string name="p2p_store_unpublish">Unpublish</string>
     <string name="p2p_store_unpublish_confirm">Stop publishing \"%1$s\"? Peers that already have it keep their copies, but the store will show it as removed.</string>
     <string name="p2p_store_progress_waiting">Looking for peers that have this version…</string>
-    <string name="p2p_store_progress">%1$d%% · %2$d peers · %3$s/s</string>
     <string name="p2p_store_verifying">Verifying and importing…</string>
     <string name="p2p_store_imported">Imported as project %1$s</string>
     <string name="p2p_store_download_failed">Download failed: %1$s</string>

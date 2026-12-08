@@ -1936,7 +1936,6 @@ Ancak bileşenlerin doğru çalışması için manuel olarak eklenmesi gerekir."
     <string name="github_sync_remote_changed">Son pushtan sonra GitHub\'daki şube değişti. Uzaktan yapılan değişikliklerin üzerine yazılmasını önlemek için yüklemeden önce yeniden bağlanın veya senkronize edin.</string>
     <string name="github_sync_file_too_large">Dosya 5 MB\'ı aşıyor: %1$s</string>
     <string name="github_sync_snapshot_too_large">Anlık görüntü 40 MB\'ı aşıyor</string>
-    <string name="github_sync_too_many_files">Anlık görüntü %1$d dosyalarını aşıyor</string>
     <string name="github_sync_file_too_large_to_read">Dosya çok büyük</string>
     <string name="github_sync_file_read_failed">%1$s okunamadı</string>
     <string name="github_sync_token_required">GitHub Ayarlarında bir belirteç yapılandırma</string>
@@ -3144,7 +3143,6 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="p2p_store_network_title">P2P ağı</string>
     <string name="p2p_store_starting">P2P ağı başlatılıyor…</string>
     <string name="p2p_store_start_failed">P2P ağı  başlatılamadı: %1$s</string>
-    <string name="p2p_store_status">%1$d DHT düğümleri · %2$d kullanıcıları · %3$s</string>
     <string name="p2p_store_status_sharing">paylaşım</string>
     <string name="p2p_store_status_not_sharing">paylaşmıyorum</string>
     <string name="p2p_store_status_waiting_wifi">Wi-Fi bekleniyor (yalnızca Wi-Fi açık)</string>
@@ -3190,7 +3188,6 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="p2p_store_unpublish">Yayından kaldır</string>
     <string name="p2p_store_unpublish_confirm">\"%1$s\"\'in yayınlanması durdurulsun mu? Zaten sahip olan benzer kişiler kopyalarını saklar ancak mağaza bunu kaldırılmış olarak gösterecektir.</string>
     <string name="p2p_store_progress_waiting">Bu versiyona sahip arkadaşlar aranıyor…</string>
-    <string name="p2p_store_progress">%1$d%% · %2$d benzerleri · %3$s/s</string>
     <string name="p2p_store_verifying">Doğrulanıyor ve içe aktarılıyor…</string>
     <string name="p2p_store_imported">%1$s projesi olarak içe aktarıldı</string>
     <string name="p2p_store_download_failed">İndirme başarısız oldu: %1$s</string>

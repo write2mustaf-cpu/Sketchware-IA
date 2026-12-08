@@ -1515,7 +1515,6 @@
     <string name="github_sync_remote_changed">تم تغيير الفرع على GitHub بعد الدفعة الأخيرة. أعد الاتصال أو المزامنة قبل التحميل لتجنب الكتابة فوق التغييرات عن بعد.</string>
     <string name="github_sync_file_too_large">الملف يتجاوز 5 ميغابايت: %1$s</string>
     <string name="github_sync_snapshot_too_large">حجم اللقطة يتجاوز 40 ميجابايت</string>
-    <string name="github_sync_too_many_files">تتجاوز اللقطة الحد الأقصى البالغ %1$d ملف</string>
     <string name="github_sync_file_too_large_to_read">الملف كبير جدًا</string>
     <string name="github_sync_file_read_failed">فشل في القراءة %1$s</string>
     <string name="github_sync_token_required">قم بتكوين رمز مميز في إعدادات GitHub</string>
@@ -2678,7 +2677,6 @@ ACTION_VIEW
     <string name="p2p_store_network_title">شبكة P2P</string>
     <string name="p2p_store_starting">جارٍ بدء شبكة P2P…</string>
     <string name="p2p_store_start_failed">تعذر بدء تشغيل شبكة P2P: %1$s</string>
-    <string name="p2p_store_status">%1$d عقدة DHT · %2$d مستخدمًا · %3$s</string>
     <string name="p2p_store_status_sharing">مشاركة</string>
     <string name="p2p_store_status_not_sharing">عدم المشاركة</string>
     <string name="p2p_store_status_waiting_wifi">في انتظار شبكة Wi-Fi (شبكة Wi-Fi قيد التشغيل فقط)</string>
@@ -2728,7 +2726,6 @@ ACTION_VIEW
     <string name="p2p_store_unpublish">إلغاء النشر</string>
     <string name="p2p_store_unpublish_confirm">هل تريد إيقاف النشر \"%1$s\"؟ يحتفظ الزملاء الذين لديهم هذه النسخة بالفعل بنسخهم، ولكن المتجر سيعرضها على أنها تمت إزالتها.</string>
     <string name="p2p_store_progress_waiting">جارٍ البحث عن أقرانهم الذين لديهم هذا الإصدار…</string>
-    <string name="p2p_store_progress">%1$d%% · %2$d قرينًا · %3$s/ث</string>
     <string name="p2p_store_verifying">جارٍ التحقق والاستيراد…</string>
     <string name="p2p_store_imported">تم استيراده كمشروع %1$s</string>
     <string name="p2p_store_download_failed">فشل التنزيل: %1$s</string>

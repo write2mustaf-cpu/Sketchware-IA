@@ -1,5 +1,7 @@
 package pro.sketchware.chat;
 
+import android.annotation.SuppressLint;
+
 import mod.hey.studios.util.Helper;
 
 
@@ -44,6 +46,7 @@ public final class KelivoModelBottomSheet {
     private KelivoModelBottomSheet() {
     }
 
+    @SuppressLint("InflateParams") // BottomSheet content is attached with setContentView, so it has no parent yet.
     public static void show(@NonNull ChatActivity activity, @NonNull Callback callback) {
         SharedPreferences prefs = AiChatSettingsHelper.prefs(activity);
 

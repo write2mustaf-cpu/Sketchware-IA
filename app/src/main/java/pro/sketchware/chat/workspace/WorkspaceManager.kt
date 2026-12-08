@@ -2,6 +2,7 @@ package pro.sketchware.chat.workspace
 
 import android.content.Context
 import android.net.Uri
+import androidx.core.net.toUri
 import java.io.File
 import java.util.UUID
 
@@ -26,7 +27,7 @@ object WorkspaceManager {
         activeWorkspaceInstance = workspace
 
         val fs: WorkspaceFileSystem = if (workspace.rootUri.startsWith("content://")) {
-            val treeUri = Uri.parse(workspace.rootUri)
+            val treeUri = workspace.rootUri.toUri()
             SafWorkspaceFileSystem(context.applicationContext, treeUri)
         } else {
             val folder = File(workspace.rootUri)

@@ -1,5 +1,7 @@
 package pro.sketchware.chat;
 
+import android.annotation.SuppressLint;
+
 import android.view.LayoutInflater;
 import android.view.View;
 
@@ -22,6 +24,7 @@ public final class KelivoToolsBottomSheet {
     private KelivoToolsBottomSheet() {
     }
 
+    @SuppressLint("InflateParams") // BottomSheet content is attached with setContentView, so it has no parent yet.
     public static void show(@NonNull ChatActivity activity, @NonNull Callback callback) {
         BottomSheetDialog dialog = new BottomSheetDialog(activity);
         View content = LayoutInflater.from(activity).inflate(R.layout.bottom_sheet_kelivo_tools, null);

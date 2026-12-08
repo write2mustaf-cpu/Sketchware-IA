@@ -4,12 +4,13 @@ import android.util.Pair;
 
 import com.besome.sketch.beans.BlockBean;
 
-import java.nio.CharBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -26,7 +27,6 @@ import pro.sketchware.editor.ViewPropertyValueMapper;
 
 public class BlockCodeGenerator {
 
-    private static final Pattern PARAM_PATTERN = Pattern.compile("%m(?!\\.[\\w]+)");
     public final boolean isViewBindingEnabled;
     private final ArrayList<String> viewParamsTypes = new ArrayList<>(List.of(
             "%m.view", "%m.layout", "%m.textview", "%m.button", "%m.edittext", "%m.imageview", "%m.recyclerview",
@@ -43,6 +43,7 @@ public class BlockCodeGenerator {
     public ArrayList<BlockBean> eventBlocks;
     public Map<String, BlockBean> blockMap;
     private final boolean isActivity;
+    private final Set<String> blocksInProgress = new HashSet<>();
     /** Widgets the screen reaches through its includes, referred to through their instance. */
     private IncludedViews.Result includes;
 
@@ -65,18 +66,36 @@ public class BlockCodeGenerator {
         blockMap = new HashMap<>();
         ArrayList<BlockBean> beans = eventBlocks;
 
-        if (beans != null && !beans.isEmpty()) {
-            for (BlockBean bean : eventBlocks) {
-                blockMap.put(bean.id, bean);
-            }
-
-            return generateBlock(eventBlocks.get(0), "");
-        } else {
+        if (beans == null || beans.isEmpty()) {
             return "";
         }
+        for (BlockBean bean : beans) {
+            if (bean != null && bean.id != null) {
+                blockMap.put(bean.id, bean);
+            }
+        }
+        for (BlockBean bean : beans) {
+            if (bean == null) {
+                continue;
+            }
+            if (bean.id == null) {
+                return generateBlock(bean, "");
+            }
+            blocksInProgress.clear();
+            blocksInProgress.add(bean.id);
+            try {
+                return generateBlock(bean, "");
+            } finally {
+                blocksInProgress.remove(bean.id);
+            }
+        }
+        return "";
     }
 
     public final String generateBlock(BlockBean bean, String var2) {
+        if (bean == null) {
+            return "";
+        }
         ArrayList<String> params = getBlockParams(bean);
 
         String opcode = getBlockCode(bean, params);
@@ -88,72 +107,94 @@ public class BlockCodeGenerator {
         }
 
         if (bean.nextBlock >= 0) {
-            code += (code.isEmpty() ? "" : "\r\n") + a(String.valueOf(bean.nextBlock), moreBlock);
+            String next = a(String.valueOf(bean.nextBlock), moreBlock);
+            if (!next.isEmpty()) {
+                code += (code.isEmpty() ? "" : "\r\n") + next;
+            }
         }
 
         return code;
     }
 
     private boolean hasEmptySelectorParam(ArrayList<String> params, String spec) {
-        var matcher = PARAM_PATTERN.matcher(spec);
-        if (!matcher.find()) {
-            var paramMatcher = Pattern.compile("%[bdsm]").matcher(spec);
-            int count = 0;
-            ArrayList<Integer> selectorParamPositions = new ArrayList<>();
-            while (paramMatcher.find()) {
-                String param = paramMatcher.group();
-                if ("%m".equals(param)) {
-                    selectorParamPositions.add(count);
-                }
-                count++;
-            }
-            if (!selectorParamPositions.isEmpty()) {
-                for (int position : selectorParamPositions) {
-                    if (position >= params.size()) {
-                        continue;
-                    }
-                    var param = params.get(position);
-                    if (param == null || param.isEmpty()) {
-                        return true;
-                    }
-                }
+        ArrayList<String> types = extractParamsTypes(spec);
+        for (int i = 0; i < types.size() && i < params.size(); i++) {
+            String type = types.get(i);
+            if ((type.equals("%m") || type.startsWith("%m.")) && paramAt(params, i).isEmpty()) {
+                return true;
             }
         }
         return false;
     }
 
     private String escapeString(String input) {
-        StringBuilder escapedString = new StringBuilder(4096);
-        CharBuffer charBuffer = CharBuffer.wrap(input);
+        if (input == null) {
+            return "";
+        }
+        StringBuilder escapedString = new StringBuilder(input.length() + 16);
 
-        for (int i = 0; i < charBuffer.length(); ++i) {
-            char currentChar = charBuffer.get(i);
-            if (currentChar == '"') {
-                escapedString.append("\\\"");
-            } else if (currentChar == '\\') {
-                if (i < charBuffer.length() - 1) {
-                    int nextIndex = i + 1;
-                    currentChar = charBuffer.get(nextIndex);
-                    if (currentChar != 'n' && currentChar != 't') {
-                        escapedString.append("\\\\");
+        for (int i = 0; i < input.length(); ++i) {
+            char currentChar = input.charAt(i);
+            switch (currentChar) {
+                case '"' -> escapedString.append("\\\"");
+                case '\\' -> {
+                    if (i < input.length() - 1) {
+                        char next = input.charAt(i + 1);
+                        if (next == 'n' || next == 't' || next == 'r' || next == 'b' || next == 'f' || next == 'u') {
+                            escapedString.append('\\').append(next);
+                            i++;
+                        } else {
+                            escapedString.append("\\\\");
+                        }
                     } else {
-                        escapedString.append("\\").append(currentChar);
-                        i = nextIndex;
+                        escapedString.append("\\\\");
                     }
-                } else {
-                    escapedString.append("\\\\");
                 }
-            } else if (currentChar == '\n') {
-                escapedString.append("\\n");
-            } else {
-                escapedString.append(currentChar);
+                case '\n' -> escapedString.append("\\n");
+                case '\r' -> escapedString.append("\\r");
+                case '\t' -> escapedString.append("\\t");
+                case '\b' -> escapedString.append("\\b");
+                case '\f' -> escapedString.append("\\f");
+                case '\u2028' -> escapedString.append("\\u2028");
+                case '\u2029' -> escapedString.append("\\u2029");
+                default -> escapedString.append(currentChar);
             }
         }
 
         return escapedString.toString();
     }
 
+    private static String paramAt(List<String> params, int index) {
+        if (params == null || index < 0 || index >= params.size()) {
+            return "";
+        }
+        String value = params.get(index);
+        return value == null ? "" : value;
+    }
+
+    private static String paramTypeAt(List<String> types, int index) {
+        if (types == null || index < 0 || index >= types.size()) {
+            return "";
+        }
+        String value = types.get(index);
+        return value == null ? "" : value;
+    }
+
+    private ComponentClassInfo paramClassInfoAt(BlockBean bean, int index) {
+        if (bean == null) {
+            return null;
+        }
+        ArrayList<ComponentClassInfo> infos = bean.getParamClassInfo();
+        if (infos == null || index < 0 || index >= infos.size()) {
+            return null;
+        }
+        return infos.get(index);
+    }
+
     public final String a(String param, int type, String opcode) {
+        if (param == null) {
+            param = "";
+        }
         if (!param.isEmpty() && param.charAt(0) == '@') {
             opcode = a(param.substring(1), opcode);
             if (type == 2 && opcode.isEmpty()) {
@@ -192,7 +233,17 @@ public class BlockCodeGenerator {
     }
 
     public final String a(String blockId, String var2) {
-        return !blockMap.containsKey(blockId) ? "" : generateBlock(blockMap.get(blockId), var2);
+        if (blockId == null || blockMap == null || !blockMap.containsKey(blockId)) {
+            return "";
+        }
+        if (!blocksInProgress.add(blockId)) {
+            return "";
+        }
+        try {
+            return generateBlock(blockMap.get(blockId), var2);
+        } finally {
+            blocksInProgress.remove(blockId);
+        }
     }
 
     public final boolean b(String var1, String var2) {
@@ -201,18 +252,29 @@ public class BlockCodeGenerator {
 
     public ArrayList<String> getBlockParams(BlockBean bean) {
         ArrayList<String> params = new ArrayList<>();
+        if (bean == null || bean.parameters == null) {
+            return params;
+        }
         ArrayList<String> paramsTypes = extractParamsTypes(bean.spec);
         for (int i = 0; i < bean.parameters.size(); i++) {
-            String param = getParamValue(bean.parameters.get(i), paramsTypes.get(i));
-            int type = getBlockType(bean, i);
+            String param = getParamValue(bean.parameters.get(i), paramTypeAt(paramsTypes, i));
+            int type;
+            try {
+                type = getBlockType(bean, i);
+            } catch (RuntimeException e) {
+                type = 3;
+            }
             params.add(a(param, type, bean.opCode));
         }
         return params;
     }
 
     private String getParamValue(String param, String paramType) {
+        if (param == null) {
+            param = "";
+        }
         boolean isWidgetParam = viewParamsTypes.contains(paramType);
-        boolean isColorParam = paramType.equals("%m.color");
+        boolean isColorParam = "%m.color".equals(paramType);
 
         if (isWidgetParam) {
             String bindingStart = "binding.";
@@ -243,6 +305,9 @@ public class BlockCodeGenerator {
 
     private ArrayList<String> extractParamsTypes(String input) {
         ArrayList<String> matches = new ArrayList<>();
+        if (input == null) {
+            return matches;
+        }
         Pattern pattern = Pattern.compile("%\\w+(?:\\.\\w+)?|%\\w"); // Supports %m.word.word, %m.word and %word
 
         Matcher matcher = pattern.matcher(input);
@@ -255,28 +320,42 @@ public class BlockCodeGenerator {
     }
 
     private String getBlockCode(BlockBean bean, ArrayList<String> params) {
+        try {
+            return getBlockCodeInternal(bean, params);
+        } catch (RuntimeException e) {
+            String id = bean == null || bean.id == null ? "?" : bean.id;
+            return "/* Block " + id + " could not be generated: " + e.getMessage() + " */";
+        }
+    }
+
+    private String getBlockCodeInternal(BlockBean bean, ArrayList<String> params) {
         String opcode = "";
-        switch (bean.opCode) {
+        if (bean == null) {
+            return opcode;
+        }
+        switch (bean.opCode == null ? "" : bean.opCode) {
             case "definedFunc":
-                int space = bean.spec.indexOf(" ");
-                if (bean.parameters.isEmpty()) {
+                String spec = bean.spec == null ? "" : bean.spec;
+                int space = spec.indexOf(" ");
+                String functionName = space < 0 ? spec : spec.substring(0, space);
+                if (bean.parameters == null || bean.parameters.isEmpty()) {
                     opcode = bean.type;
-                    moreBlock = "_" + (space < 0 ? bean.spec : bean.spec.substring(0, space)) + "()" + ReturnMoreblockManager.getMbEnd(bean.type);
+                    moreBlock = "_" + functionName + "()" + ReturnMoreblockManager.getMbEnd(bean.type);
                 } else {
-                    ArrayList<String> paramsTypes = extractParamsTypes(bean.spec);
-                    opcode = "_" + bean.spec.substring(0, space) + "(";
+                    ArrayList<String> paramsTypes = extractParamsTypes(spec);
+                    opcode = "_" + functionName + "(";
                     boolean hasStringParam = false;
 
                     for (int i = 0; i < params.size(); i++) {
                         if (i > 0) opcode += ", ";
-                        String param = getParamValue(params.get(i), paramsTypes.get(i));
+                        String param = getParamValue(params.get(i), paramTypeAt(paramsTypes, i));
                         if (param.isEmpty()) {
-                            ComponentClassInfo paramInfo = bean.getParamClassInfo().get(i);
-                            if (paramInfo.b("boolean")) {
+                            ComponentClassInfo paramInfo = paramClassInfoAt(bean, i);
+                            if (paramInfo != null && paramInfo.b("boolean")) {
                                 opcode += "true";
-                            } else if (paramInfo.b("double")) {
+                            } else if (paramInfo != null && paramInfo.b("double")) {
                                 opcode += "0";
-                            } else if (paramInfo.b("String")) {
+                            } else if (paramInfo != null && paramInfo.b("String")) {
                                 hasStringParam = true;
                             }
                         } else {
@@ -1454,42 +1533,25 @@ public class BlockCodeGenerator {
 
     private String getCodeExtraBlock(BlockBean blockBean, String var2) {
         ArrayList<String> parameters = new ArrayList<>();
+        if (blockBean == null) {
+            return "/* Missing block */";
+        }
         ArrayList<String> paramsTypes = extractParamsTypes(blockBean.spec);
+        if (blockBean.parameters != null) {
+            for (int i = 0; i < blockBean.parameters.size(); i++) {
+                String parameterValue = getParamValue(blockBean.parameters.get(i), paramTypeAt(paramsTypes, i));
+                int type = getBlockType(blockBean, i);
 
-        for (int i = 0; i < blockBean.parameters.size(); i++) {
-            String parameterValue = getParamValue(blockBean.parameters.get(i), paramsTypes.get(i));
-
-            switch (getBlockType(blockBean, i)) {
-                case 0:
-                    if (parameterValue.isEmpty()) {
-                        parameters.add("true");
-                    } else {
-                        parameters.add(a(parameterValue, getBlockType(blockBean, i), blockBean.opCode));
-                    }
-                    break;
-
-                case 1:
-                    if (parameterValue.isEmpty()) {
-                        parameters.add("0");
-                    } else {
-                        parameters.add(a(parameterValue, getBlockType(blockBean, i), blockBean.opCode));
-                    }
-                    break;
-
-                case 2:
-                    if (parameterValue.isEmpty()) {
-                        parameters.add("\"\"");
-                    } else {
-                        parameters.add(a(parameterValue, getBlockType(blockBean, i), blockBean.opCode));
-                    }
-                    break;
-
-                default:
-                    if (parameterValue.isEmpty()) {
-                        parameters.add("");
-                    } else {
-                        parameters.add(a(parameterValue, getBlockType(blockBean, i), blockBean.opCode));
-                    }
+                switch (type) {
+                    case 0 -> parameters.add(parameterValue.isEmpty()
+                            ? "true" : a(parameterValue, type, blockBean.opCode));
+                    case 1 -> parameters.add(parameterValue.isEmpty()
+                            ? "0" : a(parameterValue, type, blockBean.opCode));
+                    case 2 -> parameters.add(parameterValue.isEmpty()
+                            ? "\"\"" : a(parameterValue, type, blockBean.opCode));
+                    default -> parameters.add(parameterValue.isEmpty()
+                            ? "" : a(parameterValue, type, blockBean.opCode));
+                }
             }
         }
 
@@ -1507,8 +1569,11 @@ public class BlockCodeGenerator {
 
         ExtraBlockInfo blockInfo = BlockLoader.getBlockInfo(blockBean.opCode);
 
-        if (blockInfo.isMissing) {
+        if (blockInfo != null && blockInfo.isMissing) {
             blockInfo = BlockLoader.getBlockFromProject(buildConfig.sc_id, blockBean.opCode);
+        }
+        if (blockInfo == null || blockInfo.getCode() == null) {
+            return "/* Missing definition for block " + blockBean.opCode + " */";
         }
 
         String formattedCode;
@@ -1526,20 +1591,18 @@ public class BlockCodeGenerator {
     }
 
     private int getBlockType(BlockBean blockBean, int parameterIndex) {
-        int blockType;
-
-        ComponentClassInfo paramClassInfo = blockBean.getParamClassInfo().get(parameterIndex);
-
-        if (paramClassInfo.b("boolean")) {
-            blockType = 0;
-        } else if (paramClassInfo.b("double")) {
-            blockType = 1;
-        } else if (paramClassInfo.b("String")) {
-            blockType = 2;
-        } else {
-            blockType = 3;
+        ComponentClassInfo paramClassInfo = paramClassInfoAt(blockBean, parameterIndex);
+        if (paramClassInfo == null) {
+            return 3;
         }
 
-        return blockType;
+        if (paramClassInfo.b("boolean")) {
+            return 0;
+        } else if (paramClassInfo.b("double")) {
+            return 1;
+        } else if (paramClassInfo.b("String")) {
+            return 2;
+        }
+        return 3;
     }
 }

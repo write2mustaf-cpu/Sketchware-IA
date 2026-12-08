@@ -1463,7 +1463,7 @@ Haritayı normal şekilde çalıştırmak için API anahtarını girmeniz gereki
     <string name="design_quit_title_exit_projet">Projeden çık</string>
     <string name="design_restore_data_message_confirm">Bir şeyler ters gitti ve önceki veriler kaydedilmedi. Kurtarmak ister misiniz?</string>
     <string name="design_restore_data_title">Proje verilerini geri yükle</string>
-    <string name="design_run_message_invalid_forever_block">Sonsuza kadar blokta stop bloğu mevcut değil</string>
+    <string name="design_run_message_invalid_forever_block">Sonsuz döngü bloğunda durdurma bloğu yok</string>
     <string name="design_run_message_usage_break_block">Break bloğu yalnızca tekrar veya sonsuza kadar blokların içinde kullanılabilir</string>
     <string name="design_run_title_ready_to_build">İnşa etmeye hazırlanıyoruz</string>
     <string name="design_cancel_build_title">Derleme iptal edilsin mi?</string>
@@ -1849,7 +1849,7 @@ Ancak bileşenlerin doğru çalışması için manuel olarak eklenmesi gerekir."
     <string name="myprojects_list_menu_title_create_a_new_project">Yeni Proje</string>
     <string name="myprojects_list_menu_title_delete">Silmek</string>
     <string name="myprojects_list_menu_title_settings">Ayar</string>
-    <string name="myprojects_list_menu_title_sign_export">Sign/Export</string>
+    <string name="myprojects_list_menu_title_sign_export">İmzala/Dışa Aktar</string>
     <string name="myprojects_settings_actionbar_title_new_projet">Yeni Proje</string>
     <string name="myprojects_settings_actionbar_title_project_settings">Proje Ayarları</string>
     <string name="myprojects_settings_button_create_app">Uygulama Oluştur</string>
@@ -2483,7 +2483,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="code_shrinker_warning">R8/ProGuard\'ı kullanmak bir dereceye kadar riskli olabilir. Projenizi bozmamak için uygun bir kural yapılandırma dosyası sağladığınızdan emin olun.</string>
     <string name="code_shrinker_rules">Kod Küçültücü Kuralları</string>
     <string name="code_shrinker_configure_shrinker">Kurallar dosyasını düzenleyerek R8/ProGuard\'ı yapılandırın. Bu adım gereklidir çünkü uygun bir yapılandırma olmazsa ProGuard projenizi bozabilir.</string>
-    <string name="code_shrinker_full_mode_def">Bunu kullanarak, R8/ProGuarding sürecine dahil edilecek belirli yerel kütüphaneleri yapılandırabilirsiniz. (Not: Bunu etkinleştirmek, seçtiğiniz yerel kitaplıkların DEX dosyalarını yok sayar ve Sketchware\'i bunları dex\'e derlemeye zorlayarak derlemeyi belirgin şekilde yavaşlatır.)</string>
+    <string name="code_shrinker_full_mode_def">Bunu kullanarak, R8/ProGuard sürecine dahil edilecek belirli yerel kütüphaneleri yapılandırabilirsiniz. (Not: Bunu etkinleştirmek, seçtiğiniz yerel kitaplıkların DEX dosyalarını yok sayar ve Sketchware\'i bunları dex\'e derlemeye zorlayarak derlemeyi belirgin şekilde yavaşlatır.)</string>
     <string name="code_shrinker_generate_debug_files">Hata ayıklama dosyaları oluştur</string>
     <string name="local_library_manager_dependency_example">Örnek: org.ow2.asm:asm:9.5</string>
     <string name="local_library_manager">Yerel Kütüphane Yöneticisi</string>
@@ -2884,7 +2884,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="kelivo_instruction_soon">Talimat enjeksiyonu yakında geliyor</string>
     <string name="chat_edit_rewind_hint">Mesaj geri yüklendi. Düzenleyip tekrar gönderin.</string>
     <string name="chat_camera_open_failed">Kamera açılamadı.</string>
-    <string name="chat_processing">Processing...</string>
+    <string name="chat_processing">İşleniyor...</string>
     <string name="chat_status_thinking">Yapay zeka düşünüyor...</string>
     <string name="chat_status_ready">Hazır</string>
     <string name="chat_changed_files_placeholder">0 Değişiklik Yapan Dosyalar</string>
@@ -3081,7 +3081,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="project_options_pin">Projeyi sabitle</string>
     <string name="project_options_unpin">Projenin sabitlemesini kaldır</string>
     <string name="project_options_backup">Yedekleme projesi</string>
-    <string name="project_options_export_sign">Export/Sign</string>
+    <string name="project_options_export_sign">Dışa Aktar/İmzala</string>
     <string name="project_options_change_settings">Proje ayarlarını değiştirin</string>
     <string name="project_options_configuration">Proje konfigürasyonu</string>
     <string name="project_options_delete">Projeyi sil</string>
@@ -3166,7 +3166,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="p2p_store_version_name">Sürüm adı</string>
     <string name="p2p_store_version_code">Sürüm kodu</string>
     <string name="p2p_store_version_notes">Neler\'ler yeni</string>
-    <string name="p2p_store_publish_note">Project\'in tam kaynağı bu cihazdan eşler arası paylaşılıyor. Başkalarının indirebilmesi için paylaşmaya devam edin; APK\'lar asla dahil edilmez.</string>
+    <string name="p2p_store_publish_note">Projenin tam kaynağı bu cihazdan eşler arası paylaşılıyor. Başkalarının indirebilmesi için paylaşmaya devam edin; APK\'lar asla dahil edilmez.</string>
     <string name="p2p_store_choose_project">Bir proje seçin</string>
     <string name="p2p_store_title_required">Bir başlık girin</string>
     <string name="p2p_store_publishing">Projeyi paketleyip paylaşmak…</string>
@@ -3876,7 +3876,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ui_delete_object_2">Nesneyi sil</string>
     <string name="ui_insert_block">Blok ekle</string>
     <string name="ui_use_block">Bloğu Kullan</string>
-    <string name="ui_custom">Custom...</string>
+    <string name="ui_custom">Özel...</string>
     <string name="ui_remove_variable">Değişkeni Kaldır</string>
     <string name="ui_select_a_variable_to_remove">Kaldırılacak bir değişken seçin</string>
     <string name="ui_no_variables_to_remove">Kaldırılacak değişken yok.</string>
@@ -3947,7 +3947,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ui_backup_directory">Yedekleme dizini</string>
     <string name="ui_backup_filename_format">Yedekleme dosya adı formatı</string>
     <string name="ui_creating_backup">Yedek oluşturuluyor...</string>
-    <string name="ui_restoring">Restoring...</string>
+    <string name="ui_restoring">Geri yükleniyor...</string>
     <string name="ui_include_used_local_libraries">Kullanılan Yerel kitaplıkları dahil et</string>
     <string name="ui_include_used_custom_blocks">Kullanılan Özel Blokları dahil et</string>
     <string name="ui_finished_exporting_aab">AAB\'nin dışa aktarımı tamamlandı</string>
@@ -4358,10 +4358,10 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="ui_pinterest_search_failed">Pinterest araması %1$s koduyla başarısız oldu.</string>
     <string name="ui_pinterest_bootstrap_failed">Pinterest önyüklemesi %1$s koduyla başarısız oldu.</string>
     <string name="ui_dependency_error_prefix">Hata: </string>
-    <string name="ui_dependency_pending">Pending...</string>
+    <string name="ui_dependency_pending">Bekliyor...</string>
     <string name="ui_dependency_resolving">Bağımlılığı çözmek...</string>
-    <string name="ui_dependency_downloading">Downloading...</string>
-    <string name="ui_dependency_unzipping">Unzipping...</string>
+    <string name="ui_dependency_downloading">İndiriliyor...</string>
+    <string name="ui_dependency_unzipping">Arşivden çıkarılıyor...</string>
     <string name="ui_dependency_dexing">İşleniyor (DEX)...</string>
     <string name="ui_dependency_completed">Tamamlanmış</string>
     <string name="ui_invalid_scope">Geçersiz kapsam: </string>
@@ -4392,7 +4392,7 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="hint_initializer_example">Başlatıcı, ör. yeni Dosya() (isteğe bağlı)</string>
     <string name="hint_keystore_algorithm_example">Örnek: SHA256ileRSA</string>
     <string name="helper_moreblock_type_syntax">özel moreblock türü(S) için (moreblockName[type|typeName] veya\nmoreblockName[type|typeName|typeCode]) kullanın</string>
-    <string name="helper_m_name_without_percent">m.name (% sign olmadan)</string>
+    <string name="helper_m_name_without_percent">m.name (% işareti olmadan)</string>
     <string name="helper_custom_component_variable_name">Sınıf alanlarında kullanılan gerçek değişken adı (örneğin, özel Değişken Adı adı\').\n\'Ek Değişken özelliklerini doğru şekilde kullanmak için bunun Bileşen Adı ile tutarlı olmasını sağlayın.</string>
     <string name="helper_custom_component_additional_fields">Sınıfınıza birden fazla alan eklemenizi sağlar.\nBileşen adı için yer tutucu olarak ###\'i kullanın.</string>
     <string name="helper_custom_component_initializer">Ek olarak eklenen değişkenleri başlatmak için bunu kullanın.\nBileşen adı için yer tutucu olarak ###\'i kullanın.</string>
@@ -4471,7 +4471,7 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="ai_layout_error_missing_views">\"views\" dizisi eksik.</string>
     <string name="ai_layout_error_too_many_views">Çok fazla görüntüleme (%1$s); düzeni 120 görünümün altında tutun.</string>
     <string name="ai_layout_error_single_child">görüntüle \"%1$s\": bir %2$s tam olarak bir çocuğu alır, %3$s\'e sahiptir. Bunları LinearLayout\'a sarın.</string>
-    <string name="ai_layout_error_text_input_child">view \"%1$s\": TextInputLayout alt öğesi bir TextInputEditText olmalıdır.</string>
+    <string name="ai_layout_error_text_input_child">görünüm \"%1$s\": TextInputLayout alt öğesi bir TextInputEditText olmalıdır.</string>
     <string name="ai_layout_error_relative_cycle">"%1$s"\'in çocukları: %2$s göreli kuralları "%3$s" etrafında bir daire oluşturur; RelativeLayout bunu çözemez.</string>
     <string name="ui_backup_directory_hint">/Dahili depolama/ içindeki dizin, ör. .sketchware/yedeklemeler</string>
     <string name="ui_default_hint_text">Metin</string>
@@ -4532,8 +4532,8 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="game_world_width">Dünya Genişliği (0 = Maç Kamerası)</string>
     <string name="game_world_height">Dünya Yüksekliği (0 = Maç Kamerası)</string>
     <string name="game_ambient_darkness">Ortam Karanlığı (%)</string>
-    <string name="game_light_day">0% Day</string>
-    <string name="game_light_dusk">45% Dusk</string>
+    <string name="game_light_day">0% Gündüz</string>
+    <string name="game_light_dusk">45% Alacakaranlık</string>
     <string name="game_light_night">85% Ngece</string>
     <string name="game_bounds_free_desc">Ücretsiz (Dünya Sınırı Yok)</string>
     <string name="game_bounds_solid_desc">Sağlam Dünya Kenarları (İçeride Tutun)</string>

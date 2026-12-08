@@ -4898,10 +4898,11 @@ Tap + to create a channel.</string>
         <item quantity="other">%d years ago</item>
     </plurals>
     <string name="settings_ai_response_language">AI response language</string>
-    <string name="settings_ai_response_language_current">Current: %1$s</string>
+    <string name="settings_current_value">Current: %1$s</string>
     <string name="ai_language_auto">Follow app language</string>
     <string name="ai_language_arabic">Always Arabic</string>
     <string name="ai_language_english">Always English</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_no_results">No matching settings</string>
+    <string name="settings_subtitle">Customize the app, assistant, and tools</string>
 </resources>

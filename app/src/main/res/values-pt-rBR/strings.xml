@@ -1159,7 +1159,7 @@ Clique em Configurações para permitir permissão de armazenamento. Sem esta pe
     <string name="common_word_reset">Reiniciar</string>
     <string name="common_word_restore">Restaurar</string>
     <string name="common_word_review">Análise</string>
-    <string name="common_word_run">Correr</string>
+    <string name="common_word_run">Executar</string>
     <string name="common_word_save">Salvar</string>
     <string name="common_word_saved">Salvo</string>
     <string name="common_word_save_as_new">Salvar como novo</string>
@@ -3511,6 +3511,8 @@ Por favor, tente novamente mais tarde"</string>
     <string name="settings_language_chinese_simplified_description">使用简体中文</string>
     <string name="settings_language_hindi">Hindi</string>
     <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
+    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_turkish_description">Usar turco</string>
     <string name="settings_category_managers">Gerentes</string>
     <string name="settings_category_general">Em geral</string>
     <string name="settings_block_manager">Gerenciador de blocos</string>
@@ -3767,7 +3769,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_name">Nome</string>
     <string name="ui_search">Procurar</string>
     <string name="ui_activated">Ativado</string>
-    <string name="ui_run">Correr</string>
+    <string name="ui_run">Executar</string>
     <string name="ui_size">Tamanho</string>
     <string name="ui_parameters">Parâmetros</string>
     <string name="ui_light">Luz</string>
@@ -4616,7 +4618,7 @@ Toque em + para adicionar um.</string>
     <string name="game_quick_text">Texto rápido</string>
     <string name="game_enter_number">Digite o número</string>
     <string name="game_enter_text">Insira o texto</string>
-    <string name="game_run">Correr</string>
+    <string name="game_run">Executar</string>
     <string name="game_stop">Parar</string>
     <string name="game_set_start_scene">Definir como cena inicial</string>
     <string name="chat_model_type_embedding">Incorporação</string>

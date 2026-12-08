@@ -1159,7 +1159,7 @@
     <string name="common_word_reset">重置</string>
     <string name="common_word_restore">恢复</string>
     <string name="common_word_review">审查</string>
-    <string name="common_word_run">跑步</string>
+    <string name="common_word_run">运行</string>
     <string name="common_word_save">节省</string>
     <string name="common_word_saved">已保存</string>
     <string name="common_word_save_as_new">另存为新的</string>
@@ -3511,6 +3511,8 @@ ACTION_VIEW
     <string name="settings_language_chinese_simplified_description">使用简体中文</string>
     <string name="settings_language_hindi">印地语</string>
     <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
+    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_turkish_description">使用土耳其语</string>
     <string name="settings_category_managers">经理人</string>
     <string name="settings_category_general">一般的</string>
     <string name="settings_block_manager">区块经理</string>
@@ -3767,7 +3769,7 @@ ACTION_VIEW
     <string name="ui_name">姓名</string>
     <string name="ui_search">搜索</string>
     <string name="ui_activated">活性</string>
-    <string name="ui_run">跑步</string>
+    <string name="ui_run">运行</string>
     <string name="ui_size">尺寸</string>
     <string name="ui_parameters">参数</string>
     <string name="ui_light">光</string>
@@ -4616,7 +4618,7 @@ ACTION_VIEW
     <string name="game_quick_text">快速文字</string>
     <string name="game_enter_number">输入号码</string>
     <string name="game_enter_text">输入文字</string>
-    <string name="game_run">跑步</string>
+    <string name="game_run">运行</string>
     <string name="game_stop">停止</string>
     <string name="game_set_start_scene">设置为开始场景</string>
     <string name="chat_model_type_embedding">嵌入</string>

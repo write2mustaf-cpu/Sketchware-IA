@@ -19,6 +19,7 @@ public final class LanguageManager {
     public static final String LANGUAGE_PORTUGUESE_BRAZIL = "pt-BR";
     public static final String LANGUAGE_CHINESE_SIMPLIFIED = "zh-CN";
     public static final String LANGUAGE_HINDI = "hi";
+    public static final String LANGUAGE_TURKISH = "tr";
 
     private static final String PREFERENCES = "app_language";
     private static final String KEY_LANGUAGE = "language_tag";

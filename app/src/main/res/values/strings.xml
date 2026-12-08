@@ -3545,6 +3545,8 @@ Please try again later"</string>
     <string name="settings_language_chinese_simplified_description">使用简体中文</string>
     <string name="settings_language_hindi">हिन्दी</string>
     <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
+    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_turkish_description">Use Turkish</string>
 
     <!-- Settings: main screen -->
     <string name="settings_category_managers">Managers</string>

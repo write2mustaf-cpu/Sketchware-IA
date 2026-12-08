@@ -2967,6 +2967,8 @@ ACTION_VIEW
     <string name="settings_language_chinese_simplified_description">استخدام الصينية المبسطة</string>
     <string name="settings_language_hindi">الهندية</string>
     <string name="settings_language_hindi_description">استخدام اللغة الهندية</string>
+    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_turkish_description">استخدام اللغة التركية</string>
     <string name="settings_language_arabic_description">استخدام اللغة العربية مع تخطيط من اليمين إلى اليسار</string>
     <string name="settings_category_managers">الإدارة</string>
     <string name="settings_category_general">عام</string>

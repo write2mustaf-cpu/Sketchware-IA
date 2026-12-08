@@ -52,7 +52,10 @@ public class LogicSyntaxChecker {
                 return new SyntaxResult(true, null, code);
             } else {
                 String errors = result.getProblems().stream()
-                        .map(p -> p.getMessage())
+                        .map(p -> p.getLocation()
+                                .flatMap(tokenRange -> tokenRange.toRange())
+                                .map(r -> "line " + r.begin.line + ":" + r.begin.column + " ")
+                                .orElse("") + p.getMessage())
                         .reduce((a, b) -> a + "\n" + b)
                         .orElse("Unknown syntax error");
                 return new SyntaxResult(false, errors, code);

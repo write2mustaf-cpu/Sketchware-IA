@@ -82,7 +82,7 @@ public class FileTextUtils {
    }
 
    public static void a(Context var0, String var1, String var2) {
-      ((ClipboardManager)var0.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText(var1, var2));
+      ((ClipboardManager)var0.getSystemService(android.content.Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText(var1, var2));
    }
 
    public static byte[] a(String var0) {

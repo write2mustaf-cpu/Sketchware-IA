@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.manage.library.firebase;
 
+import android.annotation.SuppressLint;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
@@ -143,6 +145,7 @@ public class FirebaseActivity extends BaseAppCompatActivity implements View.OnCl
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (stepNumber > STEP_1) {
             setStep(--stepNumber);

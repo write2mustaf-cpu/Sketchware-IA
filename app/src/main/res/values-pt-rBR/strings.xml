@@ -1135,7 +1135,7 @@ Clique em Configurações para permitir permissão de armazenamento. Sem esta pe
     <string name="common_word_image">Imagem</string>
     <string name="common_word_import_all">Importar tudo</string>
     <string name="common_word_import">Importar</string>
-    <string name="common_word_import_count">Importar item(s) %s</string>
+    <string name="common_word_import_count">Importar item(s) %d</string>
     <string name="common_word_information">Informação</string>
     <string name="common_word_locale">Localidade</string>
     <string name="common_word_modify">Modificar</string>
@@ -4056,7 +4056,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_block_manager">Gerenciador de blocos</string>
     <string name="ui_create_view">Criar visualização</string>
     <string name="ui_value_must_be_between_0_and">O valor deve estar entre 0 e %.0f</string>
-    <string name="ui_value_must_be_between_min_max">O valor deve estar entre %.1f e %.1f</string>
+    <string name="ui_value_must_be_between_min_max">O valor deve estar entre %1$.1f e %2$.1f</string>
     <string name="ui_on_all_sides">%s por todos os lados</string>
     <string name="ui_may_slow_down_loading_blocks_in_logic_editor">Pode retardar o carregamento de blocos no Logic Editor.</string>
     <string name="ui_all_variable_blocks_will_be_visible_even_if_you_">Todos os blocos variáveis ​​estarão visíveis, mesmo que você não tenha variáveis ​​para eles.</string>
@@ -4396,7 +4396,7 @@ Resolva o problema antes de salvar</string>
     <string name="hint_initializer_example">Inicializador, por ex. novo arquivo() (opcional)</string>
     <string name="hint_keystore_algorithm_example">Exemplo: SHA256comRSA</string>
     <string name="helper_moreblock_type_syntax">use (moreblockName[type|typeName] ou\nmoreblockName[type|typeName|typeCode]) para moreblock type(S) personalizado(s)</string>
-    <string name="helper_m_name_without_percent">m.name (sem % sign)</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.name (sem % sign)</string>
     <string name="helper_custom_component_variable_name">O nome real da variável usada nos campos de classe (por exemplo, \'nome da variável privada\').\nMantenha isso consistente com o nome do componente para utilizar corretamente os recursos da variável adicional \'\'.</string>
     <string name="helper_custom_component_additional_fields">Permite adicionar vários campos à sua classe.\nUse \'###\' como espaço reservado para o nome do componente.</string>
     <string name="helper_custom_component_initializer">Use isto para inicializar quaisquer variáveis ​​adicionadas adicionalmente.\nUse \'###\' como um espaço reservado para o nome do componente.</string>
@@ -4536,8 +4536,8 @@ Resolva o problema antes de salvar</string>
     <string name="game_world_width">Largura mundial (0 = câmera correspondente)</string>
     <string name="game_world_height">Altura Mundial (0 = Câmera da Correspondência)</string>
     <string name="game_ambient_darkness">Escuridão Ambiente (%)</string>
-    <string name="game_light_day">0% Dia</string>
-    <string name="game_light_dusk">45% Crepúsculo</string>
+    <string name="game_light_day" formatted="false">0% Dia</string>
+    <string name="game_light_dusk" formatted="false">45% Crepúsculo</string>
     <string name="game_light_night">85% Noite</string>
     <string name="game_bounds_free_desc">Gratuito (sem fronteiras mundiais)</string>
     <string name="game_bounds_solid_desc">Bordas do mundo sólido (mantenha-se por dentro)</string>

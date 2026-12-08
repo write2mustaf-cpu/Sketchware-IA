@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.manage.lottie;
 
+import android.annotation.SuppressLint;
+
 import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
@@ -65,6 +67,7 @@ public class ManageLottieActivity extends BaseAppCompatActivity implements ViewP
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (projectLottiesFragment.isSelecting) {
             projectLottiesFragment.a(false);

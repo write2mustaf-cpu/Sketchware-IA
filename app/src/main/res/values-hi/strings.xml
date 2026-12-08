@@ -1135,7 +1135,7 @@
     <string name="common_word_image">छवि</string>
     <string name="common_word_import_all">सभी आयात करें</string>
     <string name="common_word_import">आयात</string>
-    <string name="common_word_import_count">आयात %s आइटम</string>
+    <string name="common_word_import_count">आयात %d आइटम</string>
     <string name="common_word_information">जानकारी</string>
     <string name="common_word_locale">स्थान</string>
     <string name="common_word_modify">संशोधित</string>
@@ -4056,7 +4056,7 @@ ACTION_VIEW
     <string name="ui_block_manager">ब्लॉक मैनेजर</string>
     <string name="ui_create_view">दृश्य बनाएँ</string>
     <string name="ui_value_must_be_between_0_and">मान 0 और %.0f के बीच होना चाहिए</string>
-    <string name="ui_value_must_be_between_min_max">मान %.1f और %.1f के बीच होना चाहिए</string>
+    <string name="ui_value_must_be_between_min_max">मान %1$.1f और %2$.1f के बीच होना चाहिए</string>
     <string name="ui_on_all_sides">हर तरफ %s</string>
     <string name="ui_may_slow_down_loading_blocks_in_logic_editor">लॉजिक एडिटर में ब्लॉक लोड करने की गति धीमी हो सकती है।</string>
     <string name="ui_all_variable_blocks_will_be_visible_even_if_you_">सभी वेरिएबल ब्लॉक दिखाई देंगे, भले ही आपके पास उनके लिए वेरिएबल न हों।</string>
@@ -4396,7 +4396,7 @@ ACTION_VIEW
     <string name="hint_initializer_example">प्रारंभकर्ता, उदा. नई फ़ाइल() (वैकल्पिक)</string>
     <string name="hint_keystore_algorithm_example">उदाहरण: SHA256withRSA</string>
     <string name="helper_moreblock_type_syntax">कस्टम मोरब्लॉक प्रकार(एस) के लिए (moreblockName[type|typeName] or\nmoreblockName[type|typeName|typeCode]) का उपयोग करें</string>
-    <string name="helper_m_name_without_percent">m.नाम (% sign के बिना)</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.नाम (% sign के बिना)</string>
     <string name="helper_custom_component_variable_name">क्लास फ़ील्ड्स में उपयोग किया जाने वाला वास्तविक वेरिएबल नाम (उदाहरण के लिए, \'private VariableName name\').\n\'Additional Variable\' सुविधाओं का सही ढंग से उपयोग करने के लिए इसे घटक नाम के अनुरूप रखें।</string>
     <string name="helper_custom_component_additional_fields">आपकी कक्षा में एकाधिक फ़ील्ड जोड़ने की अनुमति देता है। \n घटक नाम के लिए प्लेसहोल्डर के रूप में \'###\' का उपयोग करें।</string>
     <string name="helper_custom_component_initializer">किसी भी अतिरिक्त जोड़े गए वेरिएबल को प्रारंभ करने के लिए इसका उपयोग करें। \n घटक नाम के लिए प्लेसहोल्डर के रूप में \'###\' का उपयोग करें।</string>
@@ -4536,8 +4536,8 @@ ACTION_VIEW
     <string name="game_world_width">विश्व चौड़ाई (0 = मैच कैमरा)</string>
     <string name="game_world_height">विश्व ऊँचाई (0 = मैच कैमरा)</string>
     <string name="game_ambient_darkness">परिवेशीय अंधकार (%)</string>
-    <string name="game_light_day">0% दिन</string>
-    <string name="game_light_dusk">45% गोधूलि</string>
+    <string name="game_light_day" formatted="false">0% दिन</string>
+    <string name="game_light_dusk" formatted="false">45% गोधूलि</string>
     <string name="game_light_night">85% रात</string>
     <string name="game_bounds_free_desc">निःशुल्क (कोई विश्व सीमा नहीं)</string>
     <string name="game_bounds_solid_desc">ठोस विश्व किनारे (अंदर रखें)</string>

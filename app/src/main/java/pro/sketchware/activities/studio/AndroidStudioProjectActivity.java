@@ -1,5 +1,7 @@
 package pro.sketchware.activities.studio;
 
+import android.annotation.SuppressLint;
+
 import mod.hey.studios.util.Helper;
 
 import android.content.ClipData;
@@ -3330,6 +3332,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (binding.studioDrawerLayout.isDrawerOpen(GravityCompat.START)) {
             binding.studioDrawerLayout.closeDrawer(GravityCompat.START);

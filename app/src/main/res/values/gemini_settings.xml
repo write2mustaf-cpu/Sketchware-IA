@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="gemini_key_label">Gemini API key</string>
-    <string name="gemini_save">Save</string>
-    <string name="gemini_key_required">Enter the Gemini API key.</string>
-    <string name="gemini_loading_models">Checking available models…</string>
-    <string name="gemini_saved_models">%1$d models available in chat.</string>
-    <string name="gemini_save_failed">Could not save. Check the key, connection, and model access, then try again.</string>
-    <string name="gemini_key_saved_on_device">A key is saved on this device. Enter a new key to replace it.</string>
-    <string name="gemini_key_invalid">Enter a valid API key.</string>
-    <string name="gemini_key_storage_note">Your key is encrypted on this device and is only sent to Google when you chat.</string>
-    <string name="gemini_clear_key">Clear key</string>
-    <string name="gemini_clear_key_title">Clear saved key?</string>
-    <string name="gemini_clear_key_message">The saved key and model list will be removed from this device.</string>
-    <string name="gemini_clear_key_confirm">Clear</string>
-    <string name="gemini_key_cleared">Key cleared.</string>
-    <string name="gemini_secure_storage_failed">Could not store the key securely on this device. Try again or check device security settings.</string>
-    <string name="gemini_clear_logs">Clear diagnostics</string>
-    <string name="gemini_clear_logs_title">Clear AI diagnostics?</string>
-    <string name="gemini_clear_logs_message">This removes the local AI diagnostic logs from this device.</string>
-    <string name="gemini_clear_logs_confirm">Clear</string>
-    <string name="gemini_clear_logs_done">Diagnostics cleared.</string>
-    <string name="gemini_delete_all">Delete all AI data</string>
-    <string name="gemini_delete_all_title">Delete all AI data?</string>
-    <string name="gemini_delete_all_message">This deletes all AI conversations, checkpoints, API keys, models, and diagnostics on this device. This cannot be undone.</string>
-    <string name="gemini_delete_all_confirm">Delete all</string>
-    <string name="gemini_delete_all_running">Deleting AI data…</string>
-    <string name="gemini_delete_all_done">All AI data deleted.</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="gemini_key_label" tools:ignore="MissingTranslation">Gemini API key</string>
+    <string name="gemini_save" tools:ignore="MissingTranslation">Save</string>
+    <string name="gemini_key_required" tools:ignore="MissingTranslation">Enter the Gemini API key.</string>
+    <string name="gemini_loading_models" tools:ignore="MissingTranslation">Checking available models…</string>
+    <string name="gemini_saved_models" tools:ignore="MissingTranslation">%1$d models available in chat.</string>
+    <string name="gemini_save_failed" tools:ignore="MissingTranslation">Could not save. Check the key, connection, and model access, then try again.</string>
+    <string name="gemini_key_saved_on_device" tools:ignore="MissingTranslation">A key is saved on this device. Enter a new key to replace it.</string>
+    <string name="gemini_key_invalid" tools:ignore="MissingTranslation">Enter a valid API key.</string>
+    <string name="gemini_key_storage_note" tools:ignore="MissingTranslation">Your key is encrypted on this device and is only sent to Google when you chat.</string>
+    <string name="gemini_clear_key" tools:ignore="MissingTranslation">Clear key</string>
+    <string name="gemini_clear_key_title" tools:ignore="MissingTranslation">Clear saved key?</string>
+    <string name="gemini_clear_key_message" tools:ignore="MissingTranslation">The saved key and model list will be removed from this device.</string>
+    <string name="gemini_clear_key_confirm" tools:ignore="MissingTranslation">Clear</string>
+    <string name="gemini_key_cleared" tools:ignore="MissingTranslation">Key cleared.</string>
+    <string name="gemini_secure_storage_failed" tools:ignore="MissingTranslation">Could not store the key securely on this device. Try again or check device security settings.</string>
+    <string name="gemini_clear_logs" tools:ignore="MissingTranslation">Clear diagnostics</string>
+    <string name="gemini_clear_logs_title" tools:ignore="MissingTranslation">Clear AI diagnostics?</string>
+    <string name="gemini_clear_logs_message" tools:ignore="MissingTranslation">This removes the local AI diagnostic logs from this device.</string>
+    <string name="gemini_clear_logs_confirm" tools:ignore="MissingTranslation">Clear</string>
+    <string name="gemini_clear_logs_done" tools:ignore="MissingTranslation">Diagnostics cleared.</string>
+    <string name="gemini_delete_all" tools:ignore="MissingTranslation">Delete all AI data</string>
+    <string name="gemini_delete_all_title" tools:ignore="MissingTranslation">Delete all AI data?</string>
+    <string name="gemini_delete_all_message" tools:ignore="MissingTranslation">This deletes all AI conversations, checkpoints, API keys, models, and diagnostics on this device. This cannot be undone.</string>
+    <string name="gemini_delete_all_confirm" tools:ignore="MissingTranslation">Delete all</string>
+    <string name="gemini_delete_all_running" tools:ignore="MissingTranslation">Deleting AI data…</string>
+    <string name="gemini_delete_all_done" tools:ignore="MissingTranslation">All AI data deleted.</string>
 </resources>

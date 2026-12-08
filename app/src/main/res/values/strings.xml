@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Added for Lottie Manager and Image Web Search -->
     <string name="design_drawer_menu_title_lottie">Lottie Manager</string>
     <string name="design_drawer_menu_description_lottie">Manage Lottie animations</string>
@@ -1135,7 +1135,7 @@ Please click on Settings to allow permission for Storage. Without this permissio
     <string name="common_word_image">Image</string>
     <string name="common_word_import_all">Import all</string>
     <string name="common_word_import">Import</string>
-    <string name="common_word_import_count">Import %s Item(s)</string>
+    <string name="common_word_import_count">Import %d Item(s)</string>
     <string name="common_word_information">Information</string>
     <string name="common_word_locale">Locale</string>
     <string name="common_word_modify">Modify</string>
@@ -4094,7 +4094,7 @@ Please try again later"</string>
     <string name="ui_block_manager">Block Manager</string>
     <string name="ui_create_view">Create view</string>
     <string name="ui_value_must_be_between_0_and">Value must be between 0 and %.0f</string>
-    <string name="ui_value_must_be_between_min_max">Value must be between %.1f and %.1f</string>
+    <string name="ui_value_must_be_between_min_max">Value must be between %1$.1f and %2$.1f</string>
     <string name="ui_on_all_sides">%s on all sides</string>
     <string name="ui_may_slow_down_loading_blocks_in_logic_editor">May slow down loading blocks in Logic Editor.</string>
     <string name="ui_all_variable_blocks_will_be_visible_even_if_you_">All variable blocks will be visible, even if you don\'t have variables for them.</string>
@@ -4434,7 +4434,7 @@ Please resolve the issue before saving</string>
     <string name="hint_initializer_example">Initializer, e.g. new File() (optional)</string>
     <string name="hint_keystore_algorithm_example">Example: SHA256withRSA</string>
     <string name="helper_moreblock_type_syntax">use (moreblockName[type|typeName] or\nmoreblockName[type|typeName|typeCode]) for custom moreblock type(S)</string>
-    <string name="helper_m_name_without_percent">m.name (without % sign)</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.name (without % sign)</string>
     <string name="helper_custom_component_variable_name">The actual variable name used in class fields (e.g., \'private VariableName name\').\nKeep this consistent with the Component Name to correctly utilize \'Additional Variable\' features.</string>
     <string name="helper_custom_component_additional_fields">Allows adding multiple fields to your class.\nUse \'###\' as a placeholder for the component name.</string>
     <string name="helper_custom_component_initializer">Use this to initialize any additionally added variables.\nUse \'###\' as a placeholder for the component name.</string>
@@ -4574,8 +4574,8 @@ Please resolve the issue before saving</string>
     <string name="game_world_width">World Width (0 = Match Camera)</string>
     <string name="game_world_height">World Height (0 = Match Camera)</string>
     <string name="game_ambient_darkness">Ambient Darkness (%)</string>
-    <string name="game_light_day">0% Day</string>
-    <string name="game_light_dusk">45% Dusk</string>
+    <string name="game_light_day" formatted="false">0% Day</string>
+    <string name="game_light_dusk" formatted="false">45% Dusk</string>
     <string name="game_light_night">85% Night</string>
     <string name="game_bounds_free_desc">Free (No World Borders)</string>
     <string name="game_bounds_solid_desc">Solid World Edges (Keep Inside)</string>
@@ -4868,41 +4868,41 @@ Tap + to create a channel.</string>
     <string name="resources_editor_label_strings">Strings</string>
     <string name="resources_editor_label_string">string</string>
     <string name="view_editor_label_toolbar">Toolbar</string>
-    <string name="about_team_core_members">Core Team Members</string>
-    <string name="about_team_contributors">Contributors</string>
-    <string name="about_deleted_account">Deleted Account</string>
-    <string name="about_date_today">Today</string>
-    <string name="about_date_yesterday">Yesterday</string>
-    <string name="about_date_this_week">This week</string>
-    <string name="about_date_last_week">Last week</string>
-    <string name="about_date_last_month">Last month</string>
-    <string name="about_release_beta">Beta</string>
-    <string name="about_release_official">Official</string>
-    <string name="about_team_maintainer">Maintainer of this repository.</string>
-    <string name="about_team_contributions">%1$d contributions in this repository.</string>
-    <string name="chat_tool_status_analyzing_files">Analyzing project files…</string>
-    <string name="chat_tool_status_applying_changes">Applying project changes…</string>
-    <string name="chat_tool_status_running_tool">Running tool…</string>
-    <string name="chat_tool_status_running_named">Running %1$s…</string>
-    <string name="chat_notice_execution_stopped">Execution stopped safely to avoid a loop. The best verified result was preserved. Reason: %1$s</string>
-    <string name="chat_notice_task_completed">Task completed and verified. The actions and results are recorded above.</string>
-    <string name="chat_notice_stale_mutation">The previous mutation was discarded because it used stale content. The file was read again. Generate a new edit_file or rewrite_file from this current content; do not reuse the previous patch.</string>
-    <string name="chat_error_consecutive_tool_failures">Error: consecutive tool failure limit reached (%1$d).</string>
-    <string name="project_create_folder_failed">Could not create the project folder: %1$s</string>
-    <plurals name="about_date_months_ago">
+    <string name="about_team_core_members" tools:ignore="MissingTranslation">Core Team Members</string>
+    <string name="about_team_contributors" tools:ignore="MissingTranslation">Contributors</string>
+    <string name="about_deleted_account" tools:ignore="MissingTranslation">Deleted Account</string>
+    <string name="about_date_today" tools:ignore="MissingTranslation">Today</string>
+    <string name="about_date_yesterday" tools:ignore="MissingTranslation">Yesterday</string>
+    <string name="about_date_this_week" tools:ignore="MissingTranslation">This week</string>
+    <string name="about_date_last_week" tools:ignore="MissingTranslation">Last week</string>
+    <string name="about_date_last_month" tools:ignore="MissingTranslation">Last month</string>
+    <string name="about_release_beta" tools:ignore="MissingTranslation">Beta</string>
+    <string name="about_release_official" tools:ignore="MissingTranslation">Official</string>
+    <string name="about_team_maintainer" tools:ignore="MissingTranslation">Maintainer of this repository.</string>
+    <string name="about_team_contributions" tools:ignore="MissingTranslation">%1$d contributions in this repository.</string>
+    <string name="chat_tool_status_analyzing_files" tools:ignore="MissingTranslation">Analyzing project files…</string>
+    <string name="chat_tool_status_applying_changes" tools:ignore="MissingTranslation">Applying project changes…</string>
+    <string name="chat_tool_status_running_tool" tools:ignore="MissingTranslation">Running tool…</string>
+    <string name="chat_tool_status_running_named" tools:ignore="MissingTranslation">Running %1$s…</string>
+    <string name="chat_notice_execution_stopped" tools:ignore="MissingTranslation">Execution stopped safely to avoid a loop. The best verified result was preserved. Reason: %1$s</string>
+    <string name="chat_notice_task_completed" tools:ignore="MissingTranslation">Task completed and verified. The actions and results are recorded above.</string>
+    <string name="chat_notice_stale_mutation" tools:ignore="MissingTranslation">The previous mutation was discarded because it used stale content. The file was read again. Generate a new edit_file or rewrite_file from this current content; do not reuse the previous patch.</string>
+    <string name="chat_error_consecutive_tool_failures" tools:ignore="MissingTranslation">Error: consecutive tool failure limit reached (%1$d).</string>
+    <string name="project_create_folder_failed" tools:ignore="MissingTranslation">Could not create the project folder: %1$s</string>
+    <plurals name="about_date_months_ago" tools:ignore="MissingTranslation">
         <item quantity="one">%d month ago</item>
         <item quantity="other">%d months ago</item>
     </plurals>
-    <plurals name="about_date_years_ago">
+    <plurals name="about_date_years_ago" tools:ignore="MissingTranslation">
         <item quantity="one">%d year ago</item>
         <item quantity="other">%d years ago</item>
     </plurals>
-    <string name="settings_ai_response_language">AI response language</string>
-    <string name="settings_current_value">Current: %1$s</string>
-    <string name="ai_language_auto">Follow app language</string>
-    <string name="ai_language_arabic">Always Arabic</string>
-    <string name="ai_language_english">Always English</string>
-    <string name="settings_search_hint">Search settings</string>
-    <string name="settings_search_no_results">No matching settings</string>
-    <string name="settings_subtitle">Customize the app, assistant, and tools</string>
+    <string name="settings_ai_response_language" tools:ignore="MissingTranslation">AI response language</string>
+    <string name="settings_current_value" tools:ignore="MissingTranslation">Current: %1$s</string>
+    <string name="ai_language_auto" tools:ignore="MissingTranslation">Follow app language</string>
+    <string name="ai_language_arabic" tools:ignore="MissingTranslation">Always Arabic</string>
+    <string name="ai_language_english" tools:ignore="MissingTranslation">Always English</string>
+    <string name="settings_search_hint" tools:ignore="MissingTranslation">Search settings</string>
+    <string name="settings_search_no_results" tools:ignore="MissingTranslation">No matching settings</string>
+    <string name="settings_subtitle" tools:ignore="MissingTranslation">Customize the app, assistant, and tools</string>
 </resources>

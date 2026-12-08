@@ -285,7 +285,7 @@ public class BlockPane extends RelativeLayout {
 
    public final void a(BlockView var1, boolean var2) {
       while(true) {
-         if (((RelativeLayout)var1).getVisibility() != 8) {
+         if (((RelativeLayout)var1).getVisibility() != android.view.View.GONE) {
             if (!var1.ga && (!var2 || -1 == var1.ha)) {
                int[] var3 = new int[2];
                ((RelativeLayout)var1).getLocationOnScreen(var3);
@@ -378,7 +378,7 @@ public class BlockPane extends RelativeLayout {
          View var9 = ((RelativeLayout)this).getChildAt(var8);
          if (var9 instanceof BlockView) {
             BlockView var12 = (BlockView)var9;
-            if (((RelativeLayout)var12).getVisibility() != 8 && var12.E == null) {
+            if (((RelativeLayout)var12).getVisibility() != android.view.View.GONE && var12.E == null) {
                if (var4) {
                   this.a(var12, var1);
                } else if (!var12.fa) {
@@ -735,7 +735,7 @@ public class BlockPane extends RelativeLayout {
          this.c.setX((float)(var16[0] - this.b[0]));
          this.c.setY((float)(var16[1] - this.b[1]));
          this.c.bringToFront();
-         this.c.setVisibility(0);
+         this.c.setVisibility(android.view.View.VISIBLE);
          if (var1.fa) {
             if (var12 instanceof BlockView) {
                this.c.a((BlockView)var12, true, false, 0);
@@ -884,7 +884,7 @@ public class BlockPane extends RelativeLayout {
    }
 
    public void d() {
-      this.c.setVisibility(8);
+      this.c.setVisibility(android.view.View.GONE);
    }
 
    public int getAddTargetId() {

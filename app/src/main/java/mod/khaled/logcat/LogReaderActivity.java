@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
@@ -72,11 +73,8 @@ public class LogReaderActivity extends BaseAppCompatActivity {
 
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("pro.sketchware.ACTION_NEW_DEBUG_LOG");
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(logger, intentFilter, Context.RECEIVER_EXPORTED);
-        } else {
-            registerReceiver(logger, intentFilter);
-        }
+        ContextCompat.registerReceiver(this, logger, intentFilter,
+                ContextCompat.RECEIVER_EXPORTED);
 
         binding.topAppBar.setNavigationOnClickListener(Helper.getBackPressedClickListener(this));
         binding.topAppBar.setOnMenuItemClickListener(item -> {

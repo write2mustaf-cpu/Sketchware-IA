@@ -84,7 +84,7 @@ public class DeviceEnvironmentUtils {
 
    public static boolean b(Context var0, int var1) {
       boolean var2;
-      if (((SensorManager)var0.getSystemService("sensor")).getDefaultSensor(var1) != null) {
+      if (((SensorManager)var0.getSystemService(android.content.Context.SENSOR_SERVICE)).getDefaultSensor(var1) != null) {
          var2 = true;
       } else {
          var2 = false;
@@ -185,7 +185,7 @@ public class DeviceEnvironmentUtils {
       int var2;
       ConnectivityManager var10;
       try {
-         var10 = (ConnectivityManager)var0.getSystemService("connectivity");
+         var10 = (ConnectivityManager)var0.getSystemService(android.content.Context.CONNECTIVITY_SERVICE);
          var2 = var1.length;
       } catch (Exception var9) {
          boolean var10001 = false;

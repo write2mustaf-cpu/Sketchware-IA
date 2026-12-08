@@ -1,5 +1,7 @@
 package pro.sketchware.activities.game;
 
+import android.annotation.SuppressLint;
+
 import mod.hey.studios.util.Helper;
 
 import android.animation.Animator;
@@ -307,6 +309,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
     }
 
+    @SuppressLint("MissingInflatedId")
     private void initNativeUi() {
         setContentView(R.layout.logic_editor);
 

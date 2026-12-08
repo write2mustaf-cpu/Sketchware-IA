@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.manage.image;
 
+import android.annotation.SuppressLint;
+
 import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
@@ -64,6 +66,7 @@ public class ManageImageActivity extends BaseAppCompatActivity implements ViewPa
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (projectImagesFragment.isSelecting) {
             projectImagesFragment.a(false);

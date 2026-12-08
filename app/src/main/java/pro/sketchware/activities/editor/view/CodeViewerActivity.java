@@ -1,5 +1,7 @@
 package pro.sketchware.activities.editor.view;
 
+import android.annotation.SuppressLint;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
@@ -63,6 +65,7 @@ public class CodeViewerActivity extends BaseAppCompatActivity {
     // Catches the physical phone hardware back button or swipe gesture
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         saveAndExit();
     }

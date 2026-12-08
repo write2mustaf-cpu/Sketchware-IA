@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.manage.view;
 
+import android.annotation.SuppressLint;
+
 import static pro.sketchware.utility.SketchwareUtil.dpToPx;
 
 import android.content.Intent;
@@ -233,6 +235,7 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         if (selecting) {
             a(false);

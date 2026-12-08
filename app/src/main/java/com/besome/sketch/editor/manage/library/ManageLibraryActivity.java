@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.manage.library;
 
+import android.annotation.SuppressLint;
+
 import static android.text.TextUtils.isEmpty;
 
 import android.app.Activity;
@@ -260,6 +262,7 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         k();
         try {

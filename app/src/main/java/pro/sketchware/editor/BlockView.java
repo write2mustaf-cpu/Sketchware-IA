@@ -109,7 +109,7 @@ public class BlockView extends BlockCanvasView {
       var3.setPadding(0, 0, 0, 0);
       var3.setGravity(16);
       var3.setTextColor(-1);
-      var3.setTypeface((Typeface)null, 1);
+      var3.setTypeface(null, android.graphics.Typeface.BOLD);
       RelativeLayout.LayoutParams var5 = new RelativeLayout.LayoutParams(-2, super.G);
       var5.setMargins(0, 0, 0, 0);
       var3.setLayoutParams(var5);

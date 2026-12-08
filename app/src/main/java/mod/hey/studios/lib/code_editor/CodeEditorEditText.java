@@ -1,5 +1,7 @@
 package mod.hey.studios.lib.code_editor;
 
+import android.annotation.SuppressLint;
+
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -15,6 +17,7 @@ import android.widget.EditText;
  * @author Hey! Studios DEV - 28.07.2020
  */
 
+@SuppressLint("AppCompatCustomView")
 public class CodeEditorEditText extends EditText {
 
     private static final int HIGHLIGHTER_COLOR = 0xffefefef;

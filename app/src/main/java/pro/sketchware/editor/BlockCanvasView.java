@@ -389,7 +389,7 @@ public class BlockCanvasView extends RelativeLayout {
       this.O.setColor(-1593835521);
       this.O.setStyle(Style.STROKE);
       this.O.setStrokeWidth((float)this.Q);
-      ((RelativeLayout)this).setLayerType(1, (Paint)null);
+      ((RelativeLayout)this).setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null);
       this.a((float)this.F, (float)(this.G + this.u + this.v), false);
    }
 
@@ -879,7 +879,7 @@ public class BlockCanvasView extends RelativeLayout {
    }
 
    public void onMeasure(int var1, int var2) {
-      super.onMeasure(MeasureSpec.makeMeasureSpec(this.getTotalWidth(), 1073741824), MeasureSpec.makeMeasureSpec(this.getTotalHeight(), 1073741824));
+      super.onMeasure(MeasureSpec.makeMeasureSpec(this.getTotalWidth(), android.view.View.MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(this.getTotalHeight(), android.view.View.MeasureSpec.EXACTLY));
    }
 
    public void setSubstack1Height(int var1) {

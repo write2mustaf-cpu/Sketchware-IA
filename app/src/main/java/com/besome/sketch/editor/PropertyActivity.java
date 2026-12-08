@@ -1,5 +1,7 @@
 package com.besome.sketch.editor;
 
+import android.annotation.SuppressLint;
+
 import android.content.Intent;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
@@ -148,6 +150,7 @@ public class PropertyActivity extends BaseAppCompatActivity implements ObjectCha
     }
 
     @Override
+    @SuppressLint("MissingSuperCall")
     public void onBackPressed() {
         propertyItems.i(viewBean);
         o();

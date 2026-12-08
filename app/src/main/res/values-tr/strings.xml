@@ -1135,7 +1135,7 @@ Depolama iznine izin vermek için lütfen Ayarlar\'a tıklayın. Bu izin olmadan
     <string name="common_word_image">Resim</string>
     <string name="common_word_import_all">Tümünü içe aktar</string>
     <string name="common_word_import">İçe aktar</string>
-    <string name="common_word_import_count">%s Öğe İçe Aktar</string>
+    <string name="common_word_import_count">%d Öğe İçe Aktar</string>
     <string name="common_word_information">Bilgi</string>
     <string name="common_word_locale">Dil</string>
     <string name="common_word_modify">Değiştir</string>
@@ -4052,7 +4052,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ui_block_manager">Blok Yöneticisi</string>
     <string name="ui_create_view">Görünüm oluştur</string>
     <string name="ui_value_must_be_between_0_and">Değer 0 ile %.0f arasında olmalıdır</string>
-    <string name="ui_value_must_be_between_min_max">Değer %.1f ile %.1f arasında olmalıdır</string>
+    <string name="ui_value_must_be_between_min_max">Değer %1$.1f ile %2$.1f arasında olmalıdır</string>
     <string name="ui_on_all_sides">Her tarafta %s</string>
     <string name="ui_may_slow_down_loading_blocks_in_logic_editor">Mantık Düzenleyicisi\'nde blokların yüklenmesi yavaşlayabilir.</string>
     <string name="ui_all_variable_blocks_will_be_visible_even_if_you_">Onlar için değişkenleriniz olmasa bile tüm değişken bloklar görünür olacaktır.</string>
@@ -4392,7 +4392,7 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="hint_initializer_example">Başlatıcı, ör. yeni Dosya() (isteğe bağlı)</string>
     <string name="hint_keystore_algorithm_example">Örnek: SHA256ileRSA</string>
     <string name="helper_moreblock_type_syntax">özel moreblock türü(S) için (moreblockName[type|typeName] veya\nmoreblockName[type|typeName|typeCode]) kullanın</string>
-    <string name="helper_m_name_without_percent">m.name (% işareti olmadan)</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.name (% işareti olmadan)</string>
     <string name="helper_custom_component_variable_name">Sınıf alanlarında kullanılan gerçek değişken adı (örneğin, özel Değişken Adı adı\').\n\'Ek Değişken özelliklerini doğru şekilde kullanmak için bunun Bileşen Adı ile tutarlı olmasını sağlayın.</string>
     <string name="helper_custom_component_additional_fields">Sınıfınıza birden fazla alan eklemenizi sağlar.\nBileşen adı için yer tutucu olarak ###\'i kullanın.</string>
     <string name="helper_custom_component_initializer">Ek olarak eklenen değişkenleri başlatmak için bunu kullanın.\nBileşen adı için yer tutucu olarak ###\'i kullanın.</string>
@@ -4532,8 +4532,8 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="game_world_width">Dünya Genişliği (0 = Maç Kamerası)</string>
     <string name="game_world_height">Dünya Yüksekliği (0 = Maç Kamerası)</string>
     <string name="game_ambient_darkness">Ortam Karanlığı (%)</string>
-    <string name="game_light_day">0% Gündüz</string>
-    <string name="game_light_dusk">45% Alacakaranlık</string>
+    <string name="game_light_day" formatted="false">0% Gündüz</string>
+    <string name="game_light_dusk" formatted="false">45% Alacakaranlık</string>
     <string name="game_light_night">85% Ngece</string>
     <string name="game_bounds_free_desc">Ücretsiz (Dünya Sınırı Yok)</string>
     <string name="game_bounds_solid_desc">Sağlam Dünya Kenarları (İçeride Tutun)</string>

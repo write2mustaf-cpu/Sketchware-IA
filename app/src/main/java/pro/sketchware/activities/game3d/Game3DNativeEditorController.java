@@ -125,7 +125,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         canvasTools = sketchwareTool(dock, R.drawable.ic_mtrl_blueprint,
                 activity.getString(R.string.design_canvas_tools), () -> {});
         canvasTools.setOnClickListener(this::showCanvasToolsPopup);
-        play = command(dock, "Testar", activity::requestImmersivePreview);
+        play = command(dock, Helper.getResString(R.string.game_3d_native_preview), activity::requestImmersivePreview);
         play.setIconResource(R.drawable.ic_mtrl_run);
 
         sharedPalette = new GamePaletteView(activity);
@@ -223,7 +223,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
     boolean save() {
         if (!mounted || readOnly || savePath == null) return false;
         if (!activity.saveScenes()) {
-            message("Não foi possível salvar. As alterações continuam abertas.");
+            message(Helper.getResString(R.string.game_3d_save_failed_open));
             return false;
         }
         message(activity.getString(R.string.game_3d_scenes_saved));
@@ -322,14 +322,14 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
             int id = model == null ? document.insert(shape, Math.rint(x), originY, Math.rint(z))
                     : document.insertModel(model.id(), model.displayName(), Math.rint(x), Math.rint(y), Math.rint(z));
             if (id == 0) {
-                message("Não foi possível inserir esse objeto nessa posição.");
+                message(Helper.getResString(R.string.game_3d_insert_failed));
                 return;
             }
             selected = id;
             propertiesOpen = true;
             changed();
         } catch (RuntimeException invalid) {
-            message("O ponto selecionado não é válido.");
+            message(Helper.getResString(R.string.game_3d_invalid_point));
         }
     }
 
@@ -377,7 +377,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
             bridge.command("preview", "false");
             return;
         }
-        if (previewRequest && !active && !playing) message("Não foi possível iniciar o teste.");
+        if (previewRequest && !active && !playing) message(Helper.getResString(R.string.game_3d_playtest_start_failed));
         previewRequest = false;
         playing = active;
         // The Godot editor viewport is detached during preview.
@@ -396,31 +396,31 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
 
     private boolean allowSingletonPlacement(String shape) {
         if ("particles_3d".equals(shape) && document.countShape(shape) >= Game3DNativeDocument.PARTICLE_EMITTER_LIMIT) {
-            message("A cena já tem oito emissores de partículas.");
+            message(Helper.getResString(R.string.game_3d_limit_particles));
             return false;
         }
         if ("physics_box".equals(shape) && document.countShape(shape) >= Game3DNativeDocument.PHYSICS_BOX_LIMIT) {
-            message("A cena já tem oito corpos físicos de caixa.");
+            message(Helper.getResString(R.string.game_3d_limit_physics));
             return false;
         }
         if ("spawn_point".equals(shape) && document.hasShape(shape)) {
-            message("A cena já tem um ponto de início.");
+            message(Helper.getResString(R.string.game_3d_limit_spawn));
             return false;
         }
         if ("trigger_box".equals(shape) && document.hasShape(shape)) {
-            message("A cena já tem um gatilho. Use a aba Objetos para editá-lo.");
+            message(Helper.getResString(R.string.game_3d_limit_trigger));
             return false;
         }
         if ("collider_box".equals(shape) && document.countShape(shape) >= Game3DNativeDocument.BOX_COLLIDER_LIMIT) {
-            message("A cena já tem 24 colisores de caixa.");
+            message(Helper.getResString(R.string.game_3d_limit_colliders));
             return false;
         }
         if ("point_light".equals(shape) && document.countShape(shape) >= Game3DNativeDocument.POINT_LIGHT_LIMIT) {
-            message("A cena já tem quatro luzes pontuais.");
+            message(Helper.getResString(R.string.game_3d_limit_lights));
             return false;
         }
         if ("camera".equals(shape) && document.hasShape(shape)) {
-            message("A cena já tem uma câmera. Use a aba Objetos para editá-la.");
+            message(Helper.getResString(R.string.game_3d_limit_camera));
             return false;
         }
         if (!"character".equals(shape) || !document.hasCharacter()) return true;
@@ -496,7 +496,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         root.postDelayed(() -> {
             if (mounted && waitingDrop && gestureEpoch == epoch) {
                 clearPlacement();
-                message("Não foi possível colocar o objeto nesse ponto.");
+                message(Helper.getResString(R.string.game_3d_place_failed));
             }
         }, 1800);
         sync();
@@ -534,19 +534,19 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         PopupMenu menu = new PopupMenu(activity, anchor);
         var entries = menu.getMenu();
         boolean hudSelected = Game3DNativeDocument.isHudObject(document.getObject(selected));
-        entries.add(0, 1, 0, "Mostrar grade").setIcon(R.drawable.ic_mtrl_grid).setCheckable(true).setChecked(grid);
-        entries.add(0, 2, 0, "Vista do cenário").setIcon(R.drawable.ic_mtrl_camera);
-        entries.add(0, 3, 0, "Centralizar no objeto").setIcon(R.drawable.ic_mtrl_center).setEnabled(selected != 0 && !hudSelected);
+        entries.add(0, 1, 0, Helper.getResString(R.string.game_3d_show_grid)).setIcon(R.drawable.ic_mtrl_grid).setCheckable(true).setChecked(grid);
+        entries.add(0, 2, 0, Helper.getResString(R.string.game_3d_scene_view)).setIcon(R.drawable.ic_mtrl_camera);
+        entries.add(0, 3, 0, Helper.getResString(R.string.game_3d_center_on_object)).setIcon(R.drawable.ic_mtrl_center).setEnabled(selected != 0 && !hudSelected);
         entries.add(4, 5, 4, R.string.game_engine_toggle_inspector).setIcon(R.drawable.ic_mtrl_tune)
                 .setCheckable(true).setChecked(propertiesOpen && !fullscreen);
         entries.add(4, 6, 5, R.string.game_engine_toggle_palette).setIcon(R.drawable.ic_mtrl_palette)
                 .setCheckable(true).setChecked(paletteScroll.getVisibility() == View.VISIBLE);
-        entries.add(0, 4, 6, fullscreen ? "Restaurar painéis" : "Ampliar cena").setIcon(R.drawable.ic_mtrl_blueprint);
-        entries.add(0, 7, 7, "Mover nos eixos").setCheckable(true).setChecked(moveMode)
+        entries.add(0, 4, 6, fullscreen ? Helper.getResString(R.string.game_3d_restore_panels) : Helper.getResString(R.string.game_3d_zoom_scene)).setIcon(R.drawable.ic_mtrl_blueprint);
+        entries.add(0, 7, 7, Helper.getResString(R.string.game_3d_move_axes)).setCheckable(true).setChecked(moveMode)
                 .setEnabled(!readOnly && tab == 0 && !hudSelected);
-        entries.add(0, 8, 8, "Snap de movimento (0,25)").setCheckable(true).setChecked(moveSnap)
+        entries.add(0, 8, 8, Helper.getResString(R.string.game_3d_move_snap)).setCheckable(true).setChecked(moveSnap)
                 .setEnabled(!readOnly && tab == 0 && !hudSelected);
-        entries.add(0, 9, 9, "Redimensionar na cena").setCheckable(true).setChecked(resizeMode)
+        entries.add(0, 9, 9, Helper.getResString(R.string.game_3d_resize_scene)).setCheckable(true).setChecked(resizeMode)
                 .setEnabled(!readOnly && tab == 0 && !hudSelected && supportsScale(document.getObject(selected)));
         if (Build.VERSION.SDK_INT >= 29) menu.setForceShowIcon(true);
         if (anchor instanceof MaterialButton button) button.setChecked(true);
@@ -576,7 +576,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                     if (moveMode) {
                         resizeMode = false;
                         clearPlacement();
-                        message("Selecione um objeto e arraste uma das setas.");
+                        message(Helper.getResString(R.string.game_3d_select_drag_arrows));
                     }
                 }
                 case 8 -> {
@@ -600,17 +600,17 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         moveMode = false;
         resizeMode = true;
         clearPlacement();
-        message(selected == 0 ? "Selecione um objeto e arraste os quadrados dos eixos."
-                : "Arraste um quadrado colorido para ajustar aquele eixo.");
+        message(selected == 0 ? Helper.getResString(R.string.game_3d_select_drag_squares)
+                : Helper.getResString(R.string.game_3d_drag_axis_hint));
         sync();
     }
 
     private void chooseView() {
         if (!ready || playing) return;
-        String[] titles = {"Perspectiva", "Ortográfica", "Frente", "Trás", "Topo", "Base", "Esquerda", "Direita"};
+        String[] titles = {Helper.getResString(R.string.game_3d_perspective), Helper.getResString(R.string.game_3d_orthographic), Helper.getResString(R.string.game_3d_front), Helper.getResString(R.string.game_3d_back), Helper.getResString(R.string.game_3d_top), Helper.getResString(R.string.game_3d_bottom), Helper.getResString(R.string.game_3d_left), Helper.getResString(R.string.game_3d_right)};
         String[] keys = {"perspective", "orthographic", "front", "back", "top", "bottom", "left", "right"};
         new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle("Vista do cenário")
+                .setTitle(Helper.getResString(R.string.game_3d_scene_view))
                 .setItems(titles, (dialog, which) -> bridge.command("view", keys[which]))
                 .show();
     }
@@ -659,9 +659,9 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
 
     private void renderObjects() {
         objects.removeAllViews();
-        section(objects, "Objetos da cena");
+        section(objects, Helper.getResString(R.string.game_3d_scene_objects));
         var nodes = document.objects();
-        if (nodes.isEmpty()) text(objects, "A cena ainda não tem objetos.");
+        if (nodes.isEmpty()) text(objects, Helper.getResString(R.string.game_3d_scene_empty));
         for (JsonObject node : nodes) {
             int id = node.get("id").getAsInt();
             String label = node.get("name").getAsString() + " · #" + id;
@@ -705,7 +705,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         }
         if (field == Game3DNativeQuickProperties.Field.CAMERA_PREVIEW) {
             if (camera && editable && document.setCameraPreview(id, !node.get("active").getAsBoolean())) changed();
-            else message("Não foi possível alterar o uso da câmera na prévia.");
+            else message(Helper.getResString(R.string.game_3d_change_camera_preview_failed));
             return;
         }
         if ((camera || light || spawn) && (field == Game3DNativeQuickProperties.Field.POSITION_AND_SIZE
@@ -719,13 +719,13 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
             return;
         }
         String title = switch (field) {
-            case NAME -> "Nome";
-            case POSITION -> "Posição";
-            case POSITION_AND_SIZE -> "Posição e tamanho";
-            case TRANSFORM -> "Transformação";
-            case ROTATION -> "Rotação";
-            case SCALE -> "Escala";
-            case STATE -> "Estado do objeto";
+            case NAME -> Helper.getResString(R.string.game_3d_name);
+            case POSITION -> Helper.getResString(R.string.game_3d_field_position);
+            case POSITION_AND_SIZE -> Helper.getResString(R.string.game_3d_pos_and_size);
+            case TRANSFORM -> Helper.getResString(R.string.game_3d_transform);
+            case ROTATION -> Helper.getResString(R.string.game_3d_field_rotation);
+            case SCALE -> Helper.getResString(R.string.game_3d_field_scale);
+            case STATE -> Helper.getResString(R.string.game_3d_object_state);
             case COMPONENT, BOX_COLLIDER, CAMERA_PREVIEW, POINT_LIGHT, SPAWN_LINK, PHYSICS_BOX, WORLD_TEXT, PARTICLES -> null;
         };
         if (title == null) return;
@@ -735,7 +735,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         android.widget.ScrollView scroll = new android.widget.ScrollView(activity);
         scroll.addView(body);
         var builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle(title).setView(scroll).setNegativeButton(editable || field == Game3DNativeQuickProperties.Field.STATE && !readOnly ? "Cancelar" : "Fechar", null);
+                .setTitle(title).setView(scroll).setNegativeButton(editable || field == Game3DNativeQuickProperties.Field.STATE && !readOnly ? Helper.getResString(R.string.game_3d_cancel) : Helper.getResString(R.string.game_3d_close), null);
         int groupMask = switch (field) {
             case POSITION -> 1;
             case POSITION_AND_SIZE -> 5;
@@ -745,7 +745,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
             default -> 0;
         };
         EditText nameInput = field == Game3DNativeQuickProperties.Field.NAME
-                ? input(body, "Nome", node.get("name").getAsString(), false, editable) : null;
+                ? input(body, Helper.getResString(R.string.game_3d_name), node.get("name").getAsString(), false, editable) : null;
         EditText[][] axes = new EditText[3][3];
         for (int group = 0; group < FIELDS.length; group++) {
             if ((groupMask & (1 << group)) == 0) continue;
@@ -762,21 +762,21 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                         number(values.get(axis).getAsDouble()), true, editable);
             }
         }
-        CheckBox link = (groupMask & 4) != 0 && editable ? check(body, "Vincular escala", false, true) : null;
+        CheckBox link = (groupMask & 4) != 0 && editable ? check(body, Helper.getResString(R.string.game_3d_link_scale), false, true) : null;
         boolean state = field == Game3DNativeQuickProperties.Field.STATE;
-        CheckBox visible = state ? check(body, "Visível", node.get("visible").getAsBoolean(), editable) : null;
-        CheckBox active = state && !camera ? check(body, "Ativo", node.get("active").getAsBoolean(), editable) : null;
+        CheckBox visible = state ? check(body, Helper.getResString(R.string.game_3d_visible), node.get("visible").getAsBoolean(), editable) : null;
+        CheckBox active = state && !camera ? check(body, Helper.getResString(R.string.game_3d_active), node.get("active").getAsBoolean(), editable) : null;
         if (state && Game3DNativeDocument.isBoxCollider(node)) {
-            text(body, "O volume bloqueia a passagem quando está visível e ativo. Na prévia, não é desenhado.");
+            text(body, Helper.getResString(R.string.game_3d_volume_hint));
         }
-        if (state && spawn) text(body, "Se estiver oculto ou desativado, a prévia usa a posição original do personagem.");
-        CheckBox locked = state ? check(body, "Bloquear", node.get("locked").getAsBoolean(), !readOnly) : null;
+        if (state && spawn) text(body, Helper.getResString(R.string.game_3d_spawn_hidden_hint));
+        CheckBox locked = state ? check(body, Helper.getResString(R.string.game_3d_lock), node.get("locked").getAsBoolean(), !readOnly) : null;
         if (editable && field == Game3DNativeQuickProperties.Field.TRANSFORM) {
-            builder.setNeutralButton("Redefinir", null);
+            builder.setNeutralButton(Helper.getResString(R.string.game_3d_reset), null);
         } else if (editable && field == Game3DNativeQuickProperties.Field.SCALE && selected == id && tab == 0) {
-            builder.setNeutralButton("Arrastar na cena", null);
+            builder.setNeutralButton(Helper.getResString(R.string.game_3d_drag_scene), null);
         }
-        if (editable || state && !readOnly) builder.setPositiveButton("Aplicar", null);
+        if (editable || state && !readOnly) builder.setPositiveButton(Helper.getResString(R.string.game_3d_apply), null);
         var dialog = builder.create();
         dialog.setOnShowListener(ignored -> {
             var reset = dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL);
@@ -797,7 +797,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                 JsonObject patch = new JsonObject();
                 if (nameInput != null) {
                     String label = nameInput.getText().toString().trim();
-                    if (label.isEmpty()) { nameInput.setError("Informe um nome."); return; }
+                    if (label.isEmpty()) { nameInput.setError(Helper.getResString(R.string.game_3d_inform_name)); return; }
                     patch.addProperty("name", label);
                 }
                 for (int group = 0; group < FIELDS.length; group++) {
@@ -811,7 +811,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                             values[axis] = Double.parseDouble(input.getText().toString().trim().replace(',', '.'));
                             if (!Double.isFinite(values[axis])) throw new NumberFormatException();
                         } catch (NumberFormatException invalid) {
-                            input.setError("Informe um número válido.");
+                            input.setError(Helper.getResString(R.string.game_3d_invalid_number));
                             input.requestFocus();
                             return;
                         }
@@ -822,7 +822,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                         for (int axis = 0; axis < AXES.length; axis++) {
                             values[axis] = original.get(axis).getAsDouble() * factor;
                             if (!Double.isFinite(values[axis])) {
-                                axes[group][edited].setError("Escala inválida.");
+                                axes[group][edited].setError(Helper.getResString(R.string.game_3d_invalid_scale));
                                 return;
                             }
                         }
@@ -841,7 +841,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                 patch.entrySet().removeIf(entry -> entry.getValue().equals(node.get(entry.getKey())));
                 if (!patch.entrySet().isEmpty()) {
                     if (!document.updateObject(id, patch)) {
-                        message("Não foi possível aplicar. Confira os valores e o estado do objeto.");
+                        message(Helper.getResString(R.string.game_3d_apply_failed));
                         return;
                     }
                     changed();
@@ -854,14 +854,14 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
 
     private void showSpawnLink(int actorId, JsonObject actor, boolean editable) {
         if (!editable) {
-            message("Desbloqueie o personagem para alterar o ponto de início.");
+            message(Helper.getResString(R.string.game_3d_unlock_character_spawn));
             return;
         }
         int current = actor.has("spawn_point_id") ? actor.get("spawn_point_id").getAsInt() : 0;
         var ids = new ArrayList<Integer>();
         var names = new ArrayList<String>();
         ids.add(0);
-        names.add("Nenhum");
+        names.add(Helper.getResString(R.string.game_3d_none));
         for (JsonObject object : document.objects()) {
             if (Game3DNativeDocument.isSpawnPoint(object)) {
                 ids.add(object.get("id").getAsInt());
@@ -869,18 +869,18 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
             }
         }
         new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle("Ponto de início")
+                .setTitle(Helper.getResString(R.string.game_3d_palette_spawn))
                 .setSingleChoiceItems(names.toArray(new String[0]), ids.indexOf(current), (dialog, option) -> {
                     int target = ids.get(option);
                     if (target == current) { dialog.dismiss(); return; }
                     if (!editableObject(actorId) || !document.setSpawnPoint(actorId, target)) {
-                        message("Não foi possível alterar o ponto de início.");
+                        message(Helper.getResString(R.string.game_3d_change_spawn_failed));
                         return;
                     }
                     dialog.dismiss();
                     changed();
                 })
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton(Helper.getResString(R.string.game_3d_cancel), null)
                 .show();
     }
 
@@ -889,22 +889,22 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(24), 0, dp(24), dp(8));
-        section(body, "Massa (kg)");
-        EditText mass = input(body, "De 0,1 a 100 kg", number(settings.get("mass").getAsDouble()), true, editable);
-        CheckBox gravity = check(body, "Usar gravidade", settings.get("gravity").getAsBoolean(), editable);
+        section(body, Helper.getResString(R.string.game_3d_mass));
+        EditText mass = input(body, Helper.getResString(R.string.game_3d_mass_range), number(settings.get("mass").getAsDouble()), true, editable);
+        CheckBox gravity = check(body, Helper.getResString(R.string.game_3d_use_gravity), settings.get("gravity").getAsBoolean(), editable);
         var scroll = new android.widget.ScrollView(activity);
         scroll.addView(body);
         var builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle("Física").setView(scroll).setNegativeButton(editable ? "Cancelar" : "Fechar", null);
-        if (editable) builder.setPositiveButton("Aplicar", null);
+                .setTitle(Helper.getResString(R.string.game_3d_palette_physics)).setView(scroll).setNegativeButton(editable ? Helper.getResString(R.string.game_3d_cancel) : Helper.getResString(R.string.game_3d_close), null);
+        if (editable) builder.setPositiveButton(Helper.getResString(R.string.game_3d_apply), null);
         var dialog = builder.create();
         dialog.setOnShowListener(ignored -> {
             if (!editable) return;
             dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
-                double value = boundedDecimal(mass, .1, 100, "Use um valor de 0,1 a 100 kg.");
+                double value = boundedDecimal(mass, .1, 100, Helper.getResString(R.string.game_3d_value_mass));
                 if (!Double.isFinite(value)) return;
                 if (!document.setPhysicsBox(id, value, gravity.isChecked())) {
-                    message("Não foi possível alterar o corpo físico.");
+                    message(Helper.getResString(R.string.game_3d_change_physics_failed));
                     return;
                 }
                 changed();
@@ -920,8 +920,8 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(24), 0, dp(24), dp(8));
         String[] keys = {"amount", "lifetime", "speed", "size", "gravity_y", "spread"};
-        String[] labels = {"Quantidade (1 a 96)", "Duração da partícula (s)",
-                "Velocidade inicial (m/s)", "Tamanho (m)", "Gravidade Y (m/s²)", "Abertura (°)"};
+        String[] labels = {Helper.getResString(R.string.game_3d_amount), Helper.getResString(R.string.game_3d_particle_duration),
+                Helper.getResString(R.string.game_3d_initial_speed), Helper.getResString(R.string.game_3d_size_m), Helper.getResString(R.string.game_3d_gravity_y), Helper.getResString(R.string.game_3d_angle)};
         double[] min = {1, 0.1, 0, 0.02, -30, 0};
         double[] max = {96, 6, 20, 1, 30, 180};
         EditText[] values = new EditText[keys.length];
@@ -929,19 +929,19 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
             section(body, labels[n]);
             values[n] = input(body, labels[n], number(settings.get(keys[n]).getAsDouble()), true, editable);
         }
-        section(body, "Cor (#RRGGBB)");
-        EditText color = input(body, "Cor (#RRGGBB)", settings.get("color").getAsString(), false, editable);
-        if (editable) addColorPresets(body, color, "Cor das partículas");
+        section(body, Helper.getResString(R.string.game_3d_color_hex));
+        EditText color = input(body, Helper.getResString(R.string.game_3d_color_hex), settings.get("color").getAsString(), false, editable);
+        if (editable) addColorPresets(body, color, Helper.getResString(R.string.game_3d_particle_color));
         var loop = new com.google.android.material.checkbox.MaterialCheckBox(activity);
-        loop.setText("Emissão contínua");
+        loop.setText(Helper.getResString(R.string.game_3d_continuous_emission));
         loop.setChecked(settings.get("loop").getAsBoolean());
         loop.setEnabled(editable);
         body.addView(loop);
         var scroll = new android.widget.ScrollView(activity);
         scroll.addView(body);
         var builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle("Partículas 3D").setView(scroll).setNegativeButton(editable ? "Cancelar" : "Fechar", null);
-        if (editable) builder.setPositiveButton("Aplicar", null);
+                .setTitle(Helper.getResString(R.string.game_3d_palette_particles)).setView(scroll).setNegativeButton(editable ? Helper.getResString(R.string.game_3d_cancel) : Helper.getResString(R.string.game_3d_close), null);
+        if (editable) builder.setPositiveButton(Helper.getResString(R.string.game_3d_apply), null);
         var dialog = builder.create();
         dialog.setOnShowListener(ignored -> {
             if (!editable) return;
@@ -949,10 +949,10 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                 var emitter = new JsonObject();
                 for (int n = 0; n < keys.length; n++) {
                     double value = boundedDecimal(values[n], min[n], max[n],
-                            "Use de " + number(min[n]) + " a " + number(max[n]) + ".");
+                            Helper.getResString(R.string.game_3d_use_range, number(min[n]), number(max[n])));
                     if (!Double.isFinite(value)) return;
                     if (n == 0 && value != Math.rint(value)) {
-                        values[n].setError("Use uma quantidade inteira.");
+                        values[n].setError(Helper.getResString(R.string.game_3d_integer_amount));
                         values[n].requestFocus();
                         return;
                     }
@@ -960,7 +960,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                 }
                 String hex = color.getText().toString().trim();
                 if (!hex.matches("#[0-9A-Fa-f]{6}")) {
-                    color.setError("Use #RRGGBB, por exemplo #FFAA40.");
+                    color.setError(Helper.getResString(R.string.game_3d_hex_example_orange));
                     color.requestFocus();
                     return;
                 }
@@ -969,7 +969,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                 var patch = new JsonObject();
                 patch.add("emitter", emitter);
                 if (!document.updateObject(id, patch)) {
-                    message("Não foi possível alterar as partículas.");
+                    message(Helper.getResString(R.string.game_3d_change_particles_failed));
                     return;
                 }
                 changed();
@@ -983,13 +983,13 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(24), 0, dp(24), dp(8));
-        section(body, "Texto visível na cena");
-        EditText caption = input(body, "Texto", node.get("world_text").getAsString(), false, editable);
+        section(body, Helper.getResString(R.string.game_3d_visible_text));
+        EditText caption = input(body, Helper.getResString(R.string.game_3d_text), node.get("world_text").getAsString(), false, editable);
         caption.setSingleLine(true);
         caption.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(160)});
         var builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle("Texto 3D").setView(body).setNegativeButton(editable ? "Cancelar" : "Fechar", null);
-        if (editable) builder.setPositiveButton("Aplicar", null);
+                .setTitle(Helper.getResString(R.string.game_3d_palette_text)).setView(body).setNegativeButton(editable ? Helper.getResString(R.string.game_3d_cancel) : Helper.getResString(R.string.game_3d_close), null);
+        if (editable) builder.setPositiveButton(Helper.getResString(R.string.game_3d_apply), null);
         var dialog = builder.create();
         dialog.setOnShowListener(ignored -> {
             if (!editable) return;
@@ -997,7 +997,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                 var patch = new JsonObject();
                 patch.addProperty("world_text", caption.getText().toString());
                 if (!document.updateObject(id, patch)) {
-                    caption.setError("Use de 1 a 80 caracteres em uma linha.");
+                    caption.setError(Helper.getResString(R.string.game_3d_text_length));
                     return;
                 }
                 changed();
@@ -1009,14 +1009,14 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
 
     private void addColorPresets(LinearLayout body, EditText color, String title) {
         MaterialButton presets = new MaterialButton(activity);
-        presets.setText("Cores prontas");
+        presets.setText(Helper.getResString(R.string.game_3d_ready_colors));
         body.addView(presets);
         presets.setOnClickListener(view -> {
-            String[] names = {"Branco", "Vermelho", "Verde", "Azul", "Amarelo"};
+            String[] names = {Helper.getResString(R.string.game_3d_white), Helper.getResString(R.string.game_3d_red), Helper.getResString(R.string.game_3d_green), Helper.getResString(R.string.game_3d_blue), Helper.getResString(R.string.game_3d_yellow)};
             String[] colors = {"#FFFFFF", "#FF3030", "#30FF60", "#3070FF", "#FFD730"};
             new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                     .setTitle(title).setItems(names, (dialog, option) -> color.setText(colors[option]))
-                    .setNegativeButton("Cancelar", null)
+                    .setNegativeButton(Helper.getResString(R.string.game_3d_cancel), null)
                     .show();
         });
     }
@@ -1026,35 +1026,35 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(24), 0, dp(24), dp(8));
-        section(body, "Cor (#RRGGBB)");
-        EditText color = input(body, "Cor (#RRGGBB)", settings.get("color").getAsString(), false, editable);
-        if (editable) addColorPresets(body, color, "Cor da luz");
-        section(body, "Intensidade (0 a 4)");
-        EditText energy = input(body, "Intensidade", number(settings.get("energy").getAsDouble()), true, editable);
-        section(body, "Alcance (0,25 a 30 m)");
-        EditText range = input(body, "Alcance", number(settings.get("range").getAsDouble()), true, editable);
+        section(body, Helper.getResString(R.string.game_3d_color_hex));
+        EditText color = input(body, Helper.getResString(R.string.game_3d_color_hex), settings.get("color").getAsString(), false, editable);
+        if (editable) addColorPresets(body, color, Helper.getResString(R.string.game_3d_light_color));
+        section(body, Helper.getResString(R.string.game_3d_intensity_range));
+        EditText energy = input(body, Helper.getResString(R.string.game_3d_intensity), number(settings.get("energy").getAsDouble()), true, editable);
+        section(body, Helper.getResString(R.string.game_3d_range_m));
+        EditText range = input(body, Helper.getResString(R.string.game_3d_range), number(settings.get("range").getAsDouble()), true, editable);
         var scroll = new android.widget.ScrollView(activity);
         scroll.addView(body);
         var builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle("Iluminação").setView(scroll)
-                .setNegativeButton(editable ? "Cancelar" : "Fechar", null);
-        if (editable) builder.setPositiveButton("Aplicar", null);
+                .setTitle(Helper.getResString(R.string.game_3d_palette_lighting)).setView(scroll)
+                .setNegativeButton(editable ? Helper.getResString(R.string.game_3d_cancel) : Helper.getResString(R.string.game_3d_close), null);
+        if (editable) builder.setPositiveButton(Helper.getResString(R.string.game_3d_apply), null);
         var dialog = builder.create();
         dialog.setOnShowListener(ignored -> {
             if (!editable) return;
             dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
                 String hex = color.getText().toString().trim();
                 if (!hex.matches("#[0-9A-Fa-f]{6}")) {
-                    color.setError("Use #RRGGBB, por exemplo #FF0000.");
+                    color.setError(Helper.getResString(R.string.game_3d_hex_example_red));
                     color.requestFocus();
                     return;
                 }
-                double e = boundedDecimal(energy, 0, 4, "Use um valor de 0 a 4.");
+                double e = boundedDecimal(energy, 0, 4, Helper.getResString(R.string.game_3d_value_0_4));
                 if (!Double.isFinite(e)) return;
-                double r = boundedDecimal(range, .25, 30, "Use um valor de 0,25 a 30.");
+                double r = boundedDecimal(range, .25, 30, Helper.getResString(R.string.game_3d_value_range));
                 if (!Double.isFinite(r)) return;
                 if (!document.setPointLight(id, hex, e, r)) {
-                    message("Não foi possível alterar a luz pontual.");
+                    message(Helper.getResString(R.string.game_3d_change_light_failed));
                     return;
                 }
                 changed();
@@ -1080,10 +1080,10 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(24), 0, dp(24), dp(8));
-        text(body, "Caixa física fixa. Centro e tamanho são relativos à origem do modelo.");
+        text(body, Helper.getResString(R.string.game_3d_box_hint));
         double[][] defaults = {{0, 0.5, 0}, {1, 1, 1}};
         String[] keys = {"center", "size"};
-        String[] labels = {"Centro local", "Tamanho local"};
+        String[] labels = {Helper.getResString(R.string.game_3d_local_center), Helper.getResString(R.string.game_3d_local_size)};
         EditText[][] fields = new EditText[2][3];
         for (int group = 0; group < labels.length; group++) {
             section(body, labels[group]);
@@ -1101,11 +1101,11 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         var scroll = new android.widget.ScrollView(activity);
         scroll.addView(body);
         var builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle("Colisão de caixa").setView(scroll)
-                .setNegativeButton(editable ? "Cancelar" : "Fechar", null);
+                .setTitle(Helper.getResString(R.string.game_3d_palette_box_collider)).setView(scroll)
+                .setNegativeButton(editable ? Helper.getResString(R.string.game_3d_cancel) : Helper.getResString(R.string.game_3d_close), null);
         if (editable) {
-            builder.setPositiveButton(box == null ? "Ativar" : "Aplicar", null);
-            if (box != null) builder.setNeutralButton("Desativar", null);
+            builder.setPositiveButton(box == null ? Helper.getResString(R.string.game_3d_enable) : Helper.getResString(R.string.game_3d_apply), null);
+            if (box != null) builder.setNeutralButton(Helper.getResString(R.string.game_3d_disable), null);
         }
         var dialog = builder.create();
         dialog.setOnShowListener(ignored -> {
@@ -1127,7 +1127,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                             }
                             result[group][axis] = value;
                         } catch (NumberFormatException invalid) {
-                            field.setError(group == 0 ? "Use um valor de -100 a 100." : "Use um valor de 0,01 a 100.");
+                            field.setError(group == 0 ? Helper.getResString(R.string.game_3d_value_neg100_100) : Helper.getResString(R.string.game_3d_value_001_100));
                             field.requestFocus();
                             return;
                         }
@@ -1141,7 +1141,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
 
     private boolean applyBoxCollider(int id, double[] center, double[] size) {
         if (!editableObject(id) || !document.setModelBoxCollider(id, center, size)) {
-            message("Não foi possível alterar a colisão deste modelo.");
+            message(Helper.getResString(R.string.game_3d_change_collision_failed));
             return false;
         }
         changed();
@@ -1163,17 +1163,17 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         JsonObject node = document.getObject(id);
         if (node == null) return;
         if (document.isAssignedSpawnPoint(id)) {
-            message("Desvincule o ponto de início no cartão do Personagem antes de excluí-lo.");
+            message(Helper.getResString(R.string.game_3d_unlink_spawn_first));
             return;
         }
         new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
-                .setTitle("Excluir objeto")
-                .setMessage("Excluir " + node.get("name").getAsString()
-                        + (Game3DNativeDocument.isHudObject(node) ? "?" : " e seus objetos filhos?"))
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Excluir", (dialog, which) -> {
+                .setTitle(Helper.getResString(R.string.game_3d_delete_object))
+                .setMessage(Helper.getResString(R.string.game_3d_delete_prefix, node.get("name").getAsString())
+                        + (Game3DNativeDocument.isHudObject(node) ? "?" : " " + Helper.getResString(R.string.game_3d_delete_children_suffix)))
+                .setNegativeButton(Helper.getResString(R.string.game_3d_cancel), null)
+                .setPositiveButton(Helper.getResString(R.string.game_3d_delete), (dialog, which) -> {
                     if (document.delete(id)) changed();
-                    else message("Não foi possível excluir o objeto.");
+                    else message(Helper.getResString(R.string.game_3d_delete_failed));
                 }).show();
     }
 
@@ -1195,7 +1195,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         sceneSelector.setAlpha(preview ? 0f : 1f);
         sceneSelector.setImportantForAccessibility(preview
                 ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
-        play.setText(preview ? "Voltar à edição" : "Testar");
+        play.setText(preview ? Helper.getResString(R.string.game_3d_native_exit_preview) : Helper.getResString(R.string.game_3d_native_preview));
         play.setIconResource(preview ? 0 : R.drawable.ic_mtrl_run);
         play.setEnabled(ready);
         canvasTools.setEnabled(ready);

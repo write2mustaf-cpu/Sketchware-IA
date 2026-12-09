@@ -52,6 +52,8 @@ import pro.sketchware.activities.settings.SettingsActivity;
 import pro.sketchware.chat.port.VoidPortSettings;
 import pro.sketchware.chat.provider.IaSettingsActivity;
 import pro.sketchware.databinding.ActivityAppSettingsBinding;
+import pro.sketchware.diagnostics.DiagnosticLogActivity;
+import pro.sketchware.diagnostics.DiagnosticStore;
 import pro.sketchware.databinding.DialogSelectApkToSignBinding;
 import pro.sketchware.utility.AdManager;
 import pro.sketchware.utility.FileUtil;
@@ -66,6 +68,7 @@ public class AppSettings extends BaseAppCompatActivity {
     private TextView settingsEmptyView;
     private LibraryItemView languagePreference;
     private LibraryItemView appearancePreference;
+    private LibraryItemView diagnosticPreference;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -132,6 +135,11 @@ public class AppSettings extends BaseAppCompatActivity {
         aiLanguage.setOnClickListener(v -> showAiResponseLanguageDialog(aiLanguage));
         generalCategory.addLibraryItem(aiLanguage, true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.ia_settings_title), Helper.getResString(R.string.ia_settings_subtitle), new ActivityLauncher(new Intent(getApplicationContext(), IaSettingsActivity.class))), true);
+        diagnosticPreference = createPreference(R.drawable.ic_mtrl_bug_report,
+                Helper.getResString(R.string.diagnostic_log_title),
+                diagnosticSummary(),
+                new ActivityLauncher(new Intent(getApplicationContext(), DiagnosticLogActivity.class)));
+        generalCategory.addLibraryItem(diagnosticPreference, true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_folder, Helper.getResString(R.string.settings_open_working_directory), Helper.getResString(R.string.settings_open_working_directory_description), v -> openWorkingDirectory()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, Helper.getResString(R.string.settings_sign_apk_testkey), Helper.getResString(R.string.settings_sign_apk_testkey_description), v -> signApkFileDialog()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.main_drawer_title_system_settings), Helper.getResString(R.string.settings_system_settings_description), new ActivityLauncher(new Intent(getApplicationContext(), SystemSettingActivity.class))), false);
@@ -161,6 +169,16 @@ public class AppSettings extends BaseAppCompatActivity {
         if (languagePreference != null) {
             languagePreference.description.setText(languageSummary());
         }
+        if (diagnosticPreference != null) {
+            diagnosticPreference.description.setText(diagnosticSummary());
+        }
+    }
+
+    private String diagnosticSummary() {
+        int count = DiagnosticStore.getInstance(this).size();
+        return count == 0
+                ? getString(R.string.diagnostic_log_settings_description)
+                : getString(R.string.diagnostic_log_entry_count, count);
     }
 
     private String languageSummary() {

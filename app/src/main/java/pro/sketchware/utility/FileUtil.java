@@ -54,6 +54,8 @@ import java.util.Locale;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
+import pro.sketchware.diagnostics.DiagnosticLogger;
+
 @SuppressWarnings("unused")
 public class FileUtil {
     private static final long MAX_ZIP_UNCOMPRESSED_BYTES = 2L * 1024 * 1024 * 1024;
@@ -159,7 +161,7 @@ public class FileUtil {
         try {
             if (!file.exists()) file.createNewFile();
         } catch (IOException e) {
-            e.printStackTrace();
+            DiagnosticLogger.logError("Storage", "Failed to create file " + file.getName(), e);
         }
     }
 
@@ -175,7 +177,7 @@ public class FileUtil {
                 sb.append(new String(buff, 0, length));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            DiagnosticLogger.logError("Storage", "Failed to read " + new File(path).getName(), e);
         }
 
         return sb.toString();
@@ -191,7 +193,7 @@ public class FileUtil {
                 sb.append(new String(buff, 0, length));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            DiagnosticLogger.logError("Storage", "Failed to read " + new File(path).getName(), e);
         }
 
         return sb.toString();
@@ -204,7 +206,7 @@ public class FileUtil {
             fileWriter.write(str);
             fileWriter.flush();
         } catch (IOException e) {
-            e.printStackTrace();
+            DiagnosticLogger.logError("Storage", "Failed to write " + new File(path).getName(), e);
         }
     }
 
@@ -221,7 +223,7 @@ public class FileUtil {
                 fos.write(buffer, 0, length);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            DiagnosticLogger.logError("Storage", "Failed to copy " + new File(sourcePath).getName(), e);
         }
     }
 
@@ -248,6 +250,7 @@ public class FileUtil {
                     }
                 } catch (IOException e) {
                     Log.e("FileUtil", "Error copying file " + source.getAbsolutePath() + " to " + copyInto.getAbsolutePath(), e);
+                    DiagnosticLogger.logError("Storage", "Failed to copy " + source.getName(), e);
                     throw e;
                 }
             } else {

@@ -4,6 +4,7 @@ package pro.sketchware.chat;
 
 import pro.sketchware.BuildConfig;
 import pro.sketchware.R;
+import pro.sketchware.diagnostics.DiagnosticLogger;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -59,6 +60,7 @@ public final class ChatRunForegroundService extends Service {
             // SQLite checkpoints remain active even on devices that reject a
             // foreground-service start because of vendor battery restrictions.
             ChatFlowLogger.error("background", "chat_service_start_failed", error);
+            DiagnosticLogger.logError("Background", "Foreground service start failed", error);
         }
     }
 

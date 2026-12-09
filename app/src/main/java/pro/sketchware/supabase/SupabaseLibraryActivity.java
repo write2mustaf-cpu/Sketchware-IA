@@ -22,6 +22,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 import pro.sketchware.R;
+import pro.sketchware.diagnostics.DiagnosticHttpInterceptor;
 import pro.sketchware.utility.ThemeUtils;
 import pro.sketchware.utility.UI;
 
@@ -135,7 +136,9 @@ public class SupabaseLibraryActivity extends BaseAppCompatActivity {
         executor.execute(() -> {
             String message;
             boolean ok = false;
-            OkHttpClient client = new OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS)
+            OkHttpClient client = new OkHttpClient.Builder()
+                    .addInterceptor(new DiagnosticHttpInterceptor("Supabase auth"))
+                    .connectTimeout(15, TimeUnit.SECONDS)
                     .readTimeout(15, TimeUnit.SECONDS).build();
             Request request = new Request.Builder().url(url + "/auth/v1/settings")
                     .header("apikey", key).header("Authorization", "Bearer " + key).build();

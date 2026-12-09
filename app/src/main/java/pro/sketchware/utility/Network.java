@@ -16,13 +16,17 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import pro.sketchware.diagnostics.DiagnosticHttpInterceptor;
+import pro.sketchware.diagnostics.DiagnosticLogger;
 
 public class Network {
 
     private final OkHttpClient client;
 
     public Network() {
-        client = new OkHttpClient();
+        client = new OkHttpClient.Builder()
+                .addInterceptor(new DiagnosticHttpInterceptor("Network"))
+                .build();
     }
 
     public static void runOnUiThread(Runnable runnable) {
@@ -66,6 +70,7 @@ public class Network {
                     String responseBody = response.body() != null ? response.body().string() : null;
                     runOnUiThread(() -> handler.handleResponse(responseBody));
                 } catch (IOException e) {
+                    DiagnosticLogger.logError("Network", "Failed to read response body", e);
                     runOnUiThread(() -> handler.handleResponse(null));
                 }
             }

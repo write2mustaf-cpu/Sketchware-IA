@@ -1,6 +1,7 @@
 package pro.sketchware.chat;
 
 import okhttp3.OkHttpClient;
+import pro.sketchware.diagnostics.DiagnosticHttpInterceptor;
 
 /**
  * Hardened TLS configuration for OkHttp clients.
@@ -26,7 +27,8 @@ public final class SslUtils {
     public static OkHttpClient.Builder hardenedClientBuilder() {
         return new OkHttpClient.Builder()
                 .followRedirects(false)
-                .followSslRedirects(false);
+                .followSslRedirects(false)
+                .addInterceptor(new DiagnosticHttpInterceptor("API"));
     }
 
     /**

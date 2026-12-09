@@ -45,6 +45,7 @@ import okhttp3.Response;
 import okio.BufferedSource;
 import okio.Buffer;
 import pro.sketchware.SketchApplication;
+import pro.sketchware.diagnostics.DiagnosticHttpInterceptor;
 import pro.sketchware.chat.AiSettingsRepository;
 import pro.sketchware.chat.AiChatSettingsHelper;
 import pro.sketchware.chat.SecurePrefs;
@@ -380,6 +381,7 @@ public class AiProviderService {
     private AiProviderService() {
         this.context = SketchApplication.getContext();
         this.client = new OkHttpClient.Builder()
+                .addInterceptor(new DiagnosticHttpInterceptor("AI API"))
                 .followRedirects(false)
                 .followSslRedirects(false)
                 .connectTimeout(30, TimeUnit.SECONDS)

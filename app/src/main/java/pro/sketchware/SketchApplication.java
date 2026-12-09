@@ -2,16 +2,14 @@ package pro.sketchware;
 
 import android.app.Application;
 import android.content.Context;
-import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
-import android.os.Process;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.besome.sketch.tools.CollectErrorActivity;
+import pro.sketchware.diagnostics.DiagnosticActivityLifecycleCallbacks;
+import pro.sketchware.diagnostics.DiagnosticLogger;
 import pro.sketchware.utility.AdManager;
 import pro.sketchware.utility.LanguageManager;
 import pro.sketchware.utility.TranslationFunction;
@@ -70,18 +68,10 @@ public class SketchApplication extends Application {
     @Override
     public void onCreate() {
         mApplicationContext = getApplicationContext();
-        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-            @Override
-            public void uncaughtException(@NonNull Thread thread, @NonNull Throwable throwable) {
-                Intent intent = new Intent(getApplicationContext(), CollectErrorActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                intent.putExtra("error", Log.getStackTraceString(throwable));
-                startActivity(intent);
-                Process.killProcess(Process.myPid());
-                System.exit(1);
-            }
-        });
         super.onCreate();
+        DiagnosticLogger.initialize(this);
+        DiagnosticLogger.installCrashHandler();
+        registerActivityLifecycleCallbacks(new DiagnosticActivityLifecycleCallbacks());
         LanguageManager.applySavedLanguage(this);
         ThemeManager.applyTheme(this, ThemeManager.getCurrentTheme(this));
         AdManager.initialize(this);

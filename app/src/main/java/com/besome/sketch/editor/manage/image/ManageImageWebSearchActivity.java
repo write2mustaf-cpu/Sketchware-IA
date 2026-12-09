@@ -37,6 +37,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import pro.sketchware.R;
+import pro.sketchware.diagnostics.DiagnosticHttpInterceptor;
 import okhttp3.Cookie;
 import okhttp3.CookieJar;
 import okhttp3.HttpUrl;
@@ -67,6 +68,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
     private final ArrayList<String> resultUrls = new ArrayList<>();
     private final Map<String, List<Cookie>> pinterestCookieStore = new HashMap<>();
     private final OkHttpClient pinterestClient = new OkHttpClient.Builder()
+            .addInterceptor(new DiagnosticHttpInterceptor("Image search"))
             .cookieJar(new CookieJar() {
                 @Override
                 public void saveFromResponse(HttpUrl url, List<Cookie> cookies) {

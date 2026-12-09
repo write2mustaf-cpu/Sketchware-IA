@@ -28,12 +28,14 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 import pro.sketchware.chat.port.VoidPortSettings;
+import pro.sketchware.diagnostics.DiagnosticHttpInterceptor;
 
 final class AiProviderBalanceSyncService {
 
     private static final String FIREBASE_NODE = "ai_provider_balances";
 
     private static final OkHttpClient CLIENT = new OkHttpClient.Builder()
+            .addInterceptor(new DiagnosticHttpInterceptor("Balance API"))
             .connectTimeout(8, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .build();

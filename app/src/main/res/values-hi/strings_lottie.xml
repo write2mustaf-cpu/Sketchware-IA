@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="design_manager_lottie_description_guide_add_animation" tools:ignore="MissingTranslation">आप मेनू से Lottie एनिमेशन (JSON) जोड़ सकते हैं। आप उन्हें LottieAnimationView में उपयोग कर सकते हैं।</string>
+    <string name="design_manager_lottie_title_apply_same_naming" tools:ignore="MissingTranslation">चयनित Lottie फ़ाइलों पर समान नामकरण लागू करें</string>
+</resources>

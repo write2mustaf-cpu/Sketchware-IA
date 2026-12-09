@@ -2977,7 +2977,7 @@ ACTION_VIEW
     <string name="kelivo_instruction_soon">Инструкция по инъекции скоро появится</string>
     <string name="chat_edit_rewind_hint">Сообщение восстановлено. Отредактируйте его и отправьте еще раз.</string>
     <string name="chat_camera_open_failed">Не удалось открыть камеру.</string>
-    <string name="chat_processing">Processing…</string>
+    <string name="chat_processing">Обработка…</string>
     <string name="chat_status_thinking">ИИ думает…</string>
     <string name="chat_status_ready">Готовый</string>
     <string name="chat_changed_files_placeholder">0 файлов с изменениями</string>
@@ -4030,7 +4030,7 @@ ACTION_VIEW
     <string name="ui_delete_object_2">Удалить объект</string>
     <string name="ui_insert_block">Вставить блок</string>
     <string name="ui_use_block">Использовать блок</string>
-    <string name="ui_custom">Custom…</string>
+    <string name="ui_custom">Другой…</string>
     <string name="ui_remove_variable">Удалить переменную</string>
     <string name="ui_select_a_variable_to_remove">Выберите переменную для удаления</string>
     <string name="ui_no_variables_to_remove">Нет переменных для удаления.</string>
@@ -4101,7 +4101,7 @@ ACTION_VIEW
     <string name="ui_backup_directory">Каталог резервного копирования</string>
     <string name="ui_backup_filename_format">Формат имени файла резервной копии</string>
     <string name="ui_creating_backup">Создание резервной копии…</string>
-    <string name="ui_restoring">Restoring…</string>
+    <string name="ui_restoring">Восстановление…</string>
     <string name="ui_include_used_local_libraries">Включить использованные локальные библиотеки</string>
     <string name="ui_include_used_custom_blocks">Включить использованные пользовательские блоки</string>
     <string name="ui_finished_exporting_aab">Завершен экспорт AAB.</string>
@@ -4512,10 +4512,10 @@ ACTION_VIEW
     <string name="ui_pinterest_search_failed">Поиск Pinterest не удался с кодом %1$s.</string>
     <string name="ui_pinterest_bootstrap_failed">Ошибка загрузки Pinterest с кодом %1$s.</string>
     <string name="ui_dependency_error_prefix">Ошибка: </string>
-    <string name="ui_dependency_pending">Pending…</string>
+    <string name="ui_dependency_pending">Ожидание…</string>
     <string name="ui_dependency_resolving">Решение зависимости…</string>
-    <string name="ui_dependency_downloading">Downloading…</string>
-    <string name="ui_dependency_unzipping">Unzipping…</string>
+    <string name="ui_dependency_downloading">Загрузка…</string>
+    <string name="ui_dependency_unzipping">Распаковка…</string>
     <string name="ui_dependency_dexing">Обработка (DEX)…</string>
     <string name="ui_dependency_completed">Завершенный</string>
     <string name="ui_invalid_scope">Неверная область действия: </string>
@@ -5013,5 +5013,46 @@ ACTION_VIEW
         <item quantity="few">%1$d вклад в этот репозиторий.</item>
         <item quantity="many">%1$d вклад в этот репозиторий.</item>
         <item quantity="other">%1$d вклад в этот репозиторий.</item>
+    </plurals>
+    <string name="template_author_credit">Создано Fabio Silva</string>
+    <string name="about_team_core_members">Основные участники команды</string>
+    <string name="about_team_contributors">Участники</string>
+    <string name="about_deleted_account">Удалённый аккаунт</string>
+    <string name="about_date_today">Сегодня</string>
+    <string name="about_date_yesterday">Вчера</string>
+    <string name="about_date_this_week">На этой неделе</string>
+    <string name="about_date_last_week">На прошлой неделе</string>
+    <string name="about_date_last_month">В прошлом месяце</string>
+    <string name="about_release_beta">Бета</string>
+    <string name="about_release_official">Официальная</string>
+    <string name="about_team_maintainer">Сопровождающий этого репозитория.</string>
+    <string name="chat_tool_status_analyzing_files">Анализ файлов проекта…</string>
+    <string name="chat_tool_status_applying_changes">Применение изменений проекта…</string>
+    <string name="chat_tool_status_running_tool">Запуск инструмента…</string>
+    <string name="chat_tool_status_running_named">Запуск %1$s…</string>
+    <string name="chat_notice_execution_stopped">Выполнение безопасно остановлено во избежание цикла. Лучший проверенный результат сохранён. Причина: %1$s</string>
+    <string name="chat_notice_task_completed">Задача выполнена и проверена. Действия и результаты записаны выше.</string>
+    <string name="chat_notice_stale_mutation">Предыдущее изменение отброшено, так как использовало устаревшее содержимое. Файл прочитан заново. Создайте новый edit_file или rewrite_file из текущего содержимого; не используйте предыдущий патч повторно.</string>
+    <string name="chat_error_consecutive_tool_failures">Ошибка: достигнут предел последовательных сбоев инструментов (%1$d).</string>
+    <string name="project_create_folder_failed">Не удалось создать папку проекта: %1$s</string>
+    <string name="settings_ai_response_language">Язык ответов ИИ</string>
+    <string name="settings_current_value">Текущий: %1$s</string>
+    <string name="ai_language_auto">Как в приложении</string>
+    <string name="ai_language_arabic">Всегда арабский</string>
+    <string name="ai_language_english">Всегда английский</string>
+    <string name="settings_search_hint">Поиск настроек</string>
+    <string name="settings_search_no_results">Нет подходящих настроек</string>
+    <string name="settings_subtitle">Настройте приложение, помощника и инструменты</string>
+    <plurals name="about_date_months_ago">
+        <item quantity="one">%d месяц назад</item>
+        <item quantity="few">%d месяца назад</item>
+        <item quantity="many">%d месяцев назад</item>
+        <item quantity="other">%d месяца назад</item>
+    </plurals>
+    <plurals name="about_date_years_ago">
+        <item quantity="one">%d год назад</item>
+        <item quantity="few">%d года назад</item>
+        <item quantity="many">%d лет назад</item>
+        <item quantity="other">%d года назад</item>
     </plurals>
 </resources>

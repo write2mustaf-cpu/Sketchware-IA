@@ -2943,7 +2943,7 @@ ACTION_VIEW
     <string name="kelivo_instruction_soon">निर्देश इंजेक्शन जल्द ही आ रहा है</string>
     <string name="chat_edit_rewind_hint">संदेश पुनर्स्थापित किया गया. इसे संपादित करें और दोबारा भेजें.</string>
     <string name="chat_camera_open_failed">कैमरा नहीं खुल सका.</string>
-    <string name="chat_processing">Processing…</string>
+    <string name="chat_processing">प्रसंस्करण…</string>
     <string name="chat_status_thinking">ऐ सोच रहा है…</string>
     <string name="chat_status_ready">तैयार</string>
     <string name="chat_changed_files_placeholder">परिवर्तन के साथ 0 फ़ाइलें</string>
@@ -3970,7 +3970,7 @@ ACTION_VIEW
     <string name="ui_delete_object_2">वस्तु हटाएँ</string>
     <string name="ui_insert_block">ब्लॉक डालें</string>
     <string name="ui_use_block">ब्लॉक का प्रयोग करें</string>
-    <string name="ui_custom">Custom…</string>
+    <string name="ui_custom">कस्टम…</string>
     <string name="ui_remove_variable">वेरिएबल हटाएँ</string>
     <string name="ui_select_a_variable_to_remove">हटाने के लिए एक वेरिएबल चुनें</string>
     <string name="ui_no_variables_to_remove">हटाने के लिए कोई वेरिएबल नहीं.</string>
@@ -4041,7 +4041,7 @@ ACTION_VIEW
     <string name="ui_backup_directory">बैकअप निर्देशिका</string>
     <string name="ui_backup_filename_format">बैकअप फ़ाइल नाम प्रारूप</string>
     <string name="ui_creating_backup">बैकअप बनाया जा रहा है…</string>
-    <string name="ui_restoring">Restoring…</string>
+    <string name="ui_restoring">पुनर्स्थापित किया जा रहा है…</string>
     <string name="ui_include_used_local_libraries">प्रयुक्त स्थानीय पुस्तकालयों को शामिल करें</string>
     <string name="ui_include_used_custom_blocks">प्रयुक्त कस्टम ब्लॉक शामिल करें</string>
     <string name="ui_finished_exporting_aab">AAB का निर्यात समाप्त हो गया</string>
@@ -4452,10 +4452,10 @@ ACTION_VIEW
     <string name="ui_pinterest_search_failed">कोड %1$s के साथ Pinterest खोज विफल रही।</string>
     <string name="ui_pinterest_bootstrap_failed">Pinterest बूटस्ट्रैप कोड %1$s के साथ विफल रहा।</string>
     <string name="ui_dependency_error_prefix">गलती: </string>
-    <string name="ui_dependency_pending">Pending…</string>
+    <string name="ui_dependency_pending">लंबित…</string>
     <string name="ui_dependency_resolving">निर्भरता का समाधान…</string>
-    <string name="ui_dependency_downloading">Downloading…</string>
-    <string name="ui_dependency_unzipping">Unzipping…</string>
+    <string name="ui_dependency_downloading">डाउनलोड हो रहा है…</string>
+    <string name="ui_dependency_unzipping">अनज़िप किया जा रहा है…</string>
     <string name="ui_dependency_dexing">प्रसंस्करण (DEX)…</string>
     <string name="ui_dependency_completed">पुरा होना।</string>
     <string name="ui_invalid_scope">अमान्य दायरा: </string>
@@ -4935,5 +4935,42 @@ ACTION_VIEW
     <plurals name="about_team_contributions">
         <item quantity="one">%1$d योगदान इस रिपॉज़िटरी में।</item>
         <item quantity="other">%1$d योगदान इस रिपॉज़िटरी में।</item>
+    </plurals>
+    <string name="template_author_credit">Fabio Silva द्वारा निर्मित</string>
+    <string name="about_team_core_members">मुख्य टीम सदस्य</string>
+    <string name="about_team_contributors">योगदानकर्ता</string>
+    <string name="about_deleted_account">हटाया गया खाता</string>
+    <string name="about_date_today">आज</string>
+    <string name="about_date_yesterday">कल</string>
+    <string name="about_date_this_week">इस सप्ताह</string>
+    <string name="about_date_last_week">पिछले सप्ताह</string>
+    <string name="about_date_last_month">पिछले महीने</string>
+    <string name="about_release_beta">बीटा</string>
+    <string name="about_release_official">आधिकारिक</string>
+    <string name="about_team_maintainer">इस रिपॉज़िटरी का अनुरक्षक।</string>
+    <string name="chat_tool_status_analyzing_files">प्रोजेक्ट फ़ाइलों का विश्लेषण किया जा रहा है…</string>
+    <string name="chat_tool_status_applying_changes">प्रोजेक्ट परिवर्तन लागू किए जा रहे हैं…</string>
+    <string name="chat_tool_status_running_tool">टूल चलाया जा रहा है…</string>
+    <string name="chat_tool_status_running_named">%1$s चलाया जा रहा है…</string>
+    <string name="chat_notice_execution_stopped">लूप से बचने के लिए निष्पादन सुरक्षित रूप से रोका गया। सबसे अच्छा सत्यापित परिणाम सुरक्षित रखा गया। कारण: %1$s</string>
+    <string name="chat_notice_task_completed">कार्य पूरा और सत्यापित हुआ। क्रियाएँ और परिणाम ऊपर दर्ज हैं।</string>
+    <string name="chat_notice_stale_mutation">पिछला परिवर्तन पुरानी सामग्री के कारण खारिज कर दिया गया। फ़ाइल फिर से पढ़ी गई। इस वर्तमान सामग्री से नया edit_file या rewrite_file बनाएँ; पिछले पैच का पुन: उपयोग न करें।</string>
+    <string name="chat_error_consecutive_tool_failures">त्रुटि: लगातार टूल विफलताओं की सीमा पूरी हो गई (%1$d)।</string>
+    <string name="project_create_folder_failed">प्रोजेक्ट फ़ोल्डर नहीं बनाया जा सका: %1$s</string>
+    <string name="settings_ai_response_language">AI प्रतिक्रिया की भाषा</string>
+    <string name="settings_current_value">वर्तमान: %1$s</string>
+    <string name="ai_language_auto">ऐप की भाषा का पालन करें</string>
+    <string name="ai_language_arabic">हमेशा अरबी</string>
+    <string name="ai_language_english">हमेशा अंग्रेज़ी</string>
+    <string name="settings_search_hint">सेटिंग्स खोजें</string>
+    <string name="settings_search_no_results">कोई मेल खाती सेटिंग नहीं</string>
+    <string name="settings_subtitle">ऐप, सहायक और टूल को अनुकूलित करें</string>
+    <plurals name="about_date_months_ago">
+        <item quantity="one">%d माह पहले</item>
+        <item quantity="other">%d माह पहले</item>
+    </plurals>
+    <plurals name="about_date_years_ago">
+        <item quantity="one">%d वर्ष पहले</item>
+        <item quantity="other">%d वर्ष पहले</item>
     </plurals>
 </resources>

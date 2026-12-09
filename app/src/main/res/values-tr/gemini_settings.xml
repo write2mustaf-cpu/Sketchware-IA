@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="gemini_key_label" tools:ignore="MissingTranslation">Gemini API anahtarı</string>
+    <string name="gemini_save" tools:ignore="MissingTranslation">Kaydet</string>
+    <string name="gemini_key_required" tools:ignore="MissingTranslation">Gemini API anahtarını girin.</string>
+    <string name="gemini_loading_models" tools:ignore="MissingTranslation">Kullanılabilir modeller denetleniyor…</string>
+    <string name="gemini_save_failed" tools:ignore="MissingTranslation">Kaydedilemedi. Anahtarı, bağlantıyı ve model erişimini kontrol edip yeniden deneyin.</string>
+    <string name="gemini_key_saved_on_device" tools:ignore="MissingTranslation">Bu cihazda bir anahtar kayıtlı. Değiştirmek için yeni bir anahtar girin.</string>
+    <string name="gemini_key_invalid" tools:ignore="MissingTranslation">Geçerli bir API anahtarı girin.</string>
+    <string name="gemini_key_storage_note" tools:ignore="MissingTranslation">Anahtarınız bu cihazda şifrelenir ve yalnızca sohbet ederken Google\'a gönderilir.</string>
+    <string name="gemini_clear_key" tools:ignore="MissingTranslation">Anahtarı temizle</string>
+    <string name="gemini_clear_key_title" tools:ignore="MissingTranslation">Kayıtlı anahtar temizlensin mi?</string>
+    <string name="gemini_clear_key_message" tools:ignore="MissingTranslation">Kayıtlı anahtar ve model listesi bu cihazdan kaldırılacak.</string>
+    <string name="gemini_clear_key_confirm" tools:ignore="MissingTranslation">Temizle</string>
+    <string name="gemini_key_cleared" tools:ignore="MissingTranslation">Anahtar temizlendi.</string>
+    <string name="gemini_secure_storage_failed" tools:ignore="MissingTranslation">Anahtar bu cihazda güvenli şekilde saklanamadı. Yeniden deneyin veya cihaz güvenlik ayarlarını kontrol edin.</string>
+    <string name="gemini_clear_logs" tools:ignore="MissingTranslation">Tanılamayı temizle</string>
+    <string name="gemini_clear_logs_title" tools:ignore="MissingTranslation">AI tanılaması temizlensin mi?</string>
+    <string name="gemini_clear_logs_message" tools:ignore="MissingTranslation">Bu, yerel AI tanılama günlüklerini bu cihazdan kaldırır.</string>
+    <string name="gemini_clear_logs_confirm" tools:ignore="MissingTranslation">Temizle</string>
+    <string name="gemini_clear_logs_done" tools:ignore="MissingTranslation">Tanılama temizlendi.</string>
+    <string name="gemini_delete_all" tools:ignore="MissingTranslation">Tüm AI verilerini sil</string>
+    <string name="gemini_delete_all_title" tools:ignore="MissingTranslation">Tüm AI verileri silinsin mi?</string>
+    <string name="gemini_delete_all_message" tools:ignore="MissingTranslation">Bu, bu cihazdaki tüm AI sohbetlerini, kontrol noktalarını, API anahtarlarını, modelleri ve tanılamayı siler. Bu işlem geri alınamaz.</string>
+    <string name="gemini_delete_all_confirm" tools:ignore="MissingTranslation">Tümünü sil</string>
+    <string name="gemini_delete_all_running" tools:ignore="MissingTranslation">AI verileri siliniyor…</string>
+    <string name="gemini_delete_all_done" tools:ignore="MissingTranslation">Tüm AI verileri silindi.</string>
+    <plurals name="gemini_saved_models" tools:ignore="MissingTranslation">
+        <item quantity="zero">%1$d model sohbette kullanılabilir.</item>
+        <item quantity="one">%1$d model sohbette kullanılabilir.</item>
+        <item quantity="two">%1$d model sohbette kullanılabilir.</item>
+        <item quantity="few">%1$d model sohbette kullanılabilir.</item>
+        <item quantity="many">%1$d model sohbette kullanılabilir.</item>
+        <item quantity="other">%1$d model sohbette kullanılabilir.</item>
+    </plurals>
+</resources>

@@ -4940,4 +4940,41 @@ Kanal oluşturmak için +\'ya dokunun.</string>
         <item quantity="one">Bu depoda %1$d katkı.</item>
         <item quantity="other">Bu depoda %1$d katkı.</item>
     </plurals>
+    <string name="template_author_credit">Fabio Silva tarafından yapıldı</string>
+    <string name="about_team_core_members">Çekirdek Ekip Üyeleri</string>
+    <string name="about_team_contributors">Katkıda Bulunanlar</string>
+    <string name="about_deleted_account">Silinmiş Hesap</string>
+    <string name="about_date_today">Bugün</string>
+    <string name="about_date_yesterday">Dün</string>
+    <string name="about_date_this_week">Bu hafta</string>
+    <string name="about_date_last_week">Geçen hafta</string>
+    <string name="about_date_last_month">Geçen ay</string>
+    <string name="about_release_beta">Beta</string>
+    <string name="about_release_official">Resmî</string>
+    <string name="about_team_maintainer">Bu deponun bakımcısı.</string>
+    <string name="chat_tool_status_analyzing_files">Proje dosyaları analiz ediliyor…</string>
+    <string name="chat_tool_status_applying_changes">Proje değişiklikleri uygulanıyor…</string>
+    <string name="chat_tool_status_running_tool">Araç çalıştırılıyor…</string>
+    <string name="chat_tool_status_running_named">%1$s çalıştırılıyor…</string>
+    <string name="chat_notice_execution_stopped">Döngüyü önlemek için yürütme güvenli şekilde durduruldu. En iyi doğrulanmış sonuç korundu. Neden: %1$s</string>
+    <string name="chat_notice_task_completed">Görev tamamlandı ve doğrulandı. Eylemler ve sonuçlar yukarıda kayıtlı.</string>
+    <string name="chat_notice_stale_mutation">Önceki değişiklik eski içerik kullandığı için atıldı. Dosya yeniden okundu. Bu güncel içerikten yeni bir edit_file veya rewrite_file oluşturun; önceki yamayı yeniden kullanmayın.</string>
+    <string name="chat_error_consecutive_tool_failures">Hata: art arda araç hatası sınırına ulaşıldı (%1$d).</string>
+    <string name="project_create_folder_failed">Proje klasörü oluşturulamadı: %1$s</string>
+    <string name="settings_ai_response_language">AI yanıt dili</string>
+    <string name="settings_current_value">Geçerli: %1$s</string>
+    <string name="ai_language_auto">Uygulama dilini izle</string>
+    <string name="ai_language_arabic">Her zaman Arapça</string>
+    <string name="ai_language_english">Her zaman İngilizce</string>
+    <string name="settings_search_hint">Ayarlarda ara</string>
+    <string name="settings_search_no_results">Eşleşen ayar yok</string>
+    <string name="settings_subtitle">Uygulamayı, asistanı ve araçları özelleştirin</string>
+    <plurals name="about_date_months_ago">
+        <item quantity="one">%d ay önce</item>
+        <item quantity="other">%d ay önce</item>
+    </plurals>
+    <plurals name="about_date_years_ago">
+        <item quantity="one">%d yıl önce</item>
+        <item quantity="other">%d yıl önce</item>
+    </plurals>
 </resources>

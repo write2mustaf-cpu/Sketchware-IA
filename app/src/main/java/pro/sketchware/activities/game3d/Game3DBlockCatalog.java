@@ -10,6 +10,9 @@ import java.util.regex.Pattern;
 import static pro.sketchware.activities.game3d.Game3DBlockCatalog.ArgumentKind.*;
 import static pro.sketchware.activities.game3d.Game3DBlockCatalog.ResultKind.*;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 /**
  * Typed definitions for the native 3D block editor, independent of Android Views and the 2D catalog.
  *
@@ -174,9 +177,47 @@ public final class Game3DBlockCatalog {
 
     private Game3DBlockCatalog() {}
 
-    public static List<CategoryDef> categories() { return CATEGORIES; }
-    public static List<EventDef> events() { return EVENTS; }
+    public static List<CategoryDef> categories() {
+        List<CategoryDef> localized = new ArrayList<>(CATEGORIES.size());
+        for (CategoryDef category : CATEGORIES) {
+            localized.add(new CategoryDef(category.id(), categoryTitle(category.id()), category.color(), category.blocks()));
+        }
+        return localized;
+    }
+
+    public static List<EventDef> events() {
+        List<EventDef> localized = new ArrayList<>(EVENTS.size());
+        for (EventDef event : EVENTS) localized.add(new EventDef(event.id(), eventTitle(event.id())));
+        return localized;
+    }
+
     public static BlockDef find(String op) { return BY_OP.get(op); }
+
+    private static String categoryTitle(String id) {
+        return switch (id) {
+            case "motion" -> Helper.getResString(R.string.game_3d_category_motion);
+            case "operators" -> Helper.getResString(R.string.game_3d_category_operators);
+            case "conditions" -> Helper.getResString(R.string.game_3d_category_conditions);
+            case "variables" -> Helper.getResString(R.string.game_3d_category_variables);
+            case "control" -> Helper.getResString(R.string.game_3d_category_control);
+            case "input" -> Helper.getResString(R.string.game_3d_category_input);
+            case "physics" -> Helper.getResString(R.string.game_3d_category_physics);
+            case "source" -> Helper.getResString(R.string.game_3d_category_source);
+            case "legacy_input" -> Helper.getResString(R.string.game_3d_category_legacy);
+            default -> id;
+        };
+    }
+
+    private static String eventTitle(String id) {
+        return switch (id) {
+            case "start" -> Helper.getResString(R.string.game_3d_source_start);
+            case "update" -> Helper.getResString(R.string.game_3d_source_update);
+            case "button_press" -> Helper.getResString(R.string.game_3d_event_button_press);
+            case "trigger_enter" -> Helper.getResString(R.string.game_3d_event_trigger_enter);
+            case "trigger_exit" -> Helper.getResString(R.string.game_3d_event_trigger_exit);
+            default -> id;
+        };
+    }
 
     public static boolean isRetired(String op) {
         return "bind_joystick".equals(op) || "bind_jump".equals(op);

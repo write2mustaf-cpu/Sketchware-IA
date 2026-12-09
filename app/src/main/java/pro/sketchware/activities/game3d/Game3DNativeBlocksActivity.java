@@ -50,6 +50,7 @@ import java.util.List;
 import java.util.Map;
 
 import pro.sketchware.R;
+import mod.hey.studios.util.Helper;
 import pro.sketchware.editor.BlockMenuItem;
 import pro.sketchware.editor.BlockView;
 
@@ -90,7 +91,7 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
         String eventId = getIntent().getStringExtra(EXTRA_EVENT);
         event = eventId == null ? Game3DBlockCatalog.findEvent("start") : Game3DBlockCatalog.findEvent(eventId);
         if (event == null) {
-            toast("Evento 3D desconhecido.");
+            toast(Helper.getResString(R.string.game_3d_unknown_event));
             finish();
             return;
         }
@@ -102,7 +103,7 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
                     ? GSON.fromJson(state.getString(DRAFT), Game3DBlockAstCodec.Workspace.class) : original;
             readObjectNames(getIntent().getStringExtra(EXTRA_OBJECTS));
         } catch (RuntimeException invalid) {
-            toast("Não foi possível abrir os blocos desta cena.");
+            toast(Helper.getResString(R.string.game_3d_open_blocks_failed));
             finish();
             return;
         }
@@ -131,10 +132,10 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
         dragMenu.findViewById(R.id.layout_favorite).setVisibility(View.GONE);
         findViewById(R.id.right_drawer).setVisibility(View.GONE);
         Toolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle("Blocos 3D");
+        toolbar.setTitle(Helper.getResString(R.string.game_3d_blocks_title));
         toolbar.setSubtitle(event.title());
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
-        toolbar.getMenu().add("Aplicar")
+        toolbar.getMenu().add(Helper.getResString(R.string.game_3d_apply))
                 .setIcon(R.drawable.ic_check)
                 .setOnMenuItemClickListener(item -> { saveProgram(); return true; })
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
@@ -287,7 +288,7 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
     private String spoken(Game3DBlockCatalog.BlockDef def) {
         if ("add_source".equals(def.op())) return "Add Source";
 
-        return def.spec().replaceAll("%[a-z]+(?:\\.[a-zA-Z0-9]+)?", "valor");
+        return def.spec().replaceAll("%[a-z]+(?:\\.[a-zA-Z0-9]+)?", Helper.getResString(R.string.game_3d_default_value_name));
     }
 
     private void applyDefaults(BlockView block, Game3DBlockCatalog.BlockDef def) {
@@ -340,7 +341,7 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
             palettePanel.setTranslationX(x);
             palettePanel.setTranslationY(y);
         }
-        paletteButton.setContentDescription(opened ? "Fechar paleta de blocos" : "Abrir paleta de blocos");
+        paletteButton.setContentDescription(opened ? Helper.getResString(R.string.game_3d_close_palette) : Helper.getResString(R.string.game_3d_open_palette));
     }
 
     @Override public void onConfigurationChanged(@NonNull Configuration configuration) {
@@ -485,7 +486,7 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
 
     private boolean roomFor(BlockView block) {
         if (block.getBlockType() != 1 || pane.getChildCount() + otherBlocks.size() < MAX_EDITABLE) return true;
-        toast("Limite de blocos atingido.");
+        toast(Helper.getResString(R.string.game_3d_block_limit));
         return false;
     }
 
@@ -493,7 +494,7 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
         var def = definition(template);
         if (def == null || !roomFor(template)) return;
         if (def.result() != Game3DBlockCatalog.ResultKind.STATEMENT) {
-            toast("Arraste o bloco até uma entrada compatível.");
+            toast(Helper.getResString(R.string.game_3d_drag_block_hint));
             return;
         }
         BlockView appended = pane.a(template, 0, 0);
@@ -536,17 +537,17 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
         if (kind == Game3DBlockCatalog.ArgumentKind.OBJECT_ID) {
             var def = definition(block);
             if (Game3DBlockCatalog.isRetired(def.op())) {
-                toast("Bloco legado. Remova-o e componha a lógica com os blocos atuais.");
+                toast(Helper.getResString(R.string.game_3d_legacy_block_warning));
                 return;
             }
             String shape = Game3DBlockCatalog.requiredObjectShape(def.op());
             List<Integer> ids = objectNames.keySet().stream().filter(id -> acceptsObject(def.op(), id)).toList();
             if (ids.isEmpty()) {
                 toast(switch (shape == null ? "" : shape) {
-                    case "hud_joystick" -> "Adicione um Joystick à cena primeiro.";
-                    case "hud_button" -> "Adicione um Botão à cena primeiro.";
-                    case "character" -> "Adicione um Personagem à cena primeiro.";
-                    default -> "Adicione um objeto à cena primeiro.";
+                    case "hud_joystick" -> Helper.getResString(R.string.game_3d_add_object_first, Helper.getResString(R.string.game_3d_palette_joystick));
+                    case "hud_button" -> Helper.getResString(R.string.game_3d_add_object_first, Helper.getResString(R.string.game_3d_palette_button));
+                    case "character" -> Helper.getResString(R.string.game_3d_add_object_first, Helper.getResString(R.string.game_3d_palette_character));
+                    default -> Helper.getResString(R.string.game_3d_add_object_first, Helper.getResString(R.string.game_3d_scene_object));
                 });
                 return;
             }
@@ -557,14 +558,14 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
             return;
         }
         if (kind == Game3DBlockCatalog.ArgumentKind.BOOLEAN_EXPRESSION || kind == Game3DBlockCatalog.ArgumentKind.BOOLEAN_LITERAL) {
-            new MaterialAlertDialogBuilder(this).setTitle("Valor lógico")
-                    .setItems(new String[]{"Verdadeiro", "Falso"}, (dialog, position) -> {
+            new MaterialAlertDialogBuilder(this).setTitle(Helper.getResString(R.string.game_3d_boolean_value))
+                    .setItems(new String[]{Helper.getResString(R.string.game_3d_true), Helper.getResString(R.string.game_3d_false)}, (dialog, position) -> {
                         String value = position == 0 ? "true" : "false";
                         if (kind == Game3DBlockCatalog.ArgumentKind.BOOLEAN_LITERAL) {
                             changeLiteral(block, index, menu, value);
                         } else {
                             if (pane.getChildCount() + otherBlocks.size() >= MAX_EDITABLE) {
-                                toast("Limite de blocos atingido.");
+                                toast(Helper.getResString(R.string.game_3d_block_limit));
                                 return;
                             }
                             var def = Game3DBlockCatalog.find("boolean");
@@ -590,12 +591,12 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
         LinearLayout holder = new LinearLayout(this);
         holder.setPadding(dp(24), 0, dp(24), 0);
         holder.addView(input, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        AlertDialog dialog = new MaterialAlertDialogBuilder(this).setTitle(variable ? "Nome da variável" : "Valor numérico")
-                .setView(holder).setNegativeButton("Cancelar", null).setPositiveButton("Aplicar", null).create();
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this).setTitle(variable ? Helper.getResString(R.string.game_3d_variable_name) : Helper.getResString(R.string.game_3d_number_value))
+                .setView(holder).setNegativeButton(Helper.getResString(R.string.game_3d_cancel), null).setPositiveButton(Helper.getResString(R.string.game_3d_apply), null).create();
         dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String value = input.getText().toString().trim();
             if (!variable) value = value.replace(',', '.');
-            if (!kind.acceptsNativeLiteral(value)) { input.setError("Valor inválido."); return; }
+            if (!kind.acceptsNativeLiteral(value)) { input.setError(Helper.getResString(R.string.game_3d_invalid_value)); return; }
             changeLiteral(block, index, menu, value);
             dialog.dismiss();
         }));
@@ -630,9 +631,9 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
 
     private String objectSelectionLabel(String requiredShape) {
         return switch (requiredShape == null ? "" : requiredShape) {
-            case "hud_joystick" -> "Selecionar joystick";
-            case "hud_button" -> "Selecionar botão";
-            case "character" -> "Selecionar personagem";
+            case "hud_joystick" -> Helper.getResString(R.string.game_3d_select_joystick);
+            case "hud_button" -> Helper.getResString(R.string.game_3d_select_button);
+            case "character" -> Helper.getResString(R.string.game_3d_select_character);
             default -> getString(R.string.game_3d_block_select_object);
         };
     }
@@ -644,11 +645,11 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
             String shape = Game3DBlockCatalog.requiredObjectShape(def.op());
             if (Game3DBlockCatalog.ArgumentKind.OBJECT_ID.acceptsNativeLiteral(value)) {
                 int id = Integer.parseInt(value);
-                display = acceptsObject(def.op(), id) ? objectNames.get(id) : "Objeto indisponível";
+                display = acceptsObject(def.op(), id) ? objectNames.get(id) : Helper.getResString(R.string.game_3d_object_unavailable);
             } else display = objectSelectionLabel(shape);
         }
         if (def != null && index < def.arity() && def.arguments().get(index) == Game3DBlockCatalog.ArgumentKind.CODE_SOURCE) {
-            display = value.isBlank() ? "Editar código" : "Código definido";
+            display = value.isBlank() ? Helper.getResString(R.string.game_3d_edit_code) : Helper.getResString(R.string.game_3d_code_defined);
         }
         menu.setArgValue(display);
         // BlockMenuItem normally reads back its displayed label. Serialization below reads this typed value.
@@ -697,19 +698,19 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
                     if (kind != Game3DBlockCatalog.ArgumentKind.OBJECT_ID) continue;
                     String value = block.parameters().get(i);
                     if (!kind.acceptsNativeLiteral(value) || !acceptsObject(def.op(), Integer.parseInt(value))) {
-                        throw new IllegalArgumentException(objectSelectionLabel(requiredShape) + " nesta cena.");
+                        throw new IllegalArgumentException(objectSelectionLabel(requiredShape) + " " + Helper.getResString(R.string.game_3d_in_this_scene));
                     }
                 }
             }
             JsonObject program = Game3DBlockAstCodec.encode(workspace);
             String serialized = program.toString();
-            if (serialized.length() > 180_000) throw new IllegalArgumentException("Programa de blocos grande demais.");
+            if (serialized.length() > 180_000) throw new IllegalArgumentException(Helper.getResString(R.string.game_3d_program_too_large));
             setResult(RESULT_OK, new Intent().putExtra(EXTRA_PROGRAM, serialized));
             finish();
         } catch (RuntimeException invalid) {
-            new MaterialAlertDialogBuilder(this).setTitle("Revise os blocos")
-                    .setMessage(invalid.getMessage() == null ? "Confira os encaixes e os valores." : invalid.getMessage())
-                    .setPositiveButton("Voltar aos blocos", null).show();
+            new MaterialAlertDialogBuilder(this).setTitle(Helper.getResString(R.string.game_3d_review_blocks))
+                    .setMessage(invalid.getMessage() == null ? Helper.getResString(R.string.game_3d_check_blocks) : invalid.getMessage())
+                    .setPositiveButton(Helper.getResString(R.string.game_3d_back_to_blocks), null).show();
         }
     }
 
@@ -724,9 +725,9 @@ public final class Game3DNativeBlocksActivity extends BaseAppCompatActivity {
         } catch (RuntimeException incompleteDraft) {
             // Incomplete native inputs are still edits; allow the user to stay or explicitly discard.
         }
-        new MaterialAlertDialogBuilder(this).setTitle("Descartar alterações?")
-                .setNegativeButton("Continuar editando", null)
-                .setPositiveButton("Descartar", (dialog, which) -> finish()).show();
+        new MaterialAlertDialogBuilder(this).setTitle(Helper.getResString(R.string.game_3d_discard_changes))
+                .setNegativeButton(Helper.getResString(R.string.game_3d_continue_editing), null)
+                .setPositiveButton(Helper.getResString(R.string.game_3d_discard), (dialog, which) -> finish()).show();
     }
 
     @Override protected void onSaveInstanceState(@NonNull Bundle state) {

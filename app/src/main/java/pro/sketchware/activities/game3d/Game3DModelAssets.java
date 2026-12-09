@@ -1,5 +1,8 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
@@ -252,13 +255,18 @@ final class Game3DModelAssets {
         }
     }
 
+    static String defaultModelName() {
+        String localized = Helper.getResString(R.string.game_3d_palette_model);
+        return localized == null || localized.isEmpty() ? "Modelo 3D" : localized;
+    }
+
     private static String displayName(String proposed) {
-        if (proposed == null) return "Modelo 3D";
+        if (proposed == null) return defaultModelName();
         String value = Normalizer.normalize(proposed.replace('\\', '/'), Normalizer.Form.NFC);
         value = value.substring(value.lastIndexOf('/') + 1)
                 .replaceAll("[\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]", "").trim();
         if (value.toLowerCase(java.util.Locale.ROOT).endsWith(".glb")) value = value.substring(0, value.length() - 4).trim();
-        if (value.isEmpty() || ".".equals(value) || "..".equals(value)) return "Modelo 3D";
+        if (value.isEmpty() || ".".equals(value) || "..".equals(value)) return defaultModelName();
         return value.codePointCount(0, value.length()) <= 64 ? value : value.substring(0, value.offsetByCodePoints(0, 64));
     }
 

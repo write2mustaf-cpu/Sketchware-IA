@@ -270,4 +270,10 @@
     <string name="game_3d_lock_edit_camera">Lock editing camera</string>
     <string name="game_3d_shape_limit_reached">The scene reached its limit for %1$s.</string>
     <string name="game_3d_tap_to_place">Tap the screen to place: %1$s.</string>
+    <string name="game_3d_glb_picker_failed">Could not open the GLB picker.</string>
+    <string name="game_3d_hud_image_picker_failed">Could not open the image picker.</string>
+    <string name="game_3d_hud_image_import_failed">Could not import the HUD image.</string>
+    <string name="game_3d_hud_image_scene_changed">The image was not inserted because the scene or editor changed.</string>
+    <string name="game_3d_save_failed_title">Could not save</string>
+    <string name="game_3d_save_failed_message">Changes remain open. You can try again or exit without saving.</string>
 </resources>

@@ -265,7 +265,7 @@ public final class Game3DNativeDocument {
     /** Insert at a caller-chosen local position. The asset store verifies blob availability separately. */
     public int insertModel(String assetId, String name, double x, double y, double z) {
         if (!Game3DModelAssets.isAssetId(assetId)) return 0;
-        String finalName = name == null || name.trim().isEmpty() ? "Modelo 3D" : name.trim();
+        String finalName = name == null || name.trim().isEmpty() ? Game3DModelAssets.defaultModelName() : name.trim();
         return insertObject("model", finalName, assetId, x, y, z);
     }
 

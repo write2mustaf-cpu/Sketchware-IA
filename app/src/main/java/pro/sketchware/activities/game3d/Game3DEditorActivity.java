@@ -289,7 +289,7 @@ public final class Game3DEditorActivity extends GodotActivity {
             pickCharacterDocument.launch(Game3DModelPicker.mimeTypes());
         } catch (RuntimeException unavailable) {
             pendingCharacterTarget = null;
-            characterMessage("Não foi possível abrir o seletor de GLB.");
+            characterMessage(getString(R.string.game_3d_glb_picker_failed));
         }
     }
 
@@ -308,13 +308,13 @@ public final class Game3DEditorActivity extends GodotActivity {
             try {
                 input = application.getContentResolver().openInputStream(selection);
             } catch (IOException | RuntimeException inaccessible) {
-                throw new IOException("Não foi possível abrir o GLB selecionado.", inaccessible);
+                throw new IOException(getString(R.string.game_3d_glb_open_failed), inaccessible);
             }
-            if (input == null) throw new IOException("Não foi possível abrir o GLB selecionado.");
+            if (input == null) throw new IOException(getString(R.string.game_3d_glb_open_failed));
             try (input) {
                 return store.importGlb(input);
             }
-        }, "Não foi possível importar o GLB animado.");
+        }, getString(R.string.game_3d_model_import_failed));
     }
 
     private CharacterTarget characterTarget(int id) {
@@ -391,7 +391,7 @@ public final class Game3DEditorActivity extends GodotActivity {
             return true;
         } catch (RuntimeException unavailable) {
             pendingImageScene = 0;
-            hudImageMessage("Não foi possível abrir o seletor de imagens.");
+            hudImageMessage(getString(R.string.game_3d_hud_image_picker_failed));
             return false;
         }
     }
@@ -418,7 +418,7 @@ public final class Game3DEditorActivity extends GodotActivity {
                     if (!isDestroyed() && !isFinishing() && activeSceneId == owningScene) {
                         String message = invalid instanceof IOException && invalid.getCause() == null
                                 ? invalid.getMessage() : null;
-                        hudImageMessage(message == null ? "Não foi possível importar a Imagem HUD." : message);
+                        hudImageMessage(message == null ? getString(R.string.game_3d_hud_image_import_failed) : message);
                     }
                 });
                 return;
@@ -427,7 +427,7 @@ public final class Game3DEditorActivity extends GodotActivity {
                 importingHudImage = false;
                 if (isDestroyed() || isFinishing() || readOnly || editor == null) return;
                 if (activeSceneId == owningScene && editor.armImportedHudImage(image, x, y)) return;
-                hudImageMessage("A imagem não foi inserida porque a cena ou o editor mudou.");
+                hudImageMessage(getString(R.string.game_3d_hud_image_scene_changed));
             });
         });
     }
@@ -616,7 +616,7 @@ public final class Game3DEditorActivity extends GodotActivity {
     private void showAutosaveFailure() {
         if (warnedAutosaveFailure || isFinishing() || isDestroyed()) return;
         warnedAutosaveFailure = true;
-        Toast.makeText(this, "Não foi possível salvar. As alterações continuam abertas.", Toast.LENGTH_LONG).show();
+        Toast.makeText(this, R.string.game_3d_save_failed_open, Toast.LENGTH_LONG).show();
     }
 
     private boolean flushForNavigation() {
@@ -651,7 +651,7 @@ public final class Game3DEditorActivity extends GodotActivity {
                         receipt.scope(), receipt.base(), receipt.generation());
             } catch (IOException | RuntimeException cleanupFailed) {
                 // Save already succeeded. A newer/invalid checkpoint must remain untouched.
-                android.util.Log.w("Game3DEditor", "Não foi possível encerrar o rascunho de blocos", cleanupFailed);
+                android.util.Log.w("Game3DEditor", "Could not finish the block draft", cleanupFailed);
             }
         }
     }
@@ -893,8 +893,8 @@ public final class Game3DEditorActivity extends GodotActivity {
             return;
         }
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Não foi possível salvar")
-                .setMessage("As alterações continuam abertas. Você pode tentar de novo ou sair sem salvar.")
+                .setTitle(R.string.game_3d_save_failed_title)
+                .setMessage(R.string.game_3d_save_failed_message)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setNeutralButton(R.string.game_3d_exit_discard, (dialog, which) -> {
                     discardUnsavedOnExit = true;

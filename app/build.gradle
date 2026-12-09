@@ -77,6 +77,11 @@ android {
         versionName = "9.7.21 Preview"
 
         buildConfigField("String", "GIT_HASH", "\"${gitCommitHash}\"")
+
+        // Ship only the locales the app actually translates. AndroidX and
+        // Material otherwise pull dozens of unused translations into
+        // resources.arsc, which costs several megabytes in every APK.
+        resourceConfigurations += ["en", "ar", "hi", "pt", "ru", "tr", "zh"]
     }
 
     signingConfigs {
@@ -107,6 +112,19 @@ android {
             storePassword = System.getenv("STORE_PASSWORD") ?: "sketchware123"
             keyAlias     = System.getenv("KEY_ALIAS")      ?: "sketchware-ia"
             keyPassword  = System.getenv("KEY_PASSWORD")   ?: "sketchware123"
+        }
+    }
+
+    // Optional per-ABI APK splits: -PabiSplits=arm64-v8a,armeabi-v7a
+    // Keeps the default universal build unchanged when the property is absent.
+    def requestedAbis = (findProperty("abiSplits") ?: "").toString()
+            .split(",").collect { it.trim() }.findAll { !it.isEmpty() }
+    splits {
+        abi {
+            enable = !requestedAbis.isEmpty()
+            reset()
+            requestedAbis.each { include it }
+            universalApk = false
         }
     }
 

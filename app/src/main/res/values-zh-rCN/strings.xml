@@ -10,6 +10,8 @@
     <string name="project_type_native">本国的</string>
     <string name="project_type_android_studio">安卓工作室</string>
     <string name="project_type_game_2d">2D游戏引擎</string>
+    <string name="project_type_game_3d">3D 游戏引擎</string>
+    <string name="game_3d_open_failed">无法打开 3D 项目。</string>
     <string name="main_search_projects_hint">搜索项目…</string>
     <string name="main_search_web_services_hint">搜索网络服务…</string>
     <string name="main_search_chat_hint">搜索要聊天的项目…</string>

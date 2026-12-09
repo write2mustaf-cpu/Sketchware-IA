@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_3d_open_invalid_title">Cena 3D não carregada</string>
-    <string name="game_3d_open_invalid_preserved">Não foi possível abrir a cena. O arquivo original foi preservado.</string>
-    <string name="game_3d_exit_title">Sair do editor 3D?</string>
-    <string name="game_3d_exit_message">As alterações que você não salvou serão descartadas.</string>
-    <string name="game_3d_exit_discard">Sair sem salvar</string>
-    <string name="game_3d_native_undo">Desfazer</string>
-    <string name="game_3d_native_redo">Refazer</string>
-    <string name="game_3d_native_save">Salvar</string>
-    <string name="game_3d_native_preview">Testar</string>
-    <string name="game_3d_native_exit_preview">Voltar à edição</string>
+    <string name="game_3d_open_invalid_title">3D scene not loaded</string>
+    <string name="game_3d_open_invalid_preserved">Could not open the scene. The original file was preserved.</string>
+    <string name="game_3d_exit_title">Exit the 3D editor?</string>
+    <string name="game_3d_exit_message">Unsaved changes will be discarded.</string>
+    <string name="game_3d_exit_discard">Exit without saving</string>
+    <string name="game_3d_native_undo">Undo</string>
+    <string name="game_3d_native_redo">Redo</string>
+    <string name="game_3d_native_save">Save</string>
+    <string name="game_3d_native_preview">Test</string>
+    <string name="game_3d_native_exit_preview">Back to editing</string>
 </resources>

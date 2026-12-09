@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_3d_block_select_object">Selecionar objeto</string>
+    <string name="game_3d_block_select_object">Select object</string>
 </resources>

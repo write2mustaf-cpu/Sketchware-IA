@@ -10,6 +10,8 @@
     <string name="project_type_native">Родной</string>
     <string name="project_type_android_studio">Android-студия</string>
     <string name="project_type_game_2d">Игровой движок 2D</string>
+    <string name="project_type_game_3d">Игровой движок 3D</string>
+    <string name="game_3d_open_failed">Не удалось открыть 3D-проект.</string>
     <string name="main_search_projects_hint">Поиск проектов…</string>
     <string name="main_search_web_services_hint">Поиск веб-сервисов…</string>
     <string name="main_search_chat_hint">Найдите проекты для обсуждения…</string>

@@ -9,6 +9,8 @@
     <string name="project_type_native">أصلي</string>
     <string name="project_type_android_studio">Android Studio</string>
     <string name="project_type_game_2d">محرك ألعاب 2D</string>
+    <string name="project_type_game_3d">محرك ألعاب 3D</string>
+    <string name="game_3d_open_failed">تعذّر فتح مشروع 3D.</string>
     <string name="main_search_projects_hint">البحث في المشاريع…</string>
     <string name="main_search_web_services_hint">البحث في الخدمات…</string>
     <string name="main_search_chat_hint">البحث عن مشاريع للدردشة…</string>

@@ -10,6 +10,8 @@
     <string name="project_type_native">Yerli</string>
     <string name="project_type_android_studio">Android Stüdyosu</string>
     <string name="project_type_game_2d">Oyun Motoru 2D</string>
+    <string name="project_type_game_3d">Oyun Motoru 3D</string>
+    <string name="game_3d_open_failed">3D proje açılamadı.</string>
     <string name="main_search_projects_hint">Proje ara…</string>
     <string name="main_search_web_services_hint">Web hizmetlerinde ara…</string>
     <string name="main_search_chat_hint">Hakkında sohbet edilecek projeleri arayın…</string>

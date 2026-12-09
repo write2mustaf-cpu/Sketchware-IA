@@ -10,6 +10,8 @@
     <string name="project_type_native">Nativo</string>
     <string name="project_type_android_studio">Estúdio Android</string>
     <string name="project_type_game_2d">Motor de jogo 2D</string>
+    <string name="project_type_game_3d">Motor de jogos 3D</string>
+    <string name="game_3d_open_failed">Não foi possível abrir o projeto 3D.</string>
     <string name="main_search_projects_hint">Pesquisar projetos…</string>
     <string name="main_search_web_services_hint">Pesquisar serviços da Web…</string>
     <string name="main_search_chat_hint">Pesquise projetos para conversar…</string>

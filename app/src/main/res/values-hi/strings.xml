@@ -10,6 +10,8 @@
     <string name="project_type_native">देशी</string>
     <string name="project_type_android_studio">एंड्रॉइड स्टूडियो</string>
     <string name="project_type_game_2d">गेम इंजन 2डी</string>
+    <string name="project_type_game_3d">3D गेम इंजन</string>
+    <string name="game_3d_open_failed">3D प्रोजेक्ट खोल नहीं जा सका।</string>
     <string name="main_search_projects_hint">प्रोजेक्ट खोजें…</string>
     <string name="main_search_web_services_hint">वेब सेवाएँ खोजें…</string>
     <string name="main_search_chat_hint">बातचीत के लिए प्रोजेक्ट खोजें…</string>

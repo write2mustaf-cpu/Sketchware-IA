@@ -5160,4 +5160,42 @@ Tap + to create a channel.</string>
         <item quantity="many">… %1$d more</item>
         <item quantity="other">… %1$d more</item>
     </plurals>
+
+    <!-- Web app projects (from URL / from web code) -->
+    <string name="project_type_from_url">App from URL</string>
+    <string name="project_type_web_code">App from Web Code</string>
+    <string name="web_from_url_subtitle">Turn any website into a real Android app with its own icon and package.</string>
+    <string name="web_field_url">Website URL</string>
+    <string name="web_field_url_hint">https://example.com</string>
+    <string name="web_field_app_name">App name</string>
+    <string name="web_field_package">Package name (optional)</string>
+    <string name="web_field_package_helper">Leave empty to generate one automatically</string>
+    <string name="web_icon_pick">Choose icon</string>
+    <string name="web_icon_optional">App icon (optional)</string>
+    <string name="web_allow_navigation">Keep navigation inside the app</string>
+    <string name="web_create_and_build">Create project and build APK</string>
+    <string name="web_building_title">Building APK</string>
+    <string name="web_build_success_title">APK ready</string>
+    <string name="web_build_success_message">Saved to:
+%1$s</string>
+    <string name="web_build_failed_title">Build failed</string>
+    <string name="web_install">Install</string>
+    <string name="web_open_editor">Open editor</string>
+    <string name="web_done">Done</string>
+    <string name="web_cancel">Cancel</string>
+    <string name="web_error_url_required">Enter a valid http or https link</string>
+    <string name="web_error_name_required">Enter an app name</string>
+    <string name="web_error_create_failed">Could not create the project: %1$s</string>
+    <string name="web_editor_files">Files</string>
+    <string name="web_editor_add_file">New file</string>
+    <string name="web_editor_import">Import files or ZIP</string>
+    <string name="web_editor_preview">Preview</string>
+    <string name="web_editor_build">Build APK</string>
+    <string name="web_editor_new_file_title">File name</string>
+    <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_delete_file">Delete file</string>
+    <string name="web_editor_no_files">No files yet. Add index.html to get started.</string>
+    <string name="web_editor_preview_unavailable">This file type cannot be edited as text</string>
+    <string name="web_editor_saved">Saved</string>
+    <string name="web_editor_url_saved">Link saved</string>
 </resources>

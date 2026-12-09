@@ -122,6 +122,16 @@
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:theme="@style/Theme.SketchwarePro.SmallToolbar" />
         <activity
+            android:name="pro.sketchware.activities.web.CreateAppFromUrlActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar" />
+        <activity
+            android:name="pro.sketchware.activities.web.WebAppEditorActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar" />
+        <activity
             android:name="pro.sketchware.activities.game.GameLogicEditorActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard"
             android:windowSoftInputMode="stateHidden|adjustResize"

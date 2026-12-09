@@ -5143,4 +5143,42 @@ ACTION_VIEW
         <item quantity="many">… %1$d أخرى</item>
         <item quantity="other">… %1$d أخرى</item>
     </plurals>
+
+    <!-- Web app projects (from URL / from web code) -->
+    <string name="project_type_from_url">تطبيق من رابط</string>
+    <string name="project_type_web_code">تطبيق من كود ويب</string>
+    <string name="web_from_url_subtitle">حوّل أي موقع إلى تطبيق أندرويد حقيقي بأيقونة واسم حزمة خاصين به.</string>
+    <string name="web_field_url">رابط الموقع</string>
+    <string name="web_field_url_hint">https://example.com</string>
+    <string name="web_field_app_name">اسم التطبيق</string>
+    <string name="web_field_package">اسم الحزمة (اختياري)</string>
+    <string name="web_field_package_helper">اتركه فارغاً ليُولَّد تلقائياً</string>
+    <string name="web_icon_pick">اختيار أيقونة</string>
+    <string name="web_icon_optional">أيقونة التطبيق (اختياري)</string>
+    <string name="web_allow_navigation">إبقاء التنقل داخل التطبيق</string>
+    <string name="web_create_and_build">إنشاء المشروع وبناء APK</string>
+    <string name="web_building_title">جارٍ بناء APK</string>
+    <string name="web_build_success_title">الـ APK جاهز</string>
+    <string name="web_build_success_message">تم الحفظ في:
+%1$s</string>
+    <string name="web_build_failed_title">فشل البناء</string>
+    <string name="web_install">تثبيت</string>
+    <string name="web_open_editor">فتح المحرر</string>
+    <string name="web_done">تم</string>
+    <string name="web_cancel">إلغاء</string>
+    <string name="web_error_url_required">أدخل رابطاً صحيحاً يبدأ بـ http أو https</string>
+    <string name="web_error_name_required">أدخل اسم التطبيق</string>
+    <string name="web_error_create_failed">تعذّر إنشاء المشروع: %1$s</string>
+    <string name="web_editor_files">الملفات</string>
+    <string name="web_editor_add_file">ملف جديد</string>
+    <string name="web_editor_import">استيراد ملفات أو ZIP</string>
+    <string name="web_editor_preview">معاينة</string>
+    <string name="web_editor_build">بناء APK</string>
+    <string name="web_editor_new_file_title">اسم الملف</string>
+    <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_delete_file">حذف الملف</string>
+    <string name="web_editor_no_files">لا توجد ملفات بعد. أضف index.html للبدء.</string>
+    <string name="web_editor_preview_unavailable">لا يمكن تعديل هذا النوع كنص</string>
+    <string name="web_editor_saved">تم الحفظ</string>
+    <string name="web_editor_url_saved">تم حفظ الرابط</string>
 </resources>

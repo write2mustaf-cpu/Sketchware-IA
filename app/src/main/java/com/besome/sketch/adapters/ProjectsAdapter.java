@@ -193,6 +193,8 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
                     toAndroidStudioProjectActivity(projectMap);
                 } else if (RecentProjectsRegistry.isGameProject(projectMap)) {
                     projectsFragment.toGameEngineActivity(scId);
+                } else if (RecentProjectsRegistry.isWebAppProject(projectMap)) {
+                    projectsFragment.toWebAppEditorActivity(scId);
                 } else {
                     projectsFragment.toDesignActivity(scId);
                 }
@@ -260,8 +262,15 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
     private void bindProjectType(ProjectViewHolder holder, HashMap<String, Object> projectMap) {
         boolean androidStudioProject = RecentProjectsRegistry.isAndroidStudioProject(projectMap);
         boolean gameProject = RecentProjectsRegistry.isGameProject(projectMap);
+        boolean webAppProject = RecentProjectsRegistry.isWebAppProject(projectMap);
         if (androidStudioProject) {
             holder.binding.projectTypeBadge.setText(R.string.project_type_android_studio);
+            holder.binding.projectTypeBadge.setTextColor(ContextCompat.getColor(activity, R.color.chat_accent));
+            holder.binding.projectTypeBadge.setBackgroundResource(R.drawable.bg_chat_status_chip);
+            holder.binding.imgIconView.setStrokeColor(ContextCompat.getColor(activity, R.color.chat_accent));
+            holder.binding.imgIconView.setStrokeWidth(dp(1));
+        } else if (webAppProject) {
+            holder.binding.projectTypeBadge.setText(R.string.project_type_web_code);
             holder.binding.projectTypeBadge.setTextColor(ContextCompat.getColor(activity, R.color.chat_accent));
             holder.binding.projectTypeBadge.setBackgroundResource(R.drawable.bg_chat_status_chip);
             holder.binding.imgIconView.setStrokeColor(ContextCompat.getColor(activity, R.color.chat_accent));

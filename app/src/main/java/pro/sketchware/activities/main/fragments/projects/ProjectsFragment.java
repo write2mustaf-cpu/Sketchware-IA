@@ -48,6 +48,8 @@ import mod.hey.studios.project.ProjectTracker;
 import mod.hey.studios.project.backup.BackupRestoreManager;
 import pro.sketchware.R;
 import pro.sketchware.activities.game.GameEngineActivity;
+import pro.sketchware.activities.web.CreateAppFromUrlActivity;
+import pro.sketchware.activities.web.WebAppEditorActivity;
 import pro.sketchware.activities.main.activities.MainActivity;
 import pro.sketchware.databinding.MyprojectsBinding;
 import pro.sketchware.databinding.SortProjectDialogBinding;
@@ -81,6 +83,14 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
             }
         }
     });
+    public final ActivityResultLauncher<Intent> newWebProjectLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+        if (result.getResultCode() == Activity.RESULT_OK) {
+            refreshProjectsList();
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).refreshChatProjectsList();
+            }
+        }
+    });
     private PreferenceStore preference;
     private SearchView projectsSearchView;
     private MenuProvider menuProvider;
@@ -101,6 +111,15 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     public void toDesignActivity(String sc_id) {
         Intent intent = new Intent(requireContext(), DesignActivity.class);
         ProjectTracker.setScId(sc_id);
+        intent.putExtra("sc_id", sc_id);
+        intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        requireActivity().startActivity(intent);
+    }
+
+    public void toWebAppEditorActivity(String sc_id) {
+        Intent intent = new Intent(requireContext(), WebAppEditorActivity.class);
+        ProjectTracker.setScId(sc_id);
+        DesignActivity.sc_id = sc_id;
         intent.putExtra("sc_id", sc_id);
         intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
         requireActivity().startActivity(intent);
@@ -258,6 +277,14 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
                 toProjectSettingsActivity(RecentProjectsRegistry.PROJECT_KIND_GAME_2D);
             });
         }
+        dialogView.findViewById(R.id.project_type_from_url).setOnClickListener(v -> {
+            dialog.dismiss();
+            newWebProjectLauncher.launch(new Intent(requireContext(), CreateAppFromUrlActivity.class));
+        });
+        dialogView.findViewById(R.id.project_type_web_code).setOnClickListener(v -> {
+            dialog.dismiss();
+            newWebProjectLauncher.launch(new Intent(requireContext(), WebAppEditorActivity.class));
+        });
         dialog.show();
     }
 

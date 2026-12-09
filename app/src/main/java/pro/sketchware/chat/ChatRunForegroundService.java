@@ -3,6 +3,7 @@ package pro.sketchware.chat;
 
 
 import pro.sketchware.BuildConfig;
+import pro.sketchware.diagnostics.Diagnostics;
 import pro.sketchware.R;
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -59,6 +60,7 @@ public final class ChatRunForegroundService extends Service {
             // SQLite checkpoints remain active even on devices that reject a
             // foreground-service start because of vendor battery restrictions.
             ChatFlowLogger.error("background", "chat_service_start_failed", error);
+            Diagnostics.service("ChatRunForegroundService", "start failed", error);
         }
     }
 
@@ -149,9 +151,10 @@ public final class ChatRunForegroundService extends Service {
             NotificationManagerCompat.from(this).notify(
                     NOTIFICATION_ID,
                     buildNotification(activeProjectId, activeThreadId, activeStatus));
-        } catch (SecurityException ignored) {
+        } catch (SecurityException error) {
             // The foreground service remains valid even when the user denied
             // notification permission on Android 13+.
+            Diagnostics.service("ChatRunForegroundService", "notification denied", error);
         }
     }
 

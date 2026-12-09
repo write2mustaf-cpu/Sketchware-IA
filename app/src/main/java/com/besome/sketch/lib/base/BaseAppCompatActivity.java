@@ -6,11 +6,13 @@ import android.content.Context;
 import android.content.DialogInterface.OnCancelListener;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.os.AsyncTask.Status;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
@@ -29,6 +31,7 @@ import java.util.ArrayList;
 import pro.sketchware.core.BackgroundTask;
 import pro.sketchware.workspace.RecentProjectsRegistry;
 import dev.chrisbanes.insetter.Insetter;
+import pro.sketchware.diagnostics.Diagnostics;
 import pro.sketchware.dialogs.ProgressDialog;
 import pro.sketchware.utility.StoragePermission;
 import pro.sketchware.utility.SystemBarInsets;
@@ -151,6 +154,38 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
         if (lottieDialog != null && lottieDialog.isShowing()) {
             lottieDialog.resumeAnimation();
         }
+        Diagnostics.showPendingCrashPrompt(this);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        if (event.getAction() == MotionEvent.ACTION_UP && Diagnostics.isEnabled()) {
+            try {
+                Diagnostics.trackTap(findViewAt(getWindow().getDecorView(),
+                        event.getRawX(), event.getRawY()));
+            } catch (Throwable ignored) {
+            }
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
+    private static View findViewAt(View root, float x, float y) {
+        if (!(root instanceof android.view.ViewGroup group)) {
+            return root;
+        }
+        for (int i = group.getChildCount() - 1; i >= 0; i--) {
+            View child = group.getChildAt(i);
+            if (child.getVisibility() != View.VISIBLE) {
+                continue;
+            }
+            Rect bounds = new Rect();
+            if (child.getGlobalVisibleRect(bounds)
+                    && bounds.contains((int) x, (int) y)) {
+                View nested = findViewAt(child, x, y);
+                return nested == null ? child : nested;
+            }
+        }
+        return root;
     }
 
     @Override

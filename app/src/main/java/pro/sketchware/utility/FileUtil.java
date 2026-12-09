@@ -1,5 +1,6 @@
 package pro.sketchware.utility;
 
+import pro.sketchware.diagnostics.Diagnostics;
 import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.ContentUris;
@@ -159,7 +160,7 @@ public class FileUtil {
         try {
             if (!file.exists()) file.createNewFile();
         } catch (IOException e) {
-            e.printStackTrace();
+            Diagnostics.storage("create", path, e);
         }
     }
 
@@ -175,7 +176,7 @@ public class FileUtil {
                 sb.append(new String(buff, 0, length));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Diagnostics.storage("read", path, e);
         }
 
         return sb.toString();
@@ -191,7 +192,7 @@ public class FileUtil {
                 sb.append(new String(buff, 0, length));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Diagnostics.storage("read", path, e);
         }
 
         return sb.toString();
@@ -204,7 +205,7 @@ public class FileUtil {
             fileWriter.write(str);
             fileWriter.flush();
         } catch (IOException e) {
-            e.printStackTrace();
+            Diagnostics.storage("write", path, e);
         }
     }
 
@@ -221,7 +222,7 @@ public class FileUtil {
                 fos.write(buffer, 0, length);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Diagnostics.storage("copy", sourcePath + " -> " + destPath, e);
         }
     }
 
@@ -291,7 +292,8 @@ public class FileUtil {
 
         if (file.isFile()) {
             if (!file.delete()) {
-                Log.e("FileUtil", "Failed to delete file: " + file.getAbsolutePath());
+                Diagnostics.storage("delete", file.getAbsolutePath(),
+                        new IOException("delete failed"));
             }
             return;
         }
@@ -324,7 +326,7 @@ public class FileUtil {
             try {
                 new File(path).mkdirs();
             } catch (SecurityException e) {
-                Log.e("FileUtil", "Error creating directory: " + path, e);
+                Diagnostics.storage("mkdir", path, e);
             }
         }
     }

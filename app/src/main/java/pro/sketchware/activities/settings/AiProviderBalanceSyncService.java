@@ -1,5 +1,6 @@
 package pro.sketchware.activities.settings;
 
+import pro.sketchware.diagnostics.Diagnostics;
 import android.content.SharedPreferences;
 
 import com.google.firebase.database.DataSnapshot;
@@ -85,7 +86,8 @@ final class AiProviderBalanceSyncService {
             String url = balanceUrl(endpoint, apiPath);
             JSONObject json = fetchJson(url, headersForProvider(prefs, providerId, providerFamily, apiKey));
             return parseBalance(json, resultPath);
-        } catch (Exception ignored) {
+        } catch (Exception error) {
+            Diagnostics.service("AiProviderBalanceSyncService", "balance lookup", error);
             return null;
         }
     }
@@ -159,6 +161,7 @@ final class AiProviderBalanceSyncService {
         try (Response response = CLIENT.newCall(request).execute()) {
             String body = response.body() != null ? response.body().string() : "";
             if (!response.isSuccessful()) {
+                Diagnostics.network("GET", url, response.code(), 0, null);
                 throw new Exception("HTTP " + response.code());
             }
             return new JSONObject(body);

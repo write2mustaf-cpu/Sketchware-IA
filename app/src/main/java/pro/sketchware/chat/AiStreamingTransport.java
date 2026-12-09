@@ -11,6 +11,8 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 
+import pro.sketchware.diagnostics.Diagnostics;
+
 /**
  * Provider-neutral asynchronous HTTP transport.
  *
@@ -73,6 +75,8 @@ final class AiStreamingTransport {
                             decision, requestHandle);
                     return;
                 }
+                Diagnostics.network(request.method(), request.url().toString(), 0,
+                        SystemClock.elapsedRealtime() - requestStartedAt, error);
                 listener.onError(error.getMessage(), error);
             }
 
@@ -99,6 +103,8 @@ final class AiStreamingTransport {
                                 decision, requestHandle);
                         return;
                     }
+                    Diagnostics.network(request.method(), request.url().toString(),
+                            response.code(), SystemClock.elapsedRealtime() - requestStartedAt, null);
                     response.close();
                     listener.onError(errorFormatter.format(providerId, response.code(), errorBody), null);
                     return;
@@ -116,6 +122,8 @@ final class AiStreamingTransport {
                                 decision, requestHandle);
                         return;
                     }
+                    Diagnostics.network(request.method(), request.url().toString(),
+                            response.code(), SystemClock.elapsedRealtime() - requestStartedAt, error);
                     listener.onError("Stream reading error", error);
                 } finally {
                     requestHandle.clear(respondedCall);

@@ -97,6 +97,12 @@
         <activity android:name="com.besome.sketch.tools.CompileLogActivity" />
         <activity android:name="com.besome.sketch.tools.CollectErrorActivity" />
         <activity
+            android:name="pro.sketchware.diagnostics.DiagnosticsActivity"
+            android:exported="false" />
+        <activity
+            android:name="pro.sketchware.diagnostics.DiagnosticsDetailActivity"
+            android:exported="false" />
+        <activity
             android:name="com.besome.sketch.tools.NewKeyStoreActivity"
             android:configChanges="orientation|screenSize" />
         <activity

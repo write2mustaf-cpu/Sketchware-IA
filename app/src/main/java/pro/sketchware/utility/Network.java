@@ -2,6 +2,7 @@ package pro.sketchware.utility;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import androidx.annotation.NonNull;
 
@@ -16,6 +17,8 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+
+import pro.sketchware.diagnostics.Diagnostics;
 
 public class Network {
 
@@ -52,20 +55,30 @@ public class Network {
         requestBuilder.method(method, requestBody);
 
         Request request = requestBuilder.build();
+        final long startedAt = SystemClock.elapsedRealtime();
 
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                e.printStackTrace();
+                Diagnostics.network(method, url, 0,
+                        SystemClock.elapsedRealtime() - startedAt, e);
                 runOnUiThread(() -> handler.handleResponse(null));
             }
 
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) {
                 try {
+                    long duration = SystemClock.elapsedRealtime() - startedAt;
+                    if (!response.isSuccessful()) {
+                        Diagnostics.network(method, url, response.code(), duration, null);
+                    } else if (duration > 3000L) {
+                        Diagnostics.network(method, url, response.code(), duration, null);
+                    }
                     String responseBody = response.body() != null ? response.body().string() : null;
                     runOnUiThread(() -> handler.handleResponse(responseBody));
                 } catch (IOException e) {
+                    Diagnostics.network(method, url, response.code(),
+                            SystemClock.elapsedRealtime() - startedAt, e);
                     runOnUiThread(() -> handler.handleResponse(null));
                 }
             }

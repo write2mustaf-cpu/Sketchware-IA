@@ -13,4 +13,10 @@
         app:key="P12I2"
         app:summary="@string/system_settings_description_automatically_save"
         app:title="@string/system_settings_title_automatically_save" />
+
+    <Preference
+        app:iconSpaceReserved="false"
+        app:key="diagnostics_open"
+        app:summary="@string/diagnostics_summary"
+        app:title="@string/diagnostics_title" />
 </PreferenceScreen>

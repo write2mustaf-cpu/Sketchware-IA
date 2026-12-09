@@ -1,11 +1,13 @@
 package com.besome.sketch.lib.base;
 
 import android.Manifest;
+import android.content.pm.PackageManager;
 
 import androidx.annotation.NonNull;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import pro.sketchware.diagnostics.Diagnostics;
 import pro.sketchware.editor.BlockTypeUtils;
 import pro.sketchware.editor.EditorViewUtils;
 import mod.hey.studios.util.Helper;
@@ -90,6 +92,10 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        for (int i = 0; i < permissions.length; i++) {
+            Diagnostics.permission(permissions[i], i < grantResults.length
+                    && grantResults[i] == PackageManager.PERMISSION_GRANTED);
+        }
         for (String str : permissions) {
             if (Manifest.permission.WRITE_EXTERNAL_STORAGE.equals(str)) {
                 if (grantResults.length > 0 && grantResults[0] == 0 && grantResults[1] == 0) {

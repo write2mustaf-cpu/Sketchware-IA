@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_diagnostics_copy_last"
+        android:title="@string/diagnostics_copy_last"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_diagnostics_settings"
+        android:title="@string/diagnostics_settings"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_diagnostics_test"
+        android:title="@string/diagnostics_test"
+        app:showAsAction="never" />
+</menu>

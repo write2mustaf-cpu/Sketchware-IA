@@ -1,5 +1,6 @@
 package com.besome.sketch.help;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -7,12 +8,14 @@ import androidx.annotation.Nullable;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
+import pro.sketchware.diagnostics.DiagnosticsActivity;
 import pro.sketchware.databinding.PreferenceActivityBinding;
 import pro.sketchware.utility.TranslationFunction;
 
@@ -64,6 +67,13 @@ public class SystemSettingActivity extends BaseAppCompatActivity {
         public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
             getPreferenceManager().setSharedPreferencesName("P12");
             setPreferencesFromResource(R.xml.preferences_system_settings, rootKey);
+            Preference diagnostics = findPreference("diagnostics_open");
+            if (diagnostics != null) {
+                diagnostics.setOnPreferenceClickListener(preference -> {
+                    startActivity(new Intent(requireContext(), DiagnosticsActivity.class));
+                    return true;
+                });
+            }
         }
     }
 }

@@ -82,6 +82,7 @@ public final class Diagnostics {
     public static final String SECTION_SERVICE = "service";
     public static final String SECTION_MEMORY = "memory";
     public static final String SECTION_ANR = "anr";
+    public static final String SECTION_BUILD = "build";
     public static final String EXTRA_ENTRY_ID = "diagnostics_entry_id";
 
     private static final String TAG = "Diagnostics";
@@ -178,47 +179,75 @@ public final class Diagnostics {
             if (!initialized || !enabled) {
                 return;
             }
-            long now = System.currentTimeMillis();
-            String safeMessage = redact(message == null ? "" : message);
             String safeStack = error == null ? "" : redact(Log.getStackTraceString(error));
             if (!fullDetail()) {
                 safeStack = "";
             }
-            String safeSection = section == null || section.isEmpty() ? SECTION_APP : redact(section);
-            String safeScreen = currentScreen;
-            String type = error == null ? "event" : error.getClass().getName();
-            String fingerprint = fingerprint(level, safeSection, type, safeMessage, safeStack);
-
-            DiagnosticEntry entry;
-            synchronized (LOCK) {
-                entry = findLocked(fingerprint);
-                if (entry != null) {
-                    entry.count++;
-                    entry.timestamp = now;
-                    entry.message = safeMessage;
-                    entry.screen = safeScreen;
-                    if (!safeStack.isEmpty()) {
-                        entry.stackTrace = safeStack;
-                    }
-                    entry.breadcrumbs = fullDetail() ? breadcrumbSnapshot() : new ArrayList<>();
-                    entry.device = !fullDetail() ? "" : deviceInfo();
-                    entry.network = !fullDetail() ? "" : networkInfo();
-                    ENTRIES.remove(entry);
-                    ENTRIES.add(0, entry);
-                } else {
-                    entry = newEntry(level, safeSection, safeScreen, type, safeMessage,
-                            safeStack, fingerprint, now);
-                    ENTRIES.add(0, entry);
-                }
-                trimLocked();
-            }
-            scheduleWrite();
-            notifyChanged();
-            if (level >= ERROR) {
-                maybeNotify(entry);
-            }
+            logInternal(level, section, message,
+                    error == null ? "event" : error.getClass().getName(), safeStack);
         } catch (Throwable ignored) {
             // Never let diagnostics break the caller.
+        }
+    }
+
+    public static void compile(String projectId, String errorText) {
+        try {
+            if (!initialized || !enabled) {
+                return;
+            }
+            String details = errorText == null ? "" : errorText;
+            if (details.length() > 64_000) {
+                details = details.substring(0, 64_000) + "\n[compile log truncated]";
+            }
+            int newline = details.indexOf('\n');
+            String firstLine = newline < 0 ? details : details.substring(0, newline);
+            if (firstLine.length() > 300) {
+                firstLine = firstLine.substring(0, 300) + "...";
+            }
+            logInternal(ERROR, SECTION_BUILD,
+                    "Compile failed for project " + projectId + ": " + firstLine,
+                    "compile", details);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void logInternal(int level, String section, String message, String type,
+                                    String stack) {
+        long now = System.currentTimeMillis();
+        String safeMessage = redact(message == null ? "" : message);
+        String safeStack = stack == null ? "" : redact(stack);
+        String safeSection = section == null || section.isEmpty() ? SECTION_APP : redact(section);
+        String safeType = type == null || type.isEmpty() ? "event" : type;
+        String safeScreen = currentScreen;
+        String fingerprint = fingerprint(level, safeSection, safeType, safeMessage, safeStack);
+
+        DiagnosticEntry entry;
+        synchronized (LOCK) {
+            entry = findLocked(fingerprint);
+            if (entry != null) {
+                entry.count++;
+                entry.timestamp = now;
+                entry.message = safeMessage;
+                entry.screen = safeScreen;
+                if (!safeStack.isEmpty()) {
+                    entry.stackTrace = safeStack;
+                }
+                entry.breadcrumbs = fullDetail() ? breadcrumbSnapshot() : new ArrayList<>();
+                entry.device = fullDetail() ? deviceInfo() : "";
+                entry.network = fullDetail() ? networkInfo() : "";
+                ENTRIES.remove(entry);
+                ENTRIES.add(0, entry);
+            } else {
+                entry = newEntry(level, safeSection, safeScreen, safeType, safeMessage,
+                        safeStack, fingerprint, now);
+                ENTRIES.add(0, entry);
+            }
+            trimLocked();
+        }
+        scheduleWrite();
+        notifyChanged();
+        if (level >= ERROR) {
+            maybeNotify(entry);
         }
     }
 

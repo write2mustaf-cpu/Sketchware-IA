@@ -1,6 +1,7 @@
 package mod.jbk.diagnostic;
 
 import pro.sketchware.R;
+import pro.sketchware.diagnostics.Diagnostics;
 
 import mod.hey.studios.util.Helper;
 
@@ -43,6 +44,7 @@ public class CompileErrorSaver {
     public void writeLogsToFile(String errorText) {
         if (logFileExists()) FileUtil.deleteFile(path);
         FileUtil.writeFile(path, errorText);
+        Diagnostics.compile(sc_id, errorText);
     }
 
     /**

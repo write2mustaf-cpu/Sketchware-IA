@@ -54,7 +54,7 @@ var _authored_button_name := "Ação"
 
 func _ready() -> void:
 	if not configure_blocks(blocks):
-		push_error("Blocos inválidos na cena de demonstração 3D.")
+		push_error(I18n.t("demo.invalid_blocks"))
 	if is_instance_valid(player):
 		_spawn = player.position
 		player.floor_snap_length = 0.18

@@ -1,4 +1,6 @@
 extends RefCounted
+
+const I18n = preload("i18n.gd")
 ## Interpreter for validated 3D scene-block ASTs. The resolver is scoped to
 ## one scene instance and must return its live Node3D for each stable ID.
 ## Positions are local (like scene-graph transforms). Nothing executes arbitrary code.
@@ -40,7 +42,7 @@ var _control_links: Dictionary = {}
 func configure(program: Dictionary, resolve: Callable, control_target: int = 0, read_input: Callable = Callable()) -> bool:
 	last_error = ""
 	if not resolve.is_valid():
-		return _reject("Resolvedor da cena inválido.")
+		return _reject(I18n.t("program.invalid_resolver"))
 	var validation := _analyze(program)
 	if validation.is_empty():
 		return false
@@ -48,12 +50,12 @@ func configure(program: Dictionary, resolve: Callable, control_target: int = 0, 
 	for id: int in validation.object_ids:
 		var node: Variant = resolve.call(id)
 		if not node is Object or not is_instance_valid(node) or not node is Node3D:
-			return _reject("Objeto 3D não encontrado: %d." % id)
+			return _reject(I18n.t("program.object_missing") % id)
 		if validation.physics_ids.has(id) and not node is CharacterBody3D:
-			return _reject("A física exige um Personagem válido: %d." % id)
+			return _reject(I18n.t("program.physics_needs_character") % id)
 		var instance: int = node.get_instance_id()
 		if instances.has(instance):
-			return _reject("IDs distintos apontam para o mesmo objeto 3D.")
+			return _reject(I18n.t("program.duplicate_object_ids"))
 		instances[instance] = true
 	_program = _canonical_copy(program)
 	_resolve = resolve
@@ -71,13 +73,13 @@ func configure(program: Dictionary, resolve: Callable, control_target: int = 0, 
 func validate_schema(program: Variant, has_object: Callable) -> bool:
 	last_error = ""
 	if not has_object.is_valid():
-		return _reject("Índice de objetos da cena inválido.")
+		return _reject(I18n.t("program.invalid_object_index"))
 	var validation := _analyze(program)
 	if validation.is_empty():
 		return false
 	for id: int in validation.ids:
 		if has_object.call(id) != true:
-			return _reject("Objeto 3D não encontrado: %d." % id)
+			return _reject(I18n.t("program.object_missing") % id)
 	return true
 
 ## Snapshot-safe canonical copy, or null for an invalid program. An empty
@@ -106,11 +108,11 @@ func _canonicalize_block(block: Dictionary) -> void:
 
 func _analyze(program: Variant) -> Dictionary:
 	if not program is Dictionary:
-		_reject("Programa de blocos inválido.")
+		_reject(I18n.t("program.invalid_program"))
 		return {}
 	for event: Variant in program:
 		if not event is String or event not in EVENTS:
-			_reject("Evento de blocos desconhecido.")
+			_reject(I18n.t("program.unknown_event"))
 			return {}
 	var validation := {"count": 0, "vars": {}, "reads": {}, "ids": {}, "object_ids": {}, "physics_ids": {}}
 	for event: String in EVENTS:
@@ -118,7 +120,7 @@ func _analyze(program: Variant) -> Dictionary:
 			return {}
 	for name: String in validation.reads:
 		if not validation.vars.has(name):
-			_reject("Variável não declarada: %s." % name)
+			_reject(I18n.t("program.undeclared_variable") % name)
 			return {}
 	return validation
 
@@ -134,9 +136,9 @@ func get_variable(name: String) -> float:
 func run_event(event: String, instruction_budget: int = MAX_INSTRUCTIONS) -> bool:
 	last_error = ""
 	if not _initialized or not _resolve.is_valid() or event not in EVENTS:
-		return _reject("Evento de blocos ou sessão inválidos.")
+		return _reject(I18n.t("program.invalid_event_session"))
 	if instruction_budget < 1 or instruction_budget > MAX_INSTRUCTIONS:
-		return _reject("Limite de instruções inválido.")
+		return _reject(I18n.t("program.invalid_instruction_limit"))
 	var tx := {
 		"remaining": instruction_budget, "vars": _variables.duplicate(),
 		"nodes": {}, "ids_by_instance": {}, "positions": {}, "velocities": {}, "inputs": {}, "links": _control_links.duplicate(),
@@ -145,7 +147,7 @@ func run_event(event: String, instruction_budget: int = MAX_INSTRUCTIONS) -> boo
 		return false
 	for id: int in tx.nodes:
 		if not is_instance_valid(tx.nodes[id]):
-			return _reject("Objeto removido durante a execução: %d." % id)
+			return _reject(I18n.t("program.object_removed") % id)
 	for id: int in tx.positions:
 		var object: Node3D = tx.nodes[id]
 		object.position = tx.positions[id]
@@ -163,12 +165,12 @@ func _reject(message: String) -> bool:
 func _count(depth: int, state: Dictionary) -> bool:
 	state.count += 1
 	if depth > MAX_DEPTH or state.count > MAX_AST_NODES:
-		return _reject("Programa de blocos excede o limite de tamanho ou de encaixes.")
+		return _reject(I18n.t("program.too_large"))
 	return true
 
 func _validate_body(body: Variant, depth: int, state: Dictionary) -> bool:
 	if not body is Array or body.size() > MAX_AST_NODES:
-		return _reject("Sequência de blocos inválida.")
+		return _reject(I18n.t("program.invalid_sequence"))
 	for node: Variant in body:
 		if not _validate_statement(node, depth, state):
 			return false
@@ -181,70 +183,70 @@ func _validate_statement(node: Variant, depth: int, state: Dictionary) -> bool:
 	if not _count(depth, state):
 		return false
 	if not _header_valid(node):
-		return _reject("Comando de bloco inválido.")
+		return _reject(I18n.t("program.invalid_command"))
 	var op: String = node.op
 	var args: Array = node.args
 	match op:
 		"bind_joystick", "bind_jump":
-			return (node.size() == 2 and args.size() == 1 and _validate_id(args[0], state)) or _reject("Escolha o Personagem para o controle.")
+			return (node.size() == 2 and args.size() == 1 and _validate_id(args[0], state)) or _reject(I18n.t("program.choose_character_control"))
 		"set_xyz", "move_xyz", "set_velocity":
 			if node.size() != 2 or args.size() != 4 or not _validate_id(args[0], state, false, op == "set_velocity"):
-				return _reject("Alvo ou argumentos inválidos para %s." % op)
+				return _reject(I18n.t("program.invalid_target_args") % op)
 			for i: int in range(1, 4):
 				if not _validate_expression(args[i], "number", depth + 1, state):
 					return false
 			return true
 		"set_var":
 			if node.size() != 2 or args.size() != 2 or not _valid_name(args[0]):
-				return _reject("Nome ou argumentos de variável inválidos.")
+				return _reject(I18n.t("program.invalid_variable_args"))
 			state.vars[args[0]] = true
 			return _validate_expression(args[1], "number", depth + 1, state)
 		"if", "repeat":
 			var has_else: bool = op == "if" and node.has("else")
 			if node.size() != (4 if has_else else 3) or args.size() != 1 or not node.has("body"):
-				return _reject("Estrutura inválida para %s." % op)
+				return _reject(I18n.t("program.invalid_structure") % op)
 			if not _validate_expression(args[0], "bool" if op == "if" else "number", depth + 1, state):
 				return false
 			if op == "repeat" and args[0].op == "number" and not _valid_repeat(args[0].args[0]):
-				return _reject("Repita requer inteiro entre 0 e %d." % MAX_REPEATS)
+				return _reject(I18n.t("program.repeat_integer") % MAX_REPEATS)
 			if not _validate_body(node.body, depth + 1, state):
 				return false
 			return not has_else or _validate_body(node["else"], depth + 1, state)
-	return _reject("Comando de bloco desconhecido: %s." % op)
+	return _reject(I18n.t("program.unknown_command") % op)
 
 func _validate_expression(node: Variant, expected: String, depth: int, state: Dictionary) -> bool:
 	if not _count(depth, state):
 		return false
 	if not _header_valid(node) or node.size() != 2 or EXPR_TYPES.get(node.op) != expected:
-		return _reject("Entrada de bloco exige um valor do tipo %s." % expected)
+		return _reject(I18n.t("program.input_type") % expected)
 	var args: Array = node.args
 	match node.op:
 		"number":
-			return (args.size() == 1 and _valid_number(args[0])) or _reject("Constante numérica inválida.")
+			return (args.size() == 1 and _valid_number(args[0])) or _reject(I18n.t("program.invalid_number_constant"))
 		"boolean":
-			return (args.size() == 1 and args[0] is bool) or _reject("Constante booleana inválida.")
+			return (args.size() == 1 and args[0] is bool) or _reject(I18n.t("program.invalid_boolean_constant"))
 		"get_x", "get_y", "get_z":
-			return (args.size() == 1 and _validate_id(args[0], state)) or _reject("Referência de objeto inválida.")
+			return (args.size() == 1 and _validate_id(args[0], state)) or _reject(I18n.t("program.invalid_object_ref"))
 		"get_velocity_x", "get_velocity_y", "get_velocity_z", "is_grounded":
-			return (args.size() == 1 and _validate_id(args[0], state, false, true)) or _reject("Escolha um Personagem para este bloco.")
+			return (args.size() == 1 and _validate_id(args[0], state, false, true)) or _reject(I18n.t("program.choose_character_block"))
 		"joystick_x", "joystick_y", "button_pressed":
-			return (args.size() == 1 and _validate_id(args[0], state, true)) or _reject("Escolha um controle da cena.")
+			return (args.size() == 1 and _validate_id(args[0], state, true)) or _reject(I18n.t("program.choose_scene_control"))
 		"get_var":
 			if args.size() != 1 or not _valid_name(args[0]):
-				return _reject("Referência de variável inválida.")
+				return _reject(I18n.t("program.invalid_variable_ref"))
 			state.reads[args[0]] = true
 			return true
 		"not":
-			return (args.size() == 1 and _validate_expression(args[0], "bool", depth + 1, state)) or _reject("Negação exige uma entrada lógica.")
+			return (args.size() == 1 and _validate_expression(args[0], "bool", depth + 1, state)) or _reject(I18n.t("program.negation_needs_bool"))
 		"and", "or":
 			if args.size() != 2:
-				return _reject("Operação lógica exige duas entradas.")
+				return _reject(I18n.t("program.logical_needs_two"))
 			return _validate_expression(args[0], "bool", depth + 1, state) and _validate_expression(args[1], "bool", depth + 1, state)
 		"add", "subtract", "multiply", "divide", "less_than", "greater_than", "equal":
 			if args.size() != 2:
-				return _reject("Operação binária exige duas entradas.")
+				return _reject(I18n.t("program.binary_needs_two"))
 			return _validate_expression(args[0], "number", depth + 1, state) and _validate_expression(args[1], "number", depth + 1, state)
-	return _reject("Expressão de bloco desconhecida.")
+	return _reject(I18n.t("program.unknown_expression"))
 
 func _validate_id(value: Variant, state: Dictionary, input: bool = false, physics: bool = false) -> bool:
 	if not (value is int or value is float) or not is_finite(float(value)) or value < 1 or value > MAX_ID or float(value) != floorf(float(value)):
@@ -276,7 +278,7 @@ func _valid_name(value: Variant) -> bool:
 
 func _consume(tx: Dictionary) -> bool:
 	if tx.remaining <= 0:
-		return _reject("Limite de instruções do evento excedido.")
+		return _reject(I18n.t("program.instruction_limit"))
 	tx.remaining -= 1
 	return true
 
@@ -288,7 +290,7 @@ func _execute(commands: Array, tx: Dictionary) -> bool:
 		match command.op:
 			"bind_joystick", "bind_jump":
 				if _control_target == 0 or int(args[0]) != _control_target:
-					return _reject("O controle deve ser ligado ao Personagem desta cena.")
+					return _reject(I18n.t("program.control_must_attach"))
 				tx.links[command.op] = true
 			"set_xyz", "move_xyz", "set_velocity":
 				var xyz: Array[float] = []
@@ -303,7 +305,7 @@ func _execute(commands: Array, tx: Dictionary) -> bool:
 					if _character(id, tx) == null:
 						return false
 					if not _valid_vector(vector, MAX_VELOCITY):
-						return _reject("Velocidade fora dos limites da cena.")
+						return _reject(I18n.t("program.speed_out_of_range"))
 					tx.velocities[id] = vector
 				else:
 					var previous: Variant = _position(id, tx)
@@ -312,7 +314,7 @@ func _execute(commands: Array, tx: Dictionary) -> bool:
 					if command.op == "move_xyz":
 						vector += previous
 					if not _valid_vector(vector, MAX_POSITION):
-						return _reject("Posição fora dos limites da cena.")
+						return _reject(I18n.t("program.position_out_of_range"))
 					tx.positions[id] = vector
 			"set_var":
 				var value: Variant = _evaluate(args[1], tx)
@@ -328,7 +330,7 @@ func _execute(commands: Array, tx: Dictionary) -> bool:
 				if repeats == null:
 					return false
 				if not _valid_repeat(repeats):
-					return _reject("Repita requer inteiro entre 0 e %d." % MAX_REPEATS)
+					return _reject(I18n.t("program.repeat_integer") % MAX_REPEATS)
 				for i: int in range(int(repeats)):
 					if not _consume(tx) or not _execute(command.body, tx):
 						return false
@@ -360,7 +362,7 @@ func _evaluate(node: Dictionary, tx: Dictionary) -> Variant:
 				return body.is_on_floor()
 			var velocity: Vector3 = tx.velocities.get(id, body.velocity)
 			if not _valid_vector(velocity, MAX_VELOCITY):
-				_reject("Velocidade fora dos limites da cena.")
+				_reject(I18n.t("program.speed_out_of_range"))
 				return null
 			return velocity[VELOCITY_AXES[node.op]]
 		"joystick_x", "joystick_y", "button_pressed":
@@ -392,12 +394,12 @@ func _evaluate(node: Dictionary, tx: Dictionary) -> Variant:
 				"multiply": result = left * right
 				"divide":
 					if right == 0.0:
-						_reject("Divisão por zero.")
+						_reject(I18n.t("program.division_by_zero"))
 						return null
 					result = left / right
 			if _valid_number(result):
 				return result
-			_reject("Resultado numérico fora dos limites.")
+			_reject(I18n.t("program.result_out_of_range"))
 	return null
 
 func _input_value(op: String, id: int, tx: Dictionary) -> Variant:
@@ -405,15 +407,15 @@ func _input_value(op: String, id: int, tx: Dictionary) -> Variant:
 	if tx.inputs.has(key):
 		return tx.inputs[key]
 	if not _read_input.is_valid():
-		_reject("Leitor de controles indisponível.")
+		_reject(I18n.t("program.controls_unavailable"))
 		return null
 	var value: Variant = _read_input.call(op, id)
 	if op == "button_pressed":
 		if not value is bool:
-			_reject("O botão deve fornecer um valor lógico válido.")
+			_reject(I18n.t("program.invalid_button_value"))
 			return null
 	elif not _valid_number(value) or absf(float(value)) > 1.0:
-		_reject("O eixo do joystick deve estar entre -1 e 1.")
+		_reject(I18n.t("program.joystick_range"))
 		return null
 	else:
 		value = float(value)
@@ -423,7 +425,7 @@ func _input_value(op: String, id: int, tx: Dictionary) -> Variant:
 func _character(id: int, tx: Dictionary) -> CharacterBody3D:
 	var node := _live_node(id, tx)
 	if node != null and not node is CharacterBody3D:
-		_reject("A física exige um Personagem válido: %d." % id)
+		_reject(I18n.t("program.physics_needs_character") % id)
 		return null
 	return node as CharacterBody3D
 
@@ -431,17 +433,17 @@ func _live_node(id: int, tx: Dictionary) -> Node3D:
 	if not tx.nodes.has(id):
 		var node: Variant = _resolve.call(id)
 		if not node is Object or not is_instance_valid(node) or not node is Node3D:
-			_reject("Objeto 3D não encontrado: %d." % id)
+			_reject(I18n.t("program.object_missing") % id)
 			return null
 		var instance: int = node.get_instance_id()
 		if tx.ids_by_instance.has(instance):
-			_reject("IDs distintos apontam para o mesmo objeto 3D.")
+			_reject(I18n.t("program.duplicate_object_ids"))
 			return null
 		tx.ids_by_instance[instance] = id
 		tx.nodes[id] = node
 	var live: Variant = tx.nodes[id]
 	if not is_instance_valid(live):
-		_reject("Objeto removido durante a execução: %d." % id)
+		_reject(I18n.t("program.object_removed") % id)
 		return null
 	return live
 
@@ -451,7 +453,7 @@ func _position(id: int, tx: Dictionary) -> Variant:
 		return null
 	var position: Vector3 = tx.positions.get(id, live.position)
 	if not _valid_vector(position, MAX_POSITION):
-		_reject("Posição do objeto fora dos limites da cena.")
+		_reject(I18n.t("program.object_position_out_of_range"))
 		return null
 	return position
 

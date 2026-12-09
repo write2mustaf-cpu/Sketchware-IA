@@ -1,4 +1,6 @@
 extends RefCounted
+
+const I18n = preload("i18n.gd")
 ## Static mesh importer for the editor/runtime. Never call GLTFDocument's file
 ## importer on project data: the native store supplies verified bytes and an ID.
 ## Instantiation returns detached nodes; mesh/material resources are shared and
@@ -35,10 +37,10 @@ func content_id(bytes: PackedByteArray) -> String:
 func instantiate(bytes: PackedByteArray, expected_id: String = "") -> Node3D:
 	last_error = ""
 	if bytes.size() < 28 or bytes.size() > MAX_FILE:
-		return _reject("GLB vazio ou maior que 8 MiB.")
+		return _reject(I18n.t("glb.empty_or_large"))
 	var key := content_id(bytes)
 	if key.is_empty() or (not expected_id.is_empty() and expected_id != key):
-		return _reject("O conteúdo não corresponde ao identificador do modelo.")
+		return _reject(I18n.t("glb.bad_identifier"))
 	if _cache.has(key):
 		_touch(key)
 		return _cache[key].scene.instantiate() as Node3D
@@ -51,28 +53,28 @@ func instantiate(bytes: PackedByteArray, expected_id: String = "") -> Node3D:
 	# An empty base path is safe because our profile rejects ALL URI keys and
 	# nonempty extension declarations before reaching the engine importer.
 	if document.append_from_buffer(bytes, "", state) != OK:
-		return _reject("O Godot não conseguiu importar a geometria GLB.")
+		return _reject(I18n.t("glb.import_failed"))
 	var node: Node = document.generate_scene(state)
 	if not node is Node3D:
 		if is_instance_valid(node):
 			node.free()
-		return _reject("O GLB não gerou uma cena 3D.")
+		return _reject(I18n.t("glb.no_scene"))
 	var meshes := node.find_children("*", "MeshInstance3D", true, false)
 	if node is MeshInstance3D:
 		meshes.append(node)
 	if meshes.is_empty():
 		node.free()
-		return _reject("O GLB não contém geometria na cena ativa.")
+		return _reject(I18n.t("glb.no_geometry"))
 	for item: MeshInstance3D in meshes:
 		if item.mesh == null or item.mesh.get_surface_count() == 0:
 			node.free()
-			return _reject("O GLB gerou uma malha vazia.")
+			return _reject(I18n.t("glb.empty_mesh"))
 
 	var packed := PackedScene.new()
 	_adopt(node, node)
 	if packed.pack(node) != OK:
 		node.free()
-		return _reject("Não foi possível preparar o modelo para exibição.")
+		return _reject(I18n.t("glb.prepare_failed"))
 	node.free()
 	_cache[key] = {"scene": packed, "bytes": bytes.size()}
 	_cache_bytes += bytes.size()
@@ -110,46 +112,46 @@ func _invalid(message: String) -> bool:
 
 func _validate_glb(bytes: PackedByteArray) -> bool:
 	if bytes.decode_u32(0) != 0x46546c67 or bytes.decode_u32(4) != 2 or bytes.decode_u32(8) != bytes.size():
-		return _invalid("Cabeçalho GLB 2 inválido.")
+		return _invalid(I18n.t("glb.bad_header"))
 	var size := bytes.decode_u32(12)
 	var end := 20 + size
 	if size < 2 or size > MAX_JSON or size % 4 != 0 or end + 8 > bytes.size() or bytes.decode_u32(16) != 0x4e4f534a:
-		return _invalid("Trecho JSON do GLB inválido.")
+		return _invalid(I18n.t("glb.bad_json_chunk"))
 	var bin_length := bytes.decode_u32(end)
 	var bin_start := end + 8
 	if bytes.decode_u32(end + 4) != 0x004e4942 or bin_length < 4 or bin_length % 4 != 0 or bin_start + bin_length != bytes.size():
-		return _invalid("GLB precisa de um único buffer binário interno.")
+		return _invalid(I18n.t("glb.single_buffer"))
 	var json_bytes := bytes.slice(20, end)
 	var source := json_bytes.get_string_from_utf8()
 	var parser := JSON.new()
 	if source.to_utf8_buffer() != json_bytes or parser.parse(source) != OK or not parser.data is Dictionary:
-		return _invalid("JSON do GLB inválido.")
+		return _invalid(I18n.t("glb.bad_json"))
 	var doc: Dictionary = parser.data
 	var asset: Variant = doc.get("asset")
 	if not asset is Dictionary or asset.get("version") != "2.0" or not _embedded(doc, 0):
-		return _invalid("GLB precisa ser estático, autossuficiente e sem extensões.")
+		return _invalid(I18n.t("glb.static_only"))
 	for field: String in doc:
 		if field not in ROOT_FIELDS:
-			return _invalid("Recurso GLB não disponível: " + field)
+			return _invalid(I18n.t("glb.resource_missing") + field)
 
 	var buffers: Variant = doc.get("buffers")
 	if not buffers is Array or buffers.size() != 1 or not buffers[0] is Dictionary:
-		return _invalid("Modelo deve declarar um único buffer interno.")
+		return _invalid(I18n.t("glb.single_internal_buffer"))
 	var count: Variant = buffers[0].get("byteLength")
 	if not _integer(count, bin_length - 3, bin_length):
-		return _invalid("Buffer GLB declarado fora dos limites.")
+		return _invalid(I18n.t("glb.buffer_bounds"))
 	var views := _make_views(doc.get("bufferViews"), int(count))
 	if views.is_empty():
-		return _invalid("Segmentos binários do GLB inválidos.")
+		return _invalid(I18n.t("glb.bad_views"))
 	var accessors := _make_accessors(doc.get("accessors"), views, bytes, bin_start)
 	if accessors.is_empty():
-		return _invalid("Atributos de geometria GLB inválidos ou excedem o limite.")
+		return _invalid(I18n.t("glb.bad_attributes"))
 	if not _validate_images(doc, views, bytes, bin_start):
-		return _invalid("Texturas GLB inválidas ou acima do limite.")
+		return _invalid(I18n.t("glb.bad_textures"))
 	if not _validate_meshes(doc, accessors, bytes):
-		return _invalid("Apenas modelos estáticos com triângulos válidos são aceitos.")
+		return _invalid(I18n.t("glb.triangles_only"))
 	if not _validate_nodes(doc):
-		return _invalid("Hierarquia GLB inválida ou acima do limite.")
+		return _invalid(I18n.t("glb.bad_hierarchy"))
 	return true
 
 ## Traverse JSON with bounded depth; no extension hooks/URIs can

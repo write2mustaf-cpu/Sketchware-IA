@@ -132,6 +132,7 @@ public final class Diagnostics {
     private static volatile String cachedDevice;
     private static volatile String cachedNetwork;
     private static volatile long metadataCachedAt;
+    private static volatile long networkCachedAt;
 
     private Diagnostics() {
     }
@@ -199,9 +200,9 @@ public final class Diagnostics {
                     if (!safeStack.isEmpty()) {
                         entry.stackTrace = safeStack;
                     }
-                    entry.breadcrumbs = breadcrumbSnapshot();
-                    entry.device = deviceInfo();
-                    entry.network = networkInfo();
+                    entry.breadcrumbs = fullDetail() ? breadcrumbSnapshot() : new ArrayList<>();
+                    entry.device = !fullDetail() ? "" : deviceInfo();
+                    entry.network = !fullDetail() ? "" : networkInfo();
                     ENTRIES.remove(entry);
                     ENTRIES.add(0, entry);
                 } else {
@@ -238,9 +239,9 @@ public final class Diagnostics {
         entry.versionName = versionName;
         entry.versionCode = versionCode;
         entry.buildType = buildType;
-        entry.device = deviceInfo();
-        entry.network = networkInfo();
-        entry.breadcrumbs = breadcrumbSnapshot();
+        entry.device = fullDetail() ? deviceInfo() : "";
+        entry.network = fullDetail() ? networkInfo() : "";
+        entry.breadcrumbs = fullDetail() ? breadcrumbSnapshot() : new ArrayList<>();
         return entry;
     }
 
@@ -1107,12 +1108,13 @@ public final class Diagnostics {
     }
 
     private static String networkInfo() {
+        long now = System.currentTimeMillis();
         String value = cachedNetwork;
-        if (value != null) {
-            return value;
+        if (value == null || now - networkCachedAt > 30_000L) {
+            value = buildNetworkInfo();
+            cachedNetwork = value;
+            networkCachedAt = now;
         }
-        value = buildNetworkInfo();
-        cachedNetwork = value;
         return value;
     }
 

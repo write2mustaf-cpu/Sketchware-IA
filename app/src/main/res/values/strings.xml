@@ -3673,12 +3673,12 @@ Please try again later"</string>
     <string name="axion_search_models">Search models…</string>
     <string name="axion_search_providers">Search providers…</string>
     <string name='template_author_credit' translatable='false'>Made by Fabio Silva</string>
-    <string name="template_format_studio">Android Studio · Java e XML</string>
-    <string name="template_format_sketchware">Sketchware · Blocos visuais</string>
-    <string name="template_unlock_message">%1$s\n\nAssista ao vídeo até o fim para liberar este modelo. Sua cópia editável aparecerá em Projetos.</string>
+    <string name="template_format_studio">Android Studio · Java and XML</string>
+    <string name="template_format_sketchware">Sketchware · Visual blocks</string>
+    <string name="template_unlock_message">%1$s\n\nWatch the video to the end to unlock this template. Your editable copy will appear in Projects.</string>
     <string name="template_watch_video">Assistir ao vídeo</string>
     <string name="store_title">Modelos</string>
-    <string name="store_subtitle">Escolha um projeto pronto para personalizar</string>
+    <string name="store_subtitle">Choose a ready-made project to customize</string>
     <string name="store_tab_sketchware">Sketchware</string>
     <string name="store_tab_studio">Android Studio</string>
     <plurals name="store_models_count">
@@ -3689,25 +3689,25 @@ Please try again later"</string>
         <item quantity="many">%1$d models</item>
         <item quantity="other">%1$d models</item>
     </plurals>
-    <string name="store_empty_category">Nenhum modelo disponível nesta categoria.</string>
-    <string name="store_empty_search">Nenhum modelo encontrado para esta busca.</string>
-    <string name="store_load_error">Não foi possível carregar os modelos.</string>
+    <string name="store_empty_category">No templates available in this category.</string>
+    <string name="store_empty_search">No templates found for this search.</string>
+    <string name="store_load_error">Could not load templates.</string>
     <string name="template_badge_sketchware">Sketchware</string>
     <string name="template_badge_studio">Android Studio</string>
-    <string name="template_format_tag_swb">Blocos · .swb</string>
+    <string name="template_format_tag_swb">Blocks · .swb</string>
     <string name="template_format_tag_zip">Java &amp; XML · .zip</string>
     <string name="template_action_use">Usar</string>
-    <string name="template_desc_sketchware_default">Projeto editável com telas e lógica em blocos visuais</string>
-    <string name="template_desc_studio_default">Projeto completo em Java e XML pronto para compilar</string>
+    <string name="template_desc_sketchware_default">Editable project with screens and logic in visual blocks</string>
+    <string name="template_desc_studio_default">Complete Java and XML project ready to build</string>
 
     <!-- Game Engine 2D -->
     <string name="game_engine_tab_scene">Cena &amp; UI</string>
-    <string name="game_engine_tab_blocks">Blocos</string>
+    <string name="game_engine_tab_blocks">Blocks</string>
     <string name="game_engine_action_undo">Desfazer</string>
     <string name="game_engine_action_redo">Refazer</string>
     <string name="game_engine_action_save">Salvar</string>
-    <string name="game_engine_action_preview">Testar jogo</string>
-    <string name="game_engine_action_build">Gerar APK</string>
+    <string name="game_engine_action_preview">Test game</string>
+    <string name="game_engine_action_build">Build APK</string>
     <string name="game_engine_action_drawer">Menu do projeto</string>
     <string name="game_engine_toggle_palette">Paleta</string>
     <string name="game_engine_toggle_inspector">Propriedades</string>
@@ -3730,17 +3730,17 @@ Please try again later"</string>
     <string name="settings_language_system">System default</string>
     <string name="settings_language_system_description">Follow your device language</string>
     <string name="settings_language_english">English</string>
-    <string name="settings_language_arabic">العربية</string>
+    <string name="settings_language_arabic">Arabic</string>
     <string name="settings_language_arabic_description">Use Arabic with a right-to-left layout</string>
-    <string name="settings_language_russian">Русский</string>
-    <string name="settings_language_russian_description">Использовать русский язык</string>
-    <string name="settings_language_portuguese_brazil">Português (Brasil)</string>
-    <string name="settings_language_portuguese_brazil_description">Usar português do Brasil</string>
-    <string name="settings_language_chinese_simplified">简体中文</string>
-    <string name="settings_language_chinese_simplified_description">使用简体中文</string>
-    <string name="settings_language_hindi">हिन्दी</string>
-    <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
-    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_russian">Russian</string>
+    <string name="settings_language_russian_description">Use Russian</string>
+    <string name="settings_language_portuguese_brazil">Portuguese (Brazil)</string>
+    <string name="settings_language_portuguese_brazil_description">Use Brazilian Portuguese</string>
+    <string name="settings_language_chinese_simplified">Chinese (Simplified)</string>
+    <string name="settings_language_chinese_simplified_description">Use Simplified Chinese</string>
+    <string name="settings_language_hindi">Hindi</string>
+    <string name="settings_language_hindi_description">Use Hindi</string>
+    <string name="settings_language_turkish">Turkish</string>
     <string name="settings_language_turkish_description">Use Turkish</string>
 
     <!-- Settings: main screen -->

@@ -3658,10 +3658,10 @@ ACTION_VIEW
     <string name="settings_language_portuguese_brazil">Португальский (Бразилия)</string>
     <string name="settings_language_portuguese_brazil_description">Используйте бразильский португальский</string>
     <string name="settings_language_chinese_simplified">Китайский (упрощённый)</string>
-    <string name="settings_language_chinese_simplified_description">使用简体中文</string>
+    <string name="settings_language_chinese_simplified_description">Использовать упрощённый китайский</string>
     <string name="settings_language_hindi">Хинди</string>
-    <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
-    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_hindi_description">Использовать хинди</string>
+    <string name="settings_language_turkish">Турецкий</string>
     <string name="settings_language_turkish_description">Использовать турецкий язык</string>
     <string name="settings_category_managers">Менеджеры</string>
     <string name="settings_category_general">Общий</string>

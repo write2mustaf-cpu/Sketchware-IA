@@ -107,7 +107,7 @@
     <string name="studio_search_replace_label">代表</string>
     <string name="studio_search_case_toggle">抄送</string>
     <string name="studio_search_word_toggle">瓦</string>
-    <string name="studio_search_close">x</string>
+    <string name="studio_search_close">×</string>
     <string name="studio_search_previous">上一篇</string>
     <string name="studio_search_next">下一个</string>
     <string name="studio_search_replace_one">代表</string>
@@ -3564,14 +3564,14 @@ ACTION_VIEW
     <string name="settings_language_arabic">阿拉伯语</string>
     <string name="settings_language_arabic_description">使用阿拉伯语并从右到左布局</string>
     <string name="settings_language_russian">俄语</string>
-    <string name="settings_language_russian_description">Использовать русский язык</string>
+    <string name="settings_language_russian_description">使用俄语</string>
     <string name="settings_language_portuguese_brazil">葡萄牙语（巴西）</string>
     <string name="settings_language_portuguese_brazil_description">使用巴西葡萄牙语</string>
     <string name="settings_language_chinese_simplified">简体中文</string>
     <string name="settings_language_chinese_simplified_description">使用简体中文</string>
     <string name="settings_language_hindi">印地语</string>
-    <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
-    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_hindi_description">使用印地语</string>
+    <string name="settings_language_turkish">土耳其语</string>
     <string name="settings_language_turkish_description">使用土耳其语</string>
     <string name="settings_category_managers">经理人</string>
     <string name="settings_category_general">一般的</string>
@@ -4802,7 +4802,7 @@ ACTION_VIEW
     <string name="game_no_messages">没有自定义消息。
 点击 + 创建频道。</string>
     <string name="game_on_create_scene">onCreate — 场景开始时</string>
-    <string name="game_on_update_loop">onUpdate — GameLoop (60 FPS)</string>
+    <string name="game_on_update_loop">onUpdate — 游戏循环（60 FPS）</string>
     <string name="game_message_fallback">信息</string>
     <string name="game_object_fallback">目的</string>
     <string name="game_global_message_prefix">全球讯息：%1$s</string>

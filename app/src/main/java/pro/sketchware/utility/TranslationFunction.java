@@ -2,6 +2,7 @@ package pro.sketchware.utility;
 
 import android.content.Context;
 import android.content.res.AssetManager;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.util.Log;
 import android.util.Xml;
@@ -31,10 +32,19 @@ public class TranslationFunction {
 
     private final Map<String, String> externalStrings;
     private final Resources originalResources;
+    private final Resources englishResources;
 
     private TranslationFunction(Context context, Map<String, String> externalStrings) {
         this.externalStrings = externalStrings;
         this.originalResources = unwrapResources(context.getResources());
+        this.englishResources = createEnglishResources(context);
+    }
+
+    private static Resources createEnglishResources(Context context) {
+        Configuration configuration = new Configuration(context.getResources().getConfiguration());
+        configuration.setLocale(Locale.ENGLISH);
+        configuration.setLayoutDirection(Locale.ENGLISH);
+        return context.getApplicationContext().createConfigurationContext(configuration).getResources();
     }
 
     public static synchronized boolean initialize(Context context) {
@@ -92,7 +102,14 @@ public class TranslationFunction {
             }
             String key = resources.getResourceEntryName(resId);
             String externalValue = externalStrings.get(key);
-            return externalValue != null && !externalValue.isEmpty() ? externalValue : null;
+            if (externalValue == null || externalValue.isEmpty()) {
+                return null;
+            }
+            // The bundled external file is English; it must not override a real translation.
+            if (!resources.getString(resId).equals(englishResources.getString(resId))) {
+                return null;
+            }
+            return externalValue;
         } catch (Resources.NotFoundException e) {
             return null;
         }

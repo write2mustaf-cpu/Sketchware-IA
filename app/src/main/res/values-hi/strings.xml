@@ -3594,14 +3594,14 @@ ACTION_VIEW
     <string name="settings_language_arabic">अरबी</string>
     <string name="settings_language_arabic_description">अरबी भाषा और दाएँ से बाएँ लेआउट</string>
     <string name="settings_language_russian">रूसी</string>
-    <string name="settings_language_russian_description">Использовать русский язык</string>
+    <string name="settings_language_russian_description">रूसी भाषा का उपयोग करें</string>
     <string name="settings_language_portuguese_brazil">पुर्तगाली (ब्राज़ील)</string>
     <string name="settings_language_portuguese_brazil_description">ब्राज़ीलियाई पुर्तगाली का प्रयोग करें</string>
     <string name="settings_language_chinese_simplified">सरलीकृत चीनी</string>
-    <string name="settings_language_chinese_simplified_description">使用简体中文</string>
+    <string name="settings_language_chinese_simplified_description">सरलीकृत चीनी का उपयोग करें</string>
     <string name="settings_language_hindi">हिन्दी</string>
     <string name="settings_language_hindi_description">हिन्दी का उपयोग करें</string>
-    <string name="settings_language_turkish">Türkçe</string>
+    <string name="settings_language_turkish">तुर्की</string>
     <string name="settings_language_turkish_description">तुर्की भाषा का उपयोग करें</string>
     <string name="settings_category_managers">प्रबंधकों</string>
     <string name="settings_category_general">सामान्य</string>

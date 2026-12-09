@@ -441,7 +441,16 @@ public class TranslationManager {
       return var7.toString();
    }
 
+   private boolean c(Resources var1) {
+      return var1.getConfiguration().getLocales().isEmpty()
+              || "en".equals(var1.getConfiguration().getLocales().get(0).getLanguage());
+   }
+
    public String a(Resources var1, int var2) {
+      if (!this.c(var1)) {
+         return var1.getString(var2);
+      }
+
       String var3 = var1.getResourceEntryName(var2);
       if (this.b == null) {
          this.b = new HashMap();
@@ -465,6 +474,10 @@ public class TranslationManager {
    }
 
    public String a(Resources var1, int var2, Object... var3) {
+      if (!this.c(var1)) {
+         return var1.getString(var2, var3);
+      }
+
       String var4 = var1.getResourceEntryName(var2);
       if (this.b == null) {
          this.b = new HashMap();

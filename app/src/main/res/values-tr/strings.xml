@@ -3219,7 +3219,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="p2p_store_choose_icon">Simge seç</string>
     <string name="p2p_store_name">İsim</string>
     <string name="p2p_store_bio">Tanım</string>
-    <string name="p2p_store_profile_public_note">Profiliniz herkese açık: it bu cihazın anahtarıyla imzalandı ve P2P ağındaki herkesle paylaşıldı.</string>
+    <string name="p2p_store_profile_public_note">Profiliniz herkese açık: bu cihazın anahtarıyla imzalandı ve P2P ağındaki herkesle paylaşıldı.</string>
     <string name="p2p_store_save_profile">Profili kaydet</string>
     <string name="p2p_store_name_required">Bir ad girin</string>
     <string name="p2p_store_saving">Kaydediliyor…</string>
@@ -3652,7 +3652,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="settings_actions_title">Eylemler</string>
     <string name="settings_attention_title">Dikkat</string>
     <string name="settings_selector_name_locked">Bu seçicinin adını değiştiremezsiniz</string>
-    <string name="settings_selector_name_required">Lütfen seçicinin adını yazın\'</string>
+    <string name="settings_selector_name_required">Lütfen seçicinin adını yazın</string>
     <string name="settings_selector_title_required">Lütfen seçicinin başlığını yazın</string>
     <string name="settings_selector_name_exists">Bu ada sahip bir öğe zaten mevcut</string>
     <string name="settings_select_json_selector_file">.json seçici dosyasını seçin</string>
@@ -3705,7 +3705,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ui_block_import_e_g_android_view_view">İçe aktarmayı engelle (ör. android.view.View)</string>
     <string name="ui_block_name">Blok adı</string>
     <string name="ui_build_settings">Oluşturma Ayarları</string>
-    <string name="ui_classpath_separated_by">Sınıfyolu ayırılmış :\'</string>
+    <string name="ui_classpath_separated_by">Sınıf yolu : ile ayrılmış</string>
     <string name="ui_color_preview">Renk Önizlemesi:</string>
     <string name="ui_color_hex_code">Renkli onaltılık kod</string>
     <string name="ui_color_name">Renk adı</string>
@@ -4413,7 +4413,7 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="ui_logs_available_in_debug">Günlükler /Dahili depolama/.sketchware/debug.txt dosyasında mevcuttur</string>
     <string name="ui_error_report_message">Sketchware IA çalıştırılırken bir hata oluştu. Bu hata günlüğünü düzeltebilmemiz için bildirmek ister misiniz? Hiçbir kişisel bilgi yer almayacaktır.</string>
     <string name="ui_prefab_saved">Prefabrik \"%1$s\" kaydedildi!</string>
-    <string name="ui_cannot_remove_used_in_script">\'%1$s kaldırılamıyor: bir komut dosyasında kullanıldı.</string>
+    <string name="ui_cannot_remove_used_in_script">\'%1$s\' kaldırılamıyor: bir komut dosyasında kullanıldı.</string>
     <string name="ui_opened_drag_block">%1$s açıldı — bloğu bir yuvaya sürükleyin.</string>
     <string name="ui_provider_deleted">%1$s silindi</string>
     <string name="ui_unknown_build_error">Bilinmeyen derleme hatası</string>
@@ -4455,7 +4455,7 @@ Lütfen kaydetmeden önce sorunu çözün</string>
     <string name="ui_dependency_dexing">İşleniyor (DEX)…</string>
     <string name="ui_dependency_completed">Tamamlanmış</string>
     <string name="ui_invalid_scope">Geçersiz kapsam: </string>
-    <string name="ui_dependency_download_failed">\'%1$s bağımlılığı indirilemedi: %2$s</string>
+    <string name="ui_dependency_download_failed">\'%1$s\' bağımlılığı indirilemedi: %2$s</string>
     <string name="ui_dexing_failed">Dexing başarısız oldu: </string>
     <string name="ui_dexing_dependency_failed">Dexing bağımlılığı %1$s başarısız oldu: %2$s</string>
     <string name="ai_provider_unrecognized_format">Yanıt biçimi istemci tarafından tanınmıyor (%1$s).</string>

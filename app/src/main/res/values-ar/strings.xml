@@ -3667,7 +3667,7 @@ ACTION_VIEW
     <string name="ui_your_device_doesn_t_support_the_crop_action">جهازك لا يدعم إجراء القص!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">تعذر استيراد النموذج.</string>
     <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">لم يكتمل الفيديو. حاول مرة أخرى لاستخدام النموذج.</string>
-    <string name="ui_exclu_do">مستبعد</string>
+    <string name="ui_exclu_do">محذوف</string>
     <string name="ui_missing_file_detected">تم اكتشاف ملف مفقود</string>
     <string name="ui_missing_directory_detected">تم اكتشاف مجلد مفقود</string>
     <string name="ui_drag_here_to_see_the_actions">اسحب هنا لعرض الإجراءات</string>

@@ -3676,7 +3676,7 @@ Please try again later"</string>
     <string name="template_format_studio">Android Studio · Java and XML</string>
     <string name="template_format_sketchware">Sketchware · Visual blocks</string>
     <string name="template_unlock_message">%1$s\n\nWatch the video to the end to unlock this template. Your editable copy will appear in Projects.</string>
-    <string name="template_watch_video">Assistir ao vídeo</string>
+    <string name="template_watch_video">Watch video</string>
     <string name="store_title">Modelos</string>
     <string name="store_subtitle">Choose a ready-made project to customize</string>
     <string name="store_tab_sketchware">Sketchware</string>
@@ -3708,7 +3708,7 @@ Please try again later"</string>
     <string name="game_engine_action_save">Salvar</string>
     <string name="game_engine_action_preview">Test game</string>
     <string name="game_engine_action_build">Build APK</string>
-    <string name="game_engine_action_drawer">Menu do projeto</string>
+    <string name="game_engine_action_drawer">Project menu</string>
     <string name="game_engine_toggle_palette">Paleta</string>
     <string name="game_engine_toggle_inspector">Propriedades</string>
     <string name="game_engine_toggle_grid">Grade</string>
@@ -3887,7 +3887,7 @@ Please try again later"</string>
     <string name="ui_enter_sound_name">Enter sound name</string>
     <string name="ui_enter_the_new_name">Enter the new name</string>
     <string name="ui_enter_value">Enter value</string>
-    <string name="ui_entre_no_incr_vel_mundo_dev">Entre no incrível mundo Dev!</string>
+    <string name="ui_entre_no_incr_vel_mundo_dev">Enter the amazing Dev world!</string>
     <string name="ui_entre_your_custom_attr">Entre your custom attr</string>
     <string name="ui_event_name">Event Name</string>
     <string name="ui_exclude_library">Exclude library</string>
@@ -4230,7 +4230,7 @@ Please try again later"</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">Your device doesn\'t support the crop action!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">Could not import the model.</string>
     <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">The video was not completed. Try again to use the model.</string>
-    <string name="ui_exclu_do">excluído</string>
+    <string name="ui_exclu_do">deleted</string>
     <string name="ui_missing_file_detected">Missing file detected</string>
     <string name="ui_missing_directory_detected">Missing directory detected</string>
     <string name="ui_drag_here_to_see_the_actions">Drag here to see the Actions</string>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="gemini_key_label" tools:ignore="MissingTranslation">Ключ Gemini API</string>
+    <string name="gemini_save" tools:ignore="MissingTranslation">Сохранить</string>
+    <string name="gemini_key_required" tools:ignore="MissingTranslation">Введите ключ Gemini API.</string>
+    <string name="gemini_loading_models" tools:ignore="MissingTranslation">Проверка доступных моделей…</string>
+    <string name="gemini_save_failed" tools:ignore="MissingTranslation">Не удалось сохранить. Проверьте ключ, подключение и доступ к модели, затем повторите попытку.</string>
+    <string name="gemini_key_saved_on_device" tools:ignore="MissingTranslation">На этом устройстве сохранён ключ. Введите новый ключ, чтобы заменить его.</string>
+    <string name="gemini_key_invalid" tools:ignore="MissingTranslation">Введите действительный ключ API.</string>
+    <string name="gemini_key_storage_note" tools:ignore="MissingTranslation">Ключ зашифрован на этом устройстве и отправляется в Google только при общении в чате.</string>
+    <string name="gemini_clear_key" tools:ignore="MissingTranslation">Удалить ключ</string>
+    <string name="gemini_clear_key_title" tools:ignore="MissingTranslation">Удалить сохранённый ключ?</string>
+    <string name="gemini_clear_key_message" tools:ignore="MissingTranslation">Сохранённый ключ и список моделей будут удалены с этого устройства.</string>
+    <string name="gemini_clear_key_confirm" tools:ignore="MissingTranslation">Удалить</string>
+    <string name="gemini_key_cleared" tools:ignore="MissingTranslation">Ключ удалён.</string>
+    <string name="gemini_secure_storage_failed" tools:ignore="MissingTranslation">Не удалось безопасно сохранить ключ на этом устройстве. Повторите попытку или проверьте настройки безопасности устройства.</string>
+    <string name="gemini_clear_logs" tools:ignore="MissingTranslation">Очистить диагностику</string>
+    <string name="gemini_clear_logs_title" tools:ignore="MissingTranslation">Очистить диагностику ИИ?</string>
+    <string name="gemini_clear_logs_message" tools:ignore="MissingTranslation">Это удалит локальные журналы диагностики ИИ с этого устройства.</string>
+    <string name="gemini_clear_logs_confirm" tools:ignore="MissingTranslation">Очистить</string>
+    <string name="gemini_clear_logs_done" tools:ignore="MissingTranslation">Диагностика очищена.</string>
+    <string name="gemini_delete_all" tools:ignore="MissingTranslation">Удалить все данные ИИ</string>
+    <string name="gemini_delete_all_title" tools:ignore="MissingTranslation">Удалить все данные ИИ?</string>
+    <string name="gemini_delete_all_message" tools:ignore="MissingTranslation">Это удалит все диалоги ИИ, контрольные точки, ключи API, модели и диагностику на этом устройстве. Действие необратимо.</string>
+    <string name="gemini_delete_all_confirm" tools:ignore="MissingTranslation">Удалить всё</string>
+    <string name="gemini_delete_all_running" tools:ignore="MissingTranslation">Удаление данных ИИ…</string>
+    <string name="gemini_delete_all_done" tools:ignore="MissingTranslation">Все данные ИИ удалены.</string>
+    <plurals name="gemini_saved_models" tools:ignore="MissingTranslation">
+        <item quantity="zero">%1$d моделей доступно в чате.</item>
+        <item quantity="one">%1$d моделей доступно в чате.</item>
+        <item quantity="two">%1$d моделей доступно в чате.</item>
+        <item quantity="few">%1$d моделей доступно в чате.</item>
+        <item quantity="many">%1$d моделей доступно в чате.</item>
+        <item quantity="other">%1$d моделей доступно в чате.</item>
+    </plurals>
+</resources>

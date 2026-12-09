@@ -5115,4 +5115,5 @@ ACTION_VIEW
     <string name="settings_search_hint">ابحث في الإعدادات</string>
     <string name="settings_search_no_results">لا توجد إعدادات مطابقة</string>
     <string name="settings_subtitle">خصّص التطبيق والمساعد والأدوات</string>
+    <string name="template_author_credit">صنعه Fabio Silva</string>
 </resources>

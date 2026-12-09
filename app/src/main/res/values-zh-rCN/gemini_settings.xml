@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="gemini_key_label" tools:ignore="MissingTranslation">Gemini API 密钥</string>
+    <string name="gemini_save" tools:ignore="MissingTranslation">保存</string>
+    <string name="gemini_key_required" tools:ignore="MissingTranslation">请输入 Gemini API 密钥。</string>
+    <string name="gemini_loading_models" tools:ignore="MissingTranslation">正在检查可用模型…</string>
+    <string name="gemini_save_failed" tools:ignore="MissingTranslation">无法保存。请检查密钥、连接和模型访问权限，然后重试。</string>
+    <string name="gemini_key_saved_on_device" tools:ignore="MissingTranslation">此设备已保存密钥。请输入新密钥以替换。</string>
+    <string name="gemini_key_invalid" tools:ignore="MissingTranslation">请输入有效的 API 密钥。</string>
+    <string name="gemini_key_storage_note" tools:ignore="MissingTranslation">您的密钥已在此设备上加密，仅在聊天时发送给 Google。</string>
+    <string name="gemini_clear_key" tools:ignore="MissingTranslation">清除密钥</string>
+    <string name="gemini_clear_key_title" tools:ignore="MissingTranslation">清除已保存的密钥？</string>
+    <string name="gemini_clear_key_message" tools:ignore="MissingTranslation">已保存的密钥和模型列表将从此设备移除。</string>
+    <string name="gemini_clear_key_confirm" tools:ignore="MissingTranslation">清除</string>
+    <string name="gemini_key_cleared" tools:ignore="MissingTranslation">密钥已清除。</string>
+    <string name="gemini_secure_storage_failed" tools:ignore="MissingTranslation">无法在此设备上安全存储密钥。请重试或检查设备安全设置。</string>
+    <string name="gemini_clear_logs" tools:ignore="MissingTranslation">清除诊断信息</string>
+    <string name="gemini_clear_logs_title" tools:ignore="MissingTranslation">清除 AI 诊断信息？</string>
+    <string name="gemini_clear_logs_message" tools:ignore="MissingTranslation">这将从此设备移除本地 AI 诊断日志。</string>
+    <string name="gemini_clear_logs_confirm" tools:ignore="MissingTranslation">清除</string>
+    <string name="gemini_clear_logs_done" tools:ignore="MissingTranslation">诊断信息已清除。</string>
+    <string name="gemini_delete_all" tools:ignore="MissingTranslation">删除所有 AI 数据</string>
+    <string name="gemini_delete_all_title" tools:ignore="MissingTranslation">删除所有 AI 数据？</string>
+    <string name="gemini_delete_all_message" tools:ignore="MissingTranslation">这将删除此设备上的所有 AI 对话、检查点、API 密钥、模型和诊断信息。此操作无法撤销。</string>
+    <string name="gemini_delete_all_confirm" tools:ignore="MissingTranslation">全部删除</string>
+    <string name="gemini_delete_all_running" tools:ignore="MissingTranslation">正在删除 AI 数据…</string>
+    <string name="gemini_delete_all_done" tools:ignore="MissingTranslation">所有 AI 数据已删除。</string>
+    <plurals name="gemini_saved_models" tools:ignore="MissingTranslation">
+        <item quantity="zero">%1$d 个模型可在聊天中使用。</item>
+        <item quantity="one">%1$d 个模型可在聊天中使用。</item>
+        <item quantity="two">%1$d 个模型可在聊天中使用。</item>
+        <item quantity="few">%1$d 个模型可在聊天中使用。</item>
+        <item quantity="many">%1$d 个模型可在聊天中使用。</item>
+        <item quantity="other">%1$d 个模型可在聊天中使用。</item>
+    </plurals>
+</resources>

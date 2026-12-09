@@ -4979,4 +4979,43 @@ Toque em + para criar um canal.</string>
         <item quantity="other">%1$d contribuições neste repositório.</item>
             <item quantity="many">%1$d contribuições neste repositório.</item>
     </plurals>
+    <string name="template_author_credit">Feito por Fabio Silva</string>
+    <string name="about_team_core_members">Membros da equipe principal</string>
+    <string name="about_team_contributors">Colaboradores</string>
+    <string name="about_deleted_account">Conta excluída</string>
+    <string name="about_date_today">Hoje</string>
+    <string name="about_date_yesterday">Ontem</string>
+    <string name="about_date_this_week">Esta semana</string>
+    <string name="about_date_last_week">Semana passada</string>
+    <string name="about_date_last_month">Mês passado</string>
+    <string name="about_release_beta">Beta</string>
+    <string name="about_release_official">Oficial</string>
+    <string name="about_team_maintainer">Mantenedor deste repositório.</string>
+    <string name="chat_tool_status_analyzing_files">Analisando arquivos do projeto…</string>
+    <string name="chat_tool_status_applying_changes">Aplicando alterações do projeto…</string>
+    <string name="chat_tool_status_running_tool">Executando ferramenta…</string>
+    <string name="chat_tool_status_running_named">Executando %1$s…</string>
+    <string name="chat_notice_execution_stopped">A execução foi interrompida com segurança para evitar um loop. O melhor resultado verificado foi preservado. Motivo: %1$s</string>
+    <string name="chat_notice_task_completed">Tarefa concluída e verificada. As ações e resultados estão registrados acima.</string>
+    <string name="chat_notice_stale_mutation">A alteração anterior foi descartada porque usava conteúdo desatualizado. O arquivo foi lido novamente. Gere um novo edit_file ou rewrite_file a partir deste conteúdo atual; não reutilize o patch anterior.</string>
+    <string name="chat_error_consecutive_tool_failures">Erro: limite de falhas consecutivas de ferramentas atingido (%1$d).</string>
+    <string name="project_create_folder_failed">Não foi possível criar a pasta do projeto: %1$s</string>
+    <string name="settings_ai_response_language">Idioma das respostas da IA</string>
+    <string name="settings_current_value">Atual: %1$s</string>
+    <string name="ai_language_auto">Seguir o idioma do app</string>
+    <string name="ai_language_arabic">Sempre árabe</string>
+    <string name="ai_language_english">Sempre inglês</string>
+    <string name="settings_search_hint">Pesquisar configurações</string>
+    <string name="settings_search_no_results">Nenhuma configuração correspondente</string>
+    <string name="settings_subtitle">Personalize o app, o assistente e as ferramentas</string>
+    <plurals name="about_date_months_ago">
+        <item quantity="one">%d mês atrás</item>
+        <item quantity="other">%d meses atrás</item>
+        <item quantity="many">%d meses atrás</item>
+    </plurals>
+    <plurals name="about_date_years_ago">
+        <item quantity="one">%d ano atrás</item>
+        <item quantity="other">%d anos atrás</item>
+        <item quantity="many">%d anos atrás</item>
+    </plurals>
 </resources>

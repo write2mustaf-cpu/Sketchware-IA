@@ -19,6 +19,8 @@ public class ArabicLocalizationTest {
 
     private static final List<String> FILES = List.of(
             "strings.xml", "gemini_settings.xml", "strings_lottie.xml");
+    private static final List<String> LOCALES = List.of(
+            "values-ar", "values-hi", "values-tr", "values-zh-rCN", "values-ru", "values-pt-rBR");
     private static final Pattern STRING = Pattern.compile(
             "<string\\s+name=\"([^\"]+)\"([^>]*?)(?:/>|>(.*?)</string>)", Pattern.DOTALL);
     private static final Pattern PLACEHOLDER = Pattern.compile(
@@ -29,18 +31,20 @@ public class ArabicLocalizationTest {
             "<item\\s+quantity=\"([^\"]+)\"[^>]*>(.*?)</item>", Pattern.DOTALL);
 
     @Test
-    public void everyTranslatableStringHasArabicText() throws Exception {
-        for (String file : FILES) {
-            Map<String, Item> base = parse(Path.of("src/main/res/values", file));
-            Map<String, Item> arabic = parse(Path.of("src/main/res/values-ar", file));
-            for (Map.Entry<String, Item> entry : base.entrySet()) {
-                Item source = entry.getValue();
-                if (source.attributes.contains("translatable=\"false\"")) continue;
-                assertTrue(file + " is missing Arabic for " + entry.getKey(),
-                        arabic.containsKey(entry.getKey()));
-                if (source.body.isEmpty()) continue;
-                assertTrue(file + " has empty Arabic for " + entry.getKey(),
-                        !arabic.get(entry.getKey()).body.trim().isEmpty());
+    public void everySupportedLocaleHasAllBaseStrings() throws Exception {
+        for (String locale : LOCALES) {
+            for (String file : FILES) {
+                Map<String, Item> base = parse(Path.of("src/main/res/values", file));
+                Map<String, Item> translated = parse(Path.of("src/main/res", locale, file));
+                for (Map.Entry<String, Item> entry : base.entrySet()) {
+                    Item source = entry.getValue();
+                    if (source.attributes.contains("translatable=\"false\"")) continue;
+                    assertTrue(locale + "/" + file + " is missing " + entry.getKey(),
+                            translated.containsKey(entry.getKey()));
+                    if (source.body.isEmpty()) continue;
+                    assertTrue(locale + "/" + file + " has empty " + entry.getKey(),
+                            !translated.get(entry.getKey()).body.trim().isEmpty());
+                }
             }
         }
     }
@@ -85,18 +89,49 @@ public class ArabicLocalizationTest {
     }
 
     @Test
-    public void arabicPlaceholdersMatchTheBaseString() throws Exception {
-        for (String file : FILES) {
-            Map<String, Item> base = parse(Path.of("src/main/res/values", file));
-            Map<String, Item> arabic = parse(Path.of("src/main/res/values-ar", file));
-            for (Map.Entry<String, Item> entry : base.entrySet()) {
-                Item source = entry.getValue();
-                if (source.attributes.contains("translatable=\"false\"")) continue;
-                if (source.attributes.contains("formatted=\"false\"") || source.body.isEmpty()) continue;
-                Item translated = arabic.get(entry.getKey());
-                if (translated == null) continue;
-                assertEquals(file + "/" + entry.getKey() + " placeholders differ",
-                        placeholders(source.body), placeholders(translated.body));
+    public void translatedPlaceholdersMatchTheBaseString() throws Exception {
+        for (String locale : LOCALES) {
+            for (String file : FILES) {
+                Map<String, Item> base = parse(Path.of("src/main/res/values", file));
+                Map<String, Item> translated = parse(Path.of("src/main/res", locale, file));
+                for (Map.Entry<String, Item> entry : base.entrySet()) {
+                    Item source = entry.getValue();
+                    if (source.attributes.contains("translatable=\"false\"")) continue;
+                    if (source.attributes.contains("formatted=\"false\"") || source.body.isEmpty()) continue;
+                    Item localized = translated.get(entry.getKey());
+                    if (localized == null) continue;
+                    assertEquals(locale + "/" + file + "/" + entry.getKey() + " placeholders differ",
+                            placeholders(source.body), placeholders(localized.body));
+                }
+            }
+        }
+    }
+
+    @Test
+    public void everyBasePluralExistsInEverySupportedLocale() throws Exception {
+        for (String locale : LOCALES) {
+            for (String file : FILES) {
+                Map<String, Map<String, String>> base = parsePlurals(Path.of("src/main/res/values", file));
+                Map<String, Map<String, String>> translated = parsePlurals(Path.of("src/main/res", locale, file));
+                for (Map.Entry<String, Map<String, String>> entry : base.entrySet()) {
+                    Map<String, String> localized = translated.get(entry.getKey());
+                    assertTrue(locale + "/" + file + " is missing plural " + entry.getKey(), localized != null);
+                    assertTrue(locale + "/" + file + "/" + entry.getKey() + " lacks other",
+                            localized.containsKey("other"));
+                    for (Map.Entry<String, String> quantity : localized.entrySet()) {
+                        String baseValue = entry.getValue().get(quantity.getKey());
+                        if (baseValue == null) continue;
+                        if (List.of("zero", "one", "two").contains(quantity.getKey())) {
+                            assertTrue(locale + "/" + file + "/" + entry.getKey() + "/" + quantity.getKey()
+                                            + " has extra placeholders",
+                                    placeholders(baseValue).containsAll(placeholders(quantity.getValue())));
+                        } else {
+                            assertEquals(locale + "/" + file + "/" + entry.getKey() + "/" + quantity.getKey()
+                                            + " placeholders differ",
+                                    placeholders(baseValue), placeholders(quantity.getValue()));
+                        }
+                    }
+                }
             }
         }
     }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="gemini_key_label" tools:ignore="MissingTranslation">Gemini API कुंजी</string>
+    <string name="gemini_save" tools:ignore="MissingTranslation">सहेजें</string>
+    <string name="gemini_key_required" tools:ignore="MissingTranslation">Gemini API कुंजी दर्ज करें।</string>
+    <string name="gemini_loading_models" tools:ignore="MissingTranslation">उपलब्ध मॉडल की जाँच की जा रही है…</string>
+    <string name="gemini_save_failed" tools:ignore="MissingTranslation">सहेजा नहीं जा सका। कुंजी, कनेक्शन और मॉडल पहुँच जाँचें, फिर पुन: प्रयास करें।</string>
+    <string name="gemini_key_saved_on_device" tools:ignore="MissingTranslation">इस डिवाइस पर एक कुंजी सहेजी गई है। बदलने के लिए नई कुंजी दर्ज करें।</string>
+    <string name="gemini_key_invalid" tools:ignore="MissingTranslation">मान्य API कुंजी दर्ज करें।</string>
+    <string name="gemini_key_storage_note" tools:ignore="MissingTranslation">आपकी कुंजी इस डिवाइस पर एन्क्रिप्टेड है और केवल चैट के समय Google को भेजी जाती है।</string>
+    <string name="gemini_clear_key" tools:ignore="MissingTranslation">कुंजी हटाएँ</string>
+    <string name="gemini_clear_key_title" tools:ignore="MissingTranslation">सहेजी गई कुंजी हटाएँ?</string>
+    <string name="gemini_clear_key_message" tools:ignore="MissingTranslation">सहेजी गई कुंजी और मॉडल सूची इस डिवाइस से हटा दी जाएगी।</string>
+    <string name="gemini_clear_key_confirm" tools:ignore="MissingTranslation">हटाएँ</string>
+    <string name="gemini_key_cleared" tools:ignore="MissingTranslation">कुंजी हटा दी गई।</string>
+    <string name="gemini_secure_storage_failed" tools:ignore="MissingTranslation">इस डिवाइस पर कुंजी सुरक्षित रूप से संग्रहीत नहीं की जा सकी। पुन: प्रयास करें या डिवाइस की सुरक्षा सेटिंग्स जाँचें।</string>
+    <string name="gemini_clear_logs" tools:ignore="MissingTranslation">डायग्नोस्टिक्स हटाएँ</string>
+    <string name="gemini_clear_logs_title" tools:ignore="MissingTranslation">AI डायग्नोस्टिक्स हटाएँ?</string>
+    <string name="gemini_clear_logs_message" tools:ignore="MissingTranslation">यह इस डिवाइस से स्थानीय AI डायग्नोस्टिक लॉग हटा देता है।</string>
+    <string name="gemini_clear_logs_confirm" tools:ignore="MissingTranslation">हटाएँ</string>
+    <string name="gemini_clear_logs_done" tools:ignore="MissingTranslation">डायग्नोस्टिक्स हटा दिए गए।</string>
+    <string name="gemini_delete_all" tools:ignore="MissingTranslation">सभी AI डेटा हटाएँ</string>
+    <string name="gemini_delete_all_title" tools:ignore="MissingTranslation">सभी AI डेटा हटाएँ?</string>
+    <string name="gemini_delete_all_message" tools:ignore="MissingTranslation">यह इस डिवाइस पर सभी AI बातचीत, चेकपॉइंट, API कुंजियाँ, मॉडल और डायग्नोस्टिक्स हटा देता है। इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="gemini_delete_all_confirm" tools:ignore="MissingTranslation">सभी हटाएँ</string>
+    <string name="gemini_delete_all_running" tools:ignore="MissingTranslation">AI डेटा हटाया जा रहा है…</string>
+    <string name="gemini_delete_all_done" tools:ignore="MissingTranslation">सभी AI डेटा हटा दिया गया।</string>
+    <plurals name="gemini_saved_models" tools:ignore="MissingTranslation">
+        <item quantity="zero">%1$d मॉडल चैट में उपलब्ध हैं।</item>
+        <item quantity="one">%1$d मॉडल चैट में उपलब्ध हैं।</item>
+        <item quantity="two">%1$d मॉडल चैट में उपलब्ध हैं।</item>
+        <item quantity="few">%1$d मॉडल चैट में उपलब्ध हैं।</item>
+        <item quantity="many">%1$d मॉडल चैट में उपलब्ध हैं।</item>
+        <item quantity="other">%1$d मॉडल चैट में उपलब्ध हैं।</item>
+    </plurals>
+</resources>

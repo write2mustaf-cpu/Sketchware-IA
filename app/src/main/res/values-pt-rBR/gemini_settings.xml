@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="gemini_key_label" tools:ignore="MissingTranslation">Chave da API Gemini</string>
+    <string name="gemini_save" tools:ignore="MissingTranslation">Salvar</string>
+    <string name="gemini_key_required" tools:ignore="MissingTranslation">Insira a chave da API Gemini.</string>
+    <string name="gemini_loading_models" tools:ignore="MissingTranslation">Verificando modelos disponíveis…</string>
+    <string name="gemini_save_failed" tools:ignore="MissingTranslation">Não foi possível salvar. Verifique a chave, a conexão e o acesso ao modelo e tente novamente.</string>
+    <string name="gemini_key_saved_on_device" tools:ignore="MissingTranslation">Há uma chave salva neste dispositivo. Insira uma nova chave para substituí-la.</string>
+    <string name="gemini_key_invalid" tools:ignore="MissingTranslation">Insira uma chave de API válida.</string>
+    <string name="gemini_key_storage_note" tools:ignore="MissingTranslation">Sua chave é criptografada neste dispositivo e só é enviada ao Google quando você conversa.</string>
+    <string name="gemini_clear_key" tools:ignore="MissingTranslation">Limpar chave</string>
+    <string name="gemini_clear_key_title" tools:ignore="MissingTranslation">Limpar chave salva?</string>
+    <string name="gemini_clear_key_message" tools:ignore="MissingTranslation">A chave salva e a lista de modelos serão removidas deste dispositivo.</string>
+    <string name="gemini_clear_key_confirm" tools:ignore="MissingTranslation">Limpar</string>
+    <string name="gemini_key_cleared" tools:ignore="MissingTranslation">Chave limpa.</string>
+    <string name="gemini_secure_storage_failed" tools:ignore="MissingTranslation">Não foi possível armazenar a chave com segurança neste dispositivo. Tente novamente ou verifique as configurações de segurança.</string>
+    <string name="gemini_clear_logs" tools:ignore="MissingTranslation">Limpar diagnóstico</string>
+    <string name="gemini_clear_logs_title" tools:ignore="MissingTranslation">Limpar diagnóstico de IA?</string>
+    <string name="gemini_clear_logs_message" tools:ignore="MissingTranslation">Isso remove os registros locais de diagnóstico de IA deste dispositivo.</string>
+    <string name="gemini_clear_logs_confirm" tools:ignore="MissingTranslation">Limpar</string>
+    <string name="gemini_clear_logs_done" tools:ignore="MissingTranslation">Diagnóstico limpo.</string>
+    <string name="gemini_delete_all" tools:ignore="MissingTranslation">Excluir todos os dados de IA</string>
+    <string name="gemini_delete_all_title" tools:ignore="MissingTranslation">Excluir todos os dados de IA?</string>
+    <string name="gemini_delete_all_message" tools:ignore="MissingTranslation">Isso exclui todas as conversas de IA, checkpoints, chaves de API, modelos e diagnósticos neste dispositivo. Não pode ser desfeito.</string>
+    <string name="gemini_delete_all_confirm" tools:ignore="MissingTranslation">Excluir tudo</string>
+    <string name="gemini_delete_all_running" tools:ignore="MissingTranslation">Excluindo dados de IA…</string>
+    <string name="gemini_delete_all_done" tools:ignore="MissingTranslation">Todos os dados de IA foram excluídos.</string>
+    <plurals name="gemini_saved_models" tools:ignore="MissingTranslation">
+        <item quantity="zero">%1$d modelos disponíveis no chat.</item>
+        <item quantity="one">%1$d modelos disponíveis no chat.</item>
+        <item quantity="two">%1$d modelos disponíveis no chat.</item>
+        <item quantity="few">%1$d modelos disponíveis no chat.</item>
+        <item quantity="many">%1$d modelos disponíveis no chat.</item>
+        <item quantity="other">%1$d modelos disponíveis no chat.</item>
+    </plurals>
+</resources>

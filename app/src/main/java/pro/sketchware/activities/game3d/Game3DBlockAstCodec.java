@@ -1,5 +1,8 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -54,11 +57,11 @@ public final class Game3DBlockAstCodec {
 
     public static JsonObject encode(Workspace workspace) {
         require(workspace != null && workspace.blocks().size() <= MAX_WORKSPACE_BLOCKS,
-                "Área de blocos inválida ou grande demais.");
+                Helper.getResString(R.string.game_3d_ast_invalid_area));
         Map<Integer, NativeBlock> indexed = new HashMap<>();
         for (NativeBlock bean : workspace.blocks()) {
             int id = nativeId(bean.id());
-            require(indexed.put(id, bean) == null, "ID de bloco duplicado.");
+            require(indexed.put(id, bean) == null, Helper.getResString(R.string.game_3d_ast_duplicate_block_id));
         }
         Encoder encoder = new Encoder(indexed);
         JsonObject result = new JsonObject();
@@ -66,14 +69,14 @@ public final class Game3DBlockAstCodec {
             Integer root = workspace.eventRoots().get(event.id());
             if (root != null) result.add(event.id(), encoder.chain(root, 1));
         }
-        require(result.size() == workspace.eventRoots().size(), "Evento 3D desconhecido.");
-        require(encoder.variables.containsAll(encoder.reads), "Variável de bloco não declarada.");
+        require(result.size() == workspace.eventRoots().size(), Helper.getResString(R.string.game_3d_unknown_event));
+        require(encoder.variables.containsAll(encoder.reads), Helper.getResString(R.string.game_3d_ast_undeclared_variable));
         return result;
     }
 
     public static Workspace decode(JsonObject program) {
         require(program != null && program.size() <= Game3DBlockCatalog.events().size(),
-                "Programa 3D inválido.");
+                Helper.getResString(R.string.game_3d_ast_invalid_program));
         Decoder decoder = new Decoder();
         Map<String, Integer> roots = new HashMap<>();
         for (var event : Game3DBlockCatalog.events()) {
@@ -81,7 +84,7 @@ public final class Game3DBlockAstCodec {
                 roots.put(event.id(), decoder.chain(array(program.get(event.id())), 1));
             }
         }
-        require(roots.size() == program.size(), "Evento 3D desconhecido.");
+        require(roots.size() == program.size(), Helper.getResString(R.string.game_3d_unknown_event));
         Workspace result = new Workspace(roots, decoder.blocks);
         // Check cross-event declarations and native ownership after conversion.
         encode(result);
@@ -110,24 +113,24 @@ public final class Game3DBlockAstCodec {
 
         NativeBlock take(int id, int depth) {
             NativeBlock bean = beans.get(id);
-            require(bean != null && used.add(id), "Bloco ausente, cíclico ou encaixado mais de uma vez.");
+            require(bean != null && used.add(id), Helper.getResString(R.string.game_3d_ast_missing_cyclic_block));
             count(depth);
             return bean;
         }
 
         void count(int depth) {
-            require(depth <= MAX_DEPTH && ++count <= MAX_NODES, "Limite de tamanho ou encaixes excedido.");
+            require(depth <= MAX_DEPTH && ++count <= MAX_NODES, Helper.getResString(R.string.game_3d_ast_size_limit));
         }
 
         JsonObject node(NativeBlock block, ResultKind expected, int depth) {
             boolean hasElse = NATIVE_IF_ELSE.equals(block.opCode());
             BlockDef def = definition(hasElse ? "if" : block.opCode(), expected);
-            require((hasElse ? "e" : def.nativeType()).equals(block.type()), "Forma nativa incompatível com o bloco.");
-            require(block.parameters().size() == def.arity(), "Quantidade de argumentos inválida.");
+            require((hasElse ? "e" : def.nativeType()).equals(block.type()), Helper.getResString(R.string.game_3d_ast_native_shape_mismatch));
+            require(block.parameters().size() == def.arity(), Helper.getResString(R.string.game_3d_ast_argument_count));
             require(expected == ResultKind.STATEMENT || block.nextBlock() == NONE,
-                    "Valor encaixado não pode encadear comandos.");
-            require(def.bodyCount() != 0 || block.subStack1() == NONE, "Corpo inesperado.");
-            require(hasElse || block.subStack2() == NONE, "Ramo senão inesperado.");
+                    Helper.getResString(R.string.game_3d_ast_nested_chain));
+            require(def.bodyCount() != 0 || block.subStack1() == NONE, Helper.getResString(R.string.game_3d_ast_unexpected_body));
+            require(hasElse || block.subStack2() == NONE, Helper.getResString(R.string.game_3d_ast_unexpected_else));
             JsonObject result = new JsonObject();
             result.addProperty("op", def.op());
             JsonArray args = new JsonArray();
@@ -149,7 +152,7 @@ public final class Game3DBlockAstCodec {
                 if (value.startsWith("@")) {
                     return node(take(nativeId(value.substring(1)), depth + 1), expected, depth + 1);
                 }
-                require(kind.acceptsNativeLiteral(value), "Entrada não contém o valor esperado.");
+                require(kind.acceptsNativeLiteral(value), Helper.getResString(R.string.game_3d_ast_input_mismatch));
                 count(depth + 1);
                 JsonObject literal = new JsonObject();
                 literal.addProperty("op", "number");
@@ -158,7 +161,7 @@ public final class Game3DBlockAstCodec {
                 literal.add("args", args);
                 return literal;
             }
-            require(kind.acceptsNativeLiteral(value), "Argumento de bloco inválido.");
+            require(kind.acceptsNativeLiteral(value), Helper.getResString(R.string.game_3d_ast_invalid_argument));
             return switch (kind) {
                 case OBJECT_ID -> new JsonPrimitive(nativeId(value));
                 case NUMBER_LITERAL -> new JsonPrimitive(Double.parseDouble(value));
@@ -166,10 +169,10 @@ public final class Game3DBlockAstCodec {
                 case VARIABLE_NAME -> new JsonPrimitive(value);
                 case CODE_SOURCE -> {
                     sourceLength += value.length();
-                    require(sourceLength <= MAX_AUTHORED_SOURCE, "Código demais nos blocos desta cena.");
+                    require(sourceLength <= MAX_AUTHORED_SOURCE, Helper.getResString(R.string.game_3d_ast_too_much_code));
                     yield new JsonPrimitive(value);
                 }
-                default -> throw invalid("Tipo de argumento desconhecido.");
+                default -> throw invalid(Helper.getResString(R.string.game_3d_ast_unknown_argument_type));
             };
         }
     }
@@ -180,7 +183,7 @@ public final class Game3DBlockAstCodec {
         int count;
 
         int chain(JsonArray sequence, int depth) {
-            require(sequence.size() <= MAX_NODES, "Sequência de blocos grande demais.");
+            require(sequence.size() <= MAX_NODES, Helper.getResString(R.string.game_3d_ast_sequence_too_large));
             int next = NONE;
             // Reverse emission preserves native nextBlock ordering without recursion on siblings.
             for (int i = sequence.size() - 1; i >= 0; i--) {
@@ -190,15 +193,15 @@ public final class Game3DBlockAstCodec {
         }
 
         int node(JsonObject ast, ResultKind expected, int depth, int next) {
-            require(depth <= MAX_DEPTH && ++count <= MAX_NODES, "Limite de tamanho ou encaixes excedido.");
-            require(used.add(ast), "Nó do programa reutilizado ou cíclico.");
+            require(depth <= MAX_DEPTH && ++count <= MAX_NODES, Helper.getResString(R.string.game_3d_ast_size_limit));
+            require(used.add(ast), Helper.getResString(R.string.game_3d_ast_reused_node));
             int id = count;
             BlockDef def = definition(string(ast.get("op")), expected);
             boolean hasElse = "if".equals(def.op()) && ast.has("else");
             Set<String> keys = hasElse ? ELSE_KEYS : def.bodyCount() == 0 ? LEAF_KEYS : BODY_KEYS;
-            require(ast.keySet().equals(keys), "Estrutura do bloco inválida.");
+            require(ast.keySet().equals(keys), Helper.getResString(R.string.game_3d_ast_invalid_structure));
             JsonArray args = array(ast.get("args"));
-            require(args.size() == def.arity(), "Quantidade de argumentos inválida.");
+            require(args.size() == def.arity(), Helper.getResString(R.string.game_3d_ast_argument_count));
             List<String> parameters = new ArrayList<>();
             for (int i = 0; i < def.arity(); i++) {
                 parameters.add(argument(def.arguments().get(i), args.get(i), depth + 1));
@@ -219,22 +222,22 @@ public final class Game3DBlockAstCodec {
                 case NUMBER_LITERAL -> Double.toString(number(value, 1_000_000));
                 case BOOLEAN_LITERAL -> {
                     JsonPrimitive token = primitive(value);
-                    require(token.isBoolean(), "Valor lógico inválido.");
+                    require(token.isBoolean(), Helper.getResString(R.string.game_3d_ast_invalid_boolean));
                     yield Boolean.toString(token.getAsBoolean());
                 }
                 case OBJECT_ID -> {
                     double id = number(value, Integer.MAX_VALUE);
-                    require(id >= 1 && id == Math.floor(id), "ID de objeto inválido.");
+                    require(id >= 1 && id == Math.floor(id), Helper.getResString(R.string.game_3d_source_invalid_id));
                     yield Integer.toString((int) id);
                 }
                 case CODE_SOURCE -> {
                     String code = string(value);
-                    require(kind.acceptsNativeLiteral(code), "Código de bloco inválido ou muito longo.");
+                    require(kind.acceptsNativeLiteral(code), Helper.getResString(R.string.game_3d_ast_invalid_code));
                     yield code;
                 }
                 case VARIABLE_NAME -> {
                     String name = string(value);
-                    require(kind.acceptsNativeLiteral(name), "Nome de variável inválido.");
+                    require(kind.acceptsNativeLiteral(name), Helper.getResString(R.string.game_3d_ast_invalid_variable_name));
                     yield name;
                 }
             };
@@ -265,46 +268,46 @@ public final class Game3DBlockAstCodec {
         if (!"number".equals(expression.get("op").getAsString())) return;
         double repeats = expression.getAsJsonArray("args").get(0).getAsDouble();
         require(repeats >= 0 && repeats <= 128 && repeats == Math.floor(repeats),
-                "Número de repetições deve ser inteiro entre 0 e 128.");
+                Helper.getResString(R.string.game_3d_ast_repeat_count));
     }
 
     private static BlockDef definition(String op, ResultKind expected) {
         BlockDef def = Game3DBlockCatalog.find(op);
-        require(def != null && def.result() == expected, "Bloco desconhecido ou de tipo incompatível.");
+        require(def != null && def.result() == expected, Helper.getResString(R.string.game_3d_ast_unknown_block));
         return def;
     }
 
     private static int nativeId(String text) {
-        require(ArgumentKind.OBJECT_ID.acceptsNativeLiteral(text), "Identificador inválido.");
+        require(ArgumentKind.OBJECT_ID.acceptsNativeLiteral(text), Helper.getResString(R.string.game_3d_ast_invalid_identifier));
         return Integer.parseInt(text);
     }
 
     private static JsonObject object(JsonElement value) {
-        require(value != null && value.isJsonObject(), "Bloco precisa ser um objeto.");
+        require(value != null && value.isJsonObject(), Helper.getResString(R.string.game_3d_ast_block_not_object));
         return value.getAsJsonObject();
     }
 
     private static JsonArray array(JsonElement value) {
-        require(value != null && value.isJsonArray(), "Esperada lista de blocos ou argumentos.");
+        require(value != null && value.isJsonArray(), Helper.getResString(R.string.game_3d_ast_expected_list));
         return value.getAsJsonArray();
     }
 
     private static JsonPrimitive primitive(JsonElement value) {
-        require(value != null && value.isJsonPrimitive(), "Esperado argumento literal.");
+        require(value != null && value.isJsonPrimitive(), Helper.getResString(R.string.game_3d_ast_expected_literal));
         return value.getAsJsonPrimitive();
     }
 
     private static String string(JsonElement value) {
         JsonPrimitive token = primitive(value);
-        require(token.isString(), "Esperado argumento de texto.");
+        require(token.isString(), Helper.getResString(R.string.game_3d_ast_expected_text));
         return token.getAsString();
     }
 
     private static double number(JsonElement value, double max) {
         JsonPrimitive token = primitive(value);
-        require(token.isNumber(), "Esperado argumento numérico.");
+        require(token.isNumber(), Helper.getResString(R.string.game_3d_ast_expected_number));
         double number = token.getAsDouble();
-        require(Double.isFinite(number) && Math.abs(number) <= max, "Número fora dos limites.");
+        require(Double.isFinite(number) && Math.abs(number) <= max, Helper.getResString(R.string.game_3d_ast_number_out_of_range));
         return number;
     }
 

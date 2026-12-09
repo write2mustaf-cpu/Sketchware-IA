@@ -320,4 +320,5 @@
     <string name="game_3d_block_add_source" formatted="false">إضافة كود %s</string>
     <string name="game_3d_block_bind_joystick" formatted="false">قديم: ربط عصا التحكم بـ %m.game3dObject</string>
     <string name="game_3d_block_bind_jump" formatted="false">قديم: ربط زر القفز بـ %m.game3dObject</string>
+    <string name="game_3d_palette_model">نموذج 3D</string>
 </resources>

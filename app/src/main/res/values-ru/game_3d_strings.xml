@@ -352,4 +352,5 @@
     <string name="game_3d_block_add_source" formatted="false">Добавить код %s</string>
     <string name="game_3d_block_bind_joystick" formatted="false">Устаревшее: подключить джойстик к %m.game3dObject</string>
     <string name="game_3d_block_bind_jump" formatted="false">Устаревшее: подключить кнопку прыжка к %m.game3dObject</string>
+    <string name="game_3d_palette_model">3D-модель</string>
 </resources>

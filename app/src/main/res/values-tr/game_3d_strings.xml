@@ -352,4 +352,5 @@
     <string name="game_3d_block_add_source" formatted="false">Kaynak ekle %s</string>
     <string name="game_3d_block_bind_joystick" formatted="false">Eski: joystick\'i %m.game3dObject öğesine bağla</string>
     <string name="game_3d_block_bind_jump" formatted="false">Eski: zıplama düğmesini %m.game3dObject öğesine bağla</string>
+    <string name="game_3d_palette_model">3D model</string>
 </resources>

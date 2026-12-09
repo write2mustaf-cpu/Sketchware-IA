@@ -32,4 +32,5 @@
     <string name="game_3d_palette_text">3D text</string>
     <string name="game_3d_palette_particles">3D particles</string>
     <string name="game_3d_palette_empty">Empty object</string>
+    <string name="game_3d_palette_model">3D model</string>
 </resources>

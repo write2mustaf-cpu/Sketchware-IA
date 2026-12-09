@@ -1,5 +1,8 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
@@ -35,19 +38,37 @@ import java.util.Set;
 /** Native editor's v4 document. Mutate on a single controller thread. Never returns live JSON. */
 public final class Game3DNativeDocument {
     static final int HISTORY_LIMIT = 32;
-    private static final Map<String, String> LABELS = Map.ofEntries(
-            Map.entry("cube", "Cubo"), Map.entry("sphere", "Esfera"), Map.entry("cylinder", "Cilindro"),
-            Map.entry("capsule", "Cápsula"), Map.entry("plane", "Plano"), Map.entry("cone", "Cone"),
-            Map.entry("pyramid", "Pirâmide"), Map.entry("torus", "Toro"), Map.entry("platform", "Plataforma"),
-            Map.entry("group", "Objeto vazio"), Map.entry("ramp", "Rampa"),
-            Map.entry("triangular_prism", "Prisma triangular"), Map.entry("hemisphere", "Hemisfério"),
-            Map.entry("character", "Personagem"), Map.entry("camera", "Câmera"),
-            Map.entry("world_text", "Texto 3D"), Map.entry("particles_3d", "Partículas 3D"), Map.entry("point_light", "Luz pontual"), Map.entry("collider_box", "Colisor de caixa"),
-            Map.entry("trigger_box", "Gatilho"),
-            Map.entry("spawn_point", "Ponto de início"),
-            Map.entry("physics_box", "Corpo físico (caixa)"),
-            Map.entry("hud_button", "Botão"),
-            Map.entry("hud_joystick", "Joystick"));
+    private static String label(String shape) {
+        return switch (shape) {
+            case "cube" -> Helper.getResString(R.string.game_3d_palette_cube);
+            case "sphere" -> Helper.getResString(R.string.game_3d_palette_sphere);
+            case "cylinder" -> Helper.getResString(R.string.game_3d_palette_cylinder);
+            case "capsule" -> Helper.getResString(R.string.game_3d_palette_capsule);
+            case "plane" -> Helper.getResString(R.string.game_3d_palette_plane);
+            case "cone" -> Helper.getResString(R.string.game_3d_palette_cone);
+            case "pyramid" -> Helper.getResString(R.string.game_3d_palette_pyramid);
+            case "torus" -> Helper.getResString(R.string.game_3d_palette_torus);
+            case "platform" -> Helper.getResString(R.string.game_3d_palette_platform);
+            case "group" -> Helper.getResString(R.string.game_3d_palette_empty);
+            case "ramp" -> Helper.getResString(R.string.game_3d_palette_ramp);
+            case "triangular_prism" -> Helper.getResString(R.string.game_3d_palette_prism);
+            case "hemisphere" -> Helper.getResString(R.string.game_3d_palette_hemisphere);
+            case "character" -> Helper.getResString(R.string.game_3d_palette_character);
+            case "camera" -> Helper.getResString(R.string.game_3d_palette_camera);
+            case "world_text" -> Helper.getResString(R.string.game_3d_palette_text);
+            case "particles_3d" -> Helper.getResString(R.string.game_3d_palette_particles);
+            case "point_light" -> Helper.getResString(R.string.game_3d_palette_point_light);
+            case "collider_box" -> Helper.getResString(R.string.game_3d_palette_box_collider);
+            case "trigger_box" -> Helper.getResString(R.string.game_3d_palette_trigger);
+            case "spawn_point" -> Helper.getResString(R.string.game_3d_palette_spawn);
+            case "physics_box" -> Helper.getResString(R.string.game_3d_palette_physics_body);
+            case "hud_button" -> Helper.getResString(R.string.game_3d_palette_button);
+            case "hud_joystick" -> Helper.getResString(R.string.game_3d_palette_joystick);
+            case "model" -> Helper.getResString(R.string.game_3d_palette_model);
+            default -> null;
+        };
+    }
+
     private static final Set<String> UPDATABLE = Set.of("parent_id", "shape", "name", "tags", "active",
             "visible", "locked", "position", "rotation", "scale", "world_text", "emitter");
     private static final Set<String> LEGACY_SHAPES = Set.of("sphere", "cylinder", "platform");
@@ -143,21 +164,21 @@ public final class Game3DNativeDocument {
     }
 
     public int insert(String shape, double x, double y, double z) {
-        if (shape == null || !LABELS.containsKey(shape)) return 0;
+        if (shape == null || !label(shape) != null) return 0;
         if ("physics_box".equals(shape)) return countShape(shape) >= PHYSICS_BOX_LIMIT ? 0
-                : insertObject(shape, LABELS.get(shape), null, x, y + 3.0, z);
+                : insertObject(shape, label(shape), null, x, y + 3.0, z);
         if ("spawn_point".equals(shape) && hasShape(shape)) return 0;
         if ("trigger_box".equals(shape) && hasShape(shape)) return 0;
         if ("collider_box".equals(shape) && countShape(shape) >= BOX_COLLIDER_LIMIT) return 0;
         if ("particles_3d".equals(shape) && countShape(shape) >= PARTICLE_EMITTER_LIMIT) return 0;
-        if ("camera".equals(shape)) return hasShape(shape) ? 0 : insertObject(shape, LABELS.get(shape), null, x, y + 3.0, z);
+        if ("camera".equals(shape)) return hasShape(shape) ? 0 : insertObject(shape, label(shape), null, x, y + 3.0, z);
         if ("point_light".equals(shape)) return countShape(shape) >= POINT_LIGHT_LIMIT ? 0
-                : insertObject(shape, LABELS.get(shape), null, x, y + 1.8, z);
+                : insertObject(shape, label(shape), null, x, y + 1.8, z);
         if (isHudShape(shape)) {
             if (hasShape(shape)) return 0;
-            return insertObject(shape, LABELS.get(shape), null, 0, 0, 0);
+            return insertObject(shape, label(shape), null, 0, 0, 0);
         }
-        return insertObject(shape, LABELS.get(shape), null, x, y, z);
+        return insertObject(shape, label(shape), null, x, y, z);
     }
 
     /** Insert at a caller-chosen local position. The asset store verifies blob availability separately. */
@@ -575,7 +596,7 @@ public final class Game3DNativeDocument {
         result.addProperty("id", id);
         result.addProperty("parent_id", 0);
         result.addProperty("shape", shape);
-        result.addProperty("name", LABELS.get(shape));
+        result.addProperty("name", label(shape));
         result.add("tags", new JsonArray());
         result.addProperty("active", true);
         result.addProperty("visible", true);

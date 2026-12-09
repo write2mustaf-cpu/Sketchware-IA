@@ -352,4 +352,5 @@
     <string name="game_3d_block_add_source" formatted="false">添加代码 %s</string>
     <string name="game_3d_block_bind_joystick" formatted="false">旧版：将摇杆连接到 %m.game3dObject</string>
     <string name="game_3d_block_bind_jump" formatted="false">旧版：将跳跃按钮连接到 %m.game3dObject</string>
+    <string name="game_3d_palette_model">3D 模型</string>
 </resources>

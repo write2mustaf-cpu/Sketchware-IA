@@ -321,4 +321,26 @@
     <string name="game_3d_block_bind_joystick" formatted="false">Legado: conectar joystick a %m.game3dObject</string>
     <string name="game_3d_block_bind_jump" formatted="false">Legado: conectar botão de pulo a %m.game3dObject</string>
     <string name="game_3d_palette_model">Modelo 3D</string>
+    <string name="game_3d_model_import_failed">Não foi possível importar o modelo 3D.</string>
+    <string name="game_3d_source_code_too_long">Código muito longo para este evento.</string>
+    <string name="game_3d_source_invalid_char">O código contém um caractere inválido.</string>
+    <string name="game_3d_source_too_many_commands">muitos comandos neste evento.</string>
+    <string name="game_3d_source_invalid_id">ID de objeto inválido.</string>
+    <string name="game_3d_source_invalid_coordinate">coordenada inválida: use números.</string>
+    <string name="game_3d_source_usage">informe o ID e as coordenadas X, Y e Z.</string>
+    <string name="game_3d_source_example">use set_position(id, x, y, z); ou move(id, x, y, z);</string>
+    <string name="game_3d_source_not_move_target"> não é um alvo de movimento nesta cena.</string>
+    <string name="game_3d_source_coordinate_limit">coordenada fora do limite de </string>
+    <string name="game_3d_source_line">Linha </string>
+    <string name="game_3d_source_object_prefix">o objeto #</string>
+    <string name="game_3d_export_too_many_models">A exportação contém modelos demais.</string>
+    <string name="game_3d_model_preparation_closed">A preparação de modelos já foi encerrada.</string>
+    <string name="game_3d_model_id_invalid">Identificador de modelo inválido.</string>
+    <string name="game_3d_export_model_limit_invalid">Limite inválido para os modelos da exportação.</string>
+    <string name="game_3d_export_temp_model_unavailable">Modelo temporário de exportação indisponível.</string>
+    <string name="game_3d_export_temp_model_incomplete">Modelo temporário incompleto.</string>
+    <string name="game_3d_export_temp_model_changed">Modelo temporário mudou durante a exportação.</string>
+    <string name="game_3d_export_models_too_large">Os modelos excedem o tamanho permitido na exportação.</string>
+    <string name="game_3d_export_temp_dir_unavailable">Pasta temporária de exportação indisponível.</string>
+    <string name="game_3d_export_model_missing">Um modelo referenciado está ausente ou inválido (</string>
 </resources>

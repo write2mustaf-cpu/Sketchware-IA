@@ -205,4 +205,26 @@
     <string name="game_3d_scene_not_found">Scene not found.</string>
     <string name="game_3d_text_invalid">Invalid text.</string>
     <string name="game_3d_scene_collection_too_large">Scene collection is too large.</string>
+    <string name="game_3d_model_import_failed">Could not import the 3D model.</string>
+    <string name="game_3d_source_code_too_long">Code is too long for this event.</string>
+    <string name="game_3d_source_invalid_char">The code contains an invalid character.</string>
+    <string name="game_3d_source_too_many_commands">Too many commands in this event.</string>
+    <string name="game_3d_source_invalid_id">Invalid object ID.</string>
+    <string name="game_3d_source_invalid_coordinate">Invalid coordinate: use numbers.</string>
+    <string name="game_3d_source_usage">enter the ID and X, Y, Z coordinates.</string>
+    <string name="game_3d_source_example">use set_position(id, x, y, z); or move(id, x, y, z);</string>
+    <string name="game_3d_source_not_move_target"> is not a movement target in this scene.</string>
+    <string name="game_3d_source_coordinate_limit">coordinate outside the limit of </string>
+    <string name="game_3d_source_line">Line </string>
+    <string name="game_3d_source_object_prefix">object #</string>
+    <string name="game_3d_export_too_many_models">The export contains too many models.</string>
+    <string name="game_3d_model_preparation_closed">Model preparation has already ended.</string>
+    <string name="game_3d_model_id_invalid">Invalid model ID.</string>
+    <string name="game_3d_export_model_limit_invalid">Invalid limit for export models.</string>
+    <string name="game_3d_export_temp_model_unavailable">Temporary export model is unavailable.</string>
+    <string name="game_3d_export_temp_model_incomplete">Temporary model is incomplete.</string>
+    <string name="game_3d_export_temp_model_changed">Temporary model changed during export.</string>
+    <string name="game_3d_export_models_too_large">Models exceed the allowed export size.</string>
+    <string name="game_3d_export_temp_dir_unavailable">Temporary export folder is unavailable.</string>
+    <string name="game_3d_export_model_missing">A referenced model is missing or invalid (</string>
 </resources>

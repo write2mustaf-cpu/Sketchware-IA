@@ -64,7 +64,7 @@ final class Game3DModelImportJob {
                 asset = store.importGlb(stream, name);
             }
         } catch (IOException invalidModel) {
-            failure = invalidModel;
+            failure = new IOException(Helper.getResString(R.string.game_3d_model_import_failed), invalidModel);
         } catch (RuntimeException unreadableProvider) {
             failure = new IOException(Helper.getResString(R.string.game_3d_glb_read_failed), unreadableProvider);
         }

@@ -353,4 +353,26 @@
     <string name="game_3d_block_bind_joystick" formatted="false">Eski: joystick\'i %m.game3dObject öğesine bağla</string>
     <string name="game_3d_block_bind_jump" formatted="false">Eski: zıplama düğmesini %m.game3dObject öğesine bağla</string>
     <string name="game_3d_palette_model">3D model</string>
+    <string name="game_3d_model_import_failed">3D model içe aktarılamadı.</string>
+    <string name="game_3d_source_code_too_long">Bu olay için kod çok uzun.</string>
+    <string name="game_3d_source_invalid_char">Kod geçersiz bir karakter içeriyor.</string>
+    <string name="game_3d_source_too_many_commands">Bu olayda çok fazla komut var.</string>
+    <string name="game_3d_source_invalid_id">Geçersiz nesne kimliği.</string>
+    <string name="game_3d_source_invalid_coordinate">Geçersiz koordinat: sayı kullanın.</string>
+    <string name="game_3d_source_usage">kimliği ve X, Y, Z koordinatlarını girin.</string>
+    <string name="game_3d_source_example">set_position(id, x, y, z); veya move(id, x, y, z); kullanın</string>
+    <string name="game_3d_source_not_move_target"> bu sahnede hareket hedefi değil.</string>
+    <string name="game_3d_source_coordinate_limit">koordinat sınırın dışında: </string>
+    <string name="game_3d_source_line">Satır </string>
+    <string name="game_3d_source_object_prefix">nesne #</string>
+    <string name="game_3d_export_too_many_models">Dışa aktarma çok fazla model içeriyor.</string>
+    <string name="game_3d_model_preparation_closed">Model hazırlığı zaten sona erdi.</string>
+    <string name="game_3d_model_id_invalid">Geçersiz model kimliği.</string>
+    <string name="game_3d_export_model_limit_invalid">Dışa aktarma modelleri için geçersiz sınır.</string>
+    <string name="game_3d_export_temp_model_unavailable">Geçici dışa aktarma modeli kullanılamıyor.</string>
+    <string name="game_3d_export_temp_model_incomplete">Geçici model eksik.</string>
+    <string name="game_3d_export_temp_model_changed">Geçici model dışa aktarma sırasında değişti.</string>
+    <string name="game_3d_export_models_too_large">Modeller izin verilen dışa aktarma boyutunu aşıyor.</string>
+    <string name="game_3d_export_temp_dir_unavailable">Geçici dışa aktarma klasörü kullanılamıyor.</string>
+    <string name="game_3d_export_model_missing">Başvurulan model eksik veya geçersiz (</string>
 </resources>

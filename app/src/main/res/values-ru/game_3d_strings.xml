@@ -353,4 +353,26 @@
     <string name="game_3d_block_bind_joystick" formatted="false">Устаревшее: подключить джойстик к %m.game3dObject</string>
     <string name="game_3d_block_bind_jump" formatted="false">Устаревшее: подключить кнопку прыжка к %m.game3dObject</string>
     <string name="game_3d_palette_model">3D-модель</string>
+    <string name="game_3d_model_import_failed">Не удалось импортировать 3D-модель.</string>
+    <string name="game_3d_source_code_too_long">Код слишком длинный для этого события.</string>
+    <string name="game_3d_source_invalid_char">Код содержит недопустимый символ.</string>
+    <string name="game_3d_source_too_many_commands">Слишком много команд в этом событии.</string>
+    <string name="game_3d_source_invalid_id">Недопустимый ID объекта.</string>
+    <string name="game_3d_source_invalid_coordinate">Недопустимая координата: используйте числа.</string>
+    <string name="game_3d_source_usage">укажите ID и координаты X, Y, Z.</string>
+    <string name="game_3d_source_example">используйте set_position(id, x, y, z); или move(id, x, y, z);</string>
+    <string name="game_3d_source_not_move_target"> не является целью перемещения в этой сцене.</string>
+    <string name="game_3d_source_coordinate_limit">координата вне предела </string>
+    <string name="game_3d_source_line">Строка </string>
+    <string name="game_3d_source_object_prefix">объект #</string>
+    <string name="game_3d_export_too_many_models">Экспорт содержит слишком много моделей.</string>
+    <string name="game_3d_model_preparation_closed">Подготовка моделей уже завершена.</string>
+    <string name="game_3d_model_id_invalid">Недопустимый ID модели.</string>
+    <string name="game_3d_export_model_limit_invalid">Недопустимый лимит моделей экспорта.</string>
+    <string name="game_3d_export_temp_model_unavailable">Временная модель экспорта недоступна.</string>
+    <string name="game_3d_export_temp_model_incomplete">Временная модель неполная.</string>
+    <string name="game_3d_export_temp_model_changed">Временная модель изменилась во время экспорта.</string>
+    <string name="game_3d_export_models_too_large">Модели превышают допустимый размер экспорта.</string>
+    <string name="game_3d_export_temp_dir_unavailable">Временная папка экспорта недоступна.</string>
+    <string name="game_3d_export_model_missing">Ссылочная модель отсутствует или недопустима (</string>
 </resources>

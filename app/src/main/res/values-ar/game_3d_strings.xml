@@ -321,4 +321,26 @@
     <string name="game_3d_block_bind_joystick" formatted="false">قديم: ربط عصا التحكم بـ %m.game3dObject</string>
     <string name="game_3d_block_bind_jump" formatted="false">قديم: ربط زر القفز بـ %m.game3dObject</string>
     <string name="game_3d_palette_model">نموذج 3D</string>
+    <string name="game_3d_model_import_failed">تعذر استيراد نموذج 3D.</string>
+    <string name="game_3d_source_code_too_long">الكود طويل جدًا لهذا الحدث.</string>
+    <string name="game_3d_source_invalid_char">يحتوي الكود على حرف غير صالح.</string>
+    <string name="game_3d_source_too_many_commands">أوامر كثيرة جدًا في هذا الحدث.</string>
+    <string name="game_3d_source_invalid_id">معرّف كائن غير صالح.</string>
+    <string name="game_3d_source_invalid_coordinate">إحداثي غير صالح: استخدم أرقامًا.</string>
+    <string name="game_3d_source_usage">أدخل المعرّف وإحداثيات X وY وZ.</string>
+    <string name="game_3d_source_example">استخدم set_position(id, x, y, z); أو move(id, x, y, z);</string>
+    <string name="game_3d_source_not_move_target"> ليس هدف حركة في هذا المشهد.</string>
+    <string name="game_3d_source_coordinate_limit">إحداثي خارج حد </string>
+    <string name="game_3d_source_line">السطر </string>
+    <string name="game_3d_source_object_prefix">الكائن #</string>
+    <string name="game_3d_export_too_many_models">التصدير يحتوي على نماذج كثيرة جدًا.</string>
+    <string name="game_3d_model_preparation_closed">انتهى تجهيز النماذج بالفعل.</string>
+    <string name="game_3d_model_id_invalid">معرّف نموذج غير صالح.</string>
+    <string name="game_3d_export_model_limit_invalid">حد غير صالح لنماذج التصدير.</string>
+    <string name="game_3d_export_temp_model_unavailable">نموذج التصدير المؤقت غير متاح.</string>
+    <string name="game_3d_export_temp_model_incomplete">النموذج المؤقت غير مكتمل.</string>
+    <string name="game_3d_export_temp_model_changed">تغيّر النموذج المؤقت أثناء التصدير.</string>
+    <string name="game_3d_export_models_too_large">تتجاوز النماذج الحجم المسموح للتصدير.</string>
+    <string name="game_3d_export_temp_dir_unavailable">مجلد التصدير المؤقت غير متاح.</string>
+    <string name="game_3d_export_model_missing">نموذج مرجعي مفقود أو غير صالح (</string>
 </resources>

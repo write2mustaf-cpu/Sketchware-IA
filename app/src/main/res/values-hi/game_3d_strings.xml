@@ -353,4 +353,26 @@
     <string name="game_3d_block_bind_joystick" formatted="false">विरासत: जॉयस्टिक को %m.game3dObject से जोड़ें</string>
     <string name="game_3d_block_bind_jump" formatted="false">विरासत: जंप बटन को %m.game3dObject से जोड़ें</string>
     <string name="game_3d_palette_model">3D मॉडल</string>
+    <string name="game_3d_model_import_failed">3D मॉडल आयात नहीं हो सका।</string>
+    <string name="game_3d_source_code_too_long">इस इवेंट के लिए कोड बहुत लंबा है।</string>
+    <string name="game_3d_source_invalid_char">कोड में अमान्य वर्ण है।</string>
+    <string name="game_3d_source_too_many_commands">इस इवेंट में बहुत अधिक कमांड।</string>
+    <string name="game_3d_source_invalid_id">अमान्य ऑब्जेक्ट ID।</string>
+    <string name="game_3d_source_invalid_coordinate">अमान्य निर्देशांक: संख्याएँ उपयोग करें।</string>
+    <string name="game_3d_source_usage">ID और X, Y, Z निर्देशांक दर्ज करें।</string>
+    <string name="game_3d_source_example">set_position(id, x, y, z); या move(id, x, y, z); उपयोग करें</string>
+    <string name="game_3d_source_not_move_target"> इस दृश्य में मूवमेंट लक्ष्य नहीं है।</string>
+    <string name="game_3d_source_coordinate_limit">निर्देशांक की सीमा से बाहर </string>
+    <string name="game_3d_source_line">पंक्ति </string>
+    <string name="game_3d_source_object_prefix">ऑब्जेक्ट #</string>
+    <string name="game_3d_export_too_many_models">निर्यात में बहुत अधिक मॉडल हैं।</string>
+    <string name="game_3d_model_preparation_closed">मॉडल तैयारी पहले ही समाप्त हो चुकी है।</string>
+    <string name="game_3d_model_id_invalid">अमान्य मॉडल ID।</string>
+    <string name="game_3d_export_model_limit_invalid">निर्यात मॉडल के लिए अमान्य सीमा।</string>
+    <string name="game_3d_export_temp_model_unavailable">अस्थायी निर्यात मॉडल उपलब्ध नहीं है।</string>
+    <string name="game_3d_export_temp_model_incomplete">अस्थायी मॉडल अधूरा है।</string>
+    <string name="game_3d_export_temp_model_changed">निर्यात के दौरान अस्थायी मॉडल बदल गया।</string>
+    <string name="game_3d_export_models_too_large">मॉडल अनुमत निर्यात आकार से अधिक हैं।</string>
+    <string name="game_3d_export_temp_dir_unavailable">अस्थायी निर्यात फ़ोल्डर उपलब्ध नहीं है।</string>
+    <string name="game_3d_export_model_missing">संदर्भित मॉडल अनुपस्थित या अमान्य है (</string>
 </resources>

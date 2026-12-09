@@ -353,4 +353,26 @@
     <string name="game_3d_block_bind_joystick" formatted="false">旧版：将摇杆连接到 %m.game3dObject</string>
     <string name="game_3d_block_bind_jump" formatted="false">旧版：将跳跃按钮连接到 %m.game3dObject</string>
     <string name="game_3d_palette_model">3D 模型</string>
+    <string name="game_3d_model_import_failed">无法导入 3D 模型。</string>
+    <string name="game_3d_source_code_too_long">此事件的代码过长。</string>
+    <string name="game_3d_source_invalid_char">代码包含无效字符。</string>
+    <string name="game_3d_source_too_many_commands">此事件中的命令过多。</string>
+    <string name="game_3d_source_invalid_id">无效的对象 ID。</string>
+    <string name="game_3d_source_invalid_coordinate">无效坐标：请使用数字。</string>
+    <string name="game_3d_source_usage">请输入 ID 和 X、Y、Z 坐标。</string>
+    <string name="game_3d_source_example">使用 set_position(id, x, y, z); 或 move(id, x, y, z);</string>
+    <string name="game_3d_source_not_move_target"> 不是此场景中的移动目标。</string>
+    <string name="game_3d_source_coordinate_limit">坐标超出限制 </string>
+    <string name="game_3d_source_line">行 </string>
+    <string name="game_3d_source_object_prefix">对象 #</string>
+    <string name="game_3d_export_too_many_models">导出包含过多模型。</string>
+    <string name="game_3d_model_preparation_closed">模型准备已结束。</string>
+    <string name="game_3d_model_id_invalid">无效的模型 ID。</string>
+    <string name="game_3d_export_model_limit_invalid">导出模型限制无效。</string>
+    <string name="game_3d_export_temp_model_unavailable">临时导出模型不可用。</string>
+    <string name="game_3d_export_temp_model_incomplete">临时模型不完整。</string>
+    <string name="game_3d_export_temp_model_changed">临时模型在导出期间发生变化。</string>
+    <string name="game_3d_export_models_too_large">模型超过允许的导出大小。</string>
+    <string name="game_3d_export_temp_dir_unavailable">临时导出文件夹不可用。</string>
+    <string name="game_3d_export_model_missing">引用的模型缺失或无效（</string>
 </resources>

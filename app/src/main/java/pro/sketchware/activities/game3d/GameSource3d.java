@@ -1,5 +1,8 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -21,7 +24,7 @@ final class GameSource3d {
     private GameSource3d() {}
 
     static JsonObject compose(JsonObject document, String event, String source) {
-        if (!EVENTS.contains(event)) throw new IllegalArgumentException("Evento 3D desconhecido.");
+        if (!EVENTS.contains(event)) throw new IllegalArgumentException(Helper.getResString(R.string.game_3d_unknown_event));
         var next = document.deepCopy();
         var program = next.has("program") ? next.getAsJsonObject("program") : new JsonObject();
         var output = program.has(event) ? program.getAsJsonArray(event) : new JsonArray();
@@ -46,17 +49,17 @@ final class GameSource3d {
             if (comment >= 0) sourceLine = sourceLine.substring(0, comment);
             var text = sourceLine.trim();
             if (text.isEmpty()) continue;
-            if (++count > MAX_STATEMENTS) throw error(i, "muitos comandos neste evento.");
+            if (++count > MAX_STATEMENTS) throw error(i, Helper.getResString(R.string.game_3d_source_too_many_commands));
             var command = LINE.matcher(text);
-            if (!command.matches()) throw error(i, "use set_position(id, x, y, z); ou move(id, x, y, z);");
+            if (!command.matches()) throw error(i, Helper.getResString(R.string.game_3d_source_example));
             var fields = command.group(2).split(",", -1);
-            if (fields.length != 4) throw error(i, "informe o ID e as coordenadas X, Y e Z.");
+            if (fields.length != 4) throw error(i, Helper.getResString(R.string.game_3d_source_usage));
             String target = fields[0].trim();
             if (!Game3DBlockCatalog.ArgumentKind.OBJECT_ID.acceptsNativeLiteral(target)) {
-                throw error(i, "ID de objeto inválido.");
+                throw error(i, Helper.getResString(R.string.game_3d_source_invalid_id));
             }
             int id = Integer.parseInt(target);
-            if (!ids.contains(id)) throw error(i, "o objeto #" + id + " não é um alvo de movimento nesta cena.");
+            if (!ids.contains(id)) throw error(i, Helper.getResString(R.string.game_3d_source_object_prefix) + id + Helper.getResString(R.string.game_3d_source_not_move_target));
             boolean relative = command.group(1).equals("move");
             double limit = relative ? 2_000 : 1_000;
             var arguments = new JsonArray();
@@ -64,11 +67,11 @@ final class GameSource3d {
             for (int axis = 1; axis <= 3; axis++) {
                 String token = fields[axis].trim();
                 if (token.length() > 32 || !NUMBER.matcher(token).matches()) {
-                    throw error(i, "coordenada inválida: use números.");
+                    throw error(i, Helper.getResString(R.string.game_3d_source_invalid_coordinate));
                 }
                 double number = Double.parseDouble(token);
                 if (!Double.isFinite(number) || Math.abs(number) > limit) {
-                    throw error(i, "coordenada fora do limite de " + (int) limit + ".");
+                    throw error(i, Helper.getResString(R.string.game_3d_source_coordinate_limit) + (int) limit + ".");
                 }
                 var numeric = new JsonArray();
                 numeric.add(number);
@@ -129,10 +132,10 @@ final class GameSource3d {
 
     static void checkSource(String source) {
         if (source == null || source.length() > MAX_SOURCE_LENGTH) {
-            throw new IllegalArgumentException("Código muito longo para este evento.");
+            throw new IllegalArgumentException(Helper.getResString(R.string.game_3d_source_code_too_long));
         }
         if (source.codePoints().anyMatch(cp -> cp >= 0xd800 && cp <= 0xdfff)) {
-            throw new IllegalArgumentException("O código contém um caractere inválido.");
+            throw new IllegalArgumentException(Helper.getResString(R.string.game_3d_source_invalid_char));
         }
     }
 
@@ -144,6 +147,6 @@ final class GameSource3d {
     }
 
     private static IllegalArgumentException error(int index, String message) {
-        return new IllegalArgumentException("Linha " + (index + 1) + ": " + message);
+        return new IllegalArgumentException(Helper.getResString(R.string.game_3d_source_line) + (index + 1) + ": " + message);
     }
 }

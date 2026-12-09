@@ -1032,7 +1032,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                             RecentProjectsRegistry.createGame3DProject(sc_id, data,
                                     getString(R.string.game_3d_scene_default));
                         } catch (IOException | RuntimeException failure) {
-                            saveError = "Falha ao criar o projeto 3D: " + failure.getMessage();
+                            saveError = getString(R.string.game_3d_create_failed, failure.getMessage());
                             return;
                         }
                     } else {

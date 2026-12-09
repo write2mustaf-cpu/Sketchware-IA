@@ -82,4 +82,5 @@
     <string name="game_3d_hud_already_placed">يحتوي المشهد بالفعل على %1$s. استخدم تبويب الكائنات لتعديله.</string>
     <string name="game_3d_hud_place_error">تعذّر إضافة عنصر التحكم إلى واجهة اللعبة.</string>
     <string name="game_3d_hud_placed">تمت إضافة %1$s إلى الواجهة. برمج إجراءه في كتل الأحداث.</string>
+    <string name="game_3d_create_failed">تعذّر إنشاء مشروع 3D: %1$s</string>
 </resources>

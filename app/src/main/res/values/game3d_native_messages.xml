@@ -10,4 +10,5 @@
     <string name="game_3d_native_save">Save</string>
     <string name="game_3d_native_preview">Test</string>
     <string name="game_3d_native_exit_preview">Back to editing</string>
+    <string name="game_3d_create_failed">Could not create the 3D project: %1$s</string>
 </resources>

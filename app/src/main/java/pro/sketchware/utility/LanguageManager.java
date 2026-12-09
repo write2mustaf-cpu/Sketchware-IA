@@ -10,6 +10,8 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
+import pro.sketchware.core.TranslationManager;
+
 public final class LanguageManager {
 
     public static final String LANGUAGE_SYSTEM = "";
@@ -48,6 +50,12 @@ public final class LanguageManager {
     public static void setLanguage(Context context, String languageTag) {
         getPreferences(context).edit().putString(KEY_LANGUAGE, languageTag).apply();
         applyLanguage(context, languageTag);
+        clearTranslationCaches(context);
+    }
+
+    private static void clearTranslationCaches(Context context) {
+        TranslationManager.b().a();
+        TranslationFunction.initialize(context);
     }
 
     public static String getSavedLanguage(Context context) {

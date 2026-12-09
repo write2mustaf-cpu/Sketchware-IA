@@ -180,7 +180,12 @@ public final class Game3DBlockCatalog {
     public static List<CategoryDef> categories() {
         List<CategoryDef> localized = new ArrayList<>(CATEGORIES.size());
         for (CategoryDef category : CATEGORIES) {
-            localized.add(new CategoryDef(category.id(), categoryTitle(category.id()), category.color(), category.blocks()));
+            List<BlockDef> blocks = new ArrayList<>(category.blocks().size());
+            for (BlockDef block : category.blocks()) {
+                blocks.add(new BlockDef(block.op(), block.categoryId(), blockSpec(block.op(), block.spec()),
+                        block.nativeType(), block.color(), block.result(), block.arguments(), block.bodyCount()));
+            }
+            localized.add(new CategoryDef(category.id(), categoryTitle(category.id()), category.color(), blocks));
         }
         return localized;
     }
@@ -191,7 +196,49 @@ public final class Game3DBlockCatalog {
         return localized;
     }
 
-    public static BlockDef find(String op) { return BY_OP.get(op); }
+    public static BlockDef find(String op) {
+        BlockDef block = BY_OP.get(op);
+        return block == null ? null : new BlockDef(block.op(), block.categoryId(), blockSpec(block.op(), block.spec()),
+                block.nativeType(), block.color(), block.result(), block.arguments(), block.bodyCount());
+    }
+
+    private static String blockSpec(String op, String fallback) {
+        return switch (op) {
+            case "set_xyz" -> Helper.getResString(R.string.game_3d_block_set_xyz);
+            case "move_xyz" -> Helper.getResString(R.string.game_3d_block_move_xyz);
+            case "get_x" -> Helper.getResString(R.string.game_3d_block_get_x);
+            case "get_y" -> Helper.getResString(R.string.game_3d_block_get_y);
+            case "get_z" -> Helper.getResString(R.string.game_3d_block_get_z);
+            case "number" -> Helper.getResString(R.string.game_3d_block_number);
+            case "add" -> Helper.getResString(R.string.game_3d_block_add);
+            case "subtract" -> Helper.getResString(R.string.game_3d_block_subtract);
+            case "multiply" -> Helper.getResString(R.string.game_3d_block_multiply);
+            case "divide" -> Helper.getResString(R.string.game_3d_block_divide);
+            case "boolean" -> Helper.getResString(R.string.game_3d_block_boolean);
+            case "less_than" -> Helper.getResString(R.string.game_3d_block_less_than);
+            case "greater_than" -> Helper.getResString(R.string.game_3d_block_greater_than);
+            case "equal" -> Helper.getResString(R.string.game_3d_block_equal);
+            case "and" -> Helper.getResString(R.string.game_3d_block_and);
+            case "or" -> Helper.getResString(R.string.game_3d_block_or);
+            case "not" -> Helper.getResString(R.string.game_3d_block_not);
+            case "get_var" -> Helper.getResString(R.string.game_3d_block_get_var);
+            case "set_var" -> Helper.getResString(R.string.game_3d_block_set_var);
+            case "if" -> Helper.getResString(R.string.game_3d_block_if);
+            case "repeat" -> Helper.getResString(R.string.game_3d_block_repeat);
+            case "joystick_x" -> Helper.getResString(R.string.game_3d_block_joystick_x);
+            case "joystick_y" -> Helper.getResString(R.string.game_3d_block_joystick_y);
+            case "button_pressed" -> Helper.getResString(R.string.game_3d_block_button_pressed);
+            case "set_velocity" -> Helper.getResString(R.string.game_3d_block_set_velocity);
+            case "get_velocity_x" -> Helper.getResString(R.string.game_3d_block_get_velocity_x);
+            case "get_velocity_y" -> Helper.getResString(R.string.game_3d_block_get_velocity_y);
+            case "get_velocity_z" -> Helper.getResString(R.string.game_3d_block_get_velocity_z);
+            case "is_grounded" -> Helper.getResString(R.string.game_3d_block_is_grounded);
+            case "add_source" -> Helper.getResString(R.string.game_3d_block_add_source);
+            case "bind_joystick" -> Helper.getResString(R.string.game_3d_block_bind_joystick);
+            case "bind_jump" -> Helper.getResString(R.string.game_3d_block_bind_jump);
+            default -> fallback;
+        };
+    }
 
     private static String categoryTitle(String id) {
         return switch (id) {

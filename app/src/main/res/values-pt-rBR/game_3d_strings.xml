@@ -288,4 +288,36 @@
     <string name="game_3d_scene_not_found">Cena não encontrada.</string>
     <string name="game_3d_text_invalid">Texto inválido.</string>
     <string name="game_3d_scene_collection_too_large">Coleção de cenas muito grande.</string>
+    <string name="game_3d_block_set_xyz" formatted="false">posicionar %m.game3dObject em X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_move_xyz" formatted="false">mover %m.game3dObject em X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_get_x" formatted="false">posição X de %m.game3dObject</string>
+    <string name="game_3d_block_get_y" formatted="false">posição Y de %m.game3dObject</string>
+    <string name="game_3d_block_get_z" formatted="false">posição Z de %m.game3dObject</string>
+    <string name="game_3d_block_number" formatted="false">número %d</string>
+    <string name="game_3d_block_add" formatted="false">%d + %d</string>
+    <string name="game_3d_block_subtract" formatted="false">%d − %d</string>
+    <string name="game_3d_block_multiply" formatted="false">%d × %d</string>
+    <string name="game_3d_block_divide" formatted="false">%d ÷ %d</string>
+    <string name="game_3d_block_boolean" formatted="false">valor lógico %m.bool</string>
+    <string name="game_3d_block_less_than" formatted="false">%d &lt; %d</string>
+    <string name="game_3d_block_greater_than" formatted="false">%d &gt; %d</string>
+    <string name="game_3d_block_equal" formatted="false">%d = %d</string>
+    <string name="game_3d_block_and" formatted="false">%b e %b</string>
+    <string name="game_3d_block_or" formatted="false">%b ou %b</string>
+    <string name="game_3d_block_not" formatted="false">não %b</string>
+    <string name="game_3d_block_get_var" formatted="false">valor de %s</string>
+    <string name="game_3d_block_set_var" formatted="false">definir %s como %d</string>
+    <string name="game_3d_block_if" formatted="false">se %b então</string>
+    <string name="game_3d_block_repeat" formatted="false">repetir %d vezes</string>
+    <string name="game_3d_block_joystick_x" formatted="false">eixo X de %m.game3dObject</string>
+    <string name="game_3d_block_joystick_y" formatted="false">eixo Y de %m.game3dObject</string>
+    <string name="game_3d_block_button_pressed" formatted="false">%m.game3dObject pressionado</string>
+    <string name="game_3d_block_set_velocity" formatted="false">definir velocidade de %m.game3dObject em X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_get_velocity_x" formatted="false">velocidade X de %m.game3dObject</string>
+    <string name="game_3d_block_get_velocity_y" formatted="false">velocidade Y de %m.game3dObject</string>
+    <string name="game_3d_block_get_velocity_z" formatted="false">velocidade Z de %m.game3dObject</string>
+    <string name="game_3d_block_is_grounded" formatted="false">%m.game3dObject no chão</string>
+    <string name="game_3d_block_add_source" formatted="false">Adicionar código %s</string>
+    <string name="game_3d_block_bind_joystick" formatted="false">Legado: conectar joystick a %m.game3dObject</string>
+    <string name="game_3d_block_bind_jump" formatted="false">Legado: conectar botão de pulo a %m.game3dObject</string>
 </resources>

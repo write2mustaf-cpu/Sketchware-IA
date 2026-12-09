@@ -320,4 +320,36 @@
     <string name="game_3d_scene_not_found">Sahne bulunamadı.</string>
     <string name="game_3d_text_invalid">Geçersiz metin.</string>
     <string name="game_3d_scene_collection_too_large">Sahne koleksiyonu çok büyük.</string>
+    <string name="game_3d_block_set_xyz" formatted="false">%m.game3dObject konumunu X: %d Y: %d Z: %d yap</string>
+    <string name="game_3d_block_move_xyz" formatted="false">%m.game3dObject X: %d Y: %d Z: %d hareket ettir</string>
+    <string name="game_3d_block_get_x" formatted="false">%m.game3dObject X konumu</string>
+    <string name="game_3d_block_get_y" formatted="false">%m.game3dObject Y konumu</string>
+    <string name="game_3d_block_get_z" formatted="false">%m.game3dObject Z konumu</string>
+    <string name="game_3d_block_number" formatted="false">sayı %d</string>
+    <string name="game_3d_block_add" formatted="false">%d + %d</string>
+    <string name="game_3d_block_subtract" formatted="false">%d − %d</string>
+    <string name="game_3d_block_multiply" formatted="false">%d × %d</string>
+    <string name="game_3d_block_divide" formatted="false">%d ÷ %d</string>
+    <string name="game_3d_block_boolean" formatted="false">mantıksal %m.bool</string>
+    <string name="game_3d_block_less_than" formatted="false">%d &lt; %d</string>
+    <string name="game_3d_block_greater_than" formatted="false">%d &gt; %d</string>
+    <string name="game_3d_block_equal" formatted="false">%d = %d</string>
+    <string name="game_3d_block_and" formatted="false">%b ve %b</string>
+    <string name="game_3d_block_or" formatted="false">%b veya %b</string>
+    <string name="game_3d_block_not" formatted="false">%b değil</string>
+    <string name="game_3d_block_get_var" formatted="false">%s değeri</string>
+    <string name="game_3d_block_set_var" formatted="false">%s değerini %d yap</string>
+    <string name="game_3d_block_if" formatted="false">eğer %b ise</string>
+    <string name="game_3d_block_repeat" formatted="false">%d kez tekrarla</string>
+    <string name="game_3d_block_joystick_x" formatted="false">%m.game3dObject X ekseni</string>
+    <string name="game_3d_block_joystick_y" formatted="false">%m.game3dObject Y ekseni</string>
+    <string name="game_3d_block_button_pressed" formatted="false">%m.game3dObject basıldı</string>
+    <string name="game_3d_block_set_velocity" formatted="false">%m.game3dObject hızını X: %d Y: %d Z: %d yap</string>
+    <string name="game_3d_block_get_velocity_x" formatted="false">%m.game3dObject X hızı</string>
+    <string name="game_3d_block_get_velocity_y" formatted="false">%m.game3dObject Y hızı</string>
+    <string name="game_3d_block_get_velocity_z" formatted="false">%m.game3dObject Z hızı</string>
+    <string name="game_3d_block_is_grounded" formatted="false">%m.game3dObject yerde</string>
+    <string name="game_3d_block_add_source" formatted="false">Kaynak ekle %s</string>
+    <string name="game_3d_block_bind_joystick" formatted="false">Eski: joystick\'i %m.game3dObject öğesine bağla</string>
+    <string name="game_3d_block_bind_jump" formatted="false">Eski: zıplama düğmesini %m.game3dObject öğesine bağla</string>
 </resources>

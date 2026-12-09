@@ -320,4 +320,36 @@
     <string name="game_3d_scene_not_found">未找到场景。</string>
     <string name="game_3d_text_invalid">无效文本。</string>
     <string name="game_3d_scene_collection_too_large">场景集合过大。</string>
+    <string name="game_3d_block_set_xyz" formatted="false">设置 %m.game3dObject 位置 X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_move_xyz" formatted="false">移动 %m.game3dObject X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_get_x" formatted="false">%m.game3dObject 的 X 位置</string>
+    <string name="game_3d_block_get_y" formatted="false">%m.game3dObject 的 Y 位置</string>
+    <string name="game_3d_block_get_z" formatted="false">%m.game3dObject 的 Z 位置</string>
+    <string name="game_3d_block_number" formatted="false">数字 %d</string>
+    <string name="game_3d_block_add" formatted="false">%d + %d</string>
+    <string name="game_3d_block_subtract" formatted="false">%d − %d</string>
+    <string name="game_3d_block_multiply" formatted="false">%d × %d</string>
+    <string name="game_3d_block_divide" formatted="false">%d ÷ %d</string>
+    <string name="game_3d_block_boolean" formatted="false">布尔值 %m.bool</string>
+    <string name="game_3d_block_less_than" formatted="false">%d &lt; %d</string>
+    <string name="game_3d_block_greater_than" formatted="false">%d &gt; %d</string>
+    <string name="game_3d_block_equal" formatted="false">%d = %d</string>
+    <string name="game_3d_block_and" formatted="false">%b 和 %b</string>
+    <string name="game_3d_block_or" formatted="false">%b 或 %b</string>
+    <string name="game_3d_block_not" formatted="false">非 %b</string>
+    <string name="game_3d_block_get_var" formatted="false">%s 的值</string>
+    <string name="game_3d_block_set_var" formatted="false">将 %s 设为 %d</string>
+    <string name="game_3d_block_if" formatted="false">如果 %b 则</string>
+    <string name="game_3d_block_repeat" formatted="false">重复 %d 次</string>
+    <string name="game_3d_block_joystick_x" formatted="false">%m.game3dObject 的 X 轴</string>
+    <string name="game_3d_block_joystick_y" formatted="false">%m.game3dObject 的 Y 轴</string>
+    <string name="game_3d_block_button_pressed" formatted="false">%m.game3dObject 已按下</string>
+    <string name="game_3d_block_set_velocity" formatted="false">设置 %m.game3dObject 速度 X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_get_velocity_x" formatted="false">%m.game3dObject 的 X 速度</string>
+    <string name="game_3d_block_get_velocity_y" formatted="false">%m.game3dObject 的 Y 速度</string>
+    <string name="game_3d_block_get_velocity_z" formatted="false">%m.game3dObject 的 Z 速度</string>
+    <string name="game_3d_block_is_grounded" formatted="false">%m.game3dObject 在地面</string>
+    <string name="game_3d_block_add_source" formatted="false">添加代码 %s</string>
+    <string name="game_3d_block_bind_joystick" formatted="false">旧版：将摇杆连接到 %m.game3dObject</string>
+    <string name="game_3d_block_bind_jump" formatted="false">旧版：将跳跃按钮连接到 %m.game3dObject</string>
 </resources>

@@ -320,4 +320,36 @@
     <string name="game_3d_scene_not_found">Сцена не найдена.</string>
     <string name="game_3d_text_invalid">Недопустимый текст.</string>
     <string name="game_3d_scene_collection_too_large">Коллекция сцен слишком большая.</string>
+    <string name="game_3d_block_set_xyz" formatted="false">задать позицию %m.game3dObject X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_move_xyz" formatted="false">переместить %m.game3dObject X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_get_x" formatted="false">позиция X %m.game3dObject</string>
+    <string name="game_3d_block_get_y" formatted="false">позиция Y %m.game3dObject</string>
+    <string name="game_3d_block_get_z" formatted="false">позиция Z %m.game3dObject</string>
+    <string name="game_3d_block_number" formatted="false">число %d</string>
+    <string name="game_3d_block_add" formatted="false">%d + %d</string>
+    <string name="game_3d_block_subtract" formatted="false">%d − %d</string>
+    <string name="game_3d_block_multiply" formatted="false">%d × %d</string>
+    <string name="game_3d_block_divide" formatted="false">%d ÷ %d</string>
+    <string name="game_3d_block_boolean" formatted="false">логическое %m.bool</string>
+    <string name="game_3d_block_less_than" formatted="false">%d &lt; %d</string>
+    <string name="game_3d_block_greater_than" formatted="false">%d &gt; %d</string>
+    <string name="game_3d_block_equal" formatted="false">%d = %d</string>
+    <string name="game_3d_block_and" formatted="false">%b и %b</string>
+    <string name="game_3d_block_or" formatted="false">%b или %b</string>
+    <string name="game_3d_block_not" formatted="false">не %b</string>
+    <string name="game_3d_block_get_var" formatted="false">значение %s</string>
+    <string name="game_3d_block_set_var" formatted="false">задать %s равным %d</string>
+    <string name="game_3d_block_if" formatted="false">если %b то</string>
+    <string name="game_3d_block_repeat" formatted="false">повторить %d раз</string>
+    <string name="game_3d_block_joystick_x" formatted="false">ось X %m.game3dObject</string>
+    <string name="game_3d_block_joystick_y" formatted="false">ось Y %m.game3dObject</string>
+    <string name="game_3d_block_button_pressed" formatted="false">%m.game3dObject нажат</string>
+    <string name="game_3d_block_set_velocity" formatted="false">задать скорость %m.game3dObject X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_get_velocity_x" formatted="false">скорость X %m.game3dObject</string>
+    <string name="game_3d_block_get_velocity_y" formatted="false">скорость Y %m.game3dObject</string>
+    <string name="game_3d_block_get_velocity_z" formatted="false">скорость Z %m.game3dObject</string>
+    <string name="game_3d_block_is_grounded" formatted="false">%m.game3dObject на земле</string>
+    <string name="game_3d_block_add_source" formatted="false">Добавить код %s</string>
+    <string name="game_3d_block_bind_joystick" formatted="false">Устаревшее: подключить джойстик к %m.game3dObject</string>
+    <string name="game_3d_block_bind_jump" formatted="false">Устаревшее: подключить кнопку прыжка к %m.game3dObject</string>
 </resources>

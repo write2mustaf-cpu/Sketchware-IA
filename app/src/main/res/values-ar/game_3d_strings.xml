@@ -288,4 +288,36 @@
     <string name="game_3d_scene_not_found">لم يتم العثور على المشهد.</string>
     <string name="game_3d_text_invalid">نص غير صالح.</string>
     <string name="game_3d_scene_collection_too_large">مجموعة المشاهد كبيرة جدًا.</string>
+    <string name="game_3d_block_set_xyz" formatted="false">ضع %m.game3dObject في X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_move_xyz" formatted="false">حرّك %m.game3dObject X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_get_x" formatted="false">موضع X لـ %m.game3dObject</string>
+    <string name="game_3d_block_get_y" formatted="false">موضع Y لـ %m.game3dObject</string>
+    <string name="game_3d_block_get_z" formatted="false">موضع Z لـ %m.game3dObject</string>
+    <string name="game_3d_block_number" formatted="false">رقم %d</string>
+    <string name="game_3d_block_add" formatted="false">%d + %d</string>
+    <string name="game_3d_block_subtract" formatted="false">%d − %d</string>
+    <string name="game_3d_block_multiply" formatted="false">%d × %d</string>
+    <string name="game_3d_block_divide" formatted="false">%d ÷ %d</string>
+    <string name="game_3d_block_boolean" formatted="false">قيمة منطقية %m.bool</string>
+    <string name="game_3d_block_less_than" formatted="false">%d &lt; %d</string>
+    <string name="game_3d_block_greater_than" formatted="false">%d &gt; %d</string>
+    <string name="game_3d_block_equal" formatted="false">%d = %d</string>
+    <string name="game_3d_block_and" formatted="false">%b و %b</string>
+    <string name="game_3d_block_or" formatted="false">%b أو %b</string>
+    <string name="game_3d_block_not" formatted="false">ليس %b</string>
+    <string name="game_3d_block_get_var" formatted="false">قيمة %s</string>
+    <string name="game_3d_block_set_var" formatted="false">عيّن %s إلى %d</string>
+    <string name="game_3d_block_if" formatted="false">إذا %b فإن</string>
+    <string name="game_3d_block_repeat" formatted="false">كرر %d مرة</string>
+    <string name="game_3d_block_joystick_x" formatted="false">محور X لـ %m.game3dObject</string>
+    <string name="game_3d_block_joystick_y" formatted="false">محور Y لـ %m.game3dObject</string>
+    <string name="game_3d_block_button_pressed" formatted="false">%m.game3dObject مضغوط</string>
+    <string name="game_3d_block_set_velocity" formatted="false">عيّن سرعة %m.game3dObject X: %d Y: %d Z: %d</string>
+    <string name="game_3d_block_get_velocity_x" formatted="false">سرعة X لـ %m.game3dObject</string>
+    <string name="game_3d_block_get_velocity_y" formatted="false">سرعة Y لـ %m.game3dObject</string>
+    <string name="game_3d_block_get_velocity_z" formatted="false">سرعة Z لـ %m.game3dObject</string>
+    <string name="game_3d_block_is_grounded" formatted="false">%m.game3dObject على الأرض</string>
+    <string name="game_3d_block_add_source" formatted="false">إضافة كود %s</string>
+    <string name="game_3d_block_bind_joystick" formatted="false">قديم: ربط عصا التحكم بـ %m.game3dObject</string>
+    <string name="game_3d_block_bind_jump" formatted="false">قديم: ربط زر القفز بـ %m.game3dObject</string>
 </resources>

@@ -2600,7 +2600,18 @@ ACTION_VIEW
     <string name="ai_layout_generator_example_login_prompt">登录屏幕，应用程序徽标位于顶部中心、电子邮件字段、密码字段、全角登录按钮和“忘记密码？”其下方的文本按钮，全部位于具有 24dp 内边距的垂直滚动列内</string>
     <string name="ai_layout_generator_example_login">登录屏幕</string>
     <string name="ai_layout_generator_reference_title">视觉参考（可选）</string>
-    <string name="ai_layout_generator_capabilities_body">组件：%1$s.\n资源：%2$d图像、%3$d颜色、要包含的%4$d布局。支持\nRelativeLayout规则、ConstraintLayout约束和&lt;include&gt;。文本成为字符串资源； id 是snake_case。</string>
+    <string name="ai_layout_generator_capabilities_components">组件：%1$s。</string>
+    <string name="ai_layout_generator_capabilities_resources">资源：%1$s、%2$s、%3$s。</string>
+    <string name="ai_layout_generator_capabilities_hint">支持 RelativeLayout 规则、ConstraintLayout 约束和 &lt;include&gt;。文本会成为字符串资源；ID 使用 snake_case。</string>
+    <plurals name="ai_layout_generator_images_count">
+        <item quantity="other">%1$d 张图片</item>
+    </plurals>
+    <plurals name="ai_layout_generator_colors_count">
+        <item quantity="other">%1$d 种颜色</item>
+    </plurals>
+    <plurals name="ai_layout_generator_layouts_count">
+        <item quantity="other">%1$d 个布局</item>
+    </plurals>
     <string name="ai_layout_generator_capabilities_title">AI可以使用什么</string>
     <string name="ai_layout_generator_root_auto">自动的</string>
     <string name="ai_layout_generator_root_helper">自动让人工智能为请求选择最佳容器。</string>

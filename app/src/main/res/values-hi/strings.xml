@@ -2607,7 +2607,21 @@ ACTION_VIEW
     <string name="ai_layout_generator_example_login_prompt">शीर्ष केंद्र में ऐप लोगो के साथ लॉगिन स्क्रीन, एक ईमेल फ़ील्ड, एक पासवर्ड फ़ील्ड, एक पूर्ण-चौड़ाई वाला साइन इन बटन और एक "पासवर्ड भूल गए?" इसके नीचे टेक्स्ट बटन, सभी 24डीपी पैडिंग के साथ एक ऊर्ध्वाधर स्क्रॉलिंग कॉलम के अंदर</string>
     <string name="ai_layout_generator_example_login">लॉगिन स्क्रीन</string>
     <string name="ai_layout_generator_reference_title">दृश्य संदर्भ (वैकल्पिक)</string>
-    <string name="ai_layout_generator_capabilities_body">घटक: %1$s.\nसंसाधन: %2$d छवियां, %3$d रंग, %4$d लेआउट शामिल हैं। \nRelativeLayout नियम, ConstraintLayout बाधाएं और &lt;include&gt; समर्थित हैं। पाठ स्ट्रिंग संसाधन बन जाते हैं; आईडी स्नेक_केस हैं।</string>
+    <string name="ai_layout_generator_capabilities_components">घटक: %1$s.</string>
+    <string name="ai_layout_generator_capabilities_resources">संसाधन: %1$s, %2$s, %3$s शामिल हैं।</string>
+    <string name="ai_layout_generator_capabilities_hint">RelativeLayout नियम, ConstraintLayout बाधाएं और &lt;include&gt; समर्थित हैं। पाठ स्ट्रिंग संसाधन बन जाते हैं; आईडी स्नेक_केस हैं।</string>
+    <plurals name="ai_layout_generator_images_count">
+        <item quantity="one">%1$d छवि</item>
+        <item quantity="other">%1$d छवियां</item>
+    </plurals>
+    <plurals name="ai_layout_generator_colors_count">
+        <item quantity="one">%1$d रंग</item>
+        <item quantity="other">%1$d रंग</item>
+    </plurals>
+    <plurals name="ai_layout_generator_layouts_count">
+        <item quantity="one">%1$d लेआउट</item>
+        <item quantity="other">%1$d लेआउट</item>
+    </plurals>
     <string name="ai_layout_generator_capabilities_title">AI क्या उपयोग कर सकता है</string>
     <string name="ai_layout_generator_root_auto">स्वचालित</string>
     <string name="ai_layout_generator_root_helper">स्वचालित एआई को अनुरोध के लिए सर्वोत्तम कंटेनर चुनने देता है।</string>

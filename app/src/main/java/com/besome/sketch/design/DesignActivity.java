@@ -769,8 +769,18 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             int images = ProjectDataManagerRegistry.d(sc_id).b == null ? 0 : ProjectDataManagerRegistry.d(sc_id).b.size();
             int layouts = ProjectDataManagerRegistry.b(sc_id).b().size() + ProjectDataManagerRegistry.b(sc_id).c().size() - 1;
             int colors = countColors();
-            capabilities.setText(getString(R.string.ai_layout_generator_capabilities_body,
-                    String.join(", ", componentNames), images, colors, Math.max(0, layouts)));
+            int safeLayouts = Math.max(0, layouts);
+            String imagesText = getResources().getQuantityString(
+                    R.plurals.ai_layout_generator_images_count, images, images);
+            String colorsText = getResources().getQuantityString(
+                    R.plurals.ai_layout_generator_colors_count, colors, colors);
+            String layoutsText = getResources().getQuantityString(
+                    R.plurals.ai_layout_generator_layouts_count, safeLayouts, safeLayouts);
+            String resourcesText = getString(R.string.ai_layout_generator_capabilities_resources,
+                    imagesText, colorsText, layoutsText);
+            capabilities.setText(getString(R.string.ai_layout_generator_capabilities_components,
+                    String.join(", ", componentNames)) + "\n" + resourcesText + "\n"
+                    + getString(R.string.ai_layout_generator_capabilities_hint));
 
             var dialog = new MaterialAlertDialogBuilder(this)
                     .setTitle(Helper.getResString(R.string.ai_layout_generator_title))

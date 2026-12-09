@@ -2614,7 +2614,24 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ai_layout_generator_example_login_prompt">Tela de login com o logotipo do aplicativo na parte superior central, um campo de e-mail, um campo de senha, um botão de login de largura total e uma mensagem "Esqueceu a senha?" botão de texto abaixo dele, tudo dentro de uma coluna de rolagem vertical com preenchimento de 24 dp</string>
     <string name="ai_layout_generator_example_login">Tela de login</string>
     <string name="ai_layout_generator_reference_title">Referência visual (opcional)</string>
-    <string name="ai_layout_generator_capabilities_body">Componentes: %1$s.\nRecursos: imagens %2$d, cores %3$d, layouts %4$d a serem incluídos. Regras \nRelativeLayout, restrições ConstraintLayout e &lt;include&gt; são suportadas. Os textos tornam-se recursos de string; IDs são Snake_case.</string>
+    <string name="ai_layout_generator_capabilities_components">Componentes: %1$s.</string>
+    <string name="ai_layout_generator_capabilities_resources">Recursos: %1$s, %2$s, %3$s a serem incluídos.</string>
+    <string name="ai_layout_generator_capabilities_hint">Regras RelativeLayout, restrições ConstraintLayout e &lt;include&gt; são suportadas. Os textos tornam-se recursos de string; IDs são snake_case.</string>
+    <plurals name="ai_layout_generator_images_count">
+        <item quantity="one">%1$d imagem</item>
+        <item quantity="other">%1$d imagens</item>
+        <item quantity="many">%1$d imagens</item>
+    </plurals>
+    <plurals name="ai_layout_generator_colors_count">
+        <item quantity="one">%1$d cor</item>
+        <item quantity="other">%1$d cores</item>
+        <item quantity="many">%1$d cores</item>
+    </plurals>
+    <plurals name="ai_layout_generator_layouts_count">
+        <item quantity="one">%1$d layout</item>
+        <item quantity="other">%1$d layouts</item>
+        <item quantity="many">%1$d layouts</item>
+    </plurals>
     <string name="ai_layout_generator_capabilities_title">O que a IA pode usar</string>
     <string name="ai_layout_generator_root_auto">Automático</string>
     <string name="ai_layout_generator_root_helper">Automático permite que a IA escolha o melhor contêiner para a solicitação.</string>

@@ -1,4 +1,6 @@
 extends RefCounted
+
+const I18n = preload("i18n.gd")
 ## Renders validated SceneGraph records in the editor only. All transforms are
 ## local, rotations use degrees, and IDs remain independent of node paths.
 
@@ -478,11 +480,11 @@ func _add_spawn_point_marker(id: int, node: Node3D, active: bool) -> void:
 
 func _add_model(id: int, asset_id: Variant, parent: Node3D) -> bool:
 	if not Graph.is_model_asset_id(asset_id):
-		return _model_failed(id, "Referência de modelo GLB inválida.")
+		return _model_failed(id, I18n.t("renderer.invalid_glb_ref"))
 	if not _asset_resolver.is_valid():
-		return _model_failed(id, "O projeto não forneceu acesso ao modelo GLB.")
+		return _model_failed(id, I18n.t("renderer.no_glb_access"))
 	if _model_count >= MAX_VISIBLE_MODELS:
-		return _model_failed(id, "Limite de modelos GLB visíveis na cena atingido.")
+		return _model_failed(id, I18n.t("renderer.visible_model_limit"))
 	if _asset_rejections.has(asset_id):
 		return _model_failed(id, _asset_rejections[asset_id])
 
@@ -495,13 +497,13 @@ func _add_model(id: int, asset_id: Variant, parent: Node3D) -> bool:
 		regions = template.regions
 	else:
 		if _model_prototypes.size() >= MAX_DISTINCT_MODELS:
-			return _model_failed(id, "Limite de arquivos GLB visíveis na cena atingido.")
+			return _model_failed(id, I18n.t("renderer.visible_file_limit"))
 		var bytes: Variant = _asset_resolver.call(asset_id)
 		if not bytes is PackedByteArray or bytes.is_empty():
-			_asset_rejections[asset_id] = "Arquivo GLB não encontrado no projeto."
+			_asset_rejections[asset_id] = I18n.t("renderer.glb_missing")
 			return _model_failed(id, _asset_rejections[asset_id])
 		if _model_source_bytes + bytes.size() > MAX_MODEL_SOURCE_BYTES:
-			_asset_rejections[asset_id] = "Arquivos GLB visíveis excedem o espaço de renderização da cena."
+			_asset_rejections[asset_id] = I18n.t("renderer.render_space_limit")
 			return _model_failed(id, _asset_rejections[asset_id])
 		model = _model_loader.instantiate(bytes, asset_id)
 		if model == null:
@@ -509,12 +511,12 @@ func _add_model(id: int, asset_id: Variant, parent: Node3D) -> bool:
 			return _model_failed(id, _asset_rejections[asset_id])
 		if not _collect_model_regions(model, Transform3D.IDENTITY, regions) or regions.is_empty():
 			model.free()
-			_asset_rejections[asset_id] = "Os limites geométricos do modelo GLB são inválidos."
+			_asset_rejections[asset_id] = I18n.t("renderer.bad_bounds")
 			return _model_failed(id, _asset_rejections[asset_id])
 		_model_source_bytes += bytes.size()
 		_model_prototypes[asset_id] = {"node": model, "regions": regions}
 	if model == null:
-		return _model_failed(id, "Não foi possível instanciar o modelo GLB.")
+		return _model_failed(id, I18n.t("renderer.instantiate_failed"))
 	_model_count += 1
 	model.name = "ImportedModel"
 	parent.add_child(model)

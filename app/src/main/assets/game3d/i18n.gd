@@ -97,6 +97,14 @@ const _EN := {
 	"glb.triangles_only": "Only static models with valid triangles are accepted.",
 	"glb.bad_hierarchy": "GLB hierarchy is invalid or above the limit.",
 	"demo.invalid_blocks": "Invalid blocks in the 3D demo scene.",
+	"renderer.invalid_glb_ref": "Invalid GLB model reference.",
+	"renderer.no_glb_access": "The project did not provide access to the GLB model.",
+	"renderer.visible_model_limit": "Limit of visible GLB models in the scene reached.",
+	"renderer.visible_file_limit": "Limit of visible GLB files in the scene reached.",
+	"renderer.glb_missing": "GLB file not found in the project.",
+	"renderer.render_space_limit": "Visible GLB files exceed the scene's rendering space.",
+	"renderer.bad_bounds": "The GLB model's geometric bounds are invalid.",
+	"renderer.instantiate_failed": "Could not instantiate the GLB model.",
 }
 
 const _AR := {
@@ -192,6 +200,14 @@ const _AR := {
 	"glb.triangles_only": "تُقبل فقط النماذج الثابتة ذات المثلثات الصالحة.",
 	"glb.bad_hierarchy": "تسلسل GLB الهرمي غير صالح أو يتجاوز الحد.",
 	"demo.invalid_blocks": "بلوكات غير صالحة في مشهد العرض 3D.",
+	"renderer.invalid_glb_ref": "مرجع نموذج GLB غير صالح.",
+	"renderer.no_glb_access": "لم يوفر المشروع وصولًا إلى نموذج GLB.",
+	"renderer.visible_model_limit": "تم الوصول إلى حد النماذج المرئية في المشهد.",
+	"renderer.visible_file_limit": "تم الوصول إلى حد ملفات GLB المرئية في المشهد.",
+	"renderer.glb_missing": "لم يتم العثور على ملف GLB في المشروع.",
+	"renderer.render_space_limit": "الملفات المرئية GLB تتجاوز مساحة العرض في المشهد.",
+	"renderer.bad_bounds": "الحدود الهندسية لنموذج GLB غير صالحة.",
+	"renderer.instantiate_failed": "تعذر إنشاء نسخة من نموذج GLB.",
 }
 
 const _HI := {
@@ -287,6 +303,14 @@ const _HI := {
 	"glb.triangles_only": "केवल मान्य त्रिकोणों वाले स्थिर मॉडल स्वीकार किए जाते हैं।",
 	"glb.bad_hierarchy": "GLB पदानुक्रम अमान्य है या सीमा से अधिक है।",
 	"demo.invalid_blocks": "3D डेमो दृश्य में अमान्य ब्लॉक।",
+	"renderer.invalid_glb_ref": "अमान्य GLB मॉडल संदर्भ।",
+	"renderer.no_glb_access": "प्रोजेक्ट ने GLB मॉडल तक पहुँच प्रदान नहीं की।",
+	"renderer.visible_model_limit": "दृश्य में दिखाई देने वाले GLB मॉडल की सीमा पूरी हो गई।",
+	"renderer.visible_file_limit": "दृश्य में दिखाई देने वाली GLB फ़ाइलों की सीमा पूरी हो गई।",
+	"renderer.glb_missing": "प्रोजेक्ट में GLB फ़ाइल नहीं मिली।",
+	"renderer.render_space_limit": "दिखाई देने वाली GLB फ़ाइलें दृश्य के रेंडरिंग स्थान से अधिक हैं।",
+	"renderer.bad_bounds": "GLB मॉडल की ज्यामितीय सीमाएँ अमान्य हैं।",
+	"renderer.instantiate_failed": "GLB मॉडल का उदाहरण नहीं बनाया जा सका।",
 }
 
 const _PT := {
@@ -382,6 +406,14 @@ const _PT := {
 	"glb.triangles_only": "Apenas modelos estáticos com triângulos válidos são aceitos.",
 	"glb.bad_hierarchy": "Hierarquia GLB inválida ou acima do limite.",
 	"demo.invalid_blocks": "Blocos inválidos na cena de demonstração 3D.",
+	"renderer.invalid_glb_ref": "Referência de modelo GLB inválida.",
+	"renderer.no_glb_access": "O projeto não forneceu acesso ao modelo GLB.",
+	"renderer.visible_model_limit": "Limite de modelos GLB visíveis na cena atingido.",
+	"renderer.visible_file_limit": "Limite de arquivos GLB visíveis na cena atingido.",
+	"renderer.glb_missing": "Arquivo GLB não encontrado no projeto.",
+	"renderer.render_space_limit": "Arquivos GLB visíveis excedem o espaço de renderização da cena.",
+	"renderer.bad_bounds": "Os limites geométricos do modelo GLB são inválidos.",
+	"renderer.instantiate_failed": "Não foi possível instanciar o modelo GLB.",
 }
 
 const _RU := {
@@ -477,6 +509,14 @@ const _RU := {
 	"glb.triangles_only": "Принимаются только статические модели с допустимыми треугольниками.",
 	"glb.bad_hierarchy": "Иерархия GLB недопустима или превышает лимит.",
 	"demo.invalid_blocks": "Недопустимые блоки в демонстрационной 3D-сцене.",
+	"renderer.invalid_glb_ref": "Недопустимая ссылка на модель GLB.",
+	"renderer.no_glb_access": "Проект не предоставил доступ к модели GLB.",
+	"renderer.visible_model_limit": "Достигнут лимит видимых моделей GLB в сцене.",
+	"renderer.visible_file_limit": "Достигнут лимит видимых файлов GLB в сцене.",
+	"renderer.glb_missing": "Файл GLB не найден в проекте.",
+	"renderer.render_space_limit": "Видимые файлы GLB превышают пространство рендеринга сцены.",
+	"renderer.bad_bounds": "Геометрические границы модели GLB недопустимы.",
+	"renderer.instantiate_failed": "Не удалось создать экземпляр модели GLB.",
 }
 
 const _TR := {
@@ -572,6 +612,14 @@ const _TR := {
 	"glb.triangles_only": "Yalnızca geçerli üçgenlere sahip statik modeller kabul edilir.",
 	"glb.bad_hierarchy": "GLB hiyerarşisi geçersiz veya sınırın üzerinde.",
 	"demo.invalid_blocks": "3D demo sahnesinde geçersiz bloklar.",
+	"renderer.invalid_glb_ref": "Geçersiz GLB model başvurusu.",
+	"renderer.no_glb_access": "Proje GLB modeline erişim sağlamadı.",
+	"renderer.visible_model_limit": "Sahnedeki görünür GLB modeli sınırına ulaşıldı.",
+	"renderer.visible_file_limit": "Sahnedeki görünür GLB dosyası sınırına ulaşıldı.",
+	"renderer.glb_missing": "Projede GLB dosyası bulunamadı.",
+	"renderer.render_space_limit": "Görünür GLB dosyaları sahnenin işleme alanını aşıyor.",
+	"renderer.bad_bounds": "GLB modelinin geometrik sınırları geçersiz.",
+	"renderer.instantiate_failed": "GLB modeli örneklenemedi.",
 }
 
 const _ZH := {
@@ -667,6 +715,14 @@ const _ZH := {
 	"glb.triangles_only": "仅接受具有有效三角形的静态模型。",
 	"glb.bad_hierarchy": "GLB 层级无效或超出限制。",
 	"demo.invalid_blocks": "3D 演示场景中的积木无效。",
+	"renderer.invalid_glb_ref": "GLB 模型引用无效。",
+	"renderer.no_glb_access": "项目未提供对 GLB 模型的访问权限。",
+	"renderer.visible_model_limit": "已达到场景中可见 GLB 模型的上限。",
+	"renderer.visible_file_limit": "已达到场景中可见 GLB 文件的上限。",
+	"renderer.glb_missing": "项目中未找到 GLB 文件。",
+	"renderer.render_space_limit": "可见 GLB 文件超出场景的渲染空间。",
+	"renderer.bad_bounds": "GLB 模型的几何边界无效。",
+	"renderer.instantiate_failed": "无法实例化 GLB 模型。",
 }
 
 static func t(key: String) -> String:

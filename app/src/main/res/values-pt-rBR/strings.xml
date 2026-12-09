@@ -1315,7 +1315,7 @@ ex)\"*/*\", \"imagem/*\", \"áudio/*\", \"texto/*\""</string>
     <string name="design_library_admob_setting_message_add_ad_unit">É necessário pelo menos um ID de bloco de anúncios</string>
     <string name="design_library_admob_setting_message_add_app_id">O ID do aplicativo é obrigatório</string>
     <string name="design_library_admob_setting_step1_title">Adicionar ID do aplicativo</string>
-    <string name="design_library_admob_setting_step1_desc">O ID exclusivo atribuído ao seu aplicativo. You\' precisará adicionar o ID do aplicativo aqui.</string>
+    <string name="design_library_admob_setting_step1_desc">O ID exclusivo atribuído ao seu aplicativo. Você precisará adicionar o ID do aplicativo aqui.</string>
     <string name="design_library_admob_setting_step2_desc">Primeiro, você precisa criar blocos de anúncios dentro do console da AdMob. Adicione os blocos de anúncios criados manualmente ou vinculando sua conta da AdMob.</string>
     <string name="design_library_admob_setting_step2_title">Adicionar blocos de anúncios</string>
     <string name="design_library_admob_setting_step3_desc">Atribua IDs de blocos de anúncios aos anúncios de banner e intersticiais.</string>
@@ -1336,11 +1336,11 @@ ex)\"*/*\", \"imagem/*\", \"áudio/*\", \"texto/*\""</string>
     <string name="design_library_material_3_description">A ativação do Material 3 ativará os mais recentes princípios de design do Material You em seu aplicativo, fornecendo uma interface mais moderna e visualmente atraente com componentes personalizáveis ​​e opções de temas avançadas.</string>
     <string name="design_library_material_3_enable_warning">Observe que a ativação desta biblioteca pode afetar o design geral e a aparência do aplicativo, principalmente se for um projeto mais antigo. É recomendado verificar as alterações e garantir a compatibilidade com sua configuração atual antes da ativação.</string>
     <string name="design_library_material_3_theme_mode_description">
-A escolha de um modo de tema permite personalizar a aparência do aplicativo\', notas:\n
+A escolha de um modo de tema permite personalizar a aparência do aplicativo, notas:\n
 1. Selecionando um tema `DayNight` para uma experiência adaptativa que alterna automaticamente entre `Light` e `Dark` com base nas configurações do sistema\n
-2. Esta configuração também afeta o EditorView, por exemplo: com DayNight ativado, as cores do editor seguirão o tema do sistema\' e alternarão entre claro e escuro de acordo.
+2. Esta configuração também afeta o EditorView, por exemplo: com DayNight ativado, as cores do editor seguirão o tema do sistema e alternarão entre claro e escuro de acordo.
 </string>
-    <string name="design_library_dynamic_colors_description">A ativação de cores dinâmicas permite que seu aplicativo adapte seu esquema de cores com base nas preferências de sistema do usuário\', criando uma experiência perfeita e personalizada que reflete o tema e a aparência escolhidos pelo usuário\'.</string>
+    <string name="design_library_dynamic_colors_description">A ativação de cores dinâmicas permite que seu aplicativo adapte seu esquema de cores com base nas preferências de sistema do usuário, criando uma experiência perfeita e personalizada que reflete o tema e a aparência escolhidos pelo usuário.</string>
     <string name="design_library_title_material3">"Gerente de Materiais3"</string>
     <string name="design_library_appcompat_need_firebase_disable">Você não pode desativar a biblioteca AppCompat quando o Firebase estiver em uso.</string>
     <string name="design_library_appcompat_need_m3_disable">Você não pode desativar a biblioteca AppCompat quando Material3 e Dynamic Colors estiverem em uso.</string>
@@ -1390,7 +1390,7 @@ ex)\"usuários/nome de usuário\""</string>
     <string name="design_library_google_maps_description_operate_normally">"O Google Map View pode ser operado.
 Você deve inserir a chave API para operar o mapa normalmente."</string>
     <string name="design_library_guide_setup_first">Para usar este componente, você deve primeiro definir as configurações no Gerenciador de Biblioteca.</string>
-    <string name="design_preset_needs_material3">Habilite o Material 3 nas configurações da biblioteca project\'s para usar este componente.</string>
+    <string name="design_preset_needs_material3">Habilite o Material 3 nas configurações da biblioteca do projeto para usar este componente.</string>
     <string name="design_include_choose_layout">Layout a incluir</string>
     <string name="design_include_no_layouts">Crie primeiro outro layout para incluí-lo aqui.</string>
     <string name="design_relations_circular">Essa regra faria com que os widgets dependessem uns dos outros em um círculo, o que RelativeLayout não permite.</string>
@@ -1623,7 +1623,7 @@ Você quer continuar?"</string>
     <string name="invalid_value_rule_3">Use apenas letras (a-z), números e caracteres especiais (_)</string>
     <string name="invalid_value_rule_4">Use apenas letras minúsculas (a-z), números e caracteres especiais (_)</string>
     <string name="invalid_value_rule_5">"Letras especiais (&amp;, &lt;, &gt;, \", \') não são permitidas"</string>
-    <string name="invalid_value_rule_6">Espaços não são permitidos\'t</string>
+    <string name="invalid_value_rule_6">Espaços não são permitidos</string>
     <string name="logic_block_favorites_delete_message">Tem certeza de que deseja excluir o bloco salvo de Minha coleção? Esta ação não pode ser desfeita.</string>
     <string name="logic_block_favorites_delete_title">Excluir da minha coleção</string>
     <string name="logic_block_favorites_save_guide">Os blocos salvos são adicionados à Minha Coleção e podem ser acessados ​​em todos os projetos.</string>
@@ -1727,7 +1727,7 @@ Por favor, tente novamente após remover os blocos com esta variável"</string>
     <string name="supabase_library_test_ok">Conectado: o URL e a chave estão corretos.</string>
     <string name="supabase_library_test_bad_key">Supabase recusou a chave. Copie a chave pública anônima novamente.</string>
     <string name="supabase_library_test_http">Supabase respondeu com HTTP %1$d. Verifique o URL do projeto.</string>
-    <string name="supabase_library_test_unreachable">Não foi possível\'t acessar o URL: %1$s</string>
+    <string name="supabase_library_test_unreachable">Não foi possível acessar o URL: %1$s</string>
     <string name="supabase_library_components_hint">Em seguida, adicione os componentes Supabase Database, Auth e Storage a uma tela; seus blocos estão na paleta Componentes do editor lógico.</string>
     <string name="supabase_error_url_empty">Insira o URL do projeto</string>
     <string name="supabase_error_url_scheme">O URL começa com https://</string>
@@ -1755,11 +1755,11 @@ Por favor, tente novamente após remover os blocos com esta variável"</string>
     <string name="unity_ads_library_title">Anúncios de unidade</string>
     <string name="unity_ads_library_item_description">Anúncios intersticiais, premiados e banners do Unity</string>
     <string name="unity_ads_library_item_game_id">ID do jogo %1$s</string>
-    <string name="unity_ads_library_description">Mostre anúncios Unity neste projeto. O ID do jogo Android está no painel do Unity, em Monetização, Blocos de anúncios (ou nas configurações do projeto\'s). Os aplicativos executados no Sketchware sempre mostram anúncios de teste.</string>
+    <string name="unity_ads_library_description">Mostre anúncios Unity neste projeto. O ID do jogo Android está no painel do Unity, em Monetização, Blocos de anúncios (ou nas configurações do projeto). Os aplicativos executados no Sketchware sempre mostram anúncios de teste.</string>
     <string name="unity_ads_library_game_id_hint">ID do jogo Android</string>
     <string name="unity_ads_library_game_id_helper">Apenas dígitos, por ex. 5512345</string>
     <string name="unity_ads_library_test_mode">Teste anúncios em aplicativos exportados também</string>
-    <string name="unity_ads_library_test_mode_helper">Desligue-o antes de publicar: os aplicativos exportados exibem anúncios reais. Mostrar anúncios reais para você mesmo viola os termos do Unity\'.</string>
+    <string name="unity_ads_library_test_mode_helper">Desligue-o antes de publicar: os aplicativos exportados exibem anúncios reais. Mostrar anúncios reais para você mesmo viola os termos do Unity.</string>
     <string name="unity_ads_library_docs">Abra a documentação do Unity Ads</string>
     <string name="unity_ads_library_clear">Remova as configurações do Unity Ads</string>
     <string name="unity_ads_library_cleared">Desmarcado. Saia desta tela para desativar os Unity Ads.</string>
@@ -2679,8 +2679,8 @@ Por favor, tente novamente mais tarde"</string>
     <string name="resources_manager_xml_load_failed_message">falha no carregamento de dados em \"%s\" \nPor favor, abra o editor de código para corrigir o problema manualmente</string>
     <string name="resources_manager_xml_load_failed_title">Falha no carregamento de dados</string>
     <string name="resources_manager_xml_important_note_title">Nota importante:</string>
-    <string name="resources_manager_xml_important_note_message_strings">Alterar o valor `app_name` afetará diretamente o nome do aplicativo deste projeto\'s</string>
-    <string name="resources_manager_xml_important_note_message_colors">A alteração das cores primárias afetará o tema visual do app\', incluindo botões e destaques</string>
+    <string name="resources_manager_xml_important_note_message_strings">Alterar o valor `app_name` afetará diretamente o nome do aplicativo deste projeto</string>
+    <string name="resources_manager_xml_important_note_message_colors">A alteração das cores primárias afetará o tema visual do app, incluindo botões e destaques</string>
     <string name="resources_editor_unsaved_changes_message">Você tem alterações não salvas em \"%s\"\nDeseja salvar suas alterações antes de sair?</string>
     <string name="resources_editor_unsaved_changes_message_variant_change">Você tem alterações não salvas em \"%s\"\nDeseja salvar suas alterações antes de alterar a variante?</string>
     <string name="save_to_collection">Salvar na coleção</string>
@@ -3110,7 +3110,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="compile_log_no_log_available">Nenhum log de compilação disponível.</string>
     <string name="compile_log_project_unresolved">Não foi possível resolver o projeto atual.</string>
     <string name="compile_log_empty_title">Incrível, sem bugs para corrigir!</string>
-    <string name="compile_log_empty_message">Deixe\'s continuar trabalhando no projeto</string>
+    <string name="compile_log_empty_message">Vamos continuar trabalhando no projeto</string>
     <string name="compile_log_action_format">Opções de formato</string>
     <string name="compile_log_action_clear">Limpar log de compilação</string>
     <string name="compile_log_action_ai_explain">Explique com IA</string>
@@ -3128,10 +3128,10 @@ Por favor, tente novamente mais tarde"</string>
         <item quantity="many">Manifesto personalizado em uso · Linhas %1$d · XML válido</item>
         <item quantity="other">Manifesto personalizado em uso · Linhas %1$d · XML válido</item>
     </plurals>
-    <string name="manifest_manager_status_custom_invalid">O manifesto personalizado pode\'t ser compilado: %1$s</string>
+    <string name="manifest_manager_status_custom_invalid">O manifesto personalizado não pode ser compilado: %1$s</string>
     <string name="manifest_manager_generating">Gerando o manifesto atual…</string>
     <string name="manifest_manager_generated_loaded">Manifesto gerado carregado no XML personalizado</string>
-    <string name="manifest_manager_generate_failed">Não foi possível que \'t gerasse o manifesto. %1$s</string>
+    <string name="manifest_manager_generate_failed">Não foi possível que gerasse o manifesto. %1$s</string>
     <string name="manifest_manager_action_edit">Editar XML</string>
     <string name="manifest_manager_action_load_generated">Substitua pelo manifesto gerado</string>
     <string name="manifest_manager_load_generated_message">Seu XML personalizado será substituído pelo manifesto que o Sketchware gera agora.</string>
@@ -3245,7 +3245,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="p2p_store_choose_icon">Escolha o ícone</string>
     <string name="p2p_store_name">Nome</string>
     <string name="p2p_store_bio">Descrição</string>
-    <string name="p2p_store_profile_public_note">Seu perfil é público: ele é assinado com a chave \' deste dispositivo e compartilhado com todos na rede P2P.</string>
+    <string name="p2p_store_profile_public_note">Seu perfil é público: ele é assinado com a chave deste dispositivo e compartilhado com todos na rede P2P.</string>
     <string name="p2p_store_save_profile">Salvar perfil</string>
     <string name="p2p_store_name_required">Digite um nome</string>
     <string name="p2p_store_saving">Salvando…</string>
@@ -3259,13 +3259,13 @@ Por favor, tente novamente mais tarde"</string>
     <string name="p2p_store_choose_screenshots">Adicionar capturas de tela</string>
     <string name="p2p_store_version_name">Nome da versão</string>
     <string name="p2p_store_version_code">Código da versão</string>
-    <string name="p2p_store_version_notes">Novidades do \'</string>
-    <string name="p2p_store_publish_note">A fonte completa do projeto\' é compartilhada a partir deste dispositivo, ponto a ponto. Continue compartilhando para que outras pessoas possam baixá-lo; APKs nunca são incluídos.</string>
+    <string name="p2p_store_version_notes">Novidades</string>
+    <string name="p2p_store_publish_note">A fonte completa do projeto é compartilhada a partir deste dispositivo, ponto a ponto. Continue compartilhando para que outras pessoas possam baixá-lo; APKs nunca são incluídos.</string>
     <string name="p2p_store_choose_project">Escolha um projeto</string>
     <string name="p2p_store_title_required">Insira um título</string>
     <string name="p2p_store_publishing">Empacotando e compartilhando o projeto…</string>
     <string name="p2p_store_published">Publicado. Os pares verão isso à medida que a rede o captar.</string>
-    <string name="p2p_store_publish_failed">Não foi possível\'t publicar: %1$s</string>
+    <string name="p2p_store_publish_failed">Não foi possível publicar: %1$s</string>
     <string name="p2p_store_setting_sharing">Compartilhe com outros usuários</string>
     <string name="p2p_store_setting_sharing_summary">Carregue os projetos e perfis que este dispositivo possui para os pares que os solicitarem.</string>
     <string name="p2p_store_setting_wifi_only">Apenas Wi-Fi</string>
@@ -3275,7 +3275,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="p2p_store_clear_cache">Limpar cache baixado</string>
     <string name="p2p_store_cache_cleared">Cache limpo</string>
     <string name="p2p_store_identity">Seu ID: %1$s</string>
-    <string name="p2p_store_privacy_note">Os pares podem ver o endereço IP deste dispositivo \' enquanto conectado, como em qualquer rede P2P. Curtidas, favoritos, visualizações e downloads são eventos públicos e assinados.</string>
+    <string name="p2p_store_privacy_note">Os pares podem ver o endereço IP deste dispositivo enquanto conectado, como em qualquer rede P2P. Curtidas, favoritos, visualizações e downloads são eventos públicos e assinados.</string>
     <string name="ad_label">Anúncio</string>
     <string name="ad_loading">Carregando anúncio…</string>
     <string name="ad_native_icon">Ícone de anúncio</string>
@@ -3648,7 +3648,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="settings_app_settings">Configurações do aplicativo</string>
     <string name="settings_app_settings_description">Alterar as configurações gerais do aplicativo</string>
     <string name="settings_open_working_directory">Abrir diretório de trabalho</string>
-    <string name="settings_open_working_directory_description">Abra o diretório Sketchware IA\'s e edite os arquivos nele</string>
+    <string name="settings_open_working_directory_description">Abra o diretório Sketchware IA e edite os arquivos nele</string>
     <string name="settings_sign_apk_testkey">Assine um arquivo APK com testkey</string>
     <string name="settings_sign_apk_testkey_description">Assine um arquivo APK já existente com testkey e esquemas de assinatura até V4</string>
     <string name="settings_select_entry_to_modify">Selecione uma entrada para modificar</string>
@@ -3686,8 +3686,8 @@ Por favor, tente novamente mais tarde"</string>
     <string name="settings_actions_title">Ações</string>
     <string name="settings_attention_title">Atenção</string>
     <string name="settings_selector_name_locked">Você não pode alterar o nome deste seletor</string>
-    <string name="settings_selector_name_required">Por favor digite o nome do seletor\'</string>
-    <string name="settings_selector_title_required">Por favor digite o título do seletor\'s</string>
+    <string name="settings_selector_name_required">Por favor digite o nome do seletor</string>
+    <string name="settings_selector_title_required">Por favor digite o título do seletor</string>
     <string name="settings_selector_name_exists">Já existe um item com este nome</string>
     <string name="settings_select_json_selector_file">Selecione o arquivo seletor .json</string>
     <string name="settings_exported_in">Exportado em %1$s</string>
@@ -3739,7 +3739,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_block_import_e_g_android_view_view">Bloquear importação (por exemplo, android.view.View)</string>
     <string name="ui_block_name">Nome do bloco</string>
     <string name="ui_build_settings">Configurações de compilação</string>
-    <string name="ui_classpath_separated_by">Caminho de classe \'separado por:\'</string>
+    <string name="ui_classpath_separated_by">Caminho de classe separado por :</string>
     <string name="ui_color_preview">Visualização de cores:</string>
     <string name="ui_color_hex_code">Código hexadecimal de cores</string>
     <string name="ui_color_name">Nome da cor</string>
@@ -3753,7 +3753,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_custom_import_2">Importação personalizada</string>
     <string name="ui_custom_value">Valor personalizado</string>
     <string name="ui_descending_z_a">Descendente (ZA)</string>
-    <string name="ui_don_t_include_http_legacy_28_dex">Don\'t inclui http-legacy-28.dex</string>
+    <string name="ui_don_t_include_http_legacy_28_dex">Não inclua http-legacy-28.dex</string>
     <string name="ui_drag_here_to_delete">Arraste aqui para excluir</string>
     <string name="ui_either_enter_a_hex_color_code_or_pick_a_color_fr">Insira um código de cor hexadecimal ou escolha uma cor na lista abaixo.</string>
     <string name="ui_enable_dynamic_colors">Ativar cores dinâmicas</string>
@@ -3876,8 +3876,8 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_release_to_delete">Solte para excluir</string>
     <string name="ui_drop_to_delete">Solte para excluir</string>
     <string name="ui_understood">Entendido</string>
-    <string name="ui_aab_signing_note">O arquivo .aab gerado deve ser assinado.\nCopie seu keystore para /Internal storage/sketchware/keystore/release_key.jks e insira a senha do alias\'.</string>
-    <string name="ui_apk_signing_note">Para assinar um APK, você precisa de um keystore. Use o seu já criado e copie-o para /Internal storage/sketchware/keystore/release_key.jks e insira a senha do alias\'s.\n\nObserve que isso apenas assina seu APK usando o esquema de assinatura V1, para direcionar o Android 11+, por exemplo, use uma ferramenta de terceiros (por enquanto).</string>
+    <string name="ui_aab_signing_note">O arquivo .aab gerado deve ser assinado.\nCopie seu keystore para /Internal storage/sketchware/keystore/release_key.jks e insira a senha do alias.</string>
+    <string name="ui_apk_signing_note">Para assinar um APK, você precisa de um keystore. Use o seu já criado e copie-o para /Internal storage/sketchware/keystore/release_key.jks e insira a senha do alias.\n\nObserve que isso apenas assina seu APK usando o esquema de assinatura V1, para direcionar o Android 11+, por exemplo, use uma ferramenta de terceiros (por enquanto).</string>
     <string name="ui_empty_recycle_bin_message">Tem certeza de que deseja esvaziar a lixeira? Os blocos internos serão excluídos PERMANENTEMENTE, você NÃO PODE recuperá-los!</string>
     <string name="ui_empty">Vazio</string>
     <string name="ui_delete_block_title">Excluir bloco?</string>
@@ -4111,8 +4111,8 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_reset_permissions">Redefinir permissões</string>
     <string name="ui_reset_excluded_built_in_libraries_this_action_ca">Redefinir bibliotecas internas excluídas? Esta ação não pode ser desfeita.</string>
     <string name="ui_reset_to_default_complete">Redefinir para o padrão concluído.</string>
-    <string name="ui_couldn_t_acquire_root_access">Não foi possível\'t adquirir acesso root</string>
-    <string name="ui_couldn_t_load_font">Não foi possível carregar a fonte \'t</string>
+    <string name="ui_couldn_t_acquire_root_access">Não foi possível adquirir acesso root</string>
+    <string name="ui_couldn_t_load_font">Não foi possível carregar a fonte</string>
     <string name="ui_main_activity_cannot_be_deleted">A atividade principal não pode ser excluída</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">Seu dispositivo não suporta a ação de corte!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">Não foi possível importar o modelo.</string>
@@ -4185,7 +4185,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_automatically_installs_project_apks_after_buildi">Instala automaticamente os APKs do projeto após a construção usando acesso root.</string>
     <string name="ui_opens_projects_automatically_after_auto_installa">Abre projetos automaticamente após a instalação automática usando root.</string>
     <string name="ui_enables_custom_version_code_and_name_for_project">Habilita código e nome de versão personalizados para projetos.</string>
-    <string name="ui_enables_syntax_highlighting_while_editing_blocks">Ativa o realce de sintaxe durante a edição dos parâmetros de texto dos blocos \'.</string>
+    <string name="ui_enables_syntax_highlighting_while_editing_blocks">Ativa o realce de sintaxe durante a edição dos parâmetros de texto dos blocos.</string>
     <string name="ui_default_is_projectname_v_versionname_pkgname_ver">O padrão é \"$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\"</string>
     <string name="ui_please_fill_in_all_fields">Por favor preencha todos os campos</string>
     <string name="ui_renamed_successfully">Renomeado com sucesso</string>
@@ -4195,8 +4195,8 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_only_xml_files_can_be_edited">Somente arquivos XML podem ser editados</string>
     <string name="ui_array_name_input_is_empty">A entrada do nome da matriz está vazia</string>
     <string name="ui_blocks_imported">Blocos importados!</string>
-    <string name="ui_couldn_t_save_image">Não foi possível\'t salvar a imagem</string>
-    <string name="ui_don_t_copy">Copiar Don\'t</string>
+    <string name="ui_couldn_t_save_image">Não foi possível salvar a imagem</string>
+    <string name="ui_don_t_copy">Não copiar</string>
     <string name="ui_file_was_created_successfully">O arquivo foi criado com sucesso</string>
     <string name="ui_invalid_name">Nome inválido</string>
     <string name="ui_open_blocks">Blocos abertos</string>
@@ -4208,17 +4208,17 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_theme_name_input_is_empty">A entrada do nome do tema está vazia</string>
     <string name="ui_your_code_contains_incorrectly_nested_parenthese">Seu código contém parênteses aninhados incorretamente</string>
     <string name="ui_new_variable">+ Nova variável</string>
-    <string name="ui_apk_doesn_t_exist_anymore">APK\'t existe mais</string>
+    <string name="ui_apk_doesn_t_exist_anymore">APK não existe mais</string>
     <string name="ui_apk_not_built_yet">APK ainda não construído.</string>
     <string name="ui_activity_was_not_defined_in_androidmanifest">A atividade não foi definida no AndroidManifest.</string>
     <string name="ui_array_type_not_selected">Tipo de matriz não selecionado</string>
     <string name="ui_build_canceled">Construção cancelada.</string>
     <string name="ui_build_is_already_in_progress">A construção já está em andamento.</string>
     <string name="ui_built_apk_not_found">APK construído não encontrado.</string>
-    <string name="ui_can_t_open_corrupt_block">Can\'t abre bloco corrompido</string>
-    <string name="ui_can_t_open_corrupt_more_block">Can\'t abrir mais bloco corrompido</string>
-    <string name="ui_couldn_t_launch_project_either_not_installed_or_">Não foi possível iniciar o projeto \'t, não instalado ou sem atividade do inicializador.</string>
-    <string name="ui_couldn_t_parse_app_settings_restoring_defaults">Não foi possível\'t analisar as configurações do aplicativo! Restaurando padrões.</string>
+    <string name="ui_can_t_open_corrupt_block">Não foi possível abrir o bloco corrompido</string>
+    <string name="ui_can_t_open_corrupt_more_block">Não foi possível abrir o bloco adicional corrompido</string>
+    <string name="ui_couldn_t_launch_project_either_not_installed_or_">Não foi possível iniciar o projeto, não instalado ou sem atividade do inicializador.</string>
+    <string name="ui_couldn_t_parse_app_settings_restoring_defaults">Não foi possível analisar as configurações do aplicativo! Restaurando padrões.</string>
     <string name="ui_created_file_successfully">Arquivo criado com sucesso</string>
     <string name="ui_created_folder_successfully">Pasta criada com sucesso</string>
     <string name="ui_custom_2">Personalizado</string>
@@ -4266,7 +4266,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_temporary_files_removed">Arquivos temporários removidos.</string>
     <string name="ui_this_block_already_exists_in_your_collection">Este bloco já existe na sua coleção</string>
     <string name="ui_this_block_is_missing">Este bloco está faltando</string>
-    <string name="ui_warning_font_doesn_t_seem_to_be_valid">Aviso: a fonte não\'t parece ser válida</string>
+    <string name="ui_warning_font_doesn_t_seem_to_be_valid">Aviso: a fonte não parece ser válida</string>
     <string name="ui_xml_name_is_required">O nome XML é obrigatório</string>
     <string name="ui_content_is_null">o conteúdo é nulo</string>
     <string name="ui_reference_is_required">referência é necessária</string>
@@ -4280,15 +4280,15 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_successfully_removed_activity">Atividade %1$s removida com sucesso do AndroidManifest</string>
     <string name="ui_successfully_added_service">%1$s adicionado com sucesso como serviço ao AndroidManifest</string>
     <string name="ui_successfully_removed_service">Serviço %1$s removido com sucesso do AndroidManifest</string>
-    <string name="ui_couldn_t_import_file">Não foi possível importar o arquivo \'! [</string>
-    <string name="ui_couldn_t_import_library">Não foi possível importar a biblioteca \'t! [</string>
-    <string name="ui_couldn_t_import_resource">Não foi possível importar o recurso \'! [</string>
+    <string name="ui_couldn_t_import_file">Não foi possível importar o arquivo! [</string>
+    <string name="ui_couldn_t_import_library">Não foi possível importar a biblioteca! [</string>
+    <string name="ui_couldn_t_import_resource">Não foi possível importar o recurso! [</string>
     <string name="ui_failed_to_copy_backup">Falha ao copiar o arquivo de backup para local temporário: </string>
     <string name="ui_could_not_open_installer">Não foi possível abrir o instalador: </string>
     <string name="ui_restored_successfully_refresh">Restaurado com sucesso. Atualize para ver o projeto</string>
     <string name="ui_successfully_created_backup_to">Backup criado com sucesso para: </string>
     <string name="ui_error_prefix">Erro: </string>
-    <string name="ui_couldn_t_restore">Não foi possível restaurar o \'t: </string>
+    <string name="ui_couldn_t_restore">Não foi possível restaurar: </string>
     <string name="ui_failed_to_get_custom_blocks">Falha ao obter blocos personalizados: </string>
     <string name="ui_failed_to_get_custom_blocks_for_project">Falha ao obter blocos personalizados para o projeto %1$s: %2$s</string>
     <string name="ui_failed_to_play_sound">Falha ao reproduzir som: </string>
@@ -4308,9 +4308,9 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_invalid_widget_type">Tipo de widget inválido: </string>
     <string name="ui_invalid_type_format_for_widget">Formato de tipo inválido para widget: </string>
     <string name="ui_failed_prefix">Fracassado: </string>
-    <string name="ui_couldn_t_parse_palette_color">Couldn\'t analisar a cor da paleta de blocos personalizados #</string>
+    <string name="ui_couldn_t_parse_palette_color">Não foi possível analisar a cor da paleta de blocos personalizados #</string>
     <string name="ui_error_loading_palette">Ocorreu um erro ao carregar a paleta de blocos personalizados: </string>
-    <string name="ui_couldn_t_update_build_gradle">Não foi possível atualizar o build.gradle do \'t: </string>
+    <string name="ui_couldn_t_update_build_gradle">Não foi possível atualizar o build.gradle: </string>
     <string name="ui_invalid_manifest_value">Valor de injeção de atributo AndroidManifest inválido no atributo #</string>
     <string name="ui_invalid_manifest_name">Nome de injeção de atributo AndroidManifest inválido no atributo #</string>
     <string name="ui_found_invalid_name_type">Tipo de dados de nome inválido encontrado no Evento Personalizado #</string>
@@ -4324,7 +4324,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_invalid_palette_index_type">Tipo de valor de índice de paleta inválido na paleta Bloco Personalizado #</string>
     <string name="ui_invalid_palette_number">Número de paleta inválido no bloco personalizado #</string>
     <string name="ui_invalid_palette_number_type">Tipo de valor de número de paleta inválido no bloco personalizado #</string>
-    <string name="ui_configure_firebase_first">Defina as configurações do Firebase primeiro, importando google-services.json ou inserindo manualmente os detalhes do projeto\'s.</string>
+    <string name="ui_configure_firebase_first">Defina as configurações do Firebase primeiro, importando google-services.json ou inserindo manualmente os detalhes do projeto.</string>
     <string name="ui_circular_dependency_found">Dependência circular encontrada em \"%1$s\"
 Resolva o problema antes de salvar</string>
     <string name="ui_failed_to_format_xml">Falha ao formatar arquivo XML</string>
@@ -4363,13 +4363,13 @@ Resolva o problema antes de salvar</string>
     <string name="ui_invalid_additional_variable_in_component">Entrada de variável adicional inválida no componente personalizado #</string>
     <string name="ui_invalid_name_in_component">Entrada de nome inválida no componente personalizado #</string>
     <string name="ui_invalid_imports_in_component">Entrada de importação inválida no componente personalizado #</string>
-    <string name="ui_couldn_t_read_components_file">Não foi possível\'t ler o arquivo de componentes personalizados: </string>
+    <string name="ui_couldn_t_read_components_file">Não foi possível ler o arquivo de componentes personalizados: </string>
     <string name="ui_found_invalid_custom_variable">Foram encontrados dados inválidos da variável personalizada #</string>
     <string name="ui_custom_block_invalid_spec_type">O bloco personalizado #%1$s da paleta atual possui um tipo de dados de especificação inválido</string>
     <string name="ui_custom_block_invalid_name_type">O bloco personalizado #%1$s da paleta atual tem um tipo de dados de nome inválido</string>
     <string name="ui_custom_block_invalid_block_type">O bloco personalizado #%1$s da paleta atual possui um tipo de dados de tipo de bloco inválido</string>
     <string name="ui_custom_block_invalid_palette_type">O bloco personalizado #%1$s da paleta atual possui um tipo de dados de paleta de blocos inválido</string>
-    <string name="ui_downloaded_but_dex_failed">Baixado, mas %1$s não pôde ser convertido em DEX. Construir o projeto o converte novamente ou diz por que ele pode \'t.</string>
+    <string name="ui_downloaded_but_dex_failed">Baixado, mas %1$s não pôde ser convertido em DEX. Construir o projeto o converte novamente ou diz por que ele não pode.</string>
     <string name="ui_invalid_variable_name_in_component">Entrada de nome de variável inválida no componente personalizado #</string>
     <string name="ui_syntax_error_details">Detalhes do erro de sintaxe</string>
     <string name="ui_enter_lottie_animation_name">Digite o nome da animação Lottie</string>
@@ -4390,16 +4390,16 @@ Resolva o problema antes de salvar</string>
     <string name="ui_angle_bracket_not_matched">Colchete angular não correspondido</string>
     <string name="ui_box_bracket_not_matched">Suporte de caixa não correspondido</string>
     <string name="ui_invalid_variable_data_type">Tipo de dados variável inválido</string>
-    <string name="ui_spaces_aren_t_allowed_to_prevent_crashes">Espaços não são \'t permitidos para evitar travamentos</string>
+    <string name="ui_spaces_aren_t_allowed_to_prevent_crashes">Espaços não são permitidos para evitar travamentos</string>
     <string name="ui_only_use_letters_a_za_z_numbers_and_special_char">Use apenas letras (a-zA-Z), números e caracteres especiais (_)</string>
-    <string name="ui_type_can_t_be_empty">Digite can\'t estar vazio</string>
-    <string name="ui_name_can_t_be_empty">O nome pode\'t estar vazio</string>
+    <string name="ui_type_can_t_be_empty">O tipo não pode ficar vazio</string>
+    <string name="ui_name_can_t_be_empty">O nome não pode estar vazio</string>
     <string name="ui_this_block_menu_was_initially_used_to_parse_reso">Este Menu de Bloco foi inicialmente usado para analisar valores de recursos, mas era muito pesado em E/S e foi removido por causa disso. Por favor, use o Editor de Código.</string>
     <string name="ui_custom_activities">Atividades personalizadas</string>
     <string name="ui_scene">Cena</string>
     <string name="ui_collision">Colisão</string>
     <string name="ui_event_type">Tipo de evento:</string>
-    <string name="ui_other_object_s_collision_tag_blank_any">Outra tag de colisão de object\'s (em branco = qualquer):</string>
+    <string name="ui_other_object_s_collision_tag_blank_any">Outra tag de colisão de objeto (em branco = qualquer):</string>
     <string name="ui_action">Ação</string>
     <string name="ui_empty_scene_drag_objects_from_the_palette_onto_t">Cena vazia. Arraste objetos da paleta para o cenário.</string>
     <string name="ui_landscape_mode">Modo paisagem</string>
@@ -4426,10 +4426,10 @@ Resolva o problema antes de salvar</string>
     <string name="ui_stringfog_is_disabled">StringFog está desabilitado</string>
     <string name="ui_import_custom_blocks_to">Importe blocos personalizados para</string>
     <string name="ui_you_haven_t_used_any_custom_blocks_in_this_proje">Você não usou nenhum bloco personalizado neste projeto</string>
-    <string name="ui_alias_can_t_be_empty">O alias pode\'t estar vazio</string>
-    <string name="ui_keystore_password_can_t_be_empty">A senha do keystore pode\'t estar vazia</string>
-    <string name="ui_alias_password_can_t_be_empty">A senha do alias pode\'t estar vazia</string>
-    <string name="ui_algorithm_can_t_be_empty">O algoritmo pode\'t estar vazio</string>
+    <string name="ui_alias_can_t_be_empty">O alias não pode estar vazio</string>
+    <string name="ui_keystore_password_can_t_be_empty">A senha do keystore não pode estar vazia</string>
+    <string name="ui_alias_password_can_t_be_empty">A senha do alias não pode estar vazia</string>
+    <string name="ui_algorithm_can_t_be_empty">O algoritmo não pode estar vazio</string>
     <string name="ui_for_multiple_package_names_separate_them_with_a_">Para vários nomes de pacotes, separe-os com vírgula (,).</string>
     <string name="ui_invalid_block_name_entry">(Entrada de nome de bloco inválida)</string>
     <string name="ui_invalid_block_spec_entry">(Entrada de especificação de bloco inválida)</string>
@@ -4471,13 +4471,13 @@ Resolva o problema antes de salvar</string>
     <string name="ui_backup_couldnt_unzip_studio">Não foi possível descompactar o backup do Android Studio.</string>
     <string name="ui_backup_couldnt_find_studio_project">Não foi possível encontrar um projeto do Android Studio no backup.</string>
     <string name="ui_backup_couldnt_write_studio_metadata">Não foi possível gravar no arquivo de metadados do projeto Android Studio.</string>
-    <string name="ui_backup_couldnt_read_project">Não foi possível\'t ler o arquivo do projeto.</string>
-    <string name="ui_backup_couldnt_write_project">Não foi possível\'t gravar no arquivo do projeto.</string>
+    <string name="ui_backup_couldnt_read_project">Não foi possível ler o arquivo do projeto.</string>
+    <string name="ui_backup_couldnt_write_project">Não foi possível gravar no arquivo do projeto.</string>
     <string name="ui_missing_build_directory_message">Está faltando um diretório importante para construção. Sketchware IA pode tentar criar %1$s se você quiser.</string>
     <string name="ui_missing_build_file_message">Um arquivo necessário para a construção está faltando. Coloque o arquivo correto de volta em %1$s e tente construir novamente.</string>
     <string name="ui_incorrect_password_or_corrupt_keystore">Uma senha incorreta foi inserida ou seu armazenamento de chaves está corrompido.</string>
-    <string name="ui_couldn_t_delete_file">Não foi possível \'t excluir o arquivo </string>
-    <string name="ui_api_key_cannot_be_empty">A chave API pode\'t estar vazia!</string>
+    <string name="ui_couldn_t_delete_file">Não foi possível excluir o arquivo </string>
+    <string name="ui_api_key_cannot_be_empty">A chave API não pode estar vazia!</string>
     <string name="ui_image_download_failed">Falha no download da imagem.</string>
     <string name="ui_pinterest_search_failed">A pesquisa no Pinterest falhou com o código %1$s.</string>
     <string name="ui_pinterest_bootstrap_failed">A inicialização do Pinterest falhou com o código %1$s.</string>
@@ -4516,8 +4516,8 @@ Resolva o problema antes de salvar</string>
     <string name="hint_initializer_example">Inicializador, por ex. novo arquivo() (opcional)</string>
     <string name="hint_keystore_algorithm_example">Exemplo: SHA256comRSA</string>
     <string name="helper_moreblock_type_syntax">use (moreblockName[type|typeName] ou\nmoreblockName[type|typeName|typeCode]) para moreblock type(S) personalizado(s)</string>
-    <string name="helper_m_name_without_percent" formatted="false">m.name (sem % sign)</string>
-    <string name="helper_custom_component_variable_name">O nome real da variável usada nos campos de classe (por exemplo, \'nome da variável privada\').\nMantenha isso consistente com o nome do componente para utilizar corretamente os recursos da variável adicional \'\'.</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.name (sem o sinal %)</string>
+    <string name="helper_custom_component_variable_name">O nome real da variável usada nos campos de classe (por exemplo, \'private VariableName name\').\nMantenha isso consistente com o nome do componente para utilizar corretamente os recursos da variável adicional.</string>
     <string name="helper_custom_component_additional_fields">Permite adicionar vários campos à sua classe.\nUse \'###\' como espaço reservado para o nome do componente.</string>
     <string name="helper_custom_component_initializer">Use isto para inicializar quaisquer variáveis ​​adicionadas adicionalmente.\nUse \'###\' como um espaço reservado para o nome do componente.</string>
     <string name="ui_delete_title">Excluir </string>
@@ -4535,7 +4535,7 @@ Resolva o problema antes de salvar</string>
     <string name="ui_level">Nível </string>
     <string name="ui_reset_appcompat_attrs">Tem certeza de que deseja redefinir os atributos appcompat para </string>
     <string name="ui_released_on">Lançado em: </string>
-    <string name="ui_couldn_t_get">Não foi possível obter \' </string>
+    <string name="ui_couldn_t_get">Não foi possível obter </string>
     <string name="ui_failed_to_parse_json_message">Falha ao analisar %1$s do arquivo %2$s. Corrigir renomeando o arquivo antigo para %3$s.bak? Caso contrário, nenhum %4$s será usado.</string>
     <string name="ui_select_backups_to_restore">Selecione backups para restaurar (</string>
     <string name="ui_blocks_count">Blocos: </string>
@@ -4613,7 +4613,7 @@ Resolva o problema antes de salvar</string>
     <string name="ui_import_too_large">O arquivo de backup é muito grande</string>
     <string name="ui_backup_android_studio_folder_not_found">Pasta do projeto Android Studio não encontrada</string>
     <string name="ui_backup_project_id_exists">O ID do projeto já existe</string>
-    <string name="ui_backup_couldnt_unzip">Não foi possível\'t descompactar o backup</string>
+    <string name="ui_backup_couldnt_unzip">Não foi possível descompactar o backup</string>
     <string name="chat_add_api_key_short">Adicionar chave de API</string>
     <string name="ia_base_url_requires_https">Use HTTPS para um provedor público. HTTP é permitido apenas para endereços locais.</string>
     <string name="main_drawer_title_sham_cash">Dinheiro falso</string>
@@ -4939,7 +4939,7 @@ Toque em + para criar um canal.</string>
     <string name="ui_release_to_see_actions">Solte para ver as ações</string>
     <string name="ui_widget_id_hint">ID do widget</string>
     <string name="ui_not_found_in_strings">Não encontrado em strings.xml</string>
-    <string name="ui_error_package_info">De alguma forma, \'t não conseguiu obter informações do pacote. Rastreamento de pilha: \n</string>
+    <string name="ui_error_package_info">De alguma forma, não foi possível obter informações do pacote. Rastreamento de pilha: \n</string>
     <string name="ui_aab_saved_path">Você pode encontrar o arquivo AAB gerado e assinado em:\n</string>
     <plurals name="ui_attributes_count">
         <item quantity="one">Atributos %1$d</item>
@@ -4948,7 +4948,7 @@ Toque em + para criar um canal.</string>
     </plurals>
     <string name="ui_edit_item">Editar item</string>
     <string name="ui_edit_attribute">Editar atributo</string>
-    <string name="ui_changelog_error">Nós\' estragámos alguma coisa, desculpe pelo inconveniente!\n</string>
+    <string name="ui_changelog_error">Nós estragamos alguma coisa, desculpe pelo inconveniente!\n</string>
     <string name="ui_named_attributes">Atributos %1$s</string>
     <string name="ui_create_new_item">Criar novo item</string>
     <string name="ui_create_new_attribute">Criar novo atributo</string>

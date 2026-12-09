@@ -1310,14 +1310,14 @@
     <string name="design_library_admob_setting_message_add_ad_unit">कम से कम एक विज्ञापन इकाई आईडी आवश्यक है</string>
     <string name="design_library_admob_setting_message_add_app_id">ऐप आईडी आवश्यक है</string>
     <string name="design_library_admob_setting_step1_title">ऐप आईडी जोड़ें</string>
-    <string name="design_library_admob_setting_step1_desc">आपके ऐप को निर्दिष्ट अद्वितीय आईडी। You\'ll को यहां ऐप आईडी जोड़ना होगा।</string>
+    <string name="design_library_admob_setting_step1_desc">आपके ऐप के लिए एक अद्वितीय आईडी। आपको यहां ऐप आईडी जोड़नी होगी।</string>
     <string name="design_library_admob_setting_step2_desc">सबसे पहले, आपको AdMob कंसोल के अंदर विज्ञापन इकाइयाँ बनानी होंगी। बनाई गई विज्ञापन इकाइयों को मैन्युअल रूप से या अपने AdMob खाते को लिंक करके जोड़ें।</string>
     <string name="design_library_admob_setting_step2_title">विज्ञापन इकाइयाँ जोड़ें</string>
     <string name="design_library_admob_setting_step3_desc">बैनर और मध्यवर्ती विज्ञापनों को विज्ञापन इकाई आईडी निर्दिष्ट करें।</string>
     <string name="design_library_admob_setting_step3_title">विज्ञापन इकाई आईडी निर्दिष्ट करें</string>
     <string name="design_library_admob_setting_step4_desc">यदि आप अपनी डिवाइस आईडी जोड़े बिना AdMob का परीक्षण करते हैं, तो आपका AdMob खाता प्रतिबंधित किया जा सकता है। कृपया अपनी डिवाइस आईडी जोड़ें.</string>
     <string name="design_library_admob_setting_step4_title">परीक्षण उपकरण कॉन्फ़िगर करें</string>
-    <string name="design_library_admob_setting_step5_desc">कृपया नीचे दी गई जानकारी की समीक्षा करें. यदि वे सभी सही हैं, तो \"Save\" पर क्लिक करें।</string>
+    <string name="design_library_admob_setting_step5_desc">कृपया नीचे दी गई जानकारी की समीक्षा करें. यदि वे सभी सही हैं, तो \"सहेजें\" पर क्लिक करें।</string>
     <string name="design_library_admob_setting_step5_title">जानकारी की समीक्षा करें</string>
     <string name="design_library_admob_title_ad_name">विज्ञापन का नाम</string>
     <string name="design_library_admob_title_ad_unit_id">विज्ञापन इकाई आईडी</string>
@@ -1331,11 +1331,11 @@
     <string name="design_library_material_3_description">मटेरियल 3 को सक्षम करने से आपके ऐप में नवीनतम मटेरियल यू डिज़ाइन सिद्धांतों को सक्षम किया जाएगा, जो अनुकूलन योग्य घटकों और उन्नत थीम विकल्पों के साथ अधिक आधुनिक और दृश्यमान रूप से आकर्षक इंटरफ़ेस प्रदान करेगा।</string>
     <string name="design_library_material_3_enable_warning">कृपया ध्यान दें कि इस लाइब्रेरी को सक्षम करने से ऐप के समग्र डिज़ाइन और स्वरूप पर प्रभाव पड़ सकता है, खासकर यदि यह एक पुराना प्रोजेक्ट है। सक्रियण से पहले परिवर्तनों को सत्यापित करने और अपने वर्तमान सेटअप के साथ संगतता सुनिश्चित करने की अनुशंसा की जाती है।</string>
     <string name="design_library_material_3_theme_mode_description">
-थीम मोड चुनने से आप ऐप\' की उपस्थिति को वैयक्तिकृत कर सकते हैं, नोट्स:\n
+थीम मोड चुनने से आप ऐप की उपस्थिति को वैयक्तिकृत कर सकते हैं, नोट्स:\n
 1. एक अनुकूली अनुभव के लिए `डेनाइट` थीम का चयन करना जो सिस्टम सेटिंग्स के आधार पर स्वचालित रूप से `लाइट` और `डार्क` के बीच स्विच करता है\n
-2. यह सेटिंग एडिटरव्यू को भी प्रभावित करती है, उदाहरण के लिए: डेनाइट सक्षम होने पर, संपादक के रंग system\'s थीम का पालन करेंगे और तदनुसार प्रकाश और अंधेरे के बीच स्विच करेंगे।
+2. यह सेटिंग एडिटरव्यू को भी प्रभावित करती है, उदाहरण के लिए: डेनाइट सक्षम होने पर, संपादक के रंग सिस्टम थीम का पालन करेंगे और तदनुसार प्रकाश और अंधेरे के बीच स्विच करेंगे।
 </string>
-    <string name="design_library_dynamic_colors_description">डायनामिक कलर्स को सक्षम करने से आपका ऐप उपयोगकर्ता\'s सिस्टम प्राथमिकताओं के आधार पर अपनी रंग योजना को अनुकूलित करने की अनुमति देता है, जिससे एक सहज और वैयक्तिकृत अनुभव बनता है जो उपयोगकर्ता\'s द्वारा चुनी गई थीम और उपस्थिति को दर्शाता है।</string>
+    <string name="design_library_dynamic_colors_description">डायनामिक कलर्स को सक्षम करने से आपका ऐप उपयोगकर्ता की सिस्टम प्राथमिकताओं के आधार पर अपनी रंग योजना को अनुकूलित करने की अनुमति देता है, जिससे एक सहज और वैयक्तिकृत अनुभव बनता है जो उपयोगकर्ता द्वारा चुनी गई थीम और उपस्थिति को दर्शाता है।</string>
     <string name="design_library_title_material3">"Material3 प्रबंधक"</string>
     <string name="design_library_appcompat_need_firebase_disable">जब Firebase उपयोग में हो तो आप AppCompat लाइब्रेरी को अक्षम नहीं कर सकते।</string>
     <string name="design_library_appcompat_need_m3_disable">जब मटेरियल3 और डायनामिक कलर्स उपयोग में हों तो आप AppCompat लाइब्रेरी को अक्षम नहीं कर सकते।</string>
@@ -1368,7 +1368,7 @@
     <string name="design_library_firebase_setting_step1_title">प्रोजेक्ट सेटिंग्स</string>
     <string name="design_library_firebase_setting_step2_desc">फायरबेस स्टोरेज यूआरएल दर्ज करें</string>
     <string name="design_library_firebase_setting_step2_title">भंडारण यूआरएल सेटिंग्स</string>
-    <string name="design_library_firebase_setting_step3_desc">कृपया नीचे दी गई जानकारी की समीक्षा करें. यदि वे सभी सही हैं, तो \"Save\" पर क्लिक करें।</string>
+    <string name="design_library_firebase_setting_step3_desc">कृपया नीचे दी गई जानकारी की समीक्षा करें. यदि वे सभी सही हैं, तो \"सहेजें\" पर क्लिक करें।</string>
     <string name="design_library_firebase_setting_step3_title">सेटिंग्स की समीक्षा</string>
     <string name="design_library_firebase_title_api_key">एपीआई कुंजी</string>
     <string name="design_library_firebase_title_app_id">ऐप आईडी</string>
@@ -1385,10 +1385,10 @@
     <string name="design_library_google_maps_description_operate_normally">"Google मानचित्र दृश्य संचालित किया जा सकता है।
 मानचित्र को सामान्य रूप से संचालित करने के लिए आपको एपीआई कुंजी दर्ज करनी होगी।"</string>
     <string name="design_library_guide_setup_first">इस घटक का उपयोग करने के लिए, आपको पहले लाइब्रेरी मैनेजर में सेटिंग्स सेटअप करनी होंगी।</string>
-    <string name="design_preset_needs_material3">इस घटक का उपयोग करने के लिए project\'s लाइब्रेरी सेटिंग्स में सामग्री 3 सक्षम करें।</string>
+    <string name="design_preset_needs_material3">इस घटक का उपयोग करने के लिए प्रोजेक्ट की लाइब्रेरी सेटिंग्स में सामग्री 3 सक्षम करें।</string>
     <string name="design_include_choose_layout">शामिल करने के लिए लेआउट</string>
     <string name="design_include_no_layouts">इसे यहां शामिल करने के लिए पहले एक अन्य लेआउट बनाएं।</string>
-    <string name="design_relations_circular">यह नियम विजेट्स को एक सर्कल में एक-दूसरे पर निर्भर बना देगा, जिसे रिलेटिवलेआउट \'t अनुमति नहीं देता है।</string>
+    <string name="design_relations_circular">यह नियम विजेट्स को एक सर्कल में एक-दूसरे पर निर्भर बना देगा, जिसे रिलेटिवलेआउट अनुमति नहीं देता है।</string>
     <string name="event_widget_missing">इस लेआउट में विजेट नहीं मिला</string>
     <string name="design_relations_relative_one_anchor">रिलेटिवलेआउट में एक ही अक्ष पर दो एंकर अपने बीच विजेट को फैलाते हैं, इसलिए विपरीत एंकर जारी किया गया था। किसी विजेट को दो अन्य के बीच केन्द्रित करने के लिए, एक ConstraintLayout का उपयोग करें।</string>
     <string name="design_relations_blueprint">खाका</string>
@@ -1616,7 +1616,7 @@
     <string name="invalid_value_rule_3">केवल अक्षरों (ए-जेड), संख्याओं और विशेष वर्णों (_) का उपयोग करें</string>
     <string name="invalid_value_rule_4">केवल छोटे अक्षरों (ए-जेड), संख्याओं और विशेष वर्ण (_) का उपयोग करें</string>
     <string name="invalid_value_rule_5">"विशेष अक्षर(&amp;, &lt;, &gt;, \", \') की अनुमति नहीं है"</string>
-    <string name="invalid_value_rule_6">रिक्त स्थान को \'t की अनुमति है</string>
+    <string name="invalid_value_rule_6">रिक्त स्थान की अनुमति नहीं है</string>
     <string name="logic_block_favorites_delete_message">क्या आप वाकई मेरे संग्रह से अपना सहेजा गया ब्लॉक हटाना चाहते हैं? इस एक्शन को वापस नहीं किया जा सकता।</string>
     <string name="logic_block_favorites_delete_title">मेरे संग्रह से हटाएँ</string>
     <string name="logic_block_favorites_save_guide">सहेजे गए ब्लॉक मेरे संग्रह में जोड़े गए हैं और सभी परियोजनाओं से पहुंच योग्य हैं।</string>
@@ -1720,11 +1720,11 @@
     <string name="supabase_library_test_ok">कनेक्टेड: यूआरएल और कुंजी सही हैं।</string>
     <string name="supabase_library_test_bad_key">सुपाबेस ने चाबी देने से इनकार कर दिया। एनोन सार्वजनिक कुंजी को फिर से कॉपी करें।</string>
     <string name="supabase_library_test_http">सुपाबेस ने HTTP %1$d के साथ उत्तर दिया। प्रोजेक्ट यूआरएल जांचें.</string>
-    <string name="supabase_library_test_unreachable">Cann\'t URL तक पहुंच सकता है: %1$s</string>
+    <string name="supabase_library_test_unreachable">URL तक नहीं पहुंचा जा सका: %1$s</string>
     <string name="supabase_library_components_hint">फिर एक स्क्रीन पर सुपाबेस डेटाबेस, ऑथ और स्टोरेज घटकों को जोड़ें; उनके ब्लॉक तर्क संपादक के घटक पैलेट में हैं।</string>
     <string name="supabase_error_url_empty">प्रोजेक्ट URL दर्ज करें</string>
     <string name="supabase_error_url_scheme">यूआरएल https:// से शुरू होता है</string>
-    <string name="supabase_error_url_invalid">यह\'t एक वैध प्रोजेक्ट यूआरएल है</string>
+    <string name="supabase_error_url_invalid">यह एक वैध प्रोजेक्ट यूआरएल है</string>
     <string name="supabase_error_key_empty">एनॉन कुंजी दर्ज करें</string>
     <string name="supabase_component_table_hint">तालिका नाम</string>
     <string name="supabase_component_table_helper">सार्वजनिक स्कीमा में तालिका, उदा. सब</string>
@@ -1748,11 +1748,11 @@
     <string name="unity_ads_library_title">एकता विज्ञापन</string>
     <string name="unity_ads_library_item_description">यूनिटी की ओर से मध्यवर्ती, पुरस्कृत और बैनर विज्ञापन</string>
     <string name="unity_ads_library_item_game_id">गेम आईडी %1$s</string>
-    <string name="unity_ads_library_description">इस प्रोजेक्ट में यूनिटी विज्ञापन दिखाएँ। एंड्रॉइड गेम आईडी यूनिटी डैशबोर्ड में, मुद्रीकरण, विज्ञापन इकाइयों के अंतर्गत (या project\'s सेटिंग्स में) है। स्केचवेयर से चलने वाले ऐप्स हमेशा परीक्षण विज्ञापन दिखाते हैं।</string>
+    <string name="unity_ads_library_description">इस प्रोजेक्ट में यूनिटी विज्ञापन दिखाएँ। एंड्रॉइड गेम आईडी यूनिटी डैशबोर्ड में, मुद्रीकरण, विज्ञापन इकाइयों के अंतर्गत (या प्रोजेक्ट की सेटिंग्स में) है। स्केचवेयर से चलने वाले ऐप्स हमेशा परीक्षण विज्ञापन दिखाते हैं।</string>
     <string name="unity_ads_library_game_id_hint">एंड्रॉइड गेम आईडी</string>
     <string name="unity_ads_library_game_id_helper">केवल अंक, उदा. 5512345</string>
     <string name="unity_ads_library_test_mode">निर्यातित ऐप्स में भी विज्ञापनों का परीक्षण करें</string>
-    <string name="unity_ads_library_test_mode_helper">प्रकाशन से पहले इसे बंद करें: निर्यात किए गए ऐप्स फिर वास्तविक विज्ञापन दिखाते हैं। स्वयं को वास्तविक विज्ञापन दिखाने से Unity\' की शर्तें टूट जाती हैं।</string>
+    <string name="unity_ads_library_test_mode_helper">प्रकाशन से पहले इसे बंद करें: निर्यात किए गए ऐप्स फिर वास्तविक विज्ञापन दिखाते हैं। स्वयं को वास्तविक विज्ञापन दिखाने से Unity की शर्तें टूट जाती हैं।</string>
     <string name="unity_ads_library_docs">यूनिटी विज्ञापन दस्तावेज़ खोलें</string>
     <string name="unity_ads_library_clear">यूनिटी विज्ञापन सेटिंग हटाएँ</string>
     <string name="unity_ads_library_cleared">साफ़ किया गया. यूनिटी विज्ञापनों को बंद करने के लिए इस स्क्रीन को छोड़ दें।</string>
@@ -2227,7 +2227,7 @@ ACTION_VIEW
     <string name="share_block_information_title_block_name">ब्लॉक का नाम</string>
     <string name="share_block_message_uploading_block_data">ब्लॉक डेटा अपलोड करना</string>
     <string name="share_block_message_uploading_more_block_data">अधिक ब्लॉक डेटा अपलोड करना</string>
-    <string name="share_block_review_information_step_desc">कृपया नीचे दी गई जानकारी की समीक्षा करें. यदि वे सभी सही हैं, तो \"Share\" पर क्लिक करें।</string>
+    <string name="share_block_review_information_step_desc">कृपया नीचे दी गई जानकारी की समीक्षा करें. यदि वे सभी सही हैं, तो \"साझा करें\" पर क्लिक करें।</string>
     <string name="share_block_review_information_step_name">जानकारी की समीक्षा करें</string>
     <string name="share_block_select_favorite_block_message_favorite_block">"कृपया वह ब्लॉक चुनें जिसे आप साझा करना चाहते हैं"</string>
     <string name="share_block_select_favorite_block_step_desc">"वह ब्लॉक चुनें जिसे आप साझा करना चाहते हैं"</string>
@@ -2265,7 +2265,7 @@ ACTION_VIEW
     <string name="share_view_information_step_name">जानकारी देखें</string>
     <string name="share_view_information_title_view_name">नाम देखें</string>
     <string name="share_view_message_uploading_view_data">दृश्य डेटा अपलोड करना</string>
-    <string name="share_view_review_information_step_desc">कृपया नीचे दी गई जानकारी की समीक्षा करें. यदि वे सभी सही हैं, तो \"Share\" पर क्लिक करें।</string>
+    <string name="share_view_review_information_step_desc">कृपया नीचे दी गई जानकारी की समीक्षा करें. यदि वे सभी सही हैं, तो \"साझा करें\" पर क्लिक करें।</string>
     <string name="share_view_review_information_step_name">जानकारी की समीक्षा करें</string>
     <string name="share_view_select_favorite_view_message_favorite_view">"कृपया वह दृश्य चुनें जिसे आप साझा करना चाहते हैं"</string>
     <string name="share_view_select_favorite_view_step_desc">"वह दृश्य चुनें जिसे आप साझा करना चाहते हैं"</string>
@@ -2545,7 +2545,7 @@ ACTION_VIEW
     <string name="about_changelog_title">बदलाव का</string>
     <string name="about_beta_changes_title">बीटा परिवर्तन</string>
     <string name="about_loading_title">डेटा प्राप्त हो रहा है…</string>
-    <string name="about_loading_subtitle">Don\'t चिंता करें, इसमें एक सेकंड से अधिक समय लगेगा।</string>
+    <string name="about_loading_subtitle">चिंता न करें, इसमें एक सेकंड से अधिक समय लगेगा।</string>
     <string name="about_jointelegram">हमारे टेलीग्राम से जुड़ें</string>
     <string name="link_github_release">https://github.com/write2mustaf-cpu/Sketchware-IA/releases</string>
     <string name="link_docs_url">https://t.me/SourceForging</string>
@@ -2668,8 +2668,8 @@ ACTION_VIEW
     <string name="resources_manager_xml_load_failed_message">\"%s\" \n में डेटा लोडिंग विफल रही, समस्या को मैन्युअल रूप से ठीक करने के लिए कृपया कोड संपादक खोलें</string>
     <string name="resources_manager_xml_load_failed_title">डेटा लोडिंग विफल</string>
     <string name="resources_manager_xml_important_note_title">महत्वपूर्ण नोट:</string>
-    <string name="resources_manager_xml_important_note_message_strings">`app_name` मान बदलने से सीधे इस project\'s एप्लिकेशन नाम पर असर पड़ेगा</string>
-    <string name="resources_manager_xml_important_note_message_colors">प्राथमिक रंग बदलने से बटन और हाइलाइट्स सहित ऐप\' की विज़ुअल थीम प्रभावित होगी</string>
+    <string name="resources_manager_xml_important_note_message_strings">`app_name` मान बदलने से इस प्रोजेक्ट के एप्लिकेशन नाम पर सीधे असर पड़ेगा</string>
+    <string name="resources_manager_xml_important_note_message_colors">प्राथमिक रंग बदलने से बटन और हाइलाइट्स सहित ऐप की विज़ुअल थीम प्रभावित होगी</string>
     <string name="resources_editor_unsaved_changes_message">आपके पास \"%s\"\n में सहेजे नहीं गए परिवर्तन हैं क्या आप छोड़ने से पहले अपने परिवर्तन सहेजना चाहते हैं?</string>
     <string name="resources_editor_unsaved_changes_message_variant_change">आपके पास \"%s\"\n में सहेजे नहीं गए परिवर्तन हैं क्या आप वैरिएंट बदलने से पहले अपने परिवर्तनों को सहेजना चाहते हैं?</string>
     <string name="save_to_collection">संग्रह में सहेजें</string>
@@ -3090,7 +3090,7 @@ ACTION_VIEW
     <string name="compile_log_no_log_available">कोई संकलन लॉग उपलब्ध नहीं है.</string>
     <string name="compile_log_project_unresolved">वर्तमान प्रोजेक्ट को हल करने में असमर्थ.</string>
     <string name="compile_log_empty_title">बहुत बढ़िया, ठीक करने के लिए कोई बग नहीं!</string>
-    <string name="compile_log_empty_message">Let\'s परियोजना पर काम करना जारी रखता है</string>
+    <string name="compile_log_empty_message">चलिए परियोजना पर काम करना जारी रखें</string>
     <string name="compile_log_action_format">प्रारूप विकल्प</string>
     <string name="compile_log_action_clear">संकलन लॉग साफ़ करें</string>
     <string name="compile_log_action_ai_explain">एआई के साथ समझाएं</string>
@@ -3107,10 +3107,10 @@ ACTION_VIEW
         <item quantity="one">उपयोग में कस्टम मेनिफेस्ट · %1$d लाइनें · वैध XML</item>
         <item quantity="other">उपयोग में कस्टम मेनिफेस्ट · %1$d लाइनें · वैध XML</item>
     </plurals>
-    <string name="manifest_manager_status_custom_invalid">कस्टम मेनिफेस्ट can\'t संकलित किया जा सकता है: %1$s</string>
+    <string name="manifest_manager_status_custom_invalid">कस्टम मेनिफेस्ट संकलित नहीं किया जा सकता: %1$s</string>
     <string name="manifest_manager_generating">वर्तमान मेनिफेस्ट जनरेट किया जा रहा है…</string>
     <string name="manifest_manager_generated_loaded">जनरेट किया गया मेनिफेस्ट कस्टम XML में लोड किया गया</string>
-    <string name="manifest_manager_generate_failed">Cann\'t मैनिफ़ेस्ट उत्पन्न करता है। %1$s</string>
+    <string name="manifest_manager_generate_failed">मैनिफ़ेस्ट उत्पन्न नहीं किया जा सका। %1$s</string>
     <string name="manifest_manager_action_edit">एक्सएमएल संपादित करें</string>
     <string name="manifest_manager_action_load_generated">जेनरेटेड मेनिफेस्ट के साथ बदलें</string>
     <string name="manifest_manager_load_generated_message">आपके कस्टम XML को अभी जनरेट किए गए मेनिफेस्ट स्केचवेयर द्वारा प्रतिस्थापित कर दिया जाएगा।</string>
@@ -3223,7 +3223,7 @@ ACTION_VIEW
     <string name="p2p_store_choose_icon">आइकन चुनें</string>
     <string name="p2p_store_name">नाम</string>
     <string name="p2p_store_bio">विवरण</string>
-    <string name="p2p_store_profile_public_note">आपकी प्रोफ़ाइल सार्वजनिक है: it\'s ने इस डिवाइस\'s कुंजी के साथ हस्ताक्षर किए और P2P नेटवर्क पर सभी के साथ साझा किया।</string>
+    <string name="p2p_store_profile_public_note">आपकी प्रोफ़ाइल सार्वजनिक है: इसे इस डिवाइस की कुंजी से हस्ताक्षरित किया गया है और P2P नेटवर्क पर सभी के साथ साझा किया गया है।</string>
     <string name="p2p_store_save_profile">प्रोफ़ाइल बचा</string>
     <string name="p2p_store_name_required">नाम डालें</string>
     <string name="p2p_store_saving">सहेजा जा रहा है…</string>
@@ -3237,13 +3237,13 @@ ACTION_VIEW
     <string name="p2p_store_choose_screenshots">स्क्रीनशॉट जोड़ें</string>
     <string name="p2p_store_version_name">संस्करण का नाम</string>
     <string name="p2p_store_version_code">संस्करण कोड</string>
-    <string name="p2p_store_version_notes">What\'s नया</string>
-    <string name="p2p_store_publish_note">Project\' का पूर्ण स्रोत इस डिवाइस से, पीयर टू पीयर साझा किया जाता है। साझा करते रहें ताकि अन्य लोग इसे डाउनलोड कर सकें; APK कभी शामिल नहीं होते.</string>
+    <string name="p2p_store_version_notes">नया क्या है</string>
+    <string name="p2p_store_publish_note">इस डिवाइस से प्रोजेक्ट का पूरा स्रोत पीयर-टू-पीयर साझा किया जाता है। साझा करते रहें ताकि अन्य लोग इसे डाउनलोड कर सकें; APK कभी शामिल नहीं होते।</string>
     <string name="p2p_store_choose_project">एक प्रोजेक्ट चुनें</string>
     <string name="p2p_store_title_required">एक शीर्षक दर्ज करें</string>
     <string name="p2p_store_publishing">प्रोजेक्ट को पैक करना और साझा करना…</string>
     <string name="p2p_store_published">प्रकाशित. जैसे ही नेटवर्क इसे उठाएगा, सहकर्मी इसे देखेंगे।</string>
-    <string name="p2p_store_publish_failed">Cann\'t प्रकाशित: %1$s</string>
+    <string name="p2p_store_publish_failed">प्रकाशित नहीं किया जा सका: %1$s</string>
     <string name="p2p_store_setting_sharing">अन्य उपयोगकर्ताओं के साथ साझा करें</string>
     <string name="p2p_store_setting_sharing_summary">इस डिवाइस के पास मौजूद प्रोजेक्ट और प्रोफ़ाइल को उन साथियों के पास अपलोड करें जो उनसे इसकी मांग करते हैं।</string>
     <string name="p2p_store_setting_wifi_only">केवल वाईफाई</string>
@@ -3253,7 +3253,7 @@ ACTION_VIEW
     <string name="p2p_store_clear_cache">डाउनलोड किया गया कैश साफ़ करें</string>
     <string name="p2p_store_cache_cleared">कैश साफ़ किया गया</string>
     <string name="p2p_store_identity">आपकी आईडी: %1$s</string>
-    <string name="p2p_store_privacy_note">कनेक्ट होने पर सहकर्मी इस डिवाइस\'s का आईपी पता देख सकते हैं, जैसा कि किसी भी पी2पी नेटवर्क में होता है। पसंद, पसंदीदा, दृश्य और डाउनलोड सार्वजनिक, हस्ताक्षरित ईवेंट हैं।</string>
+    <string name="p2p_store_privacy_note">कनेक्ट होने पर सहकर्मी इस डिवाइस का आईपी पता देख सकते हैं, जैसा कि किसी भी पी2पी नेटवर्क में होता है। पसंद, पसंदीदा, दृश्य और डाउनलोड सार्वजनिक, हस्ताक्षरित ईवेंट हैं।</string>
     <string name="ad_label">विज्ञापन</string>
     <string name="ad_loading">विज्ञापन लोड हो रहा है…</string>
     <string name="ad_native_icon">विज्ञापन चिह्न</string>
@@ -3618,7 +3618,7 @@ ACTION_VIEW
     <string name="settings_app_settings">ऐप सेटिंग</string>
     <string name="settings_app_settings_description">सामान्य ऐप सेटिंग बदलें</string>
     <string name="settings_open_working_directory">कार्यशील निर्देशिका खोलें</string>
-    <string name="settings_open_working_directory_description">स्केचवेयर IA\'s निर्देशिका खोलें और उसमें फ़ाइलें संपादित करें</string>
+    <string name="settings_open_working_directory_description">स्केचवेयर Sketchware IA निर्देशिका खोलें और उसमें फ़ाइलें संपादित करें</string>
     <string name="settings_sign_apk_testkey">टेस्टकी के साथ एक एपीके फ़ाइल पर हस्ताक्षर करें</string>
     <string name="settings_sign_apk_testkey_description">V4 तक टेस्टकी और हस्ताक्षर योजनाओं के साथ पहले से मौजूद एपीके फ़ाइल पर हस्ताक्षर करें</string>
     <string name="settings_select_entry_to_modify">संशोधित करने के लिए एक प्रविष्टि का चयन करें</string>
@@ -3656,8 +3656,8 @@ ACTION_VIEW
     <string name="settings_actions_title">कार्रवाई</string>
     <string name="settings_attention_title">ध्यान</string>
     <string name="settings_selector_name_locked">आप इस चयनकर्ता का नाम नहीं बदल सकते</string>
-    <string name="settings_selector_name_required">कृपया चयनकर्ता\'s नाम टाइप करें</string>
-    <string name="settings_selector_title_required">कृपया चयनकर्ता\'s शीर्षक टाइप करें</string>
+    <string name="settings_selector_name_required">कृपया चयनकर्ता का नाम टाइप करें</string>
+    <string name="settings_selector_title_required">कृपया चयनकर्ता का शीर्षक टाइप करें</string>
     <string name="settings_selector_name_exists">इस नाम का एक आइटम पहले से मौजूद है</string>
     <string name="settings_select_json_selector_file">.json चयनकर्ता फ़ाइल चुनें</string>
     <string name="settings_exported_in">%1$s में निर्यात किया गया</string>
@@ -3709,7 +3709,7 @@ ACTION_VIEW
     <string name="ui_block_import_e_g_android_view_view">आयात को अवरुद्ध करें (उदा., android.view.View)</string>
     <string name="ui_block_name">ब्लॉक का नाम</string>
     <string name="ui_build_settings">सेटिंग्स बनाएँ</string>
-    <string name="ui_classpath_separated_by">क्लासपाथ \':\' द्वारा अलग किया गया</string>
+    <string name="ui_classpath_separated_by">क्लासपाथ : से अलग किया गया</string>
     <string name="ui_color_preview">रंग पूर्वावलोकन:</string>
     <string name="ui_color_hex_code">रंग हेक्स कोड</string>
     <string name="ui_color_name">रंग का नाम</string>
@@ -3723,7 +3723,7 @@ ACTION_VIEW
     <string name="ui_custom_import_2">कस्टम आयात</string>
     <string name="ui_custom_value">कस्टम मूल्य</string>
     <string name="ui_descending_z_a">अवरोही (जेड-ए)</string>
-    <string name="ui_don_t_include_http_legacy_28_dex">Don\'t में http-legacy-28.dex शामिल है</string>
+    <string name="ui_don_t_include_http_legacy_28_dex">http-legacy-28.dex शामिल न करें</string>
     <string name="ui_drag_here_to_delete">हटाने के लिए यहां खींचें</string>
     <string name="ui_either_enter_a_hex_color_code_or_pick_a_color_fr">या तो एक हेक्स रंग कोड दर्ज करें या नीचे दी गई सूची से एक रंग चुनें।</string>
     <string name="ui_enable_dynamic_colors">गतिशील रंग सक्षम करें</string>
@@ -3846,8 +3846,8 @@ ACTION_VIEW
     <string name="ui_release_to_delete">हटाने के लिए रिलीज़ करें</string>
     <string name="ui_drop_to_delete">हटाने के लिए छोड़ें</string>
     <string name="ui_understood">समझा</string>
-    <string name="ui_aab_signing_note">जेनरेट की गई .aab फ़ाइल पर हस्ताक्षर होना चाहिए।\nअपने कीस्टोर को /इंटरनल स्टोरेज/स्केचवेयर/कीस्टोर/रिलीज़_की.jks पर कॉपी करें और उपनाम\' पासवर्ड दर्ज करें।</string>
-    <string name="ui_apk_signing_note">एपीके पर हस्ताक्षर करने के लिए, आपको एक कीस्टोर की आवश्यकता होती है। अपने पहले से बनाए गए पासवर्ड का उपयोग करें, और इसे /आंतरिक स्टोरेज/स्केचवेयर/कीस्टोर/रिलीज_की.जेकेएस पर कॉपी करें और उपनाम\'s पासवर्ड दर्ज करें।\n\nध्यान दें कि यह केवल साइनिंग स्कीम V1 का उपयोग करके आपके एपीके पर हस्ताक्षर करता है, उदाहरण के लिए एंड्रॉइड 11+ को लक्षित करने के लिए, किसी तृतीय-पक्ष टूल का उपयोग करें (अभी के लिए)।</string>
+    <string name="ui_aab_signing_note">जेनरेट की गई .aab फ़ाइल पर हस्ताक्षर होना चाहिए।\nअपने कीस्टोर को /इंटरनल स्टोरेज/स्केचवेयर/कीस्टोर/रिलीज़_की.jks पर कॉपी करें और उपनाम पासवर्ड दर्ज करें।</string>
+    <string name="ui_apk_signing_note">एपीके पर हस्ताक्षर करने के लिए, आपको एक कीस्टोर की आवश्यकता होती है। अपने पहले से बनाए गए पासवर्ड का उपयोग करें, और इसे /आंतरिक स्टोरेज/स्केचवेयर/कीस्टोर/रिलीज_की.जेकेएस पर कॉपी करें और उपनाम पासवर्ड दर्ज करें।\n\nध्यान दें कि यह केवल साइनिंग स्कीम V1 का उपयोग करके आपके एपीके पर हस्ताक्षर करता है, उदाहरण के लिए एंड्रॉइड 11+ को लक्षित करने के लिए, किसी तृतीय-पक्ष टूल का उपयोग करें (अभी के लिए)।</string>
     <string name="ui_empty_recycle_bin_message">क्या आप वाकई रीसायकल बिन खाली करना चाहते हैं? अंदर के ब्लॉक स्थायी रूप से हटा दिए जाएंगे, आप उन्हें पुनर्प्राप्त नहीं कर सकते!</string>
     <string name="ui_empty">खाली</string>
     <string name="ui_delete_block_title">ब्लॉक हटाएं?</string>
@@ -4081,8 +4081,8 @@ ACTION_VIEW
     <string name="ui_reset_permissions">अनुमतियाँ रीसेट करें</string>
     <string name="ui_reset_excluded_built_in_libraries_this_action_ca">बहिष्कृत अंतर्निर्मित लाइब्रेरीज़ को रीसेट करें? इस एक्शन को वापस नहीं किया जा सकता।</string>
     <string name="ui_reset_to_default_complete">डिफ़ॉल्ट पूर्ण पर रीसेट करें.</string>
-    <string name="ui_couldn_t_acquire_root_access">Cann\'t रूट एक्सेस प्राप्त कर सकता है</string>
-    <string name="ui_couldn_t_load_font">Cann\'t फ़ॉन्ट लोड करें</string>
+    <string name="ui_couldn_t_acquire_root_access">रूट एक्सेस प्राप्त नहीं किया जा सका</string>
+    <string name="ui_couldn_t_load_font">फ़ॉन्ट लोड नहीं किया जा सका</string>
     <string name="ui_main_activity_cannot_be_deleted">मुख्य गतिविधि को हटाया नहीं जा सकता</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">आपका उपकरण क्रॉप क्रिया का समर्थन नहीं करता है!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">मॉडल आयात करने में असमर्थ.</string>
@@ -4155,7 +4155,7 @@ ACTION_VIEW
     <string name="ui_automatically_installs_project_apks_after_buildi">रूट एक्सेस का उपयोग करके निर्माण के बाद स्वचालित रूप से प्रोजेक्ट एपीके इंस्टॉल करता है।</string>
     <string name="ui_opens_projects_automatically_after_auto_installa">रूट का उपयोग करके ऑटो-इंस्टॉलेशन के बाद प्रोजेक्ट स्वचालित रूप से खुलता है।</string>
     <string name="ui_enables_custom_version_code_and_name_for_project">परियोजनाओं के लिए कस्टम संस्करण कोड और नाम सक्षम करता है।</string>
-    <string name="ui_enables_syntax_highlighting_while_editing_blocks">ब्लॉक\' टेक्स्ट पैरामीटर संपादित करते समय सिंटैक्स हाइलाइटिंग सक्षम करता है।</string>
+    <string name="ui_enables_syntax_highlighting_while_editing_blocks">ब्लॉक टेक्स्ट पैरामीटर संपादित करते समय सिंटैक्स हाइलाइटिंग सक्षम करता है।</string>
     <string name="ui_default_is_projectname_v_versionname_pkgname_ver">डिफ़ॉल्ट \"$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\" है</string>
     <string name="ui_please_fill_in_all_fields">कृपया सभी स्थानों को भरें</string>
     <string name="ui_renamed_successfully">सफलतापूर्वक नाम बदला गया</string>
@@ -4165,8 +4165,8 @@ ACTION_VIEW
     <string name="ui_only_xml_files_can_be_edited">केवल XML फ़ाइलें संपादित की जा सकती हैं</string>
     <string name="ui_array_name_input_is_empty">सरणी नाम इनपुट खाली है</string>
     <string name="ui_blocks_imported">ब्लॉक आयातित!</string>
-    <string name="ui_couldn_t_save_image">Cann\'t छवि सहेजें</string>
-    <string name="ui_don_t_copy">Don\'t कॉपी</string>
+    <string name="ui_couldn_t_save_image">छवि सहेजी नहीं जा सकी</string>
+    <string name="ui_don_t_copy">कॉपी न करें</string>
     <string name="ui_file_was_created_successfully">फ़ाइल सफलतापूर्वक बनाई गई</string>
     <string name="ui_invalid_name">अमान्य नाम</string>
     <string name="ui_open_blocks">ब्लॉक खोलें</string>
@@ -4178,23 +4178,23 @@ ACTION_VIEW
     <string name="ui_theme_name_input_is_empty">थीम का नाम इनपुट खाली है</string>
     <string name="ui_your_code_contains_incorrectly_nested_parenthese">आपके कोड में गलत तरीके से नेस्टेड कोष्ठक हैं</string>
     <string name="ui_new_variable">+ नया वेरिएबल</string>
-    <string name="ui_apk_doesn_t_exist_anymore">APK don\'t अब मौजूद नहीं है</string>
+    <string name="ui_apk_doesn_t_exist_anymore">APK अब मौजूद नहीं है</string>
     <string name="ui_apk_not_built_yet">एपीके अभी तक नहीं बना है.</string>
     <string name="ui_activity_was_not_defined_in_androidmanifest">AndroidManifest में गतिविधि परिभाषित नहीं की गई थी.</string>
     <string name="ui_array_type_not_selected">सारणी प्रकार चयनित नहीं है</string>
     <string name="ui_build_canceled">निर्माण रद्द कर दिया गया.</string>
     <string name="ui_build_is_already_in_progress">निर्माण पहले से ही प्रगति पर है.</string>
     <string name="ui_built_apk_not_found">निर्मित एपीके नहीं मिला.</string>
-    <string name="ui_can_t_open_corrupt_block">Can\'t भ्रष्ट ब्लॉक खोलें</string>
-    <string name="ui_can_t_open_corrupt_more_block">Can\'t भ्रष्ट अधिक ब्लॉक खोलें</string>
-    <string name="ui_couldn_t_launch_project_either_not_installed_or_">Cann\'t लॉन्च प्रोजेक्ट, या तो इंस्टॉल नहीं है या लॉन्चर गतिविधि के साथ नहीं है।</string>
-    <string name="ui_couldn_t_parse_app_settings_restoring_defaults">Cann\'t ऐप सेटिंग्स को पार्स कर सकता है! डिफ़ॉल्ट पुनर्स्थापित करना.</string>
+    <string name="ui_can_t_open_corrupt_block">भ्रष्ट ब्लॉक नहीं खोला जा सका</string>
+    <string name="ui_can_t_open_corrupt_more_block">भ्रष्ट अधिक ब्लॉक नहीं खोला जा सका</string>
+    <string name="ui_couldn_t_launch_project_either_not_installed_or_">प्रोजेक्ट लॉन्च नहीं किया जा सका, या तो इंस्टॉल नहीं है या लॉन्चर गतिविधि के साथ नहीं है।</string>
+    <string name="ui_couldn_t_parse_app_settings_restoring_defaults">ऐप सेटिंग्स पार्स नहीं की जा सकीं! डिफ़ॉल्ट पुनर्स्थापित किए जा रहे हैं।</string>
     <string name="ui_created_file_successfully">फ़ाइल सफलतापूर्वक बनाई गई</string>
     <string name="ui_created_folder_successfully">फ़ोल्डर सफलतापूर्वक बनाया गया</string>
     <string name="ui_custom_2">रिवाज़</string>
     <string name="ui_default">गलती करना</string>
     <string name="ui_defaults">चूक</string>
-    <string name="ui_don_t_forget_to_enable_d8_to_be_able_to_compile_">Don\'t जावा 8+ कोड संकलित करने में सक्षम होने के लिए D8 को सक्षम करना भूल गया</string>
+    <string name="ui_don_t_forget_to_enable_d8_to_be_able_to_compile_">जावा 8+ कोड संकलित करने के लिए D8 सक्षम करना न भूलें</string>
     <string name="ui_done_cleaning_temporary_files">अस्थायी फ़ाइलों की सफ़ाई पूरी हो गई!</string>
     <string name="ui_error_interstitialad">त्रुटि: इंटरस्टिशियलविज्ञापन</string>
     <string name="ui_error_your_code_contains_incorrectly_nested_pare">त्रुटि: आपके कोड में गलत तरीके से नेस्टेड कोष्ठक हैं</string>
@@ -4236,7 +4236,7 @@ ACTION_VIEW
     <string name="ui_temporary_files_removed">अस्थायी फ़ाइलें हटा दी गईं.</string>
     <string name="ui_this_block_already_exists_in_your_collection">यह ब्लॉक आपके संग्रह में पहले से मौजूद है</string>
     <string name="ui_this_block_is_missing">यह ब्लॉक गायब है</string>
-    <string name="ui_warning_font_doesn_t_seem_to_be_valid">चेतावनी: फ़ॉन्ट don\'t मान्य प्रतीत होता है</string>
+    <string name="ui_warning_font_doesn_t_seem_to_be_valid">चेतावनी: फ़ॉन्ट मान्य नहीं प्रतीत होता है</string>
     <string name="ui_xml_name_is_required">XML नाम आवश्यक है</string>
     <string name="ui_content_is_null">सामग्री शून्य है</string>
     <string name="ui_reference_is_required">संदर्भ आवश्यक है</string>
@@ -4250,15 +4250,15 @@ ACTION_VIEW
     <string name="ui_successfully_removed_activity">AndroidManifest से गतिविधि %1$s को सफलतापूर्वक हटा दिया गया</string>
     <string name="ui_successfully_added_service">%1$s को AndroidManifest में सेवा के रूप में सफलतापूर्वक जोड़ा गया</string>
     <string name="ui_successfully_removed_service">AndroidManifest से सेवा %1$s को सफलतापूर्वक हटा दिया गया</string>
-    <string name="ui_couldn_t_import_file">Cann\'t फ़ाइल आयात करें! [</string>
-    <string name="ui_couldn_t_import_library">Cann\'t लाइब्रेरी आयात कर सकता है! [</string>
-    <string name="ui_couldn_t_import_resource">Cann\'t संसाधन आयात करें! [</string>
+    <string name="ui_couldn_t_import_file">फ़ाइल आयात नहीं की जा सकी! [</string>
+    <string name="ui_couldn_t_import_library">लाइब्रेरी आयात नहीं की जा सकी! [</string>
+    <string name="ui_couldn_t_import_resource">संसाधन आयात नहीं किया जा सका! [</string>
     <string name="ui_failed_to_copy_backup">बैकअप फ़ाइल को अस्थायी स्थान पर कॉपी करने में विफल: </string>
     <string name="ui_could_not_open_installer">इंस्टॉलर नहीं खुल सका: </string>
     <string name="ui_restored_successfully_refresh">सफलतापूर्वक पुनर्स्थापित किया गया. प्रोजेक्ट देखने के लिए रीफ़्रेश करें</string>
     <string name="ui_successfully_created_backup_to">इसका बैकअप सफलतापूर्वक बनाया गया: </string>
     <string name="ui_error_prefix">गलती: </string>
-    <string name="ui_couldn_t_restore">Cann\'t पुनर्स्थापित करें: </string>
+    <string name="ui_couldn_t_restore">पुनर्स्थापित नहीं किया जा सका: </string>
     <string name="ui_failed_to_get_custom_blocks">कस्टम ब्लॉक प्राप्त करने में विफल: </string>
     <string name="ui_failed_to_get_custom_blocks_for_project">प्रोजेक्ट %1$s: %2$s के लिए कस्टम ब्लॉक प्राप्त करने में विफल</string>
     <string name="ui_failed_to_play_sound">ध्वनि चलाने में विफल: </string>
@@ -4278,9 +4278,9 @@ ACTION_VIEW
     <string name="ui_invalid_widget_type">अमान्य विजेट प्रकार: </string>
     <string name="ui_invalid_type_format_for_widget">विजेट के लिए अमान्य प्रकार का प्रारूप: </string>
     <string name="ui_failed_prefix">असफल: </string>
-    <string name="ui_couldn_t_parse_palette_color">Cann\'t कस्टम ब्लॉक पैलेट का रंग पार्स कर सकता है #</string>
+    <string name="ui_couldn_t_parse_palette_color">कस्टम ब्लॉक पैलेट का रंग पार्स नहीं किया जा सका #</string>
     <string name="ui_error_loading_palette">कस्टम ब्लॉक पैलेट लोड करते समय त्रुटि हुई: </string>
-    <string name="ui_couldn_t_update_build_gradle">Cann\'t अपडेट बिल्ड.ग्रेडल: </string>
+    <string name="ui_couldn_t_update_build_gradle">build.gradle अपडेट नहीं किया जा सका: </string>
     <string name="ui_invalid_manifest_value">विशेषता # में अमान्य AndroidManifest विशेषता इंजेक्शन मान</string>
     <string name="ui_invalid_manifest_name">विशेषता # में अमान्य AndroidManifest विशेषता इंजेक्शन नाम</string>
     <string name="ui_found_invalid_name_type">कस्टम इवेंट में अमान्य नाम डेटा प्रकार मिला #</string>
@@ -4294,7 +4294,7 @@ ACTION_VIEW
     <string name="ui_invalid_palette_index_type">कस्टम ब्लॉक पैलेट में अमान्य पैलेट इंडेक्स मान प्रकार #</string>
     <string name="ui_invalid_palette_number">कस्टम ब्लॉक में अमान्य पैलेट नंबर #</string>
     <string name="ui_invalid_palette_number_type">कस्टम ब्लॉक में अमान्य पैलेट संख्या मान प्रकार #</string>
-    <string name="ui_configure_firebase_first">पहले फ़ायरबेस सेटिंग्स कॉन्फ़िगर करें, या तो google-services.json आयात करके, या मैन्युअल रूप से project\'s विवरण दर्ज करके।</string>
+    <string name="ui_configure_firebase_first">पहले फ़ायरबेस सेटिंग्स कॉन्फ़िगर करें, या तो google-services.json आयात करके, या मैन्युअल रूप से प्रोजेक्ट का विवरण दर्ज करके।</string>
     <string name="ui_circular_dependency_found">\"%1$s\" में सर्कुलर निर्भरता पाई गई
 कृपया सहेजने से पहले समस्या का समाधान करें</string>
     <string name="ui_failed_to_format_xml">XML फ़ाइल को फ़ॉर्मेट करने में विफल</string>
@@ -4333,13 +4333,13 @@ ACTION_VIEW
     <string name="ui_invalid_additional_variable_in_component">कस्टम घटक में अमान्य अतिरिक्त चर प्रविष्टि #</string>
     <string name="ui_invalid_name_in_component">कस्टम घटक में अमान्य नाम प्रविष्टि #</string>
     <string name="ui_invalid_imports_in_component">कस्टम घटक में अमान्य आयात प्रविष्टि #</string>
-    <string name="ui_couldn_t_read_components_file">Cann\'t कस्टम घटक फ़ाइल पढ़ सकता है: </string>
+    <string name="ui_couldn_t_read_components_file">कस्टम घटक फ़ाइल पढ़ी नहीं जा सकी: </string>
     <string name="ui_found_invalid_custom_variable">कस्टम वेरिएबल का अमान्य डेटा मिला #</string>
     <string name="ui_custom_block_invalid_spec_type">वर्तमान पैलेट के कस्टम ब्लॉक #%1$s में अमान्य विशिष्ट डेटा प्रकार है</string>
     <string name="ui_custom_block_invalid_name_type">वर्तमान पैलेट के कस्टम ब्लॉक #%1$s में अमान्य नाम डेटा प्रकार है</string>
     <string name="ui_custom_block_invalid_block_type">वर्तमान पैलेट के कस्टम ब्लॉक #%1$s में एक अमान्य ब्लॉक प्रकार डेटा प्रकार है</string>
     <string name="ui_custom_block_invalid_palette_type">वर्तमान पैलेट के कस्टम ब्लॉक #%1$s में एक अमान्य ब्लॉक पैलेट डेटा प्रकार है</string>
-    <string name="ui_downloaded_but_dex_failed">डाउनलोड किया गया, लेकिन %1$s को DEX में परिवर्तित नहीं किया जा सका। प्रोजेक्ट का निर्माण इसे फिर से रूपांतरित करता है या कहता है कि यह \'t क्यों कर सकता है।</string>
+    <string name="ui_downloaded_but_dex_failed">डाउनलोड किया गया, लेकिन %1$s को DEX में परिवर्तित नहीं किया जा सका। प्रोजेक्ट का निर्माण इसे फिर से रूपांतरित करता है या कहता है कि यह क्यों नहीं कर सकता।</string>
     <string name="ui_invalid_variable_name_in_component">कस्टम घटक में अमान्य चर नाम प्रविष्टि #</string>
     <string name="ui_syntax_error_details">सिंटैक्स त्रुटि विवरण</string>
     <string name="ui_enter_lottie_animation_name">लोटी एनीमेशन नाम दर्ज करें</string>
@@ -4360,16 +4360,16 @@ ACTION_VIEW
     <string name="ui_angle_bracket_not_matched">कोण ब्रैकेट का मिलान नहीं हुआ</string>
     <string name="ui_box_bracket_not_matched">बॉक्स ब्रैकेट का मिलान नहीं हुआ</string>
     <string name="ui_invalid_variable_data_type">अमान्य वैरिएबल डेटा प्रकार</string>
-    <string name="ui_spaces_aren_t_allowed_to_prevent_crashes">दुर्घटनाओं को रोकने के लिए रिक्त स्थान \'t की अनुमति है</string>
+    <string name="ui_spaces_aren_t_allowed_to_prevent_crashes">दुर्घटनाओं को रोकने के लिए रिक्त स्थान की अनुमति नहीं है</string>
     <string name="ui_only_use_letters_a_za_z_numbers_and_special_char">केवल अक्षरों (a-zA-Z), संख्याओं और विशेष वर्णों (_) का उपयोग करें</string>
-    <string name="ui_type_can_t_be_empty">टाइप करें can\'t खाली हो</string>
-    <string name="ui_name_can_t_be_empty">नाम can\'t खाली हो सकता है</string>
+    <string name="ui_type_can_t_be_empty">टाइप खाली नहीं हो सकता</string>
+    <string name="ui_name_can_t_be_empty">नाम खाली नहीं हो सकता</string>
     <string name="ui_this_block_menu_was_initially_used_to_parse_reso">इस ब्लॉक मेनू का उपयोग शुरू में संसाधन मूल्यों को पार्स करने के लिए किया गया था, लेकिन यह बहुत भारी I/O था और इसके कारण इसे हटा दिया गया है। कृपया इसके बजाय कोड संपादक का उपयोग करें।</string>
     <string name="ui_custom_activities">कस्टम गतिविधियाँ</string>
     <string name="ui_scene">दृश्य</string>
     <string name="ui_collision">टक्कर</string>
     <string name="ui_event_type">इवेंट प्रकार:</string>
-    <string name="ui_other_object_s_collision_tag_blank_any">अन्य object\'s टकराव टैग (रिक्त = कोई भी):</string>
+    <string name="ui_other_object_s_collision_tag_blank_any">अन्य ऑब्जेक्ट टकराव टैग (रिक्त = कोई भी):</string>
     <string name="ui_action">कार्रवाई</string>
     <string name="ui_empty_scene_drag_objects_from_the_palette_onto_t">खाली दृश्य. वस्तुओं को पैलेट से मंच पर खींचें।</string>
     <string name="ui_landscape_mode">लैंडस्केप मोड</string>
@@ -4396,10 +4396,10 @@ ACTION_VIEW
     <string name="ui_stringfog_is_disabled">स्ट्रिंगफॉग अक्षम है</string>
     <string name="ui_import_custom_blocks_to">कस्टम ब्लॉक आयात करें</string>
     <string name="ui_you_haven_t_used_any_custom_blocks_in_this_proje">आपने इस प्रोजेक्ट में किसी भी कस्टम ब्लॉक का उपयोग किया है</string>
-    <string name="ui_alias_can_t_be_empty">उपनाम can\'t खाली हो सकता है</string>
-    <string name="ui_keystore_password_can_t_be_empty">कीस्टोर पासवर्ड can\'t खाली हो सकता है</string>
-    <string name="ui_alias_password_can_t_be_empty">उपनाम पासवर्ड can\'t खाली हो सकता है</string>
-    <string name="ui_algorithm_can_t_be_empty">एल्गोरिदम can\'t खाली हो सकता है</string>
+    <string name="ui_alias_can_t_be_empty">उपनाम खाली नहीं हो सकता</string>
+    <string name="ui_keystore_password_can_t_be_empty">कीस्टोर पासवर्ड खाली नहीं हो सकता</string>
+    <string name="ui_alias_password_can_t_be_empty">उपनाम पासवर्ड खाली नहीं हो सकता</string>
+    <string name="ui_algorithm_can_t_be_empty">एल्गोरिदम खाली नहीं हो सकता</string>
     <string name="ui_for_multiple_package_names_separate_them_with_a_">एकाधिक पैकेज नामों के लिए, उन्हें अल्पविराम (,) से अलग करें।</string>
     <string name="ui_invalid_block_name_entry">(अमान्य ब्लॉक नाम प्रविष्टि)</string>
     <string name="ui_invalid_block_spec_entry">(अमान्य ब्लॉक विशिष्टता प्रविष्टि)</string>
@@ -4438,16 +4438,16 @@ ACTION_VIEW
     <string name="ui_no_compile_errors_saved">अभी तक कोई संकलन त्रुटियाँ सहेजी नहीं गई हैं।</string>
     <string name="ui_unable_to_read_compile_log_preview">संकलित लॉग पूर्वावलोकन पढ़ने में असमर्थ: </string>
     <string name="ui_unknown_error">अज्ञात त्रुटि</string>
-    <string name="ui_backup_couldnt_unzip_studio">Cann\'t एंड्रॉइड स्टूडियो बैकअप को अनज़िप कर सकता है।</string>
-    <string name="ui_backup_couldnt_find_studio_project">Cann\'t बैकअप में एक एंड्रॉइड स्टूडियो प्रोजेक्ट ढूंढ सकता है।</string>
-    <string name="ui_backup_couldnt_write_studio_metadata">Cann\'t एंड्रॉइड स्टूडियो प्रोजेक्ट मेटाडेटा फ़ाइल में लिख सकता है।</string>
-    <string name="ui_backup_couldnt_read_project">Cann\'t प्रोजेक्ट फ़ाइल को पढ़ सकता है।</string>
-    <string name="ui_backup_couldnt_write_project">Cann\'t प्रोजेक्ट फ़ाइल में लिख सकता है।</string>
+    <string name="ui_backup_couldnt_unzip_studio">एंड्रॉइड स्टूडियो बैकअप अनज़िप नहीं किया जा सका।</string>
+    <string name="ui_backup_couldnt_find_studio_project">बैकअप में एंड्रॉइड स्टूडियो प्रोजेक्ट नहीं मिला।</string>
+    <string name="ui_backup_couldnt_write_studio_metadata">एंड्रॉइड स्टूडियो प्रोजेक्ट मेटाडेटा फ़ाइल में लिखा नहीं जा सका।</string>
+    <string name="ui_backup_couldnt_read_project">प्रोजेक्ट फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="ui_backup_couldnt_write_project">प्रोजेक्ट फ़ाइल में लिखा नहीं जा सका।</string>
     <string name="ui_missing_build_directory_message">भवन निर्माण के लिए महत्वपूर्ण एक निर्देशिका गायब है। यदि आप चाहें तो स्केचवेयर IA %1$s बनाने का प्रयास कर सकता है।</string>
     <string name="ui_missing_build_file_message">भवन निर्माण के लिए आवश्यक एक फाइल गायब है। सही फ़ाइल को %1$s पर वापस रखें और पुनः निर्माण का प्रयास करें।</string>
     <string name="ui_incorrect_password_or_corrupt_keystore">या तो गलत पासवर्ड दर्ज किया गया था, या आपका कुंजी भंडार दूषित है।</string>
-    <string name="ui_couldn_t_delete_file">Cann\'t फ़ाइल हटाएँ </string>
-    <string name="ui_api_key_cannot_be_empty">एपीआई कुंजी can\'t खाली हो सकती है!</string>
+    <string name="ui_couldn_t_delete_file">फ़ाइल हटाई नहीं जा सकी </string>
+    <string name="ui_api_key_cannot_be_empty">एपीआई कुंजी खाली नहीं हो सकती!</string>
     <string name="ui_image_download_failed">छवि डाउनलोड विफल रहा.</string>
     <string name="ui_pinterest_search_failed">कोड %1$s के साथ Pinterest खोज विफल रही।</string>
     <string name="ui_pinterest_bootstrap_failed">Pinterest बूटस्ट्रैप कोड %1$s के साथ विफल रहा।</string>
@@ -4486,7 +4486,7 @@ ACTION_VIEW
     <string name="hint_initializer_example">प्रारंभकर्ता, उदा. नई फ़ाइल() (वैकल्पिक)</string>
     <string name="hint_keystore_algorithm_example">उदाहरण: SHA256withRSA</string>
     <string name="helper_moreblock_type_syntax">कस्टम मोरब्लॉक प्रकार(एस) के लिए (moreblockName[type|typeName] or\nmoreblockName[type|typeName|typeCode]) का उपयोग करें</string>
-    <string name="helper_m_name_without_percent" formatted="false">m.नाम (% sign के बिना)</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.नाम (% चिह्न के बिना)</string>
     <string name="helper_custom_component_variable_name">क्लास फ़ील्ड्स में उपयोग किया जाने वाला वास्तविक वेरिएबल नाम (उदाहरण के लिए, \'private VariableName name\').\n\'Additional Variable\' सुविधाओं का सही ढंग से उपयोग करने के लिए इसे घटक नाम के अनुरूप रखें।</string>
     <string name="helper_custom_component_additional_fields">आपकी कक्षा में एकाधिक फ़ील्ड जोड़ने की अनुमति देता है। \n घटक नाम के लिए प्लेसहोल्डर के रूप में \'###\' का उपयोग करें।</string>
     <string name="helper_custom_component_initializer">किसी भी अतिरिक्त जोड़े गए वेरिएबल को प्रारंभ करने के लिए इसका उपयोग करें। \n घटक नाम के लिए प्लेसहोल्डर के रूप में \'###\' का उपयोग करें।</string>
@@ -4505,7 +4505,7 @@ ACTION_VIEW
     <string name="ui_level">स्तर </string>
     <string name="ui_reset_appcompat_attrs">क्या आप वाकई इसके लिए एपकॉम्पैट विशेषताओं को रीसेट करना चाहते हैं? </string>
     <string name="ui_released_on">इस दिन जारी किया गया: </string>
-    <string name="ui_couldn_t_get">Cann\'t मिल सकता है </string>
+    <string name="ui_couldn_t_get">प्राप्त नहीं किया जा सका </string>
     <string name="ui_failed_to_parse_json_message">फ़ाइल %2$s से %1$s को पार्स करने में विफल। पुरानी फ़ाइल का नाम बदलकर %3$s.bak करके ठीक करें? यदि नहीं, तो कोई %4$s का उपयोग नहीं किया जाएगा।</string>
     <string name="ui_select_backups_to_restore">पुनर्स्थापित करने के लिए बैकअप का चयन करें (</string>
     <string name="ui_blocks_count">ब्लॉक: </string>
@@ -4566,7 +4566,7 @@ ACTION_VIEW
     <string name="ai_layout_error_too_many_views">बहुत अधिक दृश्य (%1$s); लेआउट को 120 दृश्यों के अंतर्गत रखें।</string>
     <string name="ai_layout_error_single_child">\"%1$s\" देखें: एक %2$s बिल्कुल एक बच्चा लेता है, इसमें %3$s है। उन्हें LinearLayout में लपेटें।</string>
     <string name="ai_layout_error_text_input_child">\"%1$s\" देखें: एक TextInputLayout चाइल्ड एक TextInputEditText होना चाहिए।</string>
-    <string name="ai_layout_error_relative_cycle">\"%1$s\" के बच्चे: %2$s सापेक्ष नियम \"%3$s\" के चारों ओर एक वृत्त बनाते हैं; रिलेटिवलेआउट can\'t उसका समाधान कर सकता है।</string>
+    <string name="ai_layout_error_relative_cycle">\"%1$s\" के बच्चे: %2$s सापेक्ष नियम \"%3$s\" के चारों ओर एक वृत्त बनाते हैं; रिलेटिवलेआउट इसका समाधान नहीं कर सकता।</string>
     <string name="ui_backup_directory_hint">/आंतरिक भंडारण/ के अंदर निर्देशिका, उदा. .स्केचवेयर/बैकअप</string>
     <string name="ui_default_hint_text">मूलपाठ</string>
     <string name="ui_default_switch_label">बदलना</string>
@@ -4583,7 +4583,7 @@ ACTION_VIEW
     <string name="ui_import_too_large">बैकअप फ़ाइल बहुत बड़ी है</string>
     <string name="ui_backup_android_studio_folder_not_found">एंड्रॉइड स्टूडियो प्रोजेक्ट फ़ोल्डर नहीं मिला</string>
     <string name="ui_backup_project_id_exists">प्रोजेक्ट आईडी पहले से मौजूद है</string>
-    <string name="ui_backup_couldnt_unzip">Cann\'t बैकअप को अनज़िप कर सकता है</string>
+    <string name="ui_backup_couldnt_unzip">बैकअप अनज़िप नहीं किया जा सका</string>
     <string name="chat_add_api_key_short">एपीआई कुंजी जोड़ें</string>
     <string name="ia_base_url_requires_https">सार्वजनिक प्रदाता के लिए HTTPS का उपयोग करें। HTTP की अनुमति केवल स्थानीय पतों के लिए है।</string>
     <string name="main_drawer_title_sham_cash">दिखावा नकद</string>
@@ -4906,7 +4906,7 @@ ACTION_VIEW
     <string name="ui_release_to_see_actions">कार्रवाइयां देखने के लिए रिलीज़ करें</string>
     <string name="ui_widget_id_hint">विजेट आईडी</string>
     <string name="ui_not_found_in_strings">strings.xml में नहीं मिला</string>
-    <string name="ui_error_package_info">किसी तरह \'t को पैकेज की जानकारी नहीं मिल सकी। स्टैक ट्रेस:\n</string>
+    <string name="ui_error_package_info">किसी तरह पैकेज की जानकारी नहीं मिल सकी। स्टैक ट्रेस:\n</string>
     <string name="ui_aab_saved_path">आप जेनरेट की गई, हस्ताक्षरित AAB फ़ाइल यहां पा सकते हैं:\n</string>
     <plurals name="ui_attributes_count">
         <item quantity="one">%1$d विशेषताएँ</item>
@@ -4914,7 +4914,8 @@ ACTION_VIEW
     </plurals>
     <string name="ui_edit_item">आइटम संपादित करें</string>
     <string name="ui_edit_attribute">विशेषता संपादित करें</string>
-    <string name="ui_changelog_error">We\'ने कुछ गड़बड़ कर दी है, असुविधा के लिए खेद है!\n</string>
+    <string name="ui_changelog_error">हमने कुछ गड़बड़ कर दी है, असुविधा के लिए खेद है!
+</string>
     <string name="ui_named_attributes">%1$s विशेषताएँ</string>
     <string name="ui_create_new_item">नया आइटम बनाएं</string>
     <string name="ui_create_new_attribute">नई विशेषता बनाएं</string>

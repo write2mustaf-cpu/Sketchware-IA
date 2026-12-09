@@ -1268,7 +1268,7 @@
     <string name="design_actionbar_title_manager_view">Менеджер просмотра</string>
     <string name="design_actionbar_title_manager_resources">Редактор ресурсов</string>
     <string name="resource_manager_no_list_title">Здесь нет %s</string>
-    <string name="resource_manager_no_list_body">У вас здесь пока нет \' %s, попробуйте создать его.</string>
+    <string name="resource_manager_no_list_body">У вас здесь пока нет %s, попробуйте создать его.</string>
     <string name="design_actionbar_title_show_source_code">Показать встроенный исходный код</string>
     <string name="design_button_properties">Характеристики</string>
     <string name="design_drawer_menu_bottom_title">Глобальный</string>
@@ -1320,7 +1320,7 @@
     <string name="design_library_admob_setting_message_add_ad_unit">Требуется хотя бы один идентификатор рекламного блока.</string>
     <string name="design_library_admob_setting_message_add_app_id">Требуется идентификатор приложения.</string>
     <string name="design_library_admob_setting_step1_title">Добавить идентификатор приложения</string>
-    <string name="design_library_admob_setting_step1_desc">Уникальный идентификатор, присвоенный вашему приложению. Вам\'нужно будет добавить сюда идентификатор приложения.</string>
+    <string name="design_library_admob_setting_step1_desc">Уникальный идентификатор, присвоенный вашему приложению. Вам нужно будет добавить сюда идентификатор приложения.</string>
     <string name="design_library_admob_setting_step2_desc">Сначала вам нужно создать рекламные блоки в консоли AdMob. Добавьте созданные рекламные блоки вручную или привязав свой аккаунт AdMob.</string>
     <string name="design_library_admob_setting_step2_title">Добавить рекламные блоки</string>
     <string name="design_library_admob_setting_step3_desc">Назначьте идентификаторы рекламных блоков баннерам и межстраничным объявлениям.</string>
@@ -1341,11 +1341,11 @@
     <string name="design_library_material_3_description">Включение Material 3 позволит использовать новейшие принципы проектирования Material You в вашем приложении, предоставляя более современный и визуально привлекательный интерфейс с настраиваемыми компонентами и расширенными параметрами тем.</string>
     <string name="design_library_material_3_enable_warning">Обратите внимание, что включение этой библиотеки может повлиять на общий дизайн и внешний вид приложения, особенно если это старый проект. Перед активацией рекомендуется проверить изменения и убедиться в совместимости с вашей текущей настройкой.</string>
     <string name="design_library_material_3_theme_mode_description">
-Выбор режима темы позволяет персонализировать внешний вид приложения\', примечания: \n
+Выбор режима темы позволяет персонализировать внешний вид приложения, примечания: \n
 1. Выбор темы «День и ночь» для адаптивного интерфейса, который автоматически переключается между «Светлым» и «Темным» в зависимости от настроек системы.\n
-2. Этот параметр также влияет на EditorView, например: при включенном DayNight цвета редактора будут соответствовать теме system\'s и соответственно переключаться между светлыми и темными.
+2. Этот параметр также влияет на EditorView, например: при включенном DayNight цвета редактора будут соответствовать теме системы и соответственно переключаться между светлыми и темными.
 </string>
-    <string name="design_library_dynamic_colors_description">Включение динамических цветов позволяет вашему приложению адаптировать свою цветовую схему на основе системных предпочтений пользователя \', создавая цельный и персонализированный интерфейс, отражающий выбранную пользователем тему и внешний вид пользователя \'.</string>
+    <string name="design_library_dynamic_colors_description">Включение динамических цветов позволяет вашему приложению адаптировать свою цветовую схему на основе системных предпочтений пользователя, создавая цельный и персонализированный интерфейс, отражающий выбранную пользователем тему и внешний вид пользователя.</string>
     <string name="design_library_title_material3">«Менеджер Материал3»</string>
     <string name="design_library_appcompat_need_firebase_disable">Вы не можете отключить библиотеку AppCompat, когда используется Firebase.</string>
     <string name="design_library_appcompat_need_m3_disable">Вы не можете отключить библиотеку AppCompat, когда используются Material3 и Dynamic Colors.</string>
@@ -1395,10 +1395,10 @@
     <string name="design_library_google_maps_description_operate_normally">«Google Map View можно использовать.
 Для нормальной работы карты необходимо ввести ключ API».</string>
     <string name="design_library_guide_setup_first">Чтобы использовать этот компонент, вам необходимо сначала настроить параметры в Менеджере библиотек.</string>
-    <string name="design_preset_needs_material3">Включите Материал 3 в настройках библиотеки проекта \'s, чтобы использовать этот компонент.</string>
+    <string name="design_preset_needs_material3">Включите Материал 3 в настройках библиотеки проекта, чтобы использовать этот компонент.</string>
     <string name="design_include_choose_layout">Макет для включения</string>
     <string name="design_include_no_layouts">Сначала создайте еще один макет, чтобы включить его сюда.</string>
-    <string name="design_relations_circular">Это правило сделало бы виджеты зависимыми друг от друга по кругу, чего RelativeLayout не позволяет (\'t).</string>
+    <string name="design_relations_circular">Это правило сделало бы виджеты зависимыми друг от друга по кругу, чего RelativeLayout не позволяет.</string>
     <string name="event_widget_missing">Виджет не найден в этом макете</string>
     <string name="design_relations_relative_one_anchor">В RelativeLayout две привязки на одной оси растягивают виджет между собой, поэтому противоположная привязка освобождается. Чтобы центрировать виджет между двумя другими, используйте ConstraintLayout.</string>
     <string name="design_relations_blueprint">План</string>
@@ -1630,7 +1630,7 @@
     <string name="invalid_value_rule_3">Используйте только буквы (a–z), цифры и специальные символы (_).</string>
     <string name="invalid_value_rule_4">Используйте только строчные буквы (a–z), цифры и специальные символы (_).</string>
     <string name="invalid_value_rule_5">«Специальные буквы (&amp;, &lt;, &gt;, \", \') не допускаются»</string>
-    <string name="invalid_value_rule_6">Пробелы не допускаются\'</string>
+    <string name="invalid_value_rule_6">Пробелы не допускаются</string>
     <string name="logic_block_favorites_delete_message">Вы уверены, что хотите удалить сохраненный блок из «Моей коллекции»? Это действие невозможно отменить.</string>
     <string name="logic_block_favorites_delete_title">Удалить из моей коллекции</string>
     <string name="logic_block_favorites_save_guide">Сохраненные блоки добавляются в «Мою коллекцию» и доступны из всех проектов.</string>
@@ -1734,11 +1734,11 @@
     <string name="supabase_library_test_ok">Подключено: URL-адрес и ключ верны.</string>
     <string name="supabase_library_test_bad_key">Supabase отказалась от ключа. Скопируйте открытый ключ анонима еще раз.</string>
     <string name="supabase_library_test_http">Supabase ответила HTTP %1$d. Проверьте URL-адрес проекта.</string>
-    <string name="supabase_library_test_unreachable">Не удалось \' достичь URL-адреса: %1$s.</string>
+    <string name="supabase_library_test_unreachable">Не удалось достичь URL-адреса: %1$s.</string>
     <string name="supabase_library_components_hint">Затем добавьте на экран компоненты Supabase Database, Auth и Storage; их блоки находятся в палитре «Компоненты» редактора логики.</string>
     <string name="supabase_error_url_empty">Введите URL-адрес проекта</string>
     <string name="supabase_error_url_scheme">URL-адрес начинается с https://</string>
-    <string name="supabase_error_url_invalid">Это недействительный URL-адрес проекта\'.</string>
+    <string name="supabase_error_url_invalid">Это недействительный URL-адрес проекта.</string>
     <string name="supabase_error_key_empty">Введите ключ анона</string>
     <string name="supabase_component_table_hint">Имя таблицы</string>
     <string name="supabase_component_table_helper">Таблица в общедоступной схеме, например. дела</string>
@@ -1762,11 +1762,11 @@
     <string name="unity_ads_library_title">Юнити-реклама</string>
     <string name="unity_ads_library_item_description">Межстраничная реклама, реклама с вознаграждением и баннеры от Unity</string>
     <string name="unity_ads_library_item_game_id">Идентификатор игры %1$s</string>
-    <string name="unity_ads_library_description">Показывать рекламу Unity в этом проекте. Идентификатор игры для Android находится в панели управления Unity, в разделе «Монетизация», «Рекламные блоки» (или в настройках проекта \'s). Приложения, запущенные из Sketchware, всегда показывают тестовую рекламу.</string>
+    <string name="unity_ads_library_description">Показывать рекламу Unity в этом проекте. Идентификатор игры для Android находится в панели управления Unity, в разделе «Монетизация», «Рекламные блоки» (или в настройках проекта). Приложения, запущенные из Sketchware, всегда показывают тестовую рекламу.</string>
     <string name="unity_ads_library_game_id_hint">Идентификатор игры для Android</string>
     <string name="unity_ads_library_game_id_helper">Только цифры, например. 5512345</string>
     <string name="unity_ads_library_test_mode">Тестируйте рекламу и в экспортированных приложениях.</string>
-    <string name="unity_ads_library_test_mode_helper">Отключите его перед публикацией: экспортированные приложения будут показывать настоящую рекламу. Показ реальной рекламы самому себе нарушает условия Unity\'.</string>
+    <string name="unity_ads_library_test_mode_helper">Отключите его перед публикацией: экспортированные приложения будут показывать настоящую рекламу. Показ реальной рекламы самому себе нарушает условия Unity.</string>
     <string name="unity_ads_library_docs">Откройте документацию Unity Ads.</string>
     <string name="unity_ads_library_clear">Удалите настройки Unity Ads</string>
     <string name="unity_ads_library_cleared">Очищено. Покиньте этот экран, чтобы отключить Unity Ads.</string>
@@ -2550,7 +2550,7 @@ ACTION_VIEW
     <string name="assets_manager_add_new">Создать новый</string>
     <string name="assets_manager_add_file">Импортировать файл</string>
     <string name="assets_manager_nofiles_title">Здесь нет файлов</string>
-    <string name="assets_manager_nofiles_body">У вас здесь пока нет \' файлов, попробуйте создать их.</string>
+    <string name="assets_manager_nofiles_body">У вас здесь пока нет файлов, попробуйте создать их.</string>
     <string name="assets_manager_rename">Переименовать</string>
     <string name="about_title">О Sketchware IA</string>
     <string name="about_version_subtitle">Скетчвер IA %1$s</string>
@@ -2559,7 +2559,7 @@ ACTION_VIEW
     <string name="about_changelog_title">Журнал изменений</string>
     <string name="about_beta_changes_title">Изменения в бета-версии</string>
     <string name="about_loading_title">Получение данных…</string>
-    <string name="about_loading_subtitle">Не волнуйтесь, это не займет\' больше секунды.</string>
+    <string name="about_loading_subtitle">Не волнуйтесь, это не займет больше секунды.</string>
     <string name="about_jointelegram">Присоединяйтесь к нашему Telegram</string>
     <string name="link_github_release">https://github.com/write2mustaf-cpu/Sketchware-IA/releases</string>
     <string name="link_docs_url">https://t.me/SourceForging</string>
@@ -2690,8 +2690,8 @@ ACTION_VIEW
     <string name="resources_manager_xml_load_failed_message">Не удалось загрузить данные в \"%s\" \n. Откройте редактор кода, чтобы устранить проблему вручную.</string>
     <string name="resources_manager_xml_load_failed_title">Загрузка данных не удалась</string>
     <string name="resources_manager_xml_important_note_title">Важное примечание:</string>
-    <string name="resources_manager_xml_important_note_message_strings">Изменение значения `app_name` напрямую повлияет на имя приложения этого проекта\'.</string>
-    <string name="resources_manager_xml_important_note_message_colors">Изменение основных цветов повлияет на визуальную тему app\', включая кнопки и выделение.</string>
+    <string name="resources_manager_xml_important_note_message_strings">Изменение значения `app_name` напрямую повлияет на имя приложения этого проекта.</string>
+    <string name="resources_manager_xml_important_note_message_colors">Изменение основных цветов повлияет на визуальную тему приложения, включая кнопки и выделение.</string>
     <string name="resources_editor_unsaved_changes_message">У вас есть несохраненные изменения в \"%s\"\nХотите сохранить изменения перед выходом?</string>
     <string name="resources_editor_unsaved_changes_message_variant_change">У вас есть несохраненные изменения в \"%s\"\nХотите сохранить изменения перед изменением варианта?</string>
     <string name="save_to_collection">Сохранить в коллекцию</string>
@@ -2887,7 +2887,7 @@ ACTION_VIEW
     <string name="chat_mode_gather">Собрать</string>
     <string name="chat_mode_agent">Агент</string>
     <string name="chat_mode_detail_chat">Обычный режим чата</string>
-    <string name="chat_mode_detail_gather">Читает файлы, но не может \' редактировать</string>
+    <string name="chat_mode_detail_gather">Читает файлы, но не может редактировать</string>
     <string name="chat_mode_detail_agent">Редактирует файлы и использует инструменты</string>
     <string name="chat_wait_processing">Пожалуйста, подождите, пока текущее сообщение будет обработано.</string>
     <plurals name="chat_wait_before_sending">
@@ -3130,7 +3130,7 @@ ACTION_VIEW
     <string name="compile_log_no_log_available">Журнал компиляции недоступен.</string>
     <string name="compile_log_project_unresolved">Не удалось решить текущий проект.</string>
     <string name="compile_log_empty_title">Отлично, ошибок не исправить!</string>
-    <string name="compile_log_empty_message">Позвольте \'s продолжить работу над проектом</string>
+    <string name="compile_log_empty_message">Давайте продолжим работу над проектом</string>
     <string name="compile_log_action_format">Параметры формата</string>
     <string name="compile_log_action_clear">Очистить журнал компиляции</string>
     <string name="compile_log_action_ai_explain">Объясните с помощью ИИ</string>
@@ -3149,10 +3149,10 @@ ACTION_VIEW
         <item quantity="many">Используется собственный манифест · Строки %1$d · Действительный XML</item>
         <item quantity="other">Используется собственный манифест · Строки %1$d · Действительный XML</item>
     </plurals>
-    <string name="manifest_manager_status_custom_invalid">Пользовательский манифест \' не ​​может быть скомпилирован: %1$s</string>
+    <string name="manifest_manager_status_custom_invalid">Пользовательский манифест не ​​может быть скомпилирован: %1$s</string>
     <string name="manifest_manager_generating">Генерация текущего манифеста…</string>
     <string name="manifest_manager_generated_loaded">Сгенерированный манифест загружен в пользовательский XML.</string>
-    <string name="manifest_manager_generate_failed">Не удалось \'t создать манифест. %1$s</string>
+    <string name="manifest_manager_generate_failed">Не удалось создать манифест. %1$s</string>
     <string name="manifest_manager_action_edit">Редактировать XML</string>
     <string name="manifest_manager_action_load_generated">Заменить сгенерированным манифестом</string>
     <string name="manifest_manager_load_generated_message">Ваш собственный XML-код будет заменен манифестом, который Sketchware сгенерирует прямо сейчас.</string>
@@ -3202,7 +3202,7 @@ ACTION_VIEW
     <string name="export_project_button_export_aab">Экспорт AAB</string>
     <string name="p2p_store_network_title">P2P-сеть</string>
     <string name="p2p_store_starting">Запускаем P2P-сеть…</string>
-    <string name="p2p_store_start_failed">P2P-сеть не может запуститься\': %1$s</string>
+    <string name="p2p_store_start_failed">P2P-сеть не может запуститься: %1$s</string>
     <string name="p2p_store_status_sharing">делиться</string>
     <string name="p2p_store_status_not_sharing">не делюсь</string>
     <string name="p2p_store_status_waiting_wifi">Ожидание Wi-Fi (включен только Wi-Fi)</string>
@@ -3267,7 +3267,7 @@ ACTION_VIEW
     <string name="p2p_store_choose_icon">Выберите значок</string>
     <string name="p2p_store_name">Имя</string>
     <string name="p2p_store_bio">Описание</string>
-    <string name="p2p_store_profile_public_note">Ваш профиль является общедоступным: он подписан \'s с помощью ключа этого устройства \' и доступен всем в сети P2P.</string>
+    <string name="p2p_store_profile_public_note">Ваш профиль является общедоступным: он подписан с помощью ключа этого устройства и доступен всем в сети P2P.</string>
     <string name="p2p_store_save_profile">Сохранить профиль</string>
     <string name="p2p_store_name_required">Введите имя</string>
     <string name="p2p_store_saving">Сохранение…</string>
@@ -3281,13 +3281,13 @@ ACTION_VIEW
     <string name="p2p_store_choose_screenshots">Добавить скриншоты</string>
     <string name="p2p_store_version_name">Название версии</string>
     <string name="p2p_store_version_code">Код версии</string>
-    <string name="p2p_store_version_notes">Что нового \'</string>
-    <string name="p2p_store_publish_note">Полный исходный код проекта \' доступен с этого устройства в одноранговом режиме. Продолжайте делиться, чтобы другие могли его скачать; APK-файлы никогда не включаются.</string>
+    <string name="p2p_store_version_notes">Что нового</string>
+    <string name="p2p_store_publish_note">Полный исходный код проекта доступен с этого устройства в одноранговом режиме. Продолжайте делиться, чтобы другие могли его скачать; APK-файлы никогда не включаются.</string>
     <string name="p2p_store_choose_project">Выберите проект</string>
     <string name="p2p_store_title_required">Введите название</string>
     <string name="p2p_store_publishing">Упаковка и публикация проекта…</string>
     <string name="p2p_store_published">Опубликовано. Пиры увидят его, как только сеть подхватит его.</string>
-    <string name="p2p_store_publish_failed">Не удалось \' опубликовать: %1$s</string>
+    <string name="p2p_store_publish_failed">Не удалось опубликовать: %1$s</string>
     <string name="p2p_store_setting_sharing">Поделитесь с другими пользователями</string>
     <string name="p2p_store_setting_sharing_summary">Загрузите проекты и профили, которые есть на этом устройстве, другим пользователям, которые их запрашивают.</string>
     <string name="p2p_store_setting_wifi_only">только Wi-Fi</string>
@@ -3297,7 +3297,7 @@ ACTION_VIEW
     <string name="p2p_store_clear_cache">Очистить загруженный кеш</string>
     <string name="p2p_store_cache_cleared">Кэш очищен</string>
     <string name="p2p_store_identity">Ваш идентификатор: %1$s</string>
-    <string name="p2p_store_privacy_note">Пиры могут видеть IP-адрес этого устройства \' при подключении, как и в любой P2P-сети. Лайки, избранное, просмотры и загрузки являются общедоступными подписанными событиями.</string>
+    <string name="p2p_store_privacy_note">Пиры могут видеть IP-адрес этого устройства при подключении, как и в любой P2P-сети. Лайки, избранное, просмотры и загрузки являются общедоступными подписанными событиями.</string>
     <string name="ad_label">Объявление</string>
     <string name="ad_loading">Загрузка объявления…</string>
     <string name="ad_native_icon">Значок объявления</string>
@@ -3678,7 +3678,7 @@ ACTION_VIEW
     <string name="settings_app_settings">Настройки приложения</string>
     <string name="settings_app_settings_description">Изменить общие настройки приложения</string>
     <string name="settings_open_working_directory">Открыть рабочий каталог</string>
-    <string name="settings_open_working_directory_description">Откройте каталог Sketchware IA\'s и отредактируйте в нем файлы.</string>
+    <string name="settings_open_working_directory_description">Откройте каталог Sketchware IA и отредактируйте в нем файлы.</string>
     <string name="settings_sign_apk_testkey">Подпишите APK-файл с помощью testkey</string>
     <string name="settings_sign_apk_testkey_description">Подпишите уже существующий APK-файл с помощью тестового ключа и схем подписи до версии V4.</string>
     <string name="settings_select_entry_to_modify">Выберите запись для изменения</string>
@@ -3716,8 +3716,8 @@ ACTION_VIEW
     <string name="settings_actions_title">Действия</string>
     <string name="settings_attention_title">Внимание</string>
     <string name="settings_selector_name_locked">Вы не можете изменить имя этого селектора.</string>
-    <string name="settings_selector_name_required">Пожалуйста, введите имя selector\'s</string>
-    <string name="settings_selector_title_required">Пожалуйста, введите заголовок selector\'s</string>
+    <string name="settings_selector_name_required">Пожалуйста, введите имя selector</string>
+    <string name="settings_selector_title_required">Пожалуйста, введите заголовок selector</string>
     <string name="settings_selector_name_exists">Элемент с таким названием уже существует</string>
     <string name="settings_select_json_selector_file">Выберите файл выбора .json</string>
     <string name="settings_exported_in">Экспортировано в %1$s.</string>
@@ -3769,7 +3769,7 @@ ACTION_VIEW
     <string name="ui_block_import_e_g_android_view_view">Блокировать импорт (например, android.view.View)</string>
     <string name="ui_block_name">Имя блока</string>
     <string name="ui_build_settings">Настройки сборки</string>
-    <string name="ui_classpath_separated_by">Путь к классам \', разделенный: \'</string>
+    <string name="ui_classpath_separated_by">Путь к классам, разделенный:</string>
     <string name="ui_color_preview">Предварительный просмотр цвета:</string>
     <string name="ui_color_hex_code">Шестнадцатеричный код цвета</string>
     <string name="ui_color_name">Название цвета</string>
@@ -3783,7 +3783,7 @@ ACTION_VIEW
     <string name="ui_custom_import_2">Пользовательский импорт</string>
     <string name="ui_custom_value">Пользовательское значение</string>
     <string name="ui_descending_z_a">По убыванию (Z-A)</string>
-    <string name="ui_don_t_include_http_legacy_28_dex">Don\'t включает http-legacy-28.dex</string>
+    <string name="ui_don_t_include_http_legacy_28_dex">Не включайте http-legacy-28.dex</string>
     <string name="ui_drag_here_to_delete">Перетащите сюда, чтобы удалить</string>
     <string name="ui_either_enter_a_hex_color_code_or_pick_a_color_fr">Введите шестнадцатеричный код цвета или выберите цвет из списка ниже.</string>
     <string name="ui_enable_dynamic_colors">Включить динамические цвета</string>
@@ -3834,7 +3834,7 @@ ACTION_VIEW
     <string name="ui_list_map">Карта списка</string>
     <string name="ui_list_string">Список строк</string>
     <string name="ui_listener_properties">Свойства слушателя:</string>
-    <string name="ui_logcat_hasn_t_captured_anything_yet">Logcat еще ничего не зафиксировал\'</string>
+    <string name="ui_logcat_hasn_t_captured_anything_yet">Logcat еще ничего не зафиксировал</string>
     <string name="ui_material3_theme_preference">Предпочтение темы Material3:</string>
     <string name="ui_merge_and_replace">Объединить и заменить</string>
     <string name="ui_merge_and_skip">Объединить и пропустить</string>
@@ -3885,7 +3885,7 @@ ACTION_VIEW
     <string name="ui_target_sdk_version">Целевая версия SDK</string>
     <string name="ui_this_icon_is_available_under_the_apache_licence_">Этот значок доступен по лицензии Apache версии 2.0. Нажмите, чтобы прочитать больше.</string>
     <string name="ui_this_is_how_your_font_looks_like">Вот как выглядит ваш шрифт.</string>
-    <string name="ui_this_might_break_your_project_if_you_don_t_know_">Это может сломать ваш проект, если вы \' не ​​знаете, что \' делаете!</string>
+    <string name="ui_this_might_break_your_project_if_you_don_t_know_">Это может сломать ваш проект, если вы не знаете, что делаете!</string>
     <string name="ui_this_will_enable_viewbinding_in_your_project_not">Это включит ViewBinding в вашем проекте. Примечание. Для виджетов, используемых в блоке ASD, могут потребоваться изменения вручную.</string>
     <string name="ui_this_will_remove_methods_in_files_like_showmessa">Это приведет к удалению методов в файлах, таких как showMessage, getDip и т. д.</string>
     <string name="ui_this_will_replace_e_g_button_with_materialbutton">Это заменит, например. Кнопка с MaterialButton, будьте осторожны!</string>
@@ -3906,8 +3906,8 @@ ACTION_VIEW
     <string name="ui_release_to_delete">Отпустите, чтобы удалить</string>
     <string name="ui_drop_to_delete">Отбросить, чтобы удалить</string>
     <string name="ui_understood">Понял</string>
-    <string name="ui_aab_signing_note">Сгенерированный файл .aab должен быть подписан. \nСкопируйте хранилище ключей в /Internal Storage/sketchware/keystore/release_key.jks и введите псевдоним пароля \'.</string>
-    <string name="ui_apk_signing_note">Чтобы подписать APK, вам понадобится хранилище ключей. Используйте уже созданный файл и скопируйте его в /Internal Storage/sketchware/keystore/release_key.jks и введите пароль alias\'s.\n\nОбратите внимание, что это подписывает только ваш APK с использованием схемы подписи V1. Например, для ориентации на Android 11+ используйте сторонний инструмент (на данный момент).</string>
+    <string name="ui_aab_signing_note">Сгенерированный файл .aab должен быть подписан. \nСкопируйте хранилище ключей в /Internal Storage/sketchware/keystore/release_key.jks и введите псевдоним пароля.</string>
+    <string name="ui_apk_signing_note">Чтобы подписать APK, вам понадобится хранилище ключей. Используйте уже созданный файл и скопируйте его в /Internal Storage/sketchware/keystore/release_key.jks и введите пароль alias.\n\nОбратите внимание, что это подписывает только ваш APK с использованием схемы подписи V1. Например, для ориентации на Android 11+ используйте сторонний инструмент (на данный момент).</string>
     <string name="ui_empty_recycle_bin_message">Вы уверены, что хотите очистить корзину? Блоки внутри будут удалены НАВСЕГДА, восстановить их НЕВОЗМОЖНО!</string>
     <string name="ui_empty">Пустой</string>
     <string name="ui_delete_block_title">Удалить блок?</string>
@@ -4141,8 +4141,8 @@ ACTION_VIEW
     <string name="ui_reset_permissions">Сбросить разрешения</string>
     <string name="ui_reset_excluded_built_in_libraries_this_action_ca">Сбросить исключенные встроенные библиотеки? Это действие невозможно отменить.</string>
     <string name="ui_reset_to_default_complete">Сброс к настройкам по умолчанию завершен.</string>
-    <string name="ui_couldn_t_acquire_root_access">Не удалось \'t получить root-доступ</string>
-    <string name="ui_couldn_t_load_font">Не удалось\'t загрузить шрифт</string>
+    <string name="ui_couldn_t_acquire_root_access">Не удалось получить root-доступ</string>
+    <string name="ui_couldn_t_load_font">Не удалось загрузить шрифт</string>
     <string name="ui_main_activity_cannot_be_deleted">Основное действие невозможно удалить</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">Ваше устройство не поддерживает кадрирование!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">Невозможно импортировать модель.</string>
@@ -4215,7 +4215,7 @@ ACTION_VIEW
     <string name="ui_automatically_installs_project_apks_after_buildi">Автоматически устанавливает APK-файлы проекта после сборки с использованием root-доступа.</string>
     <string name="ui_opens_projects_automatically_after_auto_installa">Автоматически открывает проекты после автоматической установки с использованием root.</string>
     <string name="ui_enables_custom_version_code_and_name_for_project">Включает собственный код версии и имя для проектов.</string>
-    <string name="ui_enables_syntax_highlighting_while_editing_blocks">Включает подсветку синтаксиса при редактировании текстовых параметров блоков \'.</string>
+    <string name="ui_enables_syntax_highlighting_while_editing_blocks">Включает подсветку синтаксиса при редактировании текстовых параметров блоков.</string>
     <string name="ui_default_is_projectname_v_versionname_pkgname_ver">По умолчанию — \"$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\"</string>
     <string name="ui_please_fill_in_all_fields">Пожалуйста, заполните все поля</string>
     <string name="ui_renamed_successfully">Переименовано успешно</string>
@@ -4225,8 +4225,8 @@ ACTION_VIEW
     <string name="ui_only_xml_files_can_be_edited">Редактировать можно только файлы XML.</string>
     <string name="ui_array_name_input_is_empty">Имя массива. Ввод пуст.</string>
     <string name="ui_blocks_imported">Блоки импортированы!</string>
-    <string name="ui_couldn_t_save_image">Не удалось\'t сохранить изображение</string>
-    <string name="ui_don_t_copy">Don\'t копия</string>
+    <string name="ui_couldn_t_save_image">Не удалось сохранить изображение</string>
+    <string name="ui_don_t_copy">Не копировать</string>
     <string name="ui_file_was_created_successfully">Файл успешно создан</string>
     <string name="ui_invalid_name">Неверное имя</string>
     <string name="ui_open_blocks">Открытые блоки</string>
@@ -4238,23 +4238,23 @@ ACTION_VIEW
     <string name="ui_theme_name_input_is_empty">Название темы Ввод пуст.</string>
     <string name="ui_your_code_contains_incorrectly_nested_parenthese">Ваш код содержит неправильно вложенные круглые скобки.</string>
     <string name="ui_new_variable">+ Новая переменная</string>
-    <string name="ui_apk_doesn_t_exist_anymore">APK-файла \' больше не существует.</string>
+    <string name="ui_apk_doesn_t_exist_anymore">APK-файла больше не существует.</string>
     <string name="ui_apk_not_built_yet">APK еще не создан.</string>
     <string name="ui_activity_was_not_defined_in_androidmanifest">Активность не была определена в AndroidManifest.</string>
     <string name="ui_array_type_not_selected">Тип массива не выбран</string>
     <string name="ui_build_canceled">Сборка отменена.</string>
     <string name="ui_build_is_already_in_progress">Сборка уже ведется.</string>
     <string name="ui_built_apk_not_found">Встроенный APK не найден.</string>
-    <string name="ui_can_t_open_corrupt_block">Can\'t открыть поврежденный блок</string>
-    <string name="ui_can_t_open_corrupt_more_block">Can\'t открыть поврежденное дополнительное блокирование</string>
-    <string name="ui_couldn_t_launch_project_either_not_installed_or_">Не удалось \'t запустить проект, либо он не установлен, либо не активен в программе запуска.</string>
-    <string name="ui_couldn_t_parse_app_settings_restoring_defaults">Не удалось \'t проанализировать настройки приложения! Восстановление настроек по умолчанию.</string>
+    <string name="ui_can_t_open_corrupt_block">Не удалось открыть повреждённый блок</string>
+    <string name="ui_can_t_open_corrupt_more_block">Не удалось открыть повреждённый дополнительный блок</string>
+    <string name="ui_couldn_t_launch_project_either_not_installed_or_">Не удалось запустить проект, либо он не установлен, либо не активен в программе запуска.</string>
+    <string name="ui_couldn_t_parse_app_settings_restoring_defaults">Не удалось проанализировать настройки приложения! Восстановление настроек по умолчанию.</string>
     <string name="ui_created_file_successfully">Файл успешно создан</string>
     <string name="ui_created_folder_successfully">Папка успешно создана</string>
     <string name="ui_custom_2">Обычай</string>
     <string name="ui_default">По умолчанию</string>
     <string name="ui_defaults">По умолчанию</string>
-    <string name="ui_don_t_forget_to_enable_d8_to_be_able_to_compile_">Don\'t забудьте включить D8, чтобы иметь возможность компилировать код Java 8+</string>
+    <string name="ui_don_t_forget_to_enable_d8_to_be_able_to_compile_">Не забудьте включить D8, чтобы компилировать код Java 8+</string>
     <string name="ui_done_cleaning_temporary_files">Очистка временных файлов завершена!</string>
     <string name="ui_error_interstitialad">Ошибка: Межстраничное объявление.</string>
     <string name="ui_error_your_code_contains_incorrectly_nested_pare">Ошибка: ваш код содержит неправильно вложенные круглые скобки.</string>
@@ -4296,7 +4296,7 @@ ACTION_VIEW
     <string name="ui_temporary_files_removed">Временные файлы удалены.</string>
     <string name="ui_this_block_already_exists_in_your_collection">Этот блок уже существует в вашей коллекции.</string>
     <string name="ui_this_block_is_missing">Этот блок отсутствует</string>
-    <string name="ui_warning_font_doesn_t_seem_to_be_valid">Предупреждение: шрифт \'t кажется действительным.</string>
+    <string name="ui_warning_font_doesn_t_seem_to_be_valid">Предупреждение: шрифт кажется недействительным.</string>
     <string name="ui_xml_name_is_required">Требуется XML-имя.</string>
     <string name="ui_content_is_null">контент нулевой</string>
     <string name="ui_reference_is_required">требуется ссылка</string>
@@ -4310,15 +4310,15 @@ ACTION_VIEW
     <string name="ui_successfully_removed_activity">Активность %1$s успешно удалена из AndroidManifest.</string>
     <string name="ui_successfully_added_service">Успешно добавлен %1$s в качестве службы в AndroidManifest.</string>
     <string name="ui_successfully_removed_service">Служба %1$s успешно удалена из AndroidManifest.</string>
-    <string name="ui_couldn_t_import_file">Не удалось \'t импортировать файл! [</string>
-    <string name="ui_couldn_t_import_library">Не удалось \'t импортировать библиотеку! [</string>
-    <string name="ui_couldn_t_import_resource">Не удалось\'t импортировать ресурс! [</string>
+    <string name="ui_couldn_t_import_file">Не удалось импортировать файл! [</string>
+    <string name="ui_couldn_t_import_library">Не удалось импортировать библиотеку! [</string>
+    <string name="ui_couldn_t_import_resource">Не удалось импортировать ресурс! [</string>
     <string name="ui_failed_to_copy_backup">Не удалось скопировать файл резервной копии во временное расположение: </string>
     <string name="ui_could_not_open_installer">Не удалось открыть установщик: </string>
     <string name="ui_restored_successfully_refresh">Восстановлен успешно. Обновите, чтобы увидеть проект</string>
     <string name="ui_successfully_created_backup_to">Резервная копия успешно создана для: </string>
     <string name="ui_error_prefix">Ошибка: </string>
-    <string name="ui_couldn_t_restore">Не удалось \'t восстановить: </string>
+    <string name="ui_couldn_t_restore">Не удалось восстановить: </string>
     <string name="ui_failed_to_get_custom_blocks">Не удалось получить пользовательские блоки: </string>
     <string name="ui_failed_to_get_custom_blocks_for_project">Не удалось получить пользовательские блоки для проекта %1$s: %2$s.</string>
     <string name="ui_failed_to_play_sound">Не удалось воспроизвести звук: </string>
@@ -4340,7 +4340,7 @@ ACTION_VIEW
     <string name="ui_failed_prefix">Неуспешный: </string>
     <string name="ui_couldn_t_parse_palette_color">Не удалось разобрать цвет пользовательской палитры блоков #</string>
     <string name="ui_error_loading_palette">Произошла ошибка при загрузке пользовательской палитры блоков: </string>
-    <string name="ui_couldn_t_update_build_gradle">Не удалось \'t обновить build.gradle: </string>
+    <string name="ui_couldn_t_update_build_gradle">Не удалось обновить build.gradle: </string>
     <string name="ui_invalid_manifest_value">Недопустимое значение внедрения атрибута AndroidManifest в атрибут #</string>
     <string name="ui_invalid_manifest_name">Недопустимое имя внедрения атрибута AndroidManifest в атрибуте #</string>
     <string name="ui_found_invalid_name_type">Обнаружен недопустимый тип данных имени в пользовательском событии №.</string>
@@ -4354,7 +4354,7 @@ ACTION_VIEW
     <string name="ui_invalid_palette_index_type">Неверный тип значения индекса палитры в палитре «Пользовательский блок» #</string>
     <string name="ui_invalid_palette_number">Неверный номер палитры в пользовательском блоке №.</string>
     <string name="ui_invalid_palette_number_type">Неверный тип значения номера палитры в пользовательском блоке #</string>
-    <string name="ui_configure_firebase_first">Сначала настройте параметры Firebase, импортировав google-services.json или вручную введя данные проекта\'s.</string>
+    <string name="ui_configure_firebase_first">Сначала настройте параметры Firebase, импортировав google-services.json или вручную введя данные проекта.</string>
     <string name="ui_circular_dependency_found">Круговая зависимость найдена в \"%1$s\"
 Пожалуйста, решите проблему перед сохранением</string>
     <string name="ui_failed_to_format_xml">Не удалось отформатировать XML-файл.</string>
@@ -4393,13 +4393,13 @@ ACTION_VIEW
     <string name="ui_invalid_additional_variable_in_component">Неверная запись дополнительной переменной в пользовательском компоненте №.</string>
     <string name="ui_invalid_name_in_component">Неверное имя в номере пользовательского компонента.</string>
     <string name="ui_invalid_imports_in_component">Неверная запись об импорте в номере пользовательского компонента.</string>
-    <string name="ui_couldn_t_read_components_file">Не удалось \'t прочитать файл пользовательских компонентов: </string>
+    <string name="ui_couldn_t_read_components_file">Не удалось прочитать файл пользовательских компонентов: </string>
     <string name="ui_found_invalid_custom_variable">Обнаружены неверные данные пользовательской переменной #.</string>
     <string name="ui_custom_block_invalid_spec_type">Пользовательский блок #%1$s текущей палитры имеет недопустимый тип данных спецификации.</string>
     <string name="ui_custom_block_invalid_name_type">Пользовательский блок #%1$s текущей палитры имеет недопустимый тип данных имени.</string>
     <string name="ui_custom_block_invalid_block_type">Пользовательский блок #%1$s текущей палитры имеет недопустимый тип данных типа блока.</string>
     <string name="ui_custom_block_invalid_palette_type">Пользовательский блок #%1$s текущей палитры имеет недопустимый тип данных палитры блока.</string>
-    <string name="ui_downloaded_but_dex_failed">Скачал, но %1$s не ​​смог \' конвертировать в DEX. Сборка проекта преобразует его снова или говорит, почему это невозможно\'t.</string>
+    <string name="ui_downloaded_but_dex_failed">Скачал, но %1$s не ​​смог конвертировать в DEX. Сборка проекта преобразует его снова или говорит, почему это невозможно.</string>
     <string name="ui_invalid_variable_name_in_component">Неверная запись имени переменной в пользовательском компоненте #</string>
     <string name="ui_syntax_error_details">Подробности синтаксической ошибки</string>
     <string name="ui_enter_lottie_animation_name">Введите название анимации Лотти</string>
@@ -4420,16 +4420,16 @@ ACTION_VIEW
     <string name="ui_angle_bracket_not_matched">Угловой кронштейн не соответствует</string>
     <string name="ui_box_bracket_not_matched">Кронштейн коробки не соответствует</string>
     <string name="ui_invalid_variable_data_type">Неверный тип данных переменной</string>
-    <string name="ui_spaces_aren_t_allowed_to_prevent_crashes">Пробелы не \'t разрешены для предотвращения сбоев</string>
+    <string name="ui_spaces_aren_t_allowed_to_prevent_crashes">Пробелы не разрешены для предотвращения сбоев</string>
     <string name="ui_only_use_letters_a_za_z_numbers_and_special_char">Используйте только буквы (a-zA-Z), цифры и специальные символы (_).</string>
     <string name="ui_type_can_t_be_empty">Тип не может быть пустым.</string>
-    <string name="ui_name_can_t_be_empty">Имя не может быть пустым\'</string>
+    <string name="ui_name_can_t_be_empty">Имя не может быть пустым</string>
     <string name="ui_this_block_menu_was_initially_used_to_parse_reso">Это меню блоков изначально использовалось для анализа значений ресурсов, но было слишком тяжелым для ввода-вывода и по этой причине было удалено. Вместо этого используйте редактор кода.</string>
     <string name="ui_custom_activities">Пользовательские действия</string>
     <string name="ui_scene">Сцена</string>
     <string name="ui_collision">Столкновение</string>
     <string name="ui_event_type">Тип события:</string>
-    <string name="ui_other_object_s_collision_tag_blank_any">Тег столкновения другого объекта\'s (пробел = любой):</string>
+    <string name="ui_other_object_s_collision_tag_blank_any">Тег столкновения другого объекта (пробел = любой):</string>
     <string name="ui_action">Действие</string>
     <string name="ui_empty_scene_drag_objects_from_the_palette_onto_t">Пустая сцена. Перетащите объекты из палитры на сцену.</string>
     <string name="ui_landscape_mode">Ландшафтный режим</string>
@@ -4448,7 +4448,7 @@ ACTION_VIEW
     <string name="ui_import_library">Импортировать библиотеку</string>
     <string name="ui_folder_name">Имя папки</string>
     <string name="ui_file_extension_will_be_added_automatically_based">Расширение файла будет добавлено автоматически в зависимости от выбранного вами типа файла.</string>
-    <string name="ui_if_you_re_creating_a_file_make_sure_to_add_an_ex">Если вы\'создаете файл, обязательно добавьте расширение.</string>
+    <string name="ui_if_you_re_creating_a_file_make_sure_to_add_an_ex">Если вы создаете файл, обязательно добавьте расширение.</string>
     <string name="ui_target_sdk_must_be_at_least_minimum_sdk">Целевой SDK должен быть не ниже минимального SDK.</string>
     <string name="ui_compile_sdk_must_be_at_least_target_sdk">Компилируемый SDK должен быть как минимум целевым SDK.</string>
     <string name="ui_enter_a_valid_sdk_version">Введите действительную версию SDK</string>
@@ -4498,15 +4498,15 @@ ACTION_VIEW
     <string name="ui_no_compile_errors_saved">Ошибок компиляции пока не сохранилось.</string>
     <string name="ui_unable_to_read_compile_log_preview">Невозможно прочитать предварительный просмотр журнала компиляции: </string>
     <string name="ui_unknown_error">Неизвестная ошибка</string>
-    <string name="ui_backup_couldnt_unzip_studio">Не удалось \'t разархивировать резервную копию Android Studio.</string>
-    <string name="ui_backup_couldnt_find_studio_project">Не удалось \'t найти проект Android Studio в резервной копии.</string>
-    <string name="ui_backup_couldnt_write_studio_metadata">Не удалось \'t записать в файл метаданных проекта Android Studio.</string>
-    <string name="ui_backup_couldnt_read_project">Не удалось \'t прочитать файл проекта.</string>
-    <string name="ui_backup_couldnt_write_project">Не удалось \'t записать в файл проекта.</string>
-    <string name="ui_missing_build_directory_message">Отсутствует каталог, важный для сборки. Sketchware IA может попробовать создать %1$s, если вы \' этого хотите.</string>
+    <string name="ui_backup_couldnt_unzip_studio">Не удалось разархивировать резервную копию Android Studio.</string>
+    <string name="ui_backup_couldnt_find_studio_project">Не удалось найти проект Android Studio в резервной копии.</string>
+    <string name="ui_backup_couldnt_write_studio_metadata">Не удалось записать в файл метаданных проекта Android Studio.</string>
+    <string name="ui_backup_couldnt_read_project">Не удалось прочитать файл проекта.</string>
+    <string name="ui_backup_couldnt_write_project">Не удалось записать в файл проекта.</string>
+    <string name="ui_missing_build_directory_message">Отсутствует каталог, важный для сборки. Sketchware IA может попробовать создать %1$s, если вы этого хотите.</string>
     <string name="ui_missing_build_file_message">Отсутствует файл, необходимый для сборки. Поместите правильный файл обратно в %1$s и повторите попытку сборки.</string>
     <string name="ui_incorrect_password_or_corrupt_keystore">Либо был введен неверный пароль, либо хранилище ключей повреждено.</string>
-    <string name="ui_couldn_t_delete_file">Не удалось\'t удалить файл </string>
+    <string name="ui_couldn_t_delete_file">Не удалось удалить файл </string>
     <string name="ui_api_key_cannot_be_empty">Ключ API не может быть пустым!</string>
     <string name="ui_image_download_failed">Загрузка изображения не удалась.</string>
     <string name="ui_pinterest_search_failed">Поиск Pinterest не удался с кодом %1$s.</string>
@@ -4521,7 +4521,7 @@ ACTION_VIEW
     <string name="ui_invalid_scope">Неверная область действия: </string>
     <string name="ui_dependency_download_failed">Загрузка зависимости \'%1$s\' не ​​удалась: %2$s</string>
     <string name="ui_dexing_failed">Дексинг не удался: </string>
-    <string name="ui_dexing_dependency_failed">Ошибка при исключении зависимости \'%1$s\': %2$s</string>
+    <string name="ui_dexing_dependency_failed">Ошибка при преобразовании зависимости \'%1$s\': %2$s</string>
     <string name="ai_provider_unrecognized_format">Формат ответа не распознается клиентом (%1$s).</string>
     <string name="ai_provider_empty_payload">Поставщик вернул распознанные полезные данные, но без содержания, обоснований или вызовов инструментов (%1$s).</string>
     <string name="layout_portrait">Портрет</string>
@@ -4546,7 +4546,7 @@ ACTION_VIEW
     <string name="hint_initializer_example">Инициализатор, например. новый файл() (необязательно)</string>
     <string name="hint_keystore_algorithm_example">Пример: SHA256сRSA</string>
     <string name="helper_moreblock_type_syntax">используйте (moreblockName[type|typeName] или \nmoreblockName[type|typeName|typeCode]) для пользовательского типа moreblock(S)</string>
-    <string name="helper_m_name_without_percent" formatted="false">m.name (без % sign)</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.name (без знака %)</string>
     <string name="helper_custom_component_variable_name">Фактическое имя переменной, используемое в полях класса (например, \'private VariableName name\').\nСохраняйте его в соответствии с именем компонента, чтобы правильно использовать функции \'Additional Variable\'.</string>
     <string name="helper_custom_component_additional_fields">Позволяет добавлять несколько полей в ваш класс. \nИспользуйте \'###\' в качестве заполнителя для имени компонента.</string>
     <string name="helper_custom_component_initializer">Используйте это для инициализации любых дополнительно добавленных переменных. \nИспользуйте \'###\' в качестве заполнителя для имени компонента.</string>
@@ -4565,7 +4565,7 @@ ACTION_VIEW
     <string name="ui_level">Уровень </string>
     <string name="ui_reset_appcompat_attrs">Вы уверены, что хотите сбросить атрибуты appcompat для </string>
     <string name="ui_released_on">Дата выхода: </string>
-    <string name="ui_couldn_t_get">Не удалось \' получить </string>
+    <string name="ui_couldn_t_get">Не удалось получить </string>
     <string name="ui_failed_to_parse_json_message">Не удалось проанализировать %1$s из файла %2$s. Исправить, переименовав старый файл в %3$s.bak? В противном случае %4$s использоваться не будет.</string>
     <string name="ui_select_backups_to_restore">Выберите резервные копии для восстановления (</string>
     <string name="ui_blocks_count">Блоки: </string>
@@ -4643,7 +4643,7 @@ ACTION_VIEW
     <string name="ui_import_too_large">Файл резервной копии слишком велик</string>
     <string name="ui_backup_android_studio_folder_not_found">Папка проекта Android Studio не найдена</string>
     <string name="ui_backup_project_id_exists">Идентификатор проекта уже существует</string>
-    <string name="ui_backup_couldnt_unzip">Не удалось \'t разархивировать резервную копию</string>
+    <string name="ui_backup_couldnt_unzip">Не удалось разархивировать резервную копию</string>
     <string name="chat_add_api_key_short">Добавить ключ API</string>
     <string name="ia_base_url_requires_https">Используйте HTTPS для общедоступного провайдера. HTTP разрешен только для локальных адресов.</string>
     <string name="main_drawer_title_sham_cash">Шам Кэш</string>
@@ -4972,7 +4972,7 @@ ACTION_VIEW
     <string name="ui_release_to_see_actions">Отпустите, чтобы увидеть действия</string>
     <string name="ui_widget_id_hint">идентификатор виджета</string>
     <string name="ui_not_found_in_strings">Не найден в strings.xml</string>
-    <string name="ui_error_package_info">Каким-то образом \'t не смог получить информацию о пакете. Трассировка стека: \n</string>
+    <string name="ui_error_package_info">Каким-то образом не удалось получить информацию о пакете. Трассировка стека: \n</string>
     <string name="ui_aab_saved_path">Вы можете найти сгенерированный подписанный файл AAB по адресу: \n.</string>
     <plurals name="ui_attributes_count">
         <item quantity="one">Атрибуты %1$d</item>
@@ -4982,7 +4982,8 @@ ACTION_VIEW
     </plurals>
     <string name="ui_edit_item">Редактировать элемент</string>
     <string name="ui_edit_attribute">Изменить атрибут</string>
-    <string name="ui_changelog_error">We\'что-то напутал, извините за неудобства!\n</string>
+    <string name="ui_changelog_error">Мы что-то напутали, извините за неудобства!
+</string>
     <string name="ui_named_attributes">Атрибуты %1$s</string>
     <string name="ui_create_new_item">Создать новый элемент</string>
     <string name="ui_create_new_attribute">Создать новый атрибут</string>

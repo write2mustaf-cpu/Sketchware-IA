@@ -1253,7 +1253,7 @@
     <string name="design_actionbar_title_manager_view">视图管理器</string>
     <string name="design_actionbar_title_manager_resources">资源编辑器</string>
     <string name="resource_manager_no_list_title">这里没有%s</string>
-    <string name="resource_manager_no_list_body">您这里还没有 \' 任何 %s，请尝试创建一个。</string>
+    <string name="resource_manager_no_list_body">您这里还没有任何 %s，请尝试创建一个。</string>
     <string name="design_actionbar_title_show_source_code">显示内置源代码</string>
     <string name="design_button_properties">特性</string>
     <string name="design_drawer_menu_bottom_title">全球的</string>
@@ -1305,7 +1305,7 @@
     <string name="design_library_admob_setting_message_add_ad_unit">至少需要一个广告单元ID</string>
     <string name="design_library_admob_setting_message_add_app_id">需要应用程序ID</string>
     <string name="design_library_admob_setting_step1_title">添加应用程序 ID</string>
-    <string name="design_library_admob_setting_step1_desc">分配给您的应用程序的唯一 ID。您\'需要在此处添加应用程序ID。</string>
+    <string name="design_library_admob_setting_step1_desc">分配给您的应用程序的唯一 ID。您需要在此处添加应用程序 ID。</string>
     <string name="design_library_admob_setting_step2_desc">首先，您需要在 AdMob 控制台内创建广告单元。手动或通过关联您的 AdMob 帐户添加创建的广告单元。</string>
     <string name="design_library_admob_setting_step2_title">添加广告单元</string>
     <string name="design_library_admob_setting_step3_desc">将广告单元 ID 分配给横幅广告和插页式广告。</string>
@@ -1326,11 +1326,11 @@
     <string name="design_library_material_3_description">启用 Material 3 将在您的应用程序中启用最新的 Material You 设计原则，通过可定制的组件和高级主题选项提供更现代、更具视觉吸引力的界面。</string>
     <string name="design_library_material_3_enable_warning">请注意，启用此库可能会对应用程序的整体设计和外观产生影响，特别是如果它是较旧的项目。建议在激活之前验证更改并确保与当前设置的兼容性。</string>
     <string name="design_library_material_3_theme_mode_description">
-选择主题模式可以让您个性化应用程序\'的外观，注意：\n
+选择主题模式可以让您个性化应用程序的外观，注意：\n
 1. 选择“DayNight”主题以获得自适应体验，根据系统设置自动在“Light”和“Dark”之间切换\n
-2.此设置也会影响EditorView，例如：启用DayNight后，编辑器颜色将遵循系统\'s主题并相应地在明暗之间切换。
+2.此设置也会影响 EditorView，例如：启用 DayNight 后，编辑器颜色将遵循系统的主题并相应地在明暗之间切换。
 </string>
-    <string name="design_library_dynamic_colors_description">启用动态颜色允许您的应用程序根据用户\'的系统首选项调整其配色方案，从而创建反映用户\'选择的主题和外观的无缝且个性化的体验。</string>
+    <string name="design_library_dynamic_colors_description">启用动态颜色允许您的应用程序根据用户的系统首选项调整其配色方案，从而创建反映用户所选主题和外观的无缝且个性化的体验。</string>
     <string name="design_library_title_material3">“材料3经理”</string>
     <string name="design_library_appcompat_need_firebase_disable">使用 Firebase 时无法禁用 AppCompat 库。</string>
     <string name="design_library_appcompat_need_m3_disable">当使用 Material3 和动态颜色时，您无法禁用 AppCompat 库。</string>
@@ -1380,10 +1380,10 @@
     <string name="design_library_google_maps_description_operate_normally">“可以操作谷歌地图视图。
 您必须输入API密钥才能正常操作地图。”</string>
     <string name="design_library_guide_setup_first">为了使用该组件，您必须首先在库管理器中进行设置。</string>
-    <string name="design_preset_needs_material3">在项目\'s库设置中启用Material 3以使用该组件。</string>
+    <string name="design_preset_needs_material3">在项目的库设置中启用 Material 3 以使用该组件。</string>
     <string name="design_include_choose_layout">要包含的布局</string>
     <string name="design_include_no_layouts">首先创建另一个布局以将其包含在此处。</string>
-    <string name="design_relations_circular">该规则将使小部件在一个圆圈中相互依赖，这是relativelayout\'t 不允许的。</string>
+    <string name="design_relations_circular">该规则将使小部件在一个圆圈中相互依赖，这是 RelativeLayout 不允许的。</string>
     <string name="event_widget_missing">在此布局中找不到小部件</string>
     <string name="design_relations_relative_one_anchor">在相对布局中，同一轴上的两个锚点拉伸它们之间的小部件，因此释放了相反的锚点。要将一个小部件置于另外两个小部件之间，请使用 ConstraintLayout。</string>
     <string name="design_relations_blueprint">蓝图</string>
@@ -1609,7 +1609,7 @@
     <string name="invalid_value_rule_3">只能使用字母 (a-z)、数字和特殊字符 (_)</string>
     <string name="invalid_value_rule_4">只能使用小写字母 (a-z)、数字和特殊字符 (_)</string>
     <string name="invalid_value_rule_5">“不允许使用特殊字母（&amp;、&lt;、&gt;、\"、\'）”</string>
-    <string name="invalid_value_rule_6">不允许有空格\'</string>
+    <string name="invalid_value_rule_6">不允许有空格</string>
     <string name="logic_block_favorites_delete_message">您确定要从“我的收藏”中删除您保存的块吗？此操作无法撤消。</string>
     <string name="logic_block_favorites_delete_title">从我的收藏中删除</string>
     <string name="logic_block_favorites_save_guide">保存的块将添加到“我的收藏”中，并且可以从所有项目访问。</string>
@@ -1713,11 +1713,11 @@
     <string name="supabase_library_test_ok">已连接：URL 和密钥正确。</string>
     <string name="supabase_library_test_bad_key">Supabase 拒绝给钥匙。再次复制匿名公钥。</string>
     <string name="supabase_library_test_http">Supabase 使用 HTTP %1$d 进行答复。检查项目 URL。</string>
-    <string name="supabase_library_test_unreachable">无法\'到达URL：%1$s</string>
+    <string name="supabase_library_test_unreachable">无法访问 URL：%1$s</string>
     <string name="supabase_library_components_hint">然后将 Supabase 数据库、身份验证和存储组件添加到屏幕上；它们的块位于逻辑编辑器的组件选项板中。</string>
     <string name="supabase_error_url_empty">输入项目网址</string>
     <string name="supabase_error_url_scheme">URL 以 https:// 开头</string>
-    <string name="supabase_error_url_invalid">这不是\'t有效的项目URL</string>
+    <string name="supabase_error_url_invalid">这不是有效的项目 URL</string>
     <string name="supabase_error_key_empty">输入匿名密钥</string>
     <string name="supabase_component_table_hint">表名</string>
     <string name="supabase_component_table_helper">公共模式中的表，例如待办事项</string>
@@ -1741,11 +1741,11 @@
     <string name="unity_ads_library_title">统一广告</string>
     <string name="unity_ads_library_item_description">Unity 的插页式广告、奖励广告和横幅广告</string>
     <string name="unity_ads_library_item_game_id">游戏ID %1$s</string>
-    <string name="unity_ads_library_description">在此项目中显示 Unity 广告。 Android 游戏 ID 位于 Unity 仪表板中的“货币化”、“广告单元”下（或在项目 \' 设置中）。从 Sketchware 运行的应用程序始终显示测试广告。</string>
+    <string name="unity_ads_library_description">在此项目中显示 Unity 广告。 Android 游戏 ID 位于 Unity 仪表板中的“货币化”、“广告单元”下（或在项目设置中）。从 Sketchware 运行的应用程序始终显示测试广告。</string>
     <string name="unity_ads_library_game_id_hint">安卓游戏ID</string>
     <string name="unity_ads_library_game_id_helper">仅限数字，例如5512345</string>
     <string name="unity_ads_library_test_mode">也在导出的应用程序中测试广告</string>
-    <string name="unity_ads_library_test_mode_helper">在发布之前将其关闭：导出的应用程序然后显示真实的广告。向自己展示真实广告违反了 Unity\' 的条款。</string>
+    <string name="unity_ads_library_test_mode_helper">在发布之前将其关闭：导出的应用程序然后显示真实的广告。向自己展示真实广告违反了 Unity 的条款。</string>
     <string name="unity_ads_library_docs">打开 Unity 广告文档</string>
     <string name="unity_ads_library_clear">删除 Unity 广告设置</string>
     <string name="unity_ads_library_cleared">清除。离开此屏幕以关闭 Unity 广告。</string>
@@ -2657,8 +2657,8 @@ ACTION_VIEW
     <string name="resources_manager_xml_load_failed_message">\"%s\" \n 数据加载失败请打开代码编辑器手动修复问题</string>
     <string name="resources_manager_xml_load_failed_title">数据加载失败</string>
     <string name="resources_manager_xml_important_note_title">重要提示：</string>
-    <string name="resources_manager_xml_important_note_message_strings">更改`app_name`值将直接影响该项目\'的应用程序名称</string>
-    <string name="resources_manager_xml_important_note_message_colors">更改原色将影响应用程序\'的视觉主题，包括按钮和突出显示</string>
+    <string name="resources_manager_xml_important_note_message_strings">更改 `app_name` 值将直接影响该项目的应用程序名称</string>
+    <string name="resources_manager_xml_important_note_message_colors">更改原色将影响应用程序的视觉主题，包括按钮和突出显示</string>
     <string name="resources_editor_unsaved_changes_message">您在 \"%s\"\n 中有未保存的更改是否要在退出前保存更改？</string>
     <string name="resources_editor_unsaved_changes_message_variant_change">您在 \"%s\"\n 中有未保存的更改是否要在更改变体之前保存更改？</string>
     <string name="save_to_collection">保存至收藏</string>
@@ -2839,7 +2839,7 @@ ACTION_VIEW
     <string name="chat_mode_gather">收集</string>
     <string name="chat_mode_agent">代理人</string>
     <string name="chat_mode_detail_chat">普通聊天模式</string>
-    <string name="chat_mode_detail_gather">读取文件，但不能编辑\'</string>
+    <string name="chat_mode_detail_gather">读取文件，但不能编辑</string>
     <string name="chat_mode_detail_agent">编辑文件并使用工具</string>
     <string name="chat_wait_processing">请等待当前消息被处理</string>
     <plurals name="chat_wait_before_sending">
@@ -3070,7 +3070,7 @@ ACTION_VIEW
     <string name="compile_log_no_log_available">没有可用的编译日志。</string>
     <string name="compile_log_project_unresolved">无法解决当前项目。</string>
     <string name="compile_log_empty_title">太棒了，没有需要修复的错误！</string>
-    <string name="compile_log_empty_message">让\'s继续致力于该项目</string>
+    <string name="compile_log_empty_message">让我们继续处理该项目</string>
     <string name="compile_log_action_format">格式选项</string>
     <string name="compile_log_action_clear">清除编译日志</string>
     <string name="compile_log_action_ai_explain">用AI解释</string>
@@ -3086,7 +3086,7 @@ ACTION_VIEW
     <plurals name="manifest_manager_status_custom_valid">
         <item quantity="other">使用中的自定义清单 · %1$d 行 · 有效的 XML</item>
     </plurals>
-    <string name="manifest_manager_status_custom_invalid">可以编译自定义清单\'：%1$s</string>
+    <string name="manifest_manager_status_custom_invalid">无法编译自定义清单：%1$s</string>
     <string name="manifest_manager_generating">生成当前清单…</string>
     <string name="manifest_manager_generated_loaded">生成的清单加载到自定义 XML 中</string>
     <string name="manifest_manager_generate_failed">无法生成清单。 %1$s</string>
@@ -3139,7 +3139,7 @@ ACTION_VIEW
     <string name="export_project_button_export_aab">导出AAB</string>
     <string name="p2p_store_network_title">P2P网络</string>
     <string name="p2p_store_starting">启动 P2P 网络…</string>
-    <string name="p2p_store_start_failed">P2P网络无法启动\'：%1$s</string>
+    <string name="p2p_store_start_failed">P2P 网络无法启动：%1$s</string>
     <string name="p2p_store_status_sharing">分享</string>
     <string name="p2p_store_status_not_sharing">不分享</string>
     <string name="p2p_store_status_waiting_wifi">等待 Wi-Fi（仅 Wi-Fi 已开启）</string>
@@ -3215,13 +3215,13 @@ ACTION_VIEW
     <string name="p2p_store_choose_screenshots">添加屏幕截图</string>
     <string name="p2p_store_version_name">版本名称</string>
     <string name="p2p_store_version_code">版本代码</string>
-    <string name="p2p_store_version_notes">什么\'是新的</string>
-    <string name="p2p_store_publish_note">项目 \' 的完整源代码是从此设备点对点共享的。继续分享，以便其他人可以下载； APK 永远不会包含在内。</string>
+    <string name="p2p_store_version_notes">新内容</string>
+    <string name="p2p_store_publish_note">项目的完整源代码从此设备点对点共享。继续分享，以便其他人可以下载；APK 永远不会包含在内。</string>
     <string name="p2p_store_choose_project">选择一个项目</string>
     <string name="p2p_store_title_required">输入标题</string>
     <string name="p2p_store_publishing">打包并共享项目…</string>
     <string name="p2p_store_published">已发布。当网络接收到它时，同行将看到它。</string>
-    <string name="p2p_store_publish_failed">无法\'t发布：%1$s</string>
+    <string name="p2p_store_publish_failed">无法发布：%1$s</string>
     <string name="p2p_store_setting_sharing">与其他用户分享</string>
     <string name="p2p_store_setting_sharing_summary">将此设备拥有的项目和配置文件上传给需要它们的同行。</string>
     <string name="p2p_store_setting_wifi_only">仅无线网络</string>
@@ -3231,7 +3231,7 @@ ACTION_VIEW
     <string name="p2p_store_clear_cache">清除下载缓存</string>
     <string name="p2p_store_cache_cleared">缓存已清除</string>
     <string name="p2p_store_identity">您的ID：%1$s</string>
-    <string name="p2p_store_privacy_note">与在任何 P2P 网络中一样，同级可以在连接时看到该设备 \' 的 IP 地址。点赞、收藏、查看和下载是公开的、签名的事件。</string>
+    <string name="p2p_store_privacy_note">与在任何 P2P 网络中一样，同级可以在连接时看到该设备的 IP 地址。点赞、收藏、查看和下载是公开的、签名的事件。</string>
     <string name="ad_label">广告</string>
     <string name="ad_loading">正在加载广告…</string>
     <string name="ad_native_icon">广告图标</string>
@@ -3513,7 +3513,7 @@ ACTION_VIEW
     <string name="axion_no_providers_available">没有适用于您的计划的提供商。</string>
     <string name="axion_search_models">搜索型号…</string>
     <string name="axion_search_providers">搜索提供商…</string>
-    <string name="template_format_studio">Android Studio·Java e XML</string>
+    <string name="template_format_studio">Android Studio · Java 和 XML</string>
     <string name="template_format_sketchware">Sketchware · 视觉块</string>
     <string name="template_unlock_message">%1$s\n\n观看视频直至结束即可解锁该模型。您的可编辑副本将显示在“项目”下。</string>
     <string name="template_watch_video">观看视频</string>
@@ -3588,7 +3588,7 @@ ACTION_VIEW
     <string name="settings_app_settings">应用程序设置</string>
     <string name="settings_app_settings_description">更改常规应用程序设置</string>
     <string name="settings_open_working_directory">打开工作目录</string>
-    <string name="settings_open_working_directory_description">打开Sketchware IA\'s目录并编辑其中的文件</string>
+    <string name="settings_open_working_directory_description">打开 Sketchware IA 目录并编辑其中的文件</string>
     <string name="settings_sign_apk_testkey">使用 testkey 签署 APK 文件</string>
     <string name="settings_sign_apk_testkey_description">使用测试密钥和高达 V4 的签名方案对现有 APK 文件进行签名</string>
     <string name="settings_select_entry_to_modify">选择要修改的条目</string>
@@ -3626,8 +3626,8 @@ ACTION_VIEW
     <string name="settings_actions_title">行动</string>
     <string name="settings_attention_title">注意力</string>
     <string name="settings_selector_name_locked">您无法更改此选择器的名称</string>
-    <string name="settings_selector_name_required">请输入选择器\'的名字</string>
-    <string name="settings_selector_title_required">请输入选择器\'的标题</string>
+    <string name="settings_selector_name_required">请输入选择器的名称</string>
+    <string name="settings_selector_title_required">请输入选择器的标题</string>
     <string name="settings_selector_name_exists">具有此名称的项目已存在</string>
     <string name="settings_select_json_selector_file">选择 .json 选择器文件</string>
     <string name="settings_exported_in">出口于 %1$s</string>
@@ -3679,7 +3679,7 @@ ACTION_VIEW
     <string name="ui_block_import_e_g_android_view_view">阻止导入（例如 android.view.View）</string>
     <string name="ui_block_name">区块名称</string>
     <string name="ui_build_settings">构建设置</string>
-    <string name="ui_classpath_separated_by">类路径 \' 用 :\' 分隔</string>
+    <string name="ui_classpath_separated_by">类路径用 : 分隔</string>
     <string name="ui_color_preview">颜色预览：</string>
     <string name="ui_color_hex_code">颜色十六进制代码</string>
     <string name="ui_color_name">颜色名称</string>
@@ -3693,7 +3693,7 @@ ACTION_VIEW
     <string name="ui_custom_import_2">定制进口</string>
     <string name="ui_custom_value">定制值</string>
     <string name="ui_descending_z_a">降序 (Z-A)</string>
-    <string name="ui_don_t_include_http_legacy_28_dex">Don\'t 包含 http-legacy-28.dex</string>
+    <string name="ui_don_t_include_http_legacy_28_dex">不要包含 http-legacy-28.dex</string>
     <string name="ui_drag_here_to_delete">拖至此处即可删除</string>
     <string name="ui_either_enter_a_hex_color_code_or_pick_a_color_fr">输入十六进制颜色代码或从下面的列表中选择颜色。</string>
     <string name="ui_enable_dynamic_colors">启用动态颜色</string>
@@ -3816,8 +3816,8 @@ ACTION_VIEW
     <string name="ui_release_to_delete">释放即可删除</string>
     <string name="ui_drop_to_delete">拖放即可删除</string>
     <string name="ui_understood">明白了</string>
-    <string name="ui_aab_signing_note">生成的 .aab 文件必须经过签名。\n将您的密钥库复制到 /Internal storage/sketchware/keystore/release_key.jks 并输入别名 \' 密码。</string>
-    <string name="ui_apk_signing_note">要签署 APK，您需要一个密钥库。使用您已经创建的文件，将其复制到 /Internal storage/sketchware/keystore/release_key.jks 并输入别名 \'s 密码。\n\n 请注意，这仅使用签名方案 V1 对您的 APK 进行签名，例如，要针对 Android 11+，请使用第 3 方工具（目前）。</string>
+    <string name="ui_aab_signing_note">生成的 .aab 文件必须经过签名。\n将您的密钥库复制到 /Internal storage/sketchware/keystore/release_key.jks 并输入别名密码。</string>
+    <string name="ui_apk_signing_note">要签署 APK，您需要一个密钥库。使用您已经创建的文件，将其复制到 /Internal storage/sketchware/keystore/release_key.jks 并输入别名密码。\n\n 请注意，这仅使用签名方案 V1 对您的 APK 进行签名，例如，要针对 Android 11+，请使用第 3 方工具（目前）。</string>
     <string name="ui_empty_recycle_bin_message">您确定要清空回收站吗？里面的块将被永久删除，您无法恢复它们！</string>
     <string name="ui_empty">空的</string>
     <string name="ui_delete_block_title">删除区块？</string>
@@ -4051,7 +4051,7 @@ ACTION_VIEW
     <string name="ui_reset_permissions">重置权限</string>
     <string name="ui_reset_excluded_built_in_libraries_this_action_ca">重置排除的内置库？此操作无法撤消。</string>
     <string name="ui_reset_to_default_complete">重置为默认完成。</string>
-    <string name="ui_couldn_t_acquire_root_access">Couldn\'t 获取 root 访问权限</string>
+    <string name="ui_couldn_t_acquire_root_access">无法获取 root 访问权限</string>
     <string name="ui_couldn_t_load_font">无法加载字体</string>
     <string name="ui_main_activity_cannot_be_deleted">主要活动无法删除</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">您的设备不支持裁剪操作！</string>
@@ -4125,7 +4125,7 @@ ACTION_VIEW
     <string name="ui_automatically_installs_project_apks_after_buildi">使用 root 访问权限构建后自动安装项目 APK。</string>
     <string name="ui_opens_projects_automatically_after_auto_installa">使用 root 自动安装后自动打开项目。</string>
     <string name="ui_enables_custom_version_code_and_name_for_project">启用项目的自定义版本代码和名称。</string>
-    <string name="ui_enables_syntax_highlighting_while_editing_blocks">在编辑block\'文本参数时启用语法突出显示。</string>
+    <string name="ui_enables_syntax_highlighting_while_editing_blocks">在编辑块文本参数时启用语法突出显示。</string>
     <string name="ui_default_is_projectname_v_versionname_pkgname_ver">默认为 \"$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\"</string>
     <string name="ui_please_fill_in_all_fields">请填写所有字段</string>
     <string name="ui_renamed_successfully">更名成功</string>
@@ -4135,8 +4135,8 @@ ACTION_VIEW
     <string name="ui_only_xml_files_can_be_edited">只能编辑 XML 文件</string>
     <string name="ui_array_name_input_is_empty">数组名称输入为空</string>
     <string name="ui_blocks_imported">导入方块！</string>
-    <string name="ui_couldn_t_save_image">无法\'t保存图像</string>
-    <string name="ui_don_t_copy">Don\'t 副本</string>
+    <string name="ui_couldn_t_save_image">无法保存图像</string>
+    <string name="ui_don_t_copy">不要复制</string>
     <string name="ui_file_was_created_successfully">文件创建成功</string>
     <string name="ui_invalid_name">名称无效</string>
     <string name="ui_open_blocks">开放区块</string>
@@ -4148,23 +4148,23 @@ ACTION_VIEW
     <string name="ui_theme_name_input_is_empty">主题名称 输入为空</string>
     <string name="ui_your_code_contains_incorrectly_nested_parenthese">您的代码包含不正确的嵌套括号</string>
     <string name="ui_new_variable">+ 新变量</string>
-    <string name="ui_apk_doesn_t_exist_anymore">APK\' 不再存在</string>
+    <string name="ui_apk_doesn_t_exist_anymore">APK 不再存在</string>
     <string name="ui_apk_not_built_yet">APK 尚未构建。</string>
     <string name="ui_activity_was_not_defined_in_androidmanifest">AndroidManifest 中未定义 Activity。</string>
     <string name="ui_array_type_not_selected">未选择数组类型</string>
     <string name="ui_build_canceled">构建已取消。</string>
     <string name="ui_build_is_already_in_progress">构建已经在进行中。</string>
     <string name="ui_built_apk_not_found">未找到内置 APK。</string>
-    <string name="ui_can_t_open_corrupt_block">Can\'t 打开损坏的块</string>
-    <string name="ui_can_t_open_corrupt_more_block">Can\'t 打开损坏的更多块</string>
-    <string name="ui_couldn_t_launch_project_either_not_installed_or_">无法启动 \'t 项目，未安装或未启动启动器活动。</string>
+    <string name="ui_can_t_open_corrupt_block">无法打开损坏的块</string>
+    <string name="ui_can_t_open_corrupt_more_block">无法打开损坏的更多块</string>
+    <string name="ui_couldn_t_launch_project_either_not_installed_or_">无法启动项目，未安装或未启动启动器活动。</string>
     <string name="ui_couldn_t_parse_app_settings_restoring_defaults">无法解析应用程序设置！恢复默认值。</string>
     <string name="ui_created_file_successfully">文件创建成功</string>
     <string name="ui_created_folder_successfully">文件夹创建成功</string>
     <string name="ui_custom_2">风俗</string>
     <string name="ui_default">默认</string>
     <string name="ui_defaults">默认值</string>
-    <string name="ui_don_t_forget_to_enable_d8_to_be_able_to_compile_">Don\'t 忘记启用 D8 来编译 Java 8+ 代码</string>
+    <string name="ui_don_t_forget_to_enable_d8_to_be_able_to_compile_">不要忘记启用 D8 以编译 Java 8+ 代码</string>
     <string name="ui_done_cleaning_temporary_files">完成清理临时文件！</string>
     <string name="ui_error_interstitialad">错误：插页式广告</string>
     <string name="ui_error_your_code_contains_incorrectly_nested_pare">错误：您的代码包含不正确的嵌套括号</string>
@@ -4206,7 +4206,7 @@ ACTION_VIEW
     <string name="ui_temporary_files_removed">临时文件已删除。</string>
     <string name="ui_this_block_already_exists_in_your_collection">该块已存在于您的集合中</string>
     <string name="ui_this_block_is_missing">该块缺失</string>
-    <string name="ui_warning_font_doesn_t_seem_to_be_valid">警告：字体 \'t 似乎有效</string>
+    <string name="ui_warning_font_doesn_t_seem_to_be_valid">警告：字体似乎无效</string>
     <string name="ui_xml_name_is_required">XML 名称是必需的</string>
     <string name="ui_content_is_null">内容为空</string>
     <string name="ui_reference_is_required">需要参考</string>
@@ -4248,9 +4248,9 @@ ACTION_VIEW
     <string name="ui_invalid_widget_type">无效的小部件类型： </string>
     <string name="ui_invalid_type_format_for_widget">小部件的类型格式无效： </string>
     <string name="ui_failed_prefix">失败的： </string>
-    <string name="ui_couldn_t_parse_palette_color">Couldn\'t 解析自定义块调色板的颜色 #</string>
+    <string name="ui_couldn_t_parse_palette_color">无法解析自定义块调色板的颜色 #</string>
     <string name="ui_error_loading_palette">加载自定义块调色板时发生错误： </string>
-    <string name="ui_couldn_t_update_build_gradle">Couldn\'t 更新 build.gradle： </string>
+    <string name="ui_couldn_t_update_build_gradle">无法更新 build.gradle： </string>
     <string name="ui_invalid_manifest_value">属性中的 AndroidManifest 属性注入值无效 #</string>
     <string name="ui_invalid_manifest_name">属性中的 AndroidManifest 属性注入名称无效 #</string>
     <string name="ui_found_invalid_name_type">在自定义事件中发现无效的名称数据类型 #</string>
@@ -4264,7 +4264,7 @@ ACTION_VIEW
     <string name="ui_invalid_palette_index_type">自定义块调色板中的调色板索引值类型无效 #</string>
     <string name="ui_invalid_palette_number">自定义块中的调色板编号无效#</string>
     <string name="ui_invalid_palette_number_type">自定义块中的调色板编号值类型无效 #</string>
-    <string name="ui_configure_firebase_first">首先通过导入 google-services.json 或手动输入项目 \' 详细信息来配置 Firebase 设置。</string>
+    <string name="ui_configure_firebase_first">首先通过导入 google-services.json 或手动输入项目详细信息来配置 Firebase 设置。</string>
     <string name="ui_circular_dependency_found">\"%1$s\" 中发现循环依赖
 请先解决问题再保存</string>
     <string name="ui_failed_to_format_xml">无法格式化 XML 文件</string>
@@ -4303,13 +4303,13 @@ ACTION_VIEW
     <string name="ui_invalid_additional_variable_in_component">自定义组件中的附加变量条目无效 #</string>
     <string name="ui_invalid_name_in_component">自定义组件中的名称条目无效 #</string>
     <string name="ui_invalid_imports_in_component">自定义组件中的导入条目无效 #</string>
-    <string name="ui_couldn_t_read_components_file">Couldn\'t 读取自定义组件文件： </string>
+    <string name="ui_couldn_t_read_components_file">无法读取自定义组件文件： </string>
     <string name="ui_found_invalid_custom_variable">发现自定义变量的无效数据#</string>
     <string name="ui_custom_block_invalid_spec_type">当前调色板的自定义块 #%1$s 具有无效的规格数据类型</string>
     <string name="ui_custom_block_invalid_name_type">当前调色板的自定义块 #%1$s 具有无效的名称数据类型</string>
     <string name="ui_custom_block_invalid_block_type">当前调色板的自定义块#%1$s具有无效的块类型数据类型</string>
     <string name="ui_custom_block_invalid_palette_type">当前调色板的自定义块#%1$s具有无效的块调色板数据类型</string>
-    <string name="ui_downloaded_but_dex_failed">下载了，但是%1$s无法转换为DEX。构建项目会再次转换它或说明为什么它可以\'t。</string>
+    <string name="ui_downloaded_but_dex_failed">已下载，但 %1$s 无法转换为 DEX。构建项目会再次转换它，或说明为什么无法转换。</string>
     <string name="ui_invalid_variable_name_in_component">自定义组件中的变量名称条目无效 #</string>
     <string name="ui_syntax_error_details">语法错误详细信息</string>
     <string name="ui_enter_lottie_animation_name">输入洛蒂动画名称</string>
@@ -4332,14 +4332,14 @@ ACTION_VIEW
     <string name="ui_invalid_variable_data_type">无效的变量数据类型</string>
     <string name="ui_spaces_aren_t_allowed_to_prevent_crashes">不允许使用空格以防止崩溃</string>
     <string name="ui_only_use_letters_a_za_z_numbers_and_special_char">仅使用字母 (a-zA-Z)、数字和特殊字符 (_)</string>
-    <string name="ui_type_can_t_be_empty">类型\'不能为空</string>
-    <string name="ui_name_can_t_be_empty">名称不能为空\'</string>
+    <string name="ui_type_can_t_be_empty">类型不能为空</string>
+    <string name="ui_name_can_t_be_empty">名称不能为空</string>
     <string name="ui_this_block_menu_was_initially_used_to_parse_reso">此块菜单最初用于解析资源值，但 I/O 量太大，因此已被删除。请改用代码编辑器。</string>
     <string name="ui_custom_activities">定制活动</string>
     <string name="ui_scene">场景</string>
     <string name="ui_collision">碰撞</string>
     <string name="ui_event_type">事件类型：</string>
-    <string name="ui_other_object_s_collision_tag_blank_any">其他物体\'s碰撞标签（空白=任意）：</string>
+    <string name="ui_other_object_s_collision_tag_blank_any">其他物体的碰撞标签（空白=任意）：</string>
     <string name="ui_action">行动</string>
     <string name="ui_empty_scene_drag_objects_from_the_palette_onto_t">空荡荡的场景。将对象从调色板拖到舞台上。</string>
     <string name="ui_landscape_mode">横向模式</string>
@@ -4366,10 +4366,10 @@ ACTION_VIEW
     <string name="ui_stringfog_is_disabled">StringFog 已禁用</string>
     <string name="ui_import_custom_blocks_to">将自定义块导入到</string>
     <string name="ui_you_haven_t_used_any_custom_blocks_in_this_proje">您尚未在该项目中使用任何自定义块</string>
-    <string name="ui_alias_can_t_be_empty">别名不能为空\'</string>
-    <string name="ui_keystore_password_can_t_be_empty">Keystore密码不能为空\'</string>
-    <string name="ui_alias_password_can_t_be_empty">别名密码不能为空\'</string>
-    <string name="ui_algorithm_can_t_be_empty">算法不能\'为空</string>
+    <string name="ui_alias_can_t_be_empty">别名不能为空</string>
+    <string name="ui_keystore_password_can_t_be_empty">Keystore 密码不能为空</string>
+    <string name="ui_alias_password_can_t_be_empty">别名密码不能为空</string>
+    <string name="ui_algorithm_can_t_be_empty">算法不能为空</string>
     <string name="ui_for_multiple_package_names_separate_them_with_a_">对于多个包名，用逗号（,）分隔。</string>
     <string name="ui_invalid_block_name_entry">（无效的块名称条目）</string>
     <string name="ui_invalid_block_spec_entry">（无效的块规范条目）</string>
@@ -4387,7 +4387,7 @@ ACTION_VIEW
     <string name="ui_logs_available_in_debug">日志可在 /Internal storage/.sketchware/debug.txt 中找到</string>
     <string name="ui_error_report_message">运行 Sketchware IA 时发生错误。您想报告此错误日志以便我们修复它吗？不会包含任何个人信息。</string>
     <string name="ui_prefab_saved">预制件 \"%1$s\" 已保存！</string>
-    <string name="ui_cannot_remove_used_in_script">无法删除 \'%1$s\'：在脚本中使用。</string>
+    <string name="ui_cannot_remove_used_in_script">无法删除“%1$s”：正在脚本中使用。</string>
     <string name="ui_opened_drag_block">打开 %1$s — 将方块拖入插槽中。</string>
     <string name="ui_provider_deleted">%1$s 已删除</string>
     <string name="ui_unknown_build_error">未知的构建错误</string>
@@ -4410,13 +4410,13 @@ ACTION_VIEW
     <string name="ui_unknown_error">未知错误</string>
     <string name="ui_backup_couldnt_unzip_studio">无法解压 Android Studio 备份。</string>
     <string name="ui_backup_couldnt_find_studio_project">无法在备份中找到 Android Studio 项目。</string>
-    <string name="ui_backup_couldnt_write_studio_metadata">Couldn\'t 写入 Android Studio 项目元数据文件。</string>
+    <string name="ui_backup_couldnt_write_studio_metadata">无法写入 Android Studio 项目元数据文件。</string>
     <string name="ui_backup_couldnt_read_project">无法读取项目文件。</string>
-    <string name="ui_backup_couldnt_write_project">Couldn\'t 写入项目文件。</string>
+    <string name="ui_backup_couldnt_write_project">无法写入项目文件。</string>
     <string name="ui_missing_build_directory_message">缺少对构建很重要的目录。如果您愿意的话，Sketchware IA 可以尝试创建 %1$s。</string>
     <string name="ui_missing_build_file_message">缺少构建所需的文件。将正确的文件放回 %1$s 并再次尝试构建。</string>
     <string name="ui_incorrect_password_or_corrupt_keystore">输入的密码不正确，或者您的密钥存储已损坏。</string>
-    <string name="ui_couldn_t_delete_file">无法\'t删除文件 </string>
+    <string name="ui_couldn_t_delete_file">无法删除文件</string>
     <string name="ui_api_key_cannot_be_empty">API key 不能为空！</string>
     <string name="ui_image_download_failed">图片下载失败。</string>
     <string name="ui_pinterest_search_failed">Pinterest 搜索失败，代码为 %1$s。</string>
@@ -4429,9 +4429,9 @@ ACTION_VIEW
     <string name="ui_dependency_dexing">处理中（DEX）…</string>
     <string name="ui_dependency_completed">完全的</string>
     <string name="ui_invalid_scope">无效范围： </string>
-    <string name="ui_dependency_download_failed">下载依赖项 \'%1$s\' 失败：%2$s</string>
+    <string name="ui_dependency_download_failed">下载依赖项“%1$s”失败：%2$s</string>
     <string name="ui_dexing_failed">德兴失败： </string>
-    <string name="ui_dexing_dependency_failed">德兴依赖\'%1$s\'失败：%2$s</string>
+    <string name="ui_dexing_dependency_failed">将依赖项“%1$s”转换为 DEX 失败：%2$s</string>
     <string name="ai_provider_unrecognized_format">客户端无法识别响应格式（%1$s）。</string>
     <string name="ai_provider_empty_payload">提供者返回了可识别的有效负载，但没有内容、推理或工具调用 (%1$s)。</string>
     <string name="layout_portrait">肖像</string>
@@ -4456,7 +4456,7 @@ ACTION_VIEW
     <string name="hint_initializer_example">初始化器，例如新文件（）（可选）</string>
     <string name="hint_keystore_algorithm_example">示例：SHA256withRSA</string>
     <string name="helper_moreblock_type_syntax">使用 (moreblockName[type|typeName] 或\nmoreblockName[type|typeName|typeCode]) 自定义 moreblock 类型(S)</string>
-    <string name="helper_m_name_without_percent" formatted="false">m.name（不带 % sign）</string>
+    <string name="helper_m_name_without_percent" formatted="false">m.name（不带 % 符号）</string>
     <string name="helper_custom_component_variable_name">类字段中使用的实际变量名称（例如，\'private VariableName name\'）。\n将此与组件名称保持一致，以正确利用\'附加变量\'功能。</string>
     <string name="helper_custom_component_additional_fields">允许向您的类添加多个字段。\n使用 \'###\' 作为组件名称的占位符。</string>
     <string name="helper_custom_component_initializer">使用它来初始化任何额外添加的变量。\n使用 \'###\' 作为组件名称的占位符。</string>
@@ -4475,7 +4475,7 @@ ACTION_VIEW
     <string name="ui_level">等级 </string>
     <string name="ui_reset_appcompat_attrs">您确定要重置 appcompat 属性吗 </string>
     <string name="ui_released_on">发布日期： </string>
-    <string name="ui_couldn_t_get">无法获得\'t </string>
+    <string name="ui_couldn_t_get">无法获取 </string>
     <string name="ui_failed_to_parse_json_message">无法从文件 %2$s 解析 %1$s。通过将旧文件重命名为 %3$s.bak 来修复吗？如果不是，则不会使用 %4$s。</string>
     <string name="ui_select_backups_to_restore">选择要恢复的备份（</string>
     <string name="ui_blocks_count">块： </string>
@@ -4873,14 +4873,14 @@ ACTION_VIEW
     <string name="ui_release_to_see_actions">松开即可查看操作</string>
     <string name="ui_widget_id_hint">小部件 ID</string>
     <string name="ui_not_found_in_strings">在 strings.xml 中找不到</string>
-    <string name="ui_error_package_info">不知怎的，\'t 无法获取包裹信息。堆栈跟踪：\n</string>
+    <string name="ui_error_package_info">不知何故，无法获取软件包信息。堆栈跟踪：\n</string>
     <string name="ui_aab_saved_path">您可以在以下位置找到生成的、签名的 AAB 文件：\n</string>
     <plurals name="ui_attributes_count">
         <item quantity="other">%1$d属性</item>
     </plurals>
     <string name="ui_edit_item">编辑项目</string>
     <string name="ui_edit_attribute">编辑属性</string>
-    <string name="ui_changelog_error">我们\'搞砸了一些事情，很抱歉给您带来不便！\n</string>
+    <string name="ui_changelog_error">我们搞砸了一些事情，很抱歉给您带来不便！\n</string>
     <string name="ui_named_attributes">%1$s属性</string>
     <string name="ui_create_new_item">创建新项目</string>
     <string name="ui_create_new_attribute">创建新属性</string>

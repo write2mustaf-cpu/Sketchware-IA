@@ -184,4 +184,25 @@
     <string name="game_3d_category_physics">3D Physics</string>
     <string name="game_3d_category_source">Code</string>
     <string name="game_3d_category_legacy">Legacy</string>
+    <string name="game_3d_glb_open_failed">Could not open the selected GLB.</string>
+    <string name="game_3d_glb_read_failed">Could not read the selected GLB.</string>
+    <string name="game_3d_glb_pick_hint">Choose a GLB file with the document picker.</string>
+    <string name="game_3d_import_busy_wait">Wait for the current import to finish.</string>
+    <string name="game_3d_importer_busy">The importer is busy; try again.</string>
+    <string name="game_3d_project_dir_unavailable">The 3D project folder is unavailable.</string>
+    <string name="game_3d_project_has_scene">The project already has a scene.</string>
+    <string name="game_3d_project_exists">A project with this identifier already exists.</string>
+    <string name="game_3d_project_registry_failed">Could not prepare the project registry.</string>
+    <string name="game_3d_scene_name_invalid">Invalid scene name.</string>
+    <string name="game_3d_registry_dir_unavailable">The project registry folder is unavailable.</string>
+    <string name="game_3d_blocks_invalid">Invalid blocks. The scene was not changed.</string>
+    <string name="game_3d_too_many_blocks">Too many blocks to open in the editor.</string>
+    <string name="game_3d_export_prepared_unavailable">Prepared export is unavailable.</string>
+    <string name="game_3d_export_document_failed">Unable to open the export document.</string>
+    <string name="game_3d_scenes_invalid">Invalid 3D scenes.</string>
+    <string name="game_3d_scene_file_invalid">Invalid 3D scene file.</string>
+    <string name="game_3d_scene_invalid">Invalid 3D scene.</string>
+    <string name="game_3d_scene_not_found">Scene not found.</string>
+    <string name="game_3d_text_invalid">Invalid text.</string>
+    <string name="game_3d_scene_collection_too_large">Scene collection is too large.</string>
 </resources>

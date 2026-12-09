@@ -299,4 +299,25 @@
     <string name="game_3d_category_physics">3D भौतिकी</string>
     <string name="game_3d_category_source">कोड</string>
     <string name="game_3d_category_legacy">विरासत</string>
+    <string name="game_3d_glb_open_failed">चुना गया GLB नहीं खुल सका।</string>
+    <string name="game_3d_glb_read_failed">चुना गया GLB पढ़ा नहीं जा सका।</string>
+    <string name="game_3d_glb_pick_hint">दस्तावेज़ पिकर से GLB फ़ाइल चुनें।</string>
+    <string name="game_3d_import_busy_wait">वर्तमान आयात पूरा होने की प्रतीक्षा करें।</string>
+    <string name="game_3d_importer_busy">इम्पोर्टर व्यस्त है; फिर से प्रयास करें।</string>
+    <string name="game_3d_project_dir_unavailable">3D प्रोजेक्ट फ़ोल्डर उपलब्ध नहीं है।</string>
+    <string name="game_3d_project_has_scene">प्रोजेक्ट में पहले से एक दृश्य है।</string>
+    <string name="game_3d_project_exists">इस पहचानकर्ता वाला प्रोजेक्ट पहले से मौजूद है।</string>
+    <string name="game_3d_project_registry_failed">प्रोजेक्ट रजिस्ट्री तैयार नहीं हो सकी।</string>
+    <string name="game_3d_scene_name_invalid">अमान्य दृश्य नाम।</string>
+    <string name="game_3d_registry_dir_unavailable">प्रोजेक्ट रजिस्ट्री फ़ोल्डर उपलब्ध नहीं है।</string>
+    <string name="game_3d_blocks_invalid">अमान्य ब्लॉक। दृश्य नहीं बदला गया।</string>
+    <string name="game_3d_too_many_blocks">संपादक में खोलने के लिए बहुत अधिक ब्लॉक।</string>
+    <string name="game_3d_export_prepared_unavailable">तैयार निर्यात उपलब्ध नहीं है।</string>
+    <string name="game_3d_export_document_failed">निर्यात दस्तावेज़ नहीं खुल सका।</string>
+    <string name="game_3d_scenes_invalid">अमान्य 3D दृश्य।</string>
+    <string name="game_3d_scene_file_invalid">अमान्य 3D दृश्य फ़ाइल।</string>
+    <string name="game_3d_scene_invalid">अमान्य 3D दृश्य।</string>
+    <string name="game_3d_scene_not_found">दृश्य नहीं मिला।</string>
+    <string name="game_3d_text_invalid">अमान्य टेक्स्ट।</string>
+    <string name="game_3d_scene_collection_too_large">दृश्य संग्रह बहुत बड़ा है।</string>
 </resources>

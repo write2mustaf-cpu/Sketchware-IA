@@ -1,5 +1,7 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -116,7 +118,7 @@ public final class Game3DEditorActivity extends GodotActivity {
                     if (!value.isJsonObject() || !document.setProgram(value.getAsJsonObject())) throw new IllegalArgumentException();
                     editor.blockProgramChanged();
                 } catch (RuntimeException invalid) {
-                    Toast.makeText(this, "Blocos inválidos. A cena não foi alterada.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, Helper.getResString(R.string.game_3d_blocks_invalid), Toast.LENGTH_LONG).show();
                 }
             });
 
@@ -329,7 +331,7 @@ public final class Game3DEditorActivity extends GodotActivity {
         String program = document.getProgram().toString();
         String sceneObjects = objects.toString();
         if (program.length() + sceneObjects.length() > MAX_NATIVE_BLOCK_TRANSFER) {
-            Toast.makeText(this, "Muitos blocos para abrir no editor.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, Helper.getResString(R.string.game_3d_too_many_blocks), Toast.LENGTH_LONG).show();
             return;
         }
         pendingBlockSceneId = activeSceneId;
@@ -857,11 +859,11 @@ public final class Game3DEditorActivity extends GodotActivity {
             int message = R.string.game_3d_export_failed;
             try {
                 if (prepared == null || !Files.isRegularFile(prepared.toPath(), LinkOption.NOFOLLOW_LINKS)) {
-                    throw new IOException("Prepared export is unavailable");
+                    throw new IOException(Helper.getResString(R.string.game_3d_export_prepared_unavailable));
                 }
                 try (InputStream input = Files.newInputStream(prepared.toPath(), LinkOption.NOFOLLOW_LINKS);
                      OutputStream output = resolver.openOutputStream(uri, "wt")) {
-                    if (output == null) throw new IOException("Unable to open export document");
+                    if (output == null) throw new IOException(Helper.getResString(R.string.game_3d_export_document_failed));
                     byte[] buffer = new byte[8192];
                     for (int count; (count = input.read(buffer)) != -1; ) output.write(buffer, 0, count);
                 }

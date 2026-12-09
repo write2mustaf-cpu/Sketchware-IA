@@ -1,5 +1,8 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
@@ -20,21 +23,21 @@ public final class Game3DNewProject {
         Path collectionFile = directory.resolve("scene-collection-v1.json");
         boolean hadData = Files.exists(directory, LinkOption.NOFOLLOW_LINKS);
         if (hadData && !Files.isDirectory(directory, LinkOption.NOFOLLOW_LINKS)) {
-            throw new IOException("A pasta do projeto 3D não está disponível.");
+            throw new IOException(Helper.getResString(R.string.game_3d_project_dir_unavailable));
         }
         for (String file : new String[]{"scene-collection-v1.json", "scenegraph-v4.json", "scene3d.json"}) {
             if (Files.exists(directory.resolve(file), LinkOption.NOFOLLOW_LINKS)) {
-                throw new IOException("O projeto já tem uma cena.");
+                throw new IOException(Helper.getResString(R.string.game_3d_project_has_scene));
             }
         }
         if (Files.exists(metadata, LinkOption.NOFOLLOW_LINKS)) {
-            throw new IOException("Já existe um projeto com este identificador.");
+            throw new IOException(Helper.getResString(R.string.game_3d_project_exists));
         }
         if (encryptedMetadata == null || encryptedMetadata.length == 0) {
-            throw new IOException("Não foi possível preparar o registro do projeto.");
+            throw new IOException(Helper.getResString(R.string.game_3d_project_registry_failed));
         }
         Game3DSceneCollection collection = new Game3DSceneCollection();
-        if (collection.create(sceneName) == 0) throw new IOException("Nome da cena inválido.");
+        if (collection.create(sceneName) == 0) throw new IOException(Helper.getResString(R.string.game_3d_scene_name_invalid));
         var snapshot = collection.snapshot();
         byte[] starter = snapshot.toString().getBytes(StandardCharsets.UTF_8);
 
@@ -63,7 +66,7 @@ public final class Game3DNewProject {
         Path parent = metadata.toAbsolutePath().getParent();
         boolean hadParent = Files.exists(parent, LinkOption.NOFOLLOW_LINKS);
         if (hadParent && !Files.isDirectory(parent, LinkOption.NOFOLLOW_LINKS)) {
-            throw new IOException("A pasta de registro do projeto não está disponível.");
+            throw new IOException(Helper.getResString(R.string.game_3d_registry_dir_unavailable));
         }
 
         Path temporary = null;

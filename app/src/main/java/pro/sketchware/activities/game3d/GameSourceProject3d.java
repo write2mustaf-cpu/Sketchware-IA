@@ -1,5 +1,8 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -24,7 +27,7 @@ final class GameSourceProject3d {
 
     static GameSourceProject3d fromCollection(JsonObject canonical) {
         var collection = new Game3DSceneCollection();
-        if (!collection.load(canonical)) throw new IllegalArgumentException("Cenas 3D inválidas.");
+        if (!collection.load(canonical)) throw new IllegalArgumentException(Helper.getResString(R.string.game_3d_scenes_invalid));
         return new GameSourceProject3d(collection);
     }
 
@@ -58,7 +61,7 @@ final class GameSourceProject3d {
             }
             return project;
         } catch (RuntimeException invalid) {
-            throw new IOException("Arquivo de cenas 3D inválido.", invalid);
+            throw new IOException(Helper.getResString(R.string.game_3d_scene_file_invalid), invalid);
         }
     }
 
@@ -156,7 +159,7 @@ final class GameSourceProject3d {
         for (var entry : listScenes()) {
             int id = entry.id();
             if (!source.containsKey(id) && !Game3DBlockAstCodec.hasAuthoringBlock(requireScene(id))) continue;
-            if (!runtime.replaceScene(id, runtimeScene(id))) throw new IllegalArgumentException("Cena 3D inválida.");
+            if (!runtime.replaceScene(id, runtimeScene(id))) throw new IllegalArgumentException(Helper.getResString(R.string.game_3d_scene_invalid));
         }
         return runtime.visualCollection();
     }
@@ -168,20 +171,20 @@ final class GameSourceProject3d {
 
     private JsonObject requireScene(int id) {
         var scene = readScene(id);
-        if (scene == null) throw new IllegalArgumentException("Cena não encontrada.");
+        if (scene == null) throw new IllegalArgumentException(Helper.getResString(R.string.game_3d_scene_not_found));
         return scene;
     }
 
     private static String string(JsonElement value) {
         if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString()) {
-            throw new IllegalArgumentException("Texto inválido.");
+            throw new IllegalArgumentException(Helper.getResString(R.string.game_3d_text_invalid));
         }
         return value.getAsString();
     }
 
     private static void checkCanonicalSize(JsonObject canonical) throws IOException {
         if (canonical.toString().getBytes(StandardCharsets.UTF_8).length > Game3DSceneCollection.FILE_LIMIT) {
-            throw new IOException("Coleção de cenas muito grande.");
+            throw new IOException(Helper.getResString(R.string.game_3d_scene_collection_too_large));
         }
     }
 }

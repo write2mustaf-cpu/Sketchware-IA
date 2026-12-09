@@ -1,5 +1,8 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.concurrent.Executor;
@@ -35,14 +38,14 @@ final class Game3DModelImportJob {
         if (selection == null || closed.get()) return;
         if (!busy.compareAndSet(false, true)) {
             result.execute(() -> {
-                if (!closed.get()) callback.failed(new IOException("Aguarde a importação em andamento."));
+                if (!closed.get()) callback.failed(new IOException(Helper.getResString(R.string.game_3d_import_busy_wait)));
             });
             return;
         }
         try {
             worker.execute(() -> run(selection, callback));
         } catch (RejectedExecutionException congested) {
-            deliver(null, new IOException("O importador está ocupado; tente novamente.", congested), callback);
+            deliver(null, new IOException(Helper.getResString(R.string.game_3d_importer_busy), congested), callback);
         }
     }
 
@@ -57,13 +60,13 @@ final class Game3DModelImportJob {
             String name = selection.displayName();
             if (closed.get()) { busy.set(false); return; }
             try (InputStream stream = selection.open()) {
-                if (stream == null) throw new IOException("Não foi possível abrir o GLB selecionado.");
+                if (stream == null) throw new IOException(Helper.getResString(R.string.game_3d_glb_open_failed));
                 asset = store.importGlb(stream, name);
             }
         } catch (IOException invalidModel) {
             failure = invalidModel;
         } catch (RuntimeException unreadableProvider) {
-            failure = new IOException("Não foi possível ler o GLB selecionado.", unreadableProvider);
+            failure = new IOException(Helper.getResString(R.string.game_3d_glb_read_failed), unreadableProvider);
         }
         deliver(asset, failure, callback);
     }

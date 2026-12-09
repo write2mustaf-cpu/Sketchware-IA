@@ -299,4 +299,25 @@
     <string name="game_3d_category_physics">3D-физика</string>
     <string name="game_3d_category_source">Код</string>
     <string name="game_3d_category_legacy">Устаревшее</string>
+    <string name="game_3d_glb_open_failed">Не удалось открыть выбранный GLB.</string>
+    <string name="game_3d_glb_read_failed">Не удалось прочитать выбранный GLB.</string>
+    <string name="game_3d_glb_pick_hint">Выберите файл GLB через выбор документов.</string>
+    <string name="game_3d_import_busy_wait">Дождитесь завершения текущего импорта.</string>
+    <string name="game_3d_importer_busy">Импортёр занят; повторите попытку.</string>
+    <string name="game_3d_project_dir_unavailable">Папка 3D-проекта недоступна.</string>
+    <string name="game_3d_project_has_scene">В проекте уже есть сцена.</string>
+    <string name="game_3d_project_exists">Проект с таким идентификатором уже существует.</string>
+    <string name="game_3d_project_registry_failed">Не удалось подготовить реестр проекта.</string>
+    <string name="game_3d_scene_name_invalid">Недопустимое имя сцены.</string>
+    <string name="game_3d_registry_dir_unavailable">Папка реестра проекта недоступна.</string>
+    <string name="game_3d_blocks_invalid">Недопустимые блоки. Сцена не изменена.</string>
+    <string name="game_3d_too_many_blocks">Слишком много блоков для открытия в редакторе.</string>
+    <string name="game_3d_export_prepared_unavailable">Подготовленный экспорт недоступен.</string>
+    <string name="game_3d_export_document_failed">Не удалось открыть документ экспорта.</string>
+    <string name="game_3d_scenes_invalid">Недопустимые 3D-сцены.</string>
+    <string name="game_3d_scene_file_invalid">Недопустимый файл 3D-сцен.</string>
+    <string name="game_3d_scene_invalid">Недопустимая 3D-сцена.</string>
+    <string name="game_3d_scene_not_found">Сцена не найдена.</string>
+    <string name="game_3d_text_invalid">Недопустимый текст.</string>
+    <string name="game_3d_scene_collection_too_large">Коллекция сцен слишком большая.</string>
 </resources>

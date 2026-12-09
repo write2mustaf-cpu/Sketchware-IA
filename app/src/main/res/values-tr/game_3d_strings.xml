@@ -299,4 +299,25 @@
     <string name="game_3d_category_physics">3D Fizik</string>
     <string name="game_3d_category_source">Kod</string>
     <string name="game_3d_category_legacy">Eski</string>
+    <string name="game_3d_glb_open_failed">Seçilen GLB açılamadı.</string>
+    <string name="game_3d_glb_read_failed">Seçilen GLB okunamadı.</string>
+    <string name="game_3d_glb_pick_hint">Belge seçiciyle bir GLB dosyası seçin.</string>
+    <string name="game_3d_import_busy_wait">Mevcut içe aktarmanın bitmesini bekleyin.</string>
+    <string name="game_3d_importer_busy">İçe aktarıcı meşgul; tekrar deneyin.</string>
+    <string name="game_3d_project_dir_unavailable">3D proje klasörü kullanılamıyor.</string>
+    <string name="game_3d_project_has_scene">Projede zaten bir sahne var.</string>
+    <string name="game_3d_project_exists">Bu tanımlayıcıya sahip bir proje zaten var.</string>
+    <string name="game_3d_project_registry_failed">Proje kaydı hazırlanamadı.</string>
+    <string name="game_3d_scene_name_invalid">Geçersiz sahne adı.</string>
+    <string name="game_3d_registry_dir_unavailable">Proje kayıt klasörü kullanılamıyor.</string>
+    <string name="game_3d_blocks_invalid">Geçersiz bloklar. Sahne değiştirilmedi.</string>
+    <string name="game_3d_too_many_blocks">Düzenleyicide açmak için çok fazla blok.</string>
+    <string name="game_3d_export_prepared_unavailable">Hazırlanan dışa aktarma kullanılamıyor.</string>
+    <string name="game_3d_export_document_failed">Dışa aktarma belgesi açılamadı.</string>
+    <string name="game_3d_scenes_invalid">Geçersiz 3D sahneler.</string>
+    <string name="game_3d_scene_file_invalid">Geçersiz 3D sahne dosyası.</string>
+    <string name="game_3d_scene_invalid">Geçersiz 3D sahne.</string>
+    <string name="game_3d_scene_not_found">Sahne bulunamadı.</string>
+    <string name="game_3d_text_invalid">Geçersiz metin.</string>
+    <string name="game_3d_scene_collection_too_large">Sahne koleksiyonu çok büyük.</string>
 </resources>

@@ -1,5 +1,8 @@
 package pro.sketchware.activities.game3d;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
+
 import android.content.ContentResolver;
 import android.content.Context;
 import android.database.Cursor;
@@ -62,7 +65,7 @@ final class Game3DModelPicker implements AutoCloseable {
         // A picker may return a malicious or non-document URI. Reject before querying any provider.
         if (!isOpenDocumentUri(selection)) {
             main.post(() -> {
-                if (!closed) callback.failed(new IOException("Escolha um arquivo GLB pelo seletor de documentos."));
+                if (!closed) callback.failed(new IOException(Helper.getResString(R.string.game_3d_glb_pick_hint)));
             });
             return;
         }
@@ -84,7 +87,7 @@ final class Game3DModelPicker implements AutoCloseable {
                 try {
                     return resolver.openInputStream(selection);
                 } catch (IOException | RuntimeException inaccessible) {
-                    throw new IOException("Não foi possível abrir o GLB selecionado.", inaccessible);
+                    throw new IOException(Helper.getResString(R.string.game_3d_glb_open_failed), inaccessible);
                 }
             }
         }, callback);

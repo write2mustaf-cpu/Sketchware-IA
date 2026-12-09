@@ -267,4 +267,25 @@
     <string name="game_3d_category_physics">Física 3D</string>
     <string name="game_3d_category_source">Código</string>
     <string name="game_3d_category_legacy">Legado</string>
+    <string name="game_3d_glb_open_failed">Não foi possível abrir o GLB selecionado.</string>
+    <string name="game_3d_glb_read_failed">Não foi possível ler o GLB selecionado.</string>
+    <string name="game_3d_glb_pick_hint">Escolha um arquivo GLB pelo seletor de documentos.</string>
+    <string name="game_3d_import_busy_wait">Aguarde a importação em andamento.</string>
+    <string name="game_3d_importer_busy">O importador está ocupado; tente novamente.</string>
+    <string name="game_3d_project_dir_unavailable">A pasta do projeto 3D não está disponível.</string>
+    <string name="game_3d_project_has_scene">O projeto já tem uma cena.</string>
+    <string name="game_3d_project_exists">Já existe um projeto com este identificador.</string>
+    <string name="game_3d_project_registry_failed">Não foi possível preparar o registro do projeto.</string>
+    <string name="game_3d_scene_name_invalid">Nome da cena inválido.</string>
+    <string name="game_3d_registry_dir_unavailable">A pasta de registro do projeto não está disponível.</string>
+    <string name="game_3d_blocks_invalid">Blocos inválidos. A cena não foi alterada.</string>
+    <string name="game_3d_too_many_blocks">Muitos blocos para abrir no editor.</string>
+    <string name="game_3d_export_prepared_unavailable">A exportação preparada não está disponível.</string>
+    <string name="game_3d_export_document_failed">Não foi possível abrir o documento de exportação.</string>
+    <string name="game_3d_scenes_invalid">Cenas 3D inválidas.</string>
+    <string name="game_3d_scene_file_invalid">Arquivo de cenas 3D inválido.</string>
+    <string name="game_3d_scene_invalid">Cena 3D inválida.</string>
+    <string name="game_3d_scene_not_found">Cena não encontrada.</string>
+    <string name="game_3d_text_invalid">Texto inválido.</string>
+    <string name="game_3d_scene_collection_too_large">Coleção de cenas muito grande.</string>
 </resources>

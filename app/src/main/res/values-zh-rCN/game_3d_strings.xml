@@ -299,4 +299,25 @@
     <string name="game_3d_category_physics">3D 物理</string>
     <string name="game_3d_category_source">代码</string>
     <string name="game_3d_category_legacy">旧版</string>
+    <string name="game_3d_glb_open_failed">无法打开所选 GLB。</string>
+    <string name="game_3d_glb_read_failed">无法读取所选 GLB。</string>
+    <string name="game_3d_glb_pick_hint">通过文档选择器选择 GLB 文件。</string>
+    <string name="game_3d_import_busy_wait">请等待当前导入完成。</string>
+    <string name="game_3d_importer_busy">导入器正忙；请重试。</string>
+    <string name="game_3d_project_dir_unavailable">3D 项目文件夹不可用。</string>
+    <string name="game_3d_project_has_scene">项目已有场景。</string>
+    <string name="game_3d_project_exists">此标识符的项目已存在。</string>
+    <string name="game_3d_project_registry_failed">无法准备项目注册表。</string>
+    <string name="game_3d_scene_name_invalid">无效的场景名称。</string>
+    <string name="game_3d_registry_dir_unavailable">项目注册表文件夹不可用。</string>
+    <string name="game_3d_blocks_invalid">无效积木。场景未更改。</string>
+    <string name="game_3d_too_many_blocks">积木过多，无法在编辑器中打开。</string>
+    <string name="game_3d_export_prepared_unavailable">准备好的导出不可用。</string>
+    <string name="game_3d_export_document_failed">无法打开导出文档。</string>
+    <string name="game_3d_scenes_invalid">无效的 3D 场景。</string>
+    <string name="game_3d_scene_file_invalid">无效的 3D 场景文件。</string>
+    <string name="game_3d_scene_invalid">无效的 3D 场景。</string>
+    <string name="game_3d_scene_not_found">未找到场景。</string>
+    <string name="game_3d_text_invalid">无效文本。</string>
+    <string name="game_3d_scene_collection_too_large">场景集合过大。</string>
 </resources>

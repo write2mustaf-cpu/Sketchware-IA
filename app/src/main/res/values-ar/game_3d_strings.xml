@@ -267,4 +267,25 @@
     <string name="game_3d_category_physics">فيزياء 3D</string>
     <string name="game_3d_category_source">الكود</string>
     <string name="game_3d_category_legacy">قديم</string>
+    <string name="game_3d_glb_open_failed">تعذر فتح ملف GLB المحدد.</string>
+    <string name="game_3d_glb_read_failed">تعذر قراءة ملف GLB المحدد.</string>
+    <string name="game_3d_glb_pick_hint">اختر ملف GLB عبر منتقي المستندات.</string>
+    <string name="game_3d_import_busy_wait">انتظر انتهاء الاستيراد الحالي.</string>
+    <string name="game_3d_importer_busy">المستورد مشغول؛ حاول مرة أخرى.</string>
+    <string name="game_3d_project_dir_unavailable">مجلد مشروع 3D غير متاح.</string>
+    <string name="game_3d_project_has_scene">المشروع يحتوي بالفعل على مشهد.</string>
+    <string name="game_3d_project_exists">يوجد مشروع بهذا المعرّف بالفعل.</string>
+    <string name="game_3d_project_registry_failed">تعذر تجهيز سجل المشروع.</string>
+    <string name="game_3d_scene_name_invalid">اسم المشهد غير صالح.</string>
+    <string name="game_3d_registry_dir_unavailable">مجلد سجل المشروع غير متاح.</string>
+    <string name="game_3d_blocks_invalid">كتل غير صالحة. لم يتم تغيير المشهد.</string>
+    <string name="game_3d_too_many_blocks">عدد كبير جدًا من الكتل لفتحها في المحرر.</string>
+    <string name="game_3d_export_prepared_unavailable">التصدير المُجهّز غير متاح.</string>
+    <string name="game_3d_export_document_failed">تعذر فتح مستند التصدير.</string>
+    <string name="game_3d_scenes_invalid">مشاهد 3D غير صالحة.</string>
+    <string name="game_3d_scene_file_invalid">ملف مشاهد 3D غير صالح.</string>
+    <string name="game_3d_scene_invalid">مشهد 3D غير صالح.</string>
+    <string name="game_3d_scene_not_found">لم يتم العثور على المشهد.</string>
+    <string name="game_3d_text_invalid">نص غير صالح.</string>
+    <string name="game_3d_scene_collection_too_large">مجموعة المشاهد كبيرة جدًا.</string>
 </resources>

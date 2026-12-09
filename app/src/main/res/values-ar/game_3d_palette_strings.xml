@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_3d_palette_shapes">أشكال 3D</string>
+    <string name="game_3d_palette_gameplay">آليات اللعب</string>
+    <string name="game_3d_palette_hud">واجهة اللعبة</string>
+    <string name="game_3d_palette_camera">الكاميرا</string>
+    <string name="game_3d_palette_lighting">الإضاءة</string>
+    <string name="game_3d_palette_physics">الفيزياء</string>
+    <string name="game_3d_palette_scene_elements">عناصر المشهد</string>
+    <string name="game_3d_palette_surfaces">الأسطح</string>
+    <string name="game_3d_palette_organization">التنظيم</string>
+    <string name="game_3d_palette_cube">مكعب</string>
+    <string name="game_3d_palette_sphere">كرة</string>
+    <string name="game_3d_palette_cylinder">أسطوانة</string>
+    <string name="game_3d_palette_capsule">كبسولة</string>
+    <string name="game_3d_palette_cone">مخروط</string>
+    <string name="game_3d_palette_pyramid">هرم</string>
+    <string name="game_3d_palette_torus">حلقة</string>
+    <string name="game_3d_palette_prism">منشور ثلاثي</string>
+    <string name="game_3d_palette_hemisphere">نصف كرة</string>
+    <string name="game_3d_palette_plane">مستوى</string>
+    <string name="game_3d_palette_platform">منصة</string>
+    <string name="game_3d_palette_ramp">منحدر</string>
+    <string name="game_3d_palette_character">شخصية</string>
+    <string name="game_3d_palette_spawn">نقطة البداية</string>
+    <string name="game_3d_palette_button">زر</string>
+    <string name="game_3d_palette_joystick">عصا التحكم</string>
+    <string name="game_3d_palette_point_light">ضوء نقطي</string>
+    <string name="game_3d_palette_box_collider">مصادم صندوقي</string>
+    <string name="game_3d_palette_trigger">مُشغّل</string>
+    <string name="game_3d_palette_physics_body">جسم فيزيائي (صندوق)</string>
+    <string name="game_3d_palette_text">نص 3D</string>
+    <string name="game_3d_palette_particles">جسيمات 3D</string>
+    <string name="game_3d_palette_empty">كائن فارغ</string>
+</resources>

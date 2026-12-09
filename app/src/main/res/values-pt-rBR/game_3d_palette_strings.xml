@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_3d_palette_shapes">Formas 3D</string>
+    <string name="game_3d_palette_gameplay">Jogabilidade</string>
+    <string name="game_3d_palette_hud">Interface do jogo</string>
+    <string name="game_3d_palette_camera">Câmera</string>
+    <string name="game_3d_palette_lighting">Iluminação</string>
+    <string name="game_3d_palette_physics">Física</string>
+    <string name="game_3d_palette_scene_elements">Elementos da cena</string>
+    <string name="game_3d_palette_surfaces">Superfícies</string>
+    <string name="game_3d_palette_organization">Organização</string>
+    <string name="game_3d_palette_cube">Cubo</string>
+    <string name="game_3d_palette_sphere">Esfera</string>
+    <string name="game_3d_palette_cylinder">Cilindro</string>
+    <string name="game_3d_palette_capsule">Cápsula</string>
+    <string name="game_3d_palette_cone">Cone</string>
+    <string name="game_3d_palette_pyramid">Pirâmide</string>
+    <string name="game_3d_palette_torus">Toro</string>
+    <string name="game_3d_palette_prism">Prisma triangular</string>
+    <string name="game_3d_palette_hemisphere">Hemisfério</string>
+    <string name="game_3d_palette_plane">Plano</string>
+    <string name="game_3d_palette_platform">Plataforma</string>
+    <string name="game_3d_palette_ramp">Rampa</string>
+    <string name="game_3d_palette_character">Personagem</string>
+    <string name="game_3d_palette_spawn">Ponto de início</string>
+    <string name="game_3d_palette_button">Botão</string>
+    <string name="game_3d_palette_joystick">Joystick</string>
+    <string name="game_3d_palette_point_light">Luz pontual</string>
+    <string name="game_3d_palette_box_collider">Colisor de caixa</string>
+    <string name="game_3d_palette_trigger">Gatilho</string>
+    <string name="game_3d_palette_physics_body">Corpo físico (caixa)</string>
+    <string name="game_3d_palette_text">Texto 3D</string>
+    <string name="game_3d_palette_particles">Partículas 3D</string>
+    <string name="game_3d_palette_empty">Objeto vazio</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_3d_palette_shapes">3D Shapes</string>
+    <string name="game_3d_palette_gameplay">Gameplay</string>
+    <string name="game_3d_palette_hud">Game UI</string>
+    <string name="game_3d_palette_camera">Camera</string>
+    <string name="game_3d_palette_lighting">Lighting</string>
+    <string name="game_3d_palette_physics">Physics</string>
+    <string name="game_3d_palette_scene_elements">Scene elements</string>
+    <string name="game_3d_palette_surfaces">Surfaces</string>
+    <string name="game_3d_palette_organization">Organization</string>
+    <string name="game_3d_palette_cube">Cube</string>
+    <string name="game_3d_palette_sphere">Sphere</string>
+    <string name="game_3d_palette_cylinder">Cylinder</string>
+    <string name="game_3d_palette_capsule">Capsule</string>
+    <string name="game_3d_palette_cone">Cone</string>
+    <string name="game_3d_palette_pyramid">Pyramid</string>
+    <string name="game_3d_palette_torus">Torus</string>
+    <string name="game_3d_palette_prism">Triangular prism</string>
+    <string name="game_3d_palette_hemisphere">Hemisphere</string>
+    <string name="game_3d_palette_plane">Plane</string>
+    <string name="game_3d_palette_platform">Platform</string>
+    <string name="game_3d_palette_ramp">Ramp</string>
+    <string name="game_3d_palette_character">Character</string>
+    <string name="game_3d_palette_spawn">Spawn point</string>
+    <string name="game_3d_palette_button">Button</string>
+    <string name="game_3d_palette_joystick">Joystick</string>
+    <string name="game_3d_palette_point_light">Point light</string>
+    <string name="game_3d_palette_box_collider">Box collider</string>
+    <string name="game_3d_palette_trigger">Trigger</string>
+    <string name="game_3d_palette_physics_body">Physics body (box)</string>
+    <string name="game_3d_palette_text">3D text</string>
+    <string name="game_3d_palette_particles">3D particles</string>
+    <string name="game_3d_palette_empty">Empty object</string>
+</resources>

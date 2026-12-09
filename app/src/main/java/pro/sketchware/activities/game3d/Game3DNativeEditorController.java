@@ -25,25 +25,17 @@ import com.google.gson.JsonParser;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.List;
 import java.util.UUID;
 
 import pro.sketchware.R;
+import mod.hey.studios.util.Helper;
 import pro.sketchware.activities.game.ui.GamePaletteView;
 
 /** Native Android workbench for an authoritative local scene and a renderer-only Godot surface. */
 final class Game3DNativeEditorController implements Game3DViewportBridge.Listener {
     private static final String[] FIELDS = {"position", "rotation", "scale"};
-    private static final String[] FIELD_LABELS = {"Posição", "Rotação (°)", "Escala"};
     private static final String[] AXES = {"X", "Y", "Z"};
-    private static final Map<String, String> SHAPES = new LinkedHashMap<>();
-    static {
-        for (GamePaletteView.PaletteEntry entry : Game3DPaletteCatalog.entries()) {
-            SHAPES.put(entry.type, entry.label);
-        }
-    }
 
     private final Game3DEditorActivity activity;
     private final Game3DNativeDocument document;
@@ -110,9 +102,9 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         sceneSelector.setOnClickListener(view -> activity.openScenePicker());
         sceneLabel.setText(activity.currentSceneTitle());
 
-        tabs.addTab(tabs.newTab().setText("Design"));
-        tabs.addTab(tabs.newTab().setText("Eventos"));
-        tabs.addTab(tabs.newTab().setText("Objetos"));
+        tabs.addTab(tabs.newTab().setText(activity.getString(R.string.game_3d_tab_design)));
+        tabs.addTab(tabs.newTab().setText(activity.getString(R.string.game_3d_tab_events)));
+        tabs.addTab(tabs.newTab().setText(activity.getString(R.string.game_3d_tab_objects)));
         tabListener = new TabLayout.OnTabSelectedListener() {
             @Override public void onTabSelected(TabLayout.Tab next) {
                 tab = next.getPosition();
@@ -445,7 +437,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         beginPlacement(shape, null);
         message("character".equals(shape)
                 ? activity.getString(R.string.game_3d_character_place)
-                : "Toque no cenário para inserir " + SHAPES.get(shape) + ".");
+                : activity.getString(R.string.game_3d_place_object_hint, shapeLabel(shape)));
     }
 
     boolean armImportedModel(Game3DModelAssets.Asset model) {
@@ -458,7 +450,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
 
     private boolean insertHudWidget(String shape) {
         if (document.hasShape(shape)) {
-            message(activity.getString(R.string.game_3d_hud_already_placed, SHAPES.get(shape)));
+            message(activity.getString(R.string.game_3d_hud_already_placed, shapeLabel(shape)));
             return false;
         }
         clearPlacement();
@@ -470,7 +462,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         selected = id;
         propertiesOpen = true;
         changed();
-        message(activity.getString(R.string.game_3d_hud_placed, SHAPES.get(shape)));
+        message(activity.getString(R.string.game_3d_hud_placed, shapeLabel(shape)));
         return true;
     }
 
@@ -486,7 +478,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
 
     private boolean handleStageDrag(View view, DragEvent event) {
         if (readOnly || !ready || playing || previewRequest || !(event.getLocalState() instanceof String shape)
-                || !SHAPES.containsKey(shape)) return false;
+                || !hasShape(shape)) return false;
         if (event.getAction() == DragEvent.ACTION_DRAG_STARTED) return !waitingDrop;
         if (event.getAction() != DragEvent.ACTION_DROP) return true;
         if (waitingDrop || view.getWidth() == 0 || view.getHeight() == 0 || !allowSingletonPlacement(shape)) return false;
@@ -757,7 +749,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
         EditText[][] axes = new EditText[3][3];
         for (int group = 0; group < FIELDS.length; group++) {
             if ((groupMask & (1 << group)) == 0) continue;
-            section(body, FIELD_LABELS[group]);
+            section(body, fieldLabel(group));
             JsonArray values = node.getAsJsonArray(FIELDS[group]);
             LinearLayout row = new LinearLayout(activity);
             body.addView(row);
@@ -766,7 +758,7 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
                 column.setOrientation(LinearLayout.VERTICAL);
                 row.addView(column, new LinearLayout.LayoutParams(0, -2, 1));
                 text(column, AXES[axis]);
-                axes[group][axis] = input(column, FIELD_LABELS[group] + " " + AXES[axis],
+                axes[group][axis] = input(column, fieldLabel(group) + " " + AXES[axis],
                         number(values.get(axis).getAsDouble()), true, editable);
             }
         }
@@ -1291,6 +1283,28 @@ final class Game3DNativeEditorController implements Game3DViewportBridge.Listene
 
     private int dp(int value) {
         return Math.round(value * activity.getResources().getDisplayMetrics().density);
+    }
+
+    private String fieldLabel(int group) {
+        return switch (group) {
+            case 0 -> Helper.getResString(R.string.game_3d_field_position);
+            case 1 -> Helper.getResString(R.string.game_3d_field_rotation);
+            default -> Helper.getResString(R.string.game_3d_field_scale);
+        };
+    }
+
+    private static String shapeLabel(String type) {
+        for (GamePaletteView.PaletteEntry entry : Game3DPaletteCatalog.entries()) {
+            if (entry.type.equals(type)) return entry.label;
+        }
+        return type;
+    }
+
+    private static boolean hasShape(String type) {
+        for (GamePaletteView.PaletteEntry entry : Game3DPaletteCatalog.entries()) {
+            if (entry.type.equals(type)) return true;
+        }
+        return false;
     }
 
     private void message(String text) { Toast.makeText(activity, text, Toast.LENGTH_SHORT).show(); }

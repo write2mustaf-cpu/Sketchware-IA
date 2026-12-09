@@ -14,6 +14,7 @@ import com.google.gson.JsonObject;
 import java.util.function.Consumer;
 
 import pro.sketchware.R;
+import mod.hey.studios.util.Helper;
 
 /** Only executable 3D events; identical card resource used by the 2D Eventos list. */
 final class Game3DNativeEventsPane {
@@ -31,17 +32,17 @@ final class Game3DNativeEventsPane {
     static void render(LinearLayout parent, String sceneTitle, JsonObject program,
                        String buttonName, String triggerName, Consumer<String> open) {
         parent.removeAllViews();
-        row(parent, "Cena 3D", sceneTitle, program, "start", "Ao iniciar", R.drawable.ic_mtrl_code, open);
-        row(parent, "Cena 3D", sceneTitle, program, "update", "Ao atualizar", R.drawable.ic_mtrl_run, open);
+        row(parent, Helper.getResString(R.string.game_3d_scene_title), sceneTitle, program, "start", Helper.getResString(R.string.game_3d_source_start), R.drawable.ic_mtrl_code, open);
+        row(parent, Helper.getResString(R.string.game_3d_scene_title), sceneTitle, program, "update", Helper.getResString(R.string.game_3d_source_update), R.drawable.ic_mtrl_run, open);
         if (buttonName != null || program.has("button_press")) {
-            row(parent, "Interface do jogo", buttonName == null ? "Botão não encontrado" : buttonName,
-                    program, "button_press", "Ao pressionar", R.drawable.ic_mtrl_code, open);
+            row(parent, Helper.getResString(R.string.game_3d_palette_hud), buttonName == null ? Helper.getResString(R.string.game_3d_button_not_found) : buttonName,
+                    program, "button_press", Helper.getResString(R.string.game_3d_event_button_press), R.drawable.ic_mtrl_code, open);
         }
-        String triggerTarget = triggerName == null ? "Gatilho não encontrado" : triggerName;
+        String triggerTarget = triggerName == null ? Helper.getResString(R.string.game_3d_trigger_not_found) : triggerName;
         if (triggerName != null || hasBlocks(program, "trigger_enter"))
-            row(parent, "Física", triggerTarget, program, "trigger_enter", "Ao entrar", R.drawable.ic_mtrl_target, open);
+            row(parent, Helper.getResString(R.string.game_3d_palette_physics), triggerTarget, program, "trigger_enter", Helper.getResString(R.string.game_3d_event_trigger_enter), R.drawable.ic_mtrl_target, open);
         if (triggerName != null || hasBlocks(program, "trigger_exit"))
-            row(parent, "Física", triggerTarget, program, "trigger_exit", "Ao sair", R.drawable.ic_mtrl_target, open);
+            row(parent, Helper.getResString(R.string.game_3d_palette_physics), triggerTarget, program, "trigger_exit", Helper.getResString(R.string.game_3d_event_trigger_exit), R.drawable.ic_mtrl_target, open);
     }
 
     private static boolean hasBlocks(JsonObject program, String event) {
@@ -64,11 +65,11 @@ final class Game3DNativeEventsPane {
         JsonElement sequence = program.get(event);
         int count = sequence != null && sequence.isJsonArray() ? sequence.getAsJsonArray().size() : 0;
         ((TextView) card.findViewById(R.id.tv_event_text)).setText(
-                count == 0 ? "Nenhum bloco" : count + (count == 1 ? " bloco" : " blocos"));
+                count == 0 ? Helper.getResString(R.string.game_3d_no_blocks) : Helper.getResString(R.string.game_3d_block_count, count));
         card.findViewById(R.id.img_preview).setVisibility(View.GONE);
         card.findViewById(R.id.img_menu).setVisibility(View.GONE);
         if (open != null) {
-            card.setContentDescription("Editar blocos: " + title);
+            card.setContentDescription(Helper.getResString(R.string.game_3d_edit_blocks_prefix, title));
             card.setClickable(true);
             card.setFocusable(true);
             card.setOnClickListener(view -> open.accept(event));

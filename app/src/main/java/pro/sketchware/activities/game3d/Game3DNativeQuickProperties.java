@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.Locale;
 
 import pro.sketchware.R;
+import mod.hey.studios.util.Helper;
 
 /** The same XML property rail as the 2D editor, bound only to a 3D document. */
 final class Game3DNativeQuickProperties {
@@ -74,7 +75,7 @@ final class Game3DNativeQuickProperties {
     private final int onSurface;
     private final int onSurfaceVariant;
     private final int primary;
-    private final NumberFormat numberFormat = NumberFormat.getNumberInstance(new Locale("pt", "BR"));
+    private final NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.getDefault());
     private final List<SpinnerEntry> entries = new ArrayList<>();
     private final SpinnerAdapter adapter = new SpinnerAdapter();
 
@@ -117,11 +118,11 @@ final class Game3DNativeQuickProperties {
         numberFormat.setMaximumFractionDigits(2);
 
         delete.setImageResource(R.drawable.ic_game_trash);
-        delete.setContentDescription("Excluir objeto");
+        delete.setContentDescription(Helper.getResString(R.string.game_3d_delete_object));
         delete.setOnClickListener(v -> {
             if (selectedId > 0 && callbacks.canDelete(selectedId)) callbacks.delete(selectedId);
         });
-        spinner.setContentDescription("Objeto da cena");
+        spinner.setContentDescription(Helper.getResString(R.string.game_3d_scene_object));
         spinner.setAdapter(adapter);
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long rowId) {
@@ -148,7 +149,7 @@ final class Game3DNativeQuickProperties {
 
     private void syncSpinner() {
         List<SpinnerEntry> next = new ArrayList<>();
-        next.add(new SpinnerEntry(0, "Cena: " + callbacks.sceneTitle()));
+        next.add(new SpinnerEntry(0, Helper.getResString(R.string.game_3d_scene_prefix, callbacks.sceneTitle())));
         int targetPosition = 0;
         for (JsonObject record : callbacks.objects()) {
             int id = objectId(record);
@@ -177,9 +178,9 @@ final class Game3DNativeQuickProperties {
         boolean hasEvents = callbacks.supportsEvent(selectedId, START) || callbacks.supportsEvent(selectedId, UPDATE);
         if ((tab == COMPONENT && !hasComponent) || (tab == EVENT && !hasEvents)) tab = BASIC;
         groups.removeAllViews();
-        group(BASIC, "Basic");
-        if (hasComponent) group(COMPONENT, "Component");
-        if (hasEvents) group(EVENT, "Event");
+        group(BASIC, Helper.getResString(R.string.game_3d_basic));
+        if (hasComponent) group(COMPONENT, Helper.getResString(R.string.game_3d_component));
+        if (hasEvents) group(EVENT, Helper.getResString(R.string.game_3d_event));
     }
 
     private void group(int id, String label) {
@@ -212,14 +213,14 @@ final class Game3DNativeQuickProperties {
         cards.removeAllViews();
         final int id = selectedId;
         if (tab == EVENT) {
-            event(id, START, R.drawable.ic_mtrl_code, "Ao iniciar");
-            event(id, UPDATE, R.drawable.ic_mtrl_run, "Ao atualizar");
+            event(id, START, R.drawable.ic_mtrl_code, Helper.getResString(R.string.game_3d_source_start));
+            event(id, UPDATE, R.drawable.ic_mtrl_run, Helper.getResString(R.string.game_3d_source_update));
             return;
         }
         JsonObject object = selected;
         if (object == null) {
-            if (callbacks.supportsEvent(0, START)) card(R.drawable.ic_mtrl_code, "Eventos",
-                    "Cena 3D", () -> {
+            if (callbacks.supportsEvent(0, START)) card(R.drawable.ic_mtrl_code, Helper.getResString(R.string.game_3d_tab_events),
+                    Helper.getResString(R.string.game_3d_scene_title), () -> {
                         tab = EVENT;
                         refreshTabs();
                         refreshCards();
@@ -229,7 +230,7 @@ final class Game3DNativeQuickProperties {
         }
         if (tab == COMPONENT) {
             if (callbacks.supportsComponent(id)) {
-                card(R.drawable.ic_mtrl_tune, "Componente", null, () -> callbacks.inspect(id, Field.COMPONENT));
+                card(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_3d_component), null, () -> callbacks.inspect(id, Field.COMPONENT));
             }
             return;
         }
@@ -237,96 +238,96 @@ final class Game3DNativeQuickProperties {
         String position = xyz(object, "position");
         String rotation = xyz(object, "rotation");
         String scale = xyz(object, "scale");
-        card(R.drawable.ic_mtrl_edit, "Nome", propertyText(object, "name", "Objeto " + id),
+        card(R.drawable.ic_mtrl_edit, Helper.getResString(R.string.game_3d_name), propertyText(object, "name", Helper.getResString(R.string.game_3d_object_prefix, id)),
                 () -> callbacks.inspect(id, Field.NAME));
         if (Game3DNativeDocument.isEmitter(object)) {
             var emitter = object.getAsJsonObject("emitter");
-            card(R.drawable.ic_mtrl_auto_awesome, "Partículas",
-                    emitter.get("amount").getAsInt() + " · " + (emitter.get("loop").getAsBoolean() ? "Contínua" : "Única"),
+            card(R.drawable.ic_mtrl_auto_awesome, Helper.getResString(R.string.game_3d_palette_particles),
+                    emitter.get("amount").getAsInt() + " · " + (emitter.get("loop").getAsBoolean() ? Helper.getResString(R.string.game_3d_continuous) : Helper.getResString(R.string.game_3d_once)),
                     () -> callbacks.inspect(id, Field.PARTICLES));
         }
         if (Game3DNativeDocument.isWorldText(object)) {
-            card(R.drawable.ic_mtrl_formattext, "Texto", propertyText(object, "world_text", ""),
+            card(R.drawable.ic_mtrl_formattext, Helper.getResString(R.string.game_3d_text), propertyText(object, "world_text", ""),
                     () -> callbacks.inspect(id, Field.WORLD_TEXT));
         }
         if (Game3DNativeDocument.isPhysicsBox(object)) {
             JsonObject physics = object.getAsJsonObject("rigid_body");
-            card(R.drawable.ic_mtrl_tune, "Física",
+            card(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_3d_palette_physics),
                     numberFormat.format(physics.get("mass").getAsDouble()) + " kg\n"
-                            + (physics.get("gravity").getAsBoolean() ? "Com gravidade" : "Sem gravidade"),
+                            + (physics.get("gravity").getAsBoolean() ? Helper.getResString(R.string.game_3d_with_gravity) : Helper.getResString(R.string.game_3d_without_gravity)),
                     () -> callbacks.inspect(id, Field.PHYSICS_BOX));
         }
         if (Game3DNativeDocument.isSpawnPoint(object)) {
-            card(R.drawable.ic_mtrl_devices, "Posição", position, () -> callbacks.inspect(id, Field.POSITION));
-            card(R.drawable.ic_mtrl_tune, "Estado",
-                    object.get("locked").getAsBoolean() ? "Bloqueado" : object.get("visible").getAsBoolean() ? "Visível" : "Oculto",
+            card(R.drawable.ic_mtrl_devices, Helper.getResString(R.string.game_3d_field_position), position, () -> callbacks.inspect(id, Field.POSITION));
+            card(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_3d_state),
+                    object.get("locked").getAsBoolean() ? Helper.getResString(R.string.game_3d_locked) : object.get("visible").getAsBoolean() ? Helper.getResString(R.string.game_3d_visible) : Helper.getResString(R.string.game_3d_hidden),
                     () -> callbacks.inspect(id, Field.STATE));
             return;
         }
         if ("character".equals(propertyText(object, "shape", ""))) {
             int linked = object.has("spawn_point_id") ? object.get("spawn_point_id").getAsInt() : 0;
-            String name = "Nenhum";
+            String name = Helper.getResString(R.string.game_3d_none);
             for (JsonObject item : callbacks.objects()) {
                 if (Game3DNativeDocument.isSpawnPoint(item) && item.get("id").getAsInt() == linked) {
                     name = item.get("name").getAsString();
                     break;
                 }
             }
-            card(R.drawable.ic_mtrl_target, "Ponto de início", name, () -> callbacks.inspect(id, Field.SPAWN_LINK));
+            card(R.drawable.ic_mtrl_target, Helper.getResString(R.string.game_3d_palette_spawn), name, () -> callbacks.inspect(id, Field.SPAWN_LINK));
         }
         if (Game3DNativeDocument.isPointLight(object)) {
             var settings = object.getAsJsonObject("point_light");
             boolean active = object.get("active").getAsBoolean();
             boolean visible = object.get("visible").getAsBoolean();
-            card(R.drawable.ic_mtrl_bulb, "Iluminação", settings.get("color").getAsString(),
+            card(R.drawable.ic_mtrl_bulb, Helper.getResString(R.string.game_3d_palette_lighting), settings.get("color").getAsString(),
                     () -> callbacks.inspect(id, Field.POINT_LIGHT));
-            card(R.drawable.ic_mtrl_devices, "Posição", position, () -> callbacks.inspect(id, Field.POSITION));
-            card(R.drawable.ic_mtrl_tune, "Estado", object.get("locked").getAsBoolean() ? "Bloqueada"
-                    : !visible ? "Oculta" : active ? "Ligada" : "Desligada",
+            card(R.drawable.ic_mtrl_devices, Helper.getResString(R.string.game_3d_field_position), position, () -> callbacks.inspect(id, Field.POSITION));
+            card(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_3d_state), object.get("locked").getAsBoolean() ? Helper.getResString(R.string.game_3d_locked)
+                    : !visible ? Helper.getResString(R.string.game_3d_hidden) : active ? Helper.getResString(R.string.game_3d_on) : Helper.getResString(R.string.game_3d_off),
                     () -> callbacks.inspect(id, Field.STATE));
             return;
         }
         if (Game3DNativeDocument.isCamera(object)) {
             boolean active = object.get("active").getAsBoolean();
             boolean visible = object.get("visible").getAsBoolean();
-            card(R.drawable.ic_mtrl_camera, "Usar na prévia",
-                    !active ? "Desativada" : visible ? "Ativa" : "Ativa • oculta",
+            card(R.drawable.ic_mtrl_camera, Helper.getResString(R.string.game_3d_use_in_preview),
+                    !active ? Helper.getResString(R.string.game_3d_inactive) : visible ? Helper.getResString(R.string.game_3d_active) : Helper.getResString(R.string.game_3d_active_hidden),
                     () -> callbacks.inspect(id, Field.CAMERA_PREVIEW));
-            card(R.drawable.ic_mtrl_devices, "Posição", position, () -> callbacks.inspect(id, Field.POSITION));
-            card(R.drawable.ic_mtrl_rotate, "Rotação", rotation, () -> callbacks.inspect(id, Field.ROTATION));
-            card(R.drawable.ic_mtrl_tune, "Estado",
-                    object.get("locked").getAsBoolean() ? "Bloqueada" : visible ? "Visível" : "Oculta",
+            card(R.drawable.ic_mtrl_devices, Helper.getResString(R.string.game_3d_field_position), position, () -> callbacks.inspect(id, Field.POSITION));
+            card(R.drawable.ic_mtrl_rotate, Helper.getResString(R.string.game_3d_field_rotation), rotation, () -> callbacks.inspect(id, Field.ROTATION));
+            card(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_3d_state),
+                    object.get("locked").getAsBoolean() ? Helper.getResString(R.string.game_3d_locked) : visible ? Helper.getResString(R.string.game_3d_visible) : Helper.getResString(R.string.game_3d_hidden),
                     () -> callbacks.inspect(id, Field.STATE));
-            card(R.drawable.ic_mtrl_center, "Focar", null, () -> callbacks.focusObject(id));
+            card(R.drawable.ic_mtrl_center, Helper.getResString(R.string.game_3d_focus), null, () -> callbacks.focusObject(id));
             return;
         }
         if (Game3DNativeDocument.isHudObject(object)) {
-            String dock = "hud_button".equals(propertyText(object, "shape", "")) ? "Direita" : "Esquerda";
-            card(R.drawable.ic_mtrl_tune, "Estado",
+            String dock = "hud_button".equals(propertyText(object, "shape", "")) ? Helper.getResString(R.string.game_3d_right) : Helper.getResString(R.string.game_3d_left);
+            card(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_3d_state),
                     (object.get("visible").getAsBoolean() && object.get("active").getAsBoolean()
-                            ? "Visível" : "Oculto") + "\n" + dock,
+                            ? Helper.getResString(R.string.game_3d_visible) : Helper.getResString(R.string.game_3d_hidden)) + "\n" + dock,
                     () -> callbacks.inspect(id, Field.STATE));
             return;
         }
         if ("model".equals(propertyText(object, "shape", ""))) {
-            card(R.drawable.ic_mtrl_tune, "Colisão",
-                    object.has("box_collider") ? "Caixa estática" : "Desativada",
+            card(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_3d_collision),
+                    object.has("box_collider") ? Helper.getResString(R.string.game_3d_static_box) : Helper.getResString(R.string.game_3d_inactive),
                     () -> callbacks.inspect(id, Field.BOX_COLLIDER));
         }
-        card(R.drawable.ic_mtrl_devices, "Pos. e tamanho", position + "\n" + scale,
+        card(R.drawable.ic_mtrl_devices, Helper.getResString(R.string.game_3d_pos_and_size), position + "\n" + scale,
                 () -> callbacks.inspect(id, Field.POSITION_AND_SIZE));
-        card(R.drawable.ic_mtrl_rotate, "Transformação", "Pos. / Rot. / Esc.",
+        card(R.drawable.ic_mtrl_rotate, Helper.getResString(R.string.game_3d_transform), Helper.getResString(R.string.game_3d_pos_rot_scale),
                 () -> callbacks.inspect(id, Field.TRANSFORM));
-        card(R.drawable.ic_mtrl_rotate, "Rotação", rotation,
+        card(R.drawable.ic_mtrl_rotate, Helper.getResString(R.string.game_3d_field_rotation), rotation,
                 () -> callbacks.inspect(id, Field.ROTATION));
-        card(R.drawable.ic_mtrl_devices, "Escala", scale,
+        card(R.drawable.ic_mtrl_devices, Helper.getResString(R.string.game_3d_field_scale), scale,
                 () -> callbacks.inspect(id, Field.SCALE));
-        card(R.drawable.ic_mtrl_tune, "Estado",
-                object.get("locked").getAsBoolean() ? "Bloqueado" : object.get("visible").getAsBoolean() ? "Visível" : "Oculto",
+        card(R.drawable.ic_mtrl_tune, Helper.getResString(R.string.game_3d_state),
+                object.get("locked").getAsBoolean() ? Helper.getResString(R.string.game_3d_locked) : object.get("visible").getAsBoolean() ? Helper.getResString(R.string.game_3d_visible) : Helper.getResString(R.string.game_3d_hidden),
                 () -> callbacks.inspect(id, Field.STATE));
-        card(R.drawable.ic_mtrl_center, "Focar", null, () -> callbacks.focusObject(id));
+        card(R.drawable.ic_mtrl_center, Helper.getResString(R.string.game_3d_focus), null, () -> callbacks.focusObject(id));
         if (callbacks.canDuplicate(id)) {
-            card(R.drawable.ic_mtrl_content_copy, "Duplicar", null, () -> {
+            card(R.drawable.ic_mtrl_content_copy, Helper.getResString(R.string.game_3d_duplicate), null, () -> {
                 if (callbacks.canDuplicate(id)) callbacks.duplicate(id);
             });
         }
@@ -385,7 +386,7 @@ final class Game3DNativeQuickProperties {
     }
 
     private static String objectTitle(JsonObject object, int id) {
-        String name = propertyText(object, "name", "Objeto " + id);
+        String name = propertyText(object, "name", Helper.getResString(R.string.game_3d_object_prefix, id));
         String shape = propertyText(object, "shape", "");
         for (var entry : Game3DPaletteCatalog.entries()) {
             if (entry.type.equals(shape)) return name + " (" + entry.label + ")";

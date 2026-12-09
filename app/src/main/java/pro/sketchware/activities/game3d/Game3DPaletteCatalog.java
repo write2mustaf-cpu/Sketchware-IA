@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import pro.sketchware.R;
+import mod.hey.studios.util.Helper;
 import pro.sketchware.activities.game.model.GameObjectBean;
 import pro.sketchware.activities.game.ui.GamePaletteView;
 
@@ -13,59 +14,63 @@ import pro.sketchware.activities.game.ui.GamePaletteView;
 final class Game3DPaletteCatalog {
     private static final List<GamePaletteView.PaletteEntry> NATIVE_2D = GamePaletteView.getAllPaletteEntries();
 
-    private static final List<GamePaletteView.PaletteEntry> SHAPES = List.of(
-            analogous("cube", "Cubo", GameObjectBean.TYPE_PHYSICS_BOX),
-            analogous("sphere", "Esfera", GameObjectBean.TYPE_PHYSICS_CIRCLE),
-            analogous("cylinder", "Cilindro", GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_firebase_storage),
-            analogous("capsule", "Cápsula", GameObjectBean.TYPE_HUD_TOGGLE),
-            analogous("cone", "Cone", GameObjectBean.TYPE_PHYSICS_CIRCLE, R.drawable.ic_mtrl_category),
-            analogous("pyramid", "Pirâmide", GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_category),
-            analogous("torus", "Toro", GameObjectBean.TYPE_PHYSICS_CIRCLE, R.drawable.ic_mtrl_target),
-            analogous("triangular_prism", "Prisma triangular", GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_category),
-            analogous("hemisphere", "Hemisfério", GameObjectBean.TYPE_PHYSICS_CIRCLE)
-    );
+    private static List<GamePaletteView.PaletteEntry> shapes() {
+        return List.of(
+            analogous("cube", Helper.getResString(R.string.game_3d_palette_cube), GameObjectBean.TYPE_PHYSICS_BOX),
+            analogous("sphere", Helper.getResString(R.string.game_3d_palette_sphere), GameObjectBean.TYPE_PHYSICS_CIRCLE),
+            analogous("cylinder", Helper.getResString(R.string.game_3d_palette_cylinder), GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_firebase_storage),
+            analogous("capsule", Helper.getResString(R.string.game_3d_palette_capsule), GameObjectBean.TYPE_HUD_TOGGLE),
+            analogous("cone", Helper.getResString(R.string.game_3d_palette_cone), GameObjectBean.TYPE_PHYSICS_CIRCLE, R.drawable.ic_mtrl_category),
+            analogous("pyramid", Helper.getResString(R.string.game_3d_palette_pyramid), GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_category),
+            analogous("torus", Helper.getResString(R.string.game_3d_palette_torus), GameObjectBean.TYPE_PHYSICS_CIRCLE, R.drawable.ic_mtrl_target),
+            analogous("triangular_prism", Helper.getResString(R.string.game_3d_palette_prism), GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_category),
+            analogous("hemisphere", Helper.getResString(R.string.game_3d_palette_hemisphere), GameObjectBean.TYPE_PHYSICS_CIRCLE)
+        );
+    }
 
-    private static final List<GamePaletteView.PaletteEntry> SURFACES = List.of(
-            analogous("plane", "Plano", GameObjectBean.TYPE_HUD_PANEL),
-            analogous("platform", "Plataforma", GameObjectBean.TYPE_PLATFORM),
-            analogous("ramp", "Rampa", GameObjectBean.TYPE_PLATFORM, R.drawable.ic_mtrl_category)
-    );
+    private static List<GamePaletteView.PaletteEntry> surfaces() {
+        return List.of(
+            analogous("plane", Helper.getResString(R.string.game_3d_palette_plane), GameObjectBean.TYPE_HUD_PANEL),
+            analogous("platform", Helper.getResString(R.string.game_3d_palette_platform), GameObjectBean.TYPE_PLATFORM),
+            analogous("ramp", Helper.getResString(R.string.game_3d_palette_ramp), GameObjectBean.TYPE_PLATFORM, R.drawable.ic_mtrl_category)
+        );
+    }
 
-    private static final List<GamePaletteView.PaletteSection> SECTIONS = List.of(
-            new GamePaletteView.PaletteSection("Jogabilidade", List.of(
-                    analogous("character", "Personagem", GameObjectBean.TYPE_SPRITE, R.drawable.ic_person_grey600_24dp),
-                    analogous("spawn_point", "Ponto de início", GameObjectBean.TYPE_SPRITE, R.drawable.ic_mtrl_target))),
-            new GamePaletteView.PaletteSection("Interface do jogo", List.of(
-                    analogous("hud_button", "Botão", GameObjectBean.TYPE_HUD_BUTTON),
-                    analogous("hud_joystick", "Joystick", GameObjectBean.TYPE_HUD_JOYSTICK))),
-            new GamePaletteView.PaletteSection("Câmera", List.of(
-                    analogous("camera", "Câmera", GameObjectBean.TYPE_SPRITE, R.drawable.ic_mtrl_camera))),
-            new GamePaletteView.PaletteSection("Iluminação", List.of(
-                    analogous("point_light", "Luz pontual", GameObjectBean.TYPE_SPRITE, R.drawable.ic_mtrl_bulb))),
-            new GamePaletteView.PaletteSection("Física", List.of(
-                    analogous("collider_box", "Colisor de caixa", GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_box),
-                    analogous("trigger_box", "Gatilho", GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_target),
-                    analogous("physics_box", "Corpo físico (caixa)", GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_box))),
-            new GamePaletteView.PaletteSection("Formas 3D", SHAPES),
-            new GamePaletteView.PaletteSection("Elementos da cena", List.of(
-                    analogous("world_text", "Texto 3D", GameObjectBean.TYPE_HUD_TEXT, R.drawable.ic_mtrl_formattext),
-                    analogous("particles_3d", "Partículas 3D", GameObjectBean.TYPE_PARTICLES))),
-            new GamePaletteView.PaletteSection("Superfícies", SURFACES),
-            new GamePaletteView.PaletteSection("Organização", List.of(
-                    analogous("group", "Objeto vazio", GameObjectBean.TYPE_HUD_PANEL, R.drawable.ic_mtrl_category)))
-    );
-
-    private static final List<GamePaletteView.PaletteEntry> ENTRIES = flatten();
+    private static List<GamePaletteView.PaletteSection> sectionsList() {
+        return List.of(
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_gameplay), List.of(
+                    analogous("character", Helper.getResString(R.string.game_3d_palette_character), GameObjectBean.TYPE_SPRITE, R.drawable.ic_person_grey600_24dp),
+                    analogous("spawn_point", Helper.getResString(R.string.game_3d_palette_spawn), GameObjectBean.TYPE_SPRITE, R.drawable.ic_mtrl_target))),
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_hud), List.of(
+                    analogous("hud_button", Helper.getResString(R.string.game_3d_palette_button), GameObjectBean.TYPE_HUD_BUTTON),
+                    analogous("hud_joystick", Helper.getResString(R.string.game_3d_palette_joystick), GameObjectBean.TYPE_HUD_JOYSTICK))),
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_camera), List.of(
+                    analogous("camera", Helper.getResString(R.string.game_3d_palette_camera), GameObjectBean.TYPE_SPRITE, R.drawable.ic_mtrl_camera))),
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_lighting), List.of(
+                    analogous("point_light", Helper.getResString(R.string.game_3d_palette_point_light), GameObjectBean.TYPE_SPRITE, R.drawable.ic_mtrl_bulb))),
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_physics), List.of(
+                    analogous("collider_box", Helper.getResString(R.string.game_3d_palette_box_collider), GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_box),
+                    analogous("trigger_box", Helper.getResString(R.string.game_3d_palette_trigger), GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_target),
+                    analogous("physics_box", Helper.getResString(R.string.game_3d_palette_physics_body), GameObjectBean.TYPE_PHYSICS_BOX, R.drawable.ic_mtrl_box))),
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_shapes), shapes()),
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_scene_elements), List.of(
+                    analogous("world_text", Helper.getResString(R.string.game_3d_palette_text), GameObjectBean.TYPE_HUD_TEXT, R.drawable.ic_mtrl_formattext),
+                    analogous("particles_3d", Helper.getResString(R.string.game_3d_palette_particles), GameObjectBean.TYPE_PARTICLES))),
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_surfaces), surfaces()),
+            new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_organization), List.of(
+                    analogous("group", Helper.getResString(R.string.game_3d_palette_empty), GameObjectBean.TYPE_HUD_PANEL, R.drawable.ic_mtrl_category)))
+        );
+    }
 
     private Game3DPaletteCatalog() { }
 
-    static List<GamePaletteView.PaletteSection> sections() { return SECTIONS; }
+    static List<GamePaletteView.PaletteSection> sections() { return sectionsList(); }
 
-    static List<GamePaletteView.PaletteEntry> entries() { return ENTRIES; }
+    static List<GamePaletteView.PaletteEntry> entries() { return flatten(sectionsList()); }
 
-    private static List<GamePaletteView.PaletteEntry> flatten() {
+    private static List<GamePaletteView.PaletteEntry> flatten(List<GamePaletteView.PaletteSection> sections) {
         List<GamePaletteView.PaletteEntry> entries = new ArrayList<>();
-        for (GamePaletteView.PaletteSection section : SECTIONS) entries.addAll(section.entries);
+        for (GamePaletteView.PaletteSection section : sections) entries.addAll(section.entries);
         return List.copyOf(entries);
     }
 

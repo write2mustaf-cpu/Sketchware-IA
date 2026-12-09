@@ -54,6 +54,25 @@ public class EditorUtils {
         loadConfigByLanguage(editor, new JavaLanguage(), false);
     }
 
+    /** Applies syntax highlighting for HTML, CSS, JS, JSON and XML files. */
+    public static void loadWebConfig(CodeEditor editor, String fileName) {
+        String scope = CodeEditorLanguages.scopeForFile(fileName);
+        if (scope == null) {
+            editor.setEditorLanguage(new io.github.rosemoe.sora.lang.EmptyLanguage());
+            editor.setColorScheme(isDarkThemeEnabled(editor.getContext())
+                    ? new SchemeDarcula() : new EditorColorScheme());
+            editor.setPinLineNumber(true);
+            return;
+        }
+        Language language = CodeEditorLanguages.loadTextMateLanguage(scope);
+        editor.setEditorLanguage(language);
+        editor.setColorScheme(CodeEditorColorSchemes.loadTextMateColorScheme(
+                isDarkThemeEnabled(editor.getContext())
+                        ? CodeEditorColorSchemes.THEME_DRACULA
+                        : CodeEditorColorSchemes.THEME_GITHUB));
+        editor.setPinLineNumber(true);
+    }
+
     public static void loadXmlConfig(CodeEditor editor) {
         loadConfigByLanguage(editor, CodeEditorLanguages.loadTextMateLanguage(CodeEditorLanguages.SCOPE_NAME_XML), true);
     }

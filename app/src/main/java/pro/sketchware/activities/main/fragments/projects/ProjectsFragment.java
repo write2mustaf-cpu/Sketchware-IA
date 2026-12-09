@@ -49,6 +49,7 @@ import mod.hey.studios.project.backup.BackupRestoreManager;
 import pro.sketchware.R;
 import pro.sketchware.activities.game.GameEngineActivity;
 import pro.sketchware.activities.web.CreateAppFromUrlActivity;
+import pro.sketchware.activities.web.CreateAppFromWebCodeActivity;
 import pro.sketchware.activities.web.WebAppEditorActivity;
 import pro.sketchware.activities.main.activities.MainActivity;
 import pro.sketchware.databinding.MyprojectsBinding;
@@ -283,7 +284,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         });
         dialogView.findViewById(R.id.project_type_web_code).setOnClickListener(v -> {
             dialog.dismiss();
-            newWebProjectLauncher.launch(new Intent(requireContext(), WebAppEditorActivity.class));
+            newWebProjectLauncher.launch(new Intent(requireContext(), CreateAppFromWebCodeActivity.class));
         });
         dialog.show();
     }

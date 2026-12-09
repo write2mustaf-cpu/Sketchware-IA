@@ -5118,4 +5118,11 @@ ACTION_VIEW
     <string name="web_editor_preview_unavailable">Этот тип файла нельзя редактировать как текст</string>
     <string name="web_editor_saved">Сохранено</string>
     <string name="web_editor_url_saved">Ссылка сохранена</string>
+    <string name="web_app_ready_title">Проект создан</string>
+    <string name="web_app_ready_message">Настройте функции приложения и соберите его или соберите сразу с настройками по умолчанию.</string>
+    <string name="web_open_settings">Настройки приложения</string>
+    <string name="web_share">Поделиться</string>
+    <string name="web_copy_log">Копировать журнал</string>
+    <string name="web_log_missing">Журнал сборки не найден</string>
+    <string name="web_log_copied">Журнал сборки скопирован</string>
 </resources>

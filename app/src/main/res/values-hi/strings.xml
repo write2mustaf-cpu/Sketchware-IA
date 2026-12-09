@@ -5036,4 +5036,11 @@ ACTION_VIEW
     <string name="web_editor_preview_unavailable">इस फ़ाइल प्रकार को टेक्स्ट के रूप में संपादित नहीं किया जा सकता</string>
     <string name="web_editor_saved">सहेजा गया</string>
     <string name="web_editor_url_saved">लिंक सहेजा गया</string>
+    <string name="web_app_ready_title">प्रोजेक्ट बन गया</string>
+    <string name="web_app_ready_message">ऐप की सुविधाएँ कॉन्फ़िगर करें और बनाएँ, या डिफ़ॉल्ट सेटिंग्स के साथ तुरंत बनाएँ।</string>
+    <string name="web_open_settings">ऐप सेटिंग्स</string>
+    <string name="web_share">साझा करें</string>
+    <string name="web_copy_log">लॉग कॉपी करें</string>
+    <string name="web_log_missing">बिल्ड लॉग नहीं मिला</string>
+    <string name="web_log_copied">बिल्ड लॉग कॉपी हो गया</string>
 </resources>

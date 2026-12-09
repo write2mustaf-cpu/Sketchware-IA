@@ -5039,4 +5039,11 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     <string name="web_editor_preview_unavailable">Bu dosya türü metin olarak düzenlenemez</string>
     <string name="web_editor_saved">Kaydedildi</string>
     <string name="web_editor_url_saved">Bağlantı kaydedildi</string>
+    <string name="web_app_ready_title">Proje oluşturuldu</string>
+    <string name="web_app_ready_message">Uygulama özelliklerini yapılandırıp derleyin veya varsayılanlarla hemen derleyin.</string>
+    <string name="web_open_settings">Uygulama ayarları</string>
+    <string name="web_share">Paylaş</string>
+    <string name="web_copy_log">Günlüğü kopyala</string>
+    <string name="web_log_missing">Derleme günlüğü bulunamadı</string>
+    <string name="web_log_copied">Derleme günlüğü kopyalandı</string>
 </resources>

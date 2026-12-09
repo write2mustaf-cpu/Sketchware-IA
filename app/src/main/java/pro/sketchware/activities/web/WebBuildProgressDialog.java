@@ -95,20 +95,22 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
             if (success) {
                 showSuccess(apkPath);
             } else {
-                new MaterialAlertDialogBuilder(activity)
-                        .setTitle(R.string.web_build_failed_title)
-                        .setMessage(shorten(result))
-                        .setPositiveButton(R.string.web_done, null)
-                        .show();
+                showFailure(result);
             }
         });
     }
 
     private void showSuccess(String apkPath) {
+        File apk = new File(apkPath);
+        String size = apk.isFile()
+                ? String.format(java.util.Locale.US, "%.1f MB", apk.length() / (1024f * 1024f))
+                : "";
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.web_build_success_title)
-                .setMessage(activity.getString(R.string.web_build_success_message, apkPath))
+                .setMessage(activity.getString(R.string.web_build_success_message, apkPath)
+                        + (size.isEmpty() ? "" : "\n\n" + size))
                 .setPositiveButton(R.string.web_install, (d, which) -> installApk(activity, apkPath))
+                .setNeutralButton(R.string.web_share, (d, which) -> shareApk(activity, apkPath))
                 .setNegativeButton(R.string.web_done, null)
                 .setOnDismissListener(d -> {
                     if (onSuccess != null) {
@@ -116,6 +118,51 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
                     }
                 })
                 .show();
+    }
+
+    public static void shareApk(Activity activity, String apkPath) {
+        File apk = new File(apkPath);
+        if (!apk.isFile()) {
+            SketchwareUtil.toastError(activity.getString(R.string.ui_built_apk_not_found));
+            return;
+        }
+        try {
+            Uri uri = FileProvider.getUriForFile(activity,
+                    activity.getPackageName() + ".provider", apk);
+            Intent intent = new Intent(Intent.ACTION_SEND)
+                    .setType("application/vnd.android.package-archive")
+                    .putExtra(Intent.EXTRA_STREAM, uri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            activity.startActivity(Intent.createChooser(intent,
+                    activity.getString(R.string.web_share)));
+        } catch (Exception e) {
+            SketchwareUtil.toastError(activity.getString(R.string.common_error_an_error_occurred));
+        }
+    }
+
+    private void showFailure(String result) {
+        new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.web_build_failed_title)
+                .setMessage(shorten(result))
+                .setPositiveButton(R.string.web_copy_log, (d, which) -> copyLog())
+                .setNegativeButton(R.string.web_done, null)
+                .show();
+    }
+
+    private void copyLog() {
+        File log = runner.getLogFile();
+        if (log == null || !log.isFile()) {
+            SketchwareUtil.toastError(activity.getString(R.string.web_log_missing));
+            return;
+        }
+        android.content.ClipboardManager clipboard = (android.content.ClipboardManager)
+                activity.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+        if (clipboard != null) {
+            String text = pro.sketchware.utility.FileUtil.readFile(log.getAbsolutePath());
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("build log",
+                    shorten(text)));
+            SketchwareUtil.toast(activity.getString(R.string.web_log_copied));
+        }
     }
 
     public static void installApk(Activity activity, String apkPath) {

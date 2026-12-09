@@ -110,8 +110,20 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                         return;
                     }
                     setResult(RESULT_OK);
-                    WebBuildProgressDialog dialog = new WebBuildProgressDialog(this, scId, path -> finish());
-                    dialog.start();
+                    new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.web_app_ready_title)
+                            .setMessage(R.string.web_app_ready_message)
+                            .setPositiveButton(R.string.web_open_settings, (d, w) -> {
+                                pro.sketchware.activities.web.ui.WebAppSettingsActivity.start(this, scId);
+                                finish();
+                            })
+                            .setNegativeButton(R.string.web_create_and_build, (d, w) -> {
+                                WebBuildProgressDialog dialog =
+                                        new WebBuildProgressDialog(this, scId, path -> finish());
+                                dialog.start();
+                            })
+                            .setNeutralButton(R.string.web_done, (d, w) -> finish())
+                            .show();
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {

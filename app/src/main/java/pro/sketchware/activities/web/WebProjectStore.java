@@ -65,6 +65,32 @@ public class WebProjectStore {
         data.put("custom_icon", hasIcon);
         data.put("isIconAdaptive", false);
 
+        if (config.settings == null) {
+            config.settings = WebAppSettings.defaults();
+        }
+        config.settings.normalize();
+        config.settings.identity.appName = appName;
+        config.settings.identity.packageName = packageName;
+        config.settings.links.allowInAppNavigation = config.allowNavigation;
+        config.settings.identity.versionCode = 1;
+        config.settings.identity.versionName = "1.0";
+        if (config.isUrlMode() && config.url != null) {
+            try {
+                String host = new java.net.URI(config.url).getHost();
+                if (host != null && !host.isEmpty() && config.settings.links.allowedHosts.isEmpty()) {
+                    config.settings.links.allowedHosts.add(host);
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        if (hasIcon) {
+            try {
+                config.settings.icon.storedPath = WebMediaStore.storeFromFile(scId, new File(iconPath), "icon");
+                config.settings.icon.mode = WebAppSettings.ICON_CUSTOM;
+            } catch (Exception ignored) {
+            }
+        }
+
         RecentProjectsRegistry.a(scId, data);
         WorkspacePathManager.a(context, scId);
 

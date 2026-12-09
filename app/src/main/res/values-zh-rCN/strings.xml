@@ -5003,4 +5003,11 @@ ACTION_VIEW
     <string name="web_editor_preview_unavailable">此文件类型无法以文本方式编辑</string>
     <string name="web_editor_saved">已保存</string>
     <string name="web_editor_url_saved">链接已保存</string>
+    <string name="web_app_ready_title">项目已创建</string>
+    <string name="web_app_ready_message">配置应用功能后构建，或直接使用默认设置构建。</string>
+    <string name="web_open_settings">应用设置</string>
+    <string name="web_share">分享</string>
+    <string name="web_copy_log">复制日志</string>
+    <string name="web_log_missing">未找到构建日志</string>
+    <string name="web_log_copied">构建日志已复制</string>
 </resources>

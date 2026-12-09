@@ -5080,4 +5080,11 @@ Toque em + para criar um canal.</string>
     <string name="web_editor_preview_unavailable">Este tipo de arquivo não pode ser editado como texto</string>
     <string name="web_editor_saved">Salvo</string>
     <string name="web_editor_url_saved">Link salvo</string>
+    <string name="web_app_ready_title">Projeto criado</string>
+    <string name="web_app_ready_message">Configure os recursos do app e compile, ou compile agora com os padrões.</string>
+    <string name="web_open_settings">Configurações do app</string>
+    <string name="web_share">Compartilhar</string>
+    <string name="web_copy_log">Copiar registro</string>
+    <string name="web_log_missing">Registro de compilação não encontrado</string>
+    <string name="web_log_copied">Registro de compilação copiado</string>
 </resources>

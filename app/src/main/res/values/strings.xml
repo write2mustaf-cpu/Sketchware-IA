@@ -5198,4 +5198,11 @@ Tap + to create a channel.</string>
     <string name="web_editor_preview_unavailable">This file type cannot be edited as text</string>
     <string name="web_editor_saved">Saved</string>
     <string name="web_editor_url_saved">Link saved</string>
+    <string name="web_app_ready_title">Project created</string>
+    <string name="web_app_ready_message">Configure the app features and build it, or build it right away with the defaults.</string>
+    <string name="web_open_settings">App settings</string>
+    <string name="web_share">Share</string>
+    <string name="web_copy_log">Copy log</string>
+    <string name="web_log_missing">Build log not found</string>
+    <string name="web_log_copied">Build log copied</string>
 </resources>

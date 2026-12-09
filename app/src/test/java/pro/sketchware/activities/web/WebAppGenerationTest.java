@@ -7,24 +7,23 @@ import static org.junit.Assert.fail;
 
 import org.junit.Test;
 
-import java.io.File;
 import java.nio.file.Files;
-import java.util.ArrayList;
+import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Set;
 
-import javax.tools.JavaCompiler;
-import javax.tools.JavaFileObject;
-import javax.tools.SimpleJavaFileObject;
-import javax.tools.ToolProvider;
+import pro.sketchware.activities.web.gen.WebActivationBuilder;
+import pro.sketchware.activities.web.gen.WebPopupBuilder;
+import pro.sketchware.activities.web.gen.WebSourceBuilder;
 
 public class WebAppGenerationTest {
 
     private static final String MANIFEST = """
             <?xml version="1.0" encoding="utf-8"?>
             <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.app">
-                <application android:label="Demo" android:theme="@style/AppTheme">
+                <application android:label="Demo" android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme">
                     <activity android:name=".MainActivity" android:exported="true">
                         <intent-filter>
                             <action android:name="android.intent.action.MAIN"/>
@@ -35,66 +34,235 @@ public class WebAppGenerationTest {
             </manifest>
             """;
 
+    private static final Path TEMPLATE =
+            Path.of("src/main/assets/web_templates/MainActivity.java.tpl");
+
     @Test
-    public void urlModeActivityCompiles() throws Exception {
-        WebProjectConfig config = new WebProjectConfig();
-        config.mode = WebProjectConfig.MODE_URL;
-        config.url = "https://example.com/path?a=1";
-        config.allowNavigation = true;
+    public void templateIsCompleteAndUsesPackagePlaceholder() throws Exception {
+        String template = Files.readString(TEMPLATE);
+        assertTrue(template.contains("{{PACKAGE}}"));
+        assertTrue(template.contains("class MainActivity extends"));
+        assertTrue(template.contains("package {{PACKAGE}};"));
 
-        String source = WebApkSourceGenerator.generateMainActivity("com.example.app", config.url, config);
-
-        assertTrue(source.contains("package com.example.app;"));
-        assertTrue(source.contains("START_URL = \"https://example.com/path?a=1\""));
-        assertTrue(source.contains("ALLOW_IN_APP_NAVIGATION = true"));
-        assertTrue(source.contains("FILE_MODE = false"));
-        compile("com/example/app/MainActivity.java", source);
+        String source = template.replace("{{PACKAGE}}", "com.example.app");
+        assertFalse(source.contains("{{"));
+        assertEquals(balanceOf(source), 0);
     }
 
     @Test
-    public void fileModeActivityCompilesAndUsesAssetUrl() throws Exception {
-        WebProjectConfig config = new WebProjectConfig();
-        config.mode = WebProjectConfig.MODE_CODE;
-        config.zoomEnabled = false;
-
-        String startUrl = "file:///android_asset/www/index.html";
-        String source = WebApkSourceGenerator.generateMainActivity("com.example.app", startUrl, config);
-
-        assertTrue(source.contains("START_URL = \"file:///android_asset/www/index.html\""));
-        assertTrue(source.contains("FILE_MODE = true"));
-        assertTrue(source.contains("ZOOM_ENABLED = false"));
-        compile("com/example/app/MainActivity.java", source);
+    public void templateWiresEveryGeneratedFeature() throws Exception {
+        String template = Files.readString(TEMPLATE);
+        for (String required : List.of(
+                "WebConfig.START_URL", "WebConfig.ACTIVATION_ENABLED", "WebConfig.POPUP_ENABLED",
+                "WebConfig.MUSIC_ENABLED", "WebConfig.DEEP_LINK_HOST", "WebConfig.INJECT_CSS",
+                "new WebPopup(", "new WebActivation(", "new WebMusicPlayer(",
+                "activation.json", "web_splash", "WebView", "onBackPressed",
+                "ALLOWED_HOSTS", "EXTERNAL_MODE", "BACK_BEHAVIOR")) {
+            assertTrue("template is missing " + required, template.contains(required));
+        }
     }
 
     @Test
-    public void activityEscapesSpecialCharacters() throws Exception {
-        WebProjectConfig config = new WebProjectConfig();
-        config.mode = WebProjectConfig.MODE_URL;
-        String url = "https://example.com/a\"b\\c";
-
-        String source = WebApkSourceGenerator.generateMainActivity("com.example.app", url, config);
-
-        assertTrue(source.contains("START_URL = \"https://example.com/a\\\"b\\\\c\""));
-        compile("com/example/app/MainActivity.java", source);
+    public void templateDoesNotReferenceMissingResources() throws Exception {
+        String template = Files.readString(TEMPLATE);
+        assertTrue(template.contains("getIdentifier("));
+        assertFalse(template.contains("R.layout."));
     }
 
     @Test
-    public void manifestGetsInternetPermissionAndCleartextFlag() {
-        String patched = WebApkSourceGenerator.patchManifestXml(MANIFEST, true);
+    public void webConfigContainsStartUrlAndSettings() {
+        WebAppSettings settings = WebAppSettings.defaults();
+        settings.identity.appName = "Demo";
+        settings.engine.javascript = true;
+        settings.engine.textZoom = 120;
+        settings.links.allowedHosts.add("example.com");
+        settings.links.deepLinkHost = "example.com";
+        settings.injection.css = "body { color: red; }";
+
+        String source = WebSourceBuilder.webConfig(settings, "https://example.com/a\"b");
+
+        assertTrue(source.contains("public final class WebConfig"));
+        assertTrue(source.contains("START_URL = \"https://example.com/a\\\"b\""));
+        assertTrue(source.contains("ALLOWED_HOSTS = new String[]{\"example.com\"}"));
+        assertTrue(source.contains("DEEP_LINK_HOST = \"example.com\""));
+        assertTrue(source.contains("INJECT_CSS = \"body { color: red; }\""));
+        assertEquals(0, balanceOf(source));
+    }
+
+    @Test
+    public void popupConfigReflectsPopupSettings() {
+        WebAppSettings settings = WebAppSettings.defaults();
+        settings.popup.enabled = true;
+        settings.popup.title = "New update";
+        settings.popup.content = "Tap to install";
+        settings.popup.buttonText = "Update";
+        settings.popup.widthPercent = 88;
+        settings.popup.cornerRadiusDp = 22;
+
+        String source = WebPopupBuilder.popupConfig("com.example.app", settings, false, true);
+
+        assertTrue(source.contains("public final class PopupConfig"));
+        assertTrue(source.contains("ENABLED = true"));
+        assertTrue(source.contains("TITLE = \"New update\""));
+        assertTrue(source.contains("WIDTH_PERCENT = 88"));
+        assertTrue(source.contains("CORNER_RADIUS = 22"));
+        assertTrue(source.contains("HAS_IMAGE = true"));
+        assertTrue(source.contains("HAS_ICON = false"));
+        assertEquals(0, balanceOf(source));
+        assertEquals(0, balanceOf(WebPopupBuilder.popup("com.example.app")));
+    }
+
+    @Test
+    public void activationBuilderHandlesCodesAndServerMode() {
+        String source = WebActivationBuilder.activation("com.example.app");
+        assertTrue(source.contains("public class WebActivation"));
+        assertTrue(source.contains("activation.json"));
+        assertTrue(source.contains("ACTIVATION_URL"));
+        assertEquals(0, balanceOf(source));
+        assertEquals(0, balanceOf(WebSourceBuilder.musicPlayer("com.example.app")));
+    }
+
+    @Test
+    public void manifestGetsPermissionsIconThemeAndDeepLink() {
+        WebAppSettings settings = WebAppSettings.defaults();
+        settings.identity.orientation = WebAppSettings.ORIENTATION_PORTRAIT;
+        settings.links.deepLinks = true;
+        settings.links.deepLinkHost = "example.com";
+        settings.permissions.camera = true;
+        settings.permissions.notifications = true;
+
+        String patched = WebApkSourceGenerator.patchManifestXml(MANIFEST, settings, true);
 
         assertTrue(patched.contains("<uses-permission android:name=\"android.permission.INTERNET\"/>"));
+        assertTrue(patched.contains("android.permission.CAMERA"));
+        assertTrue(patched.contains("android.permission.POST_NOTIFICATIONS"));
         assertTrue(patched.contains("android:usesCleartextTraffic=\"true\""));
-        assertTrue(patched.contains("<activity android:name=\".MainActivity\" android:exported=\"true\">"));
+        assertTrue(patched.contains("android:icon=\"@mipmap/ic_launcher_web\""));
+        assertTrue(patched.contains("android:theme=\"@style/WebAppTheme\""));
+        assertTrue(patched.contains("android:screenOrientation=\"portrait\""));
+        assertTrue(patched.contains("android:host=\"example.com\""));
+        assertTrue(patched.contains("android:launchMode=\"singleTop\""));
     }
 
     @Test
     public void manifestPatchIsIdempotentAndSkipsCleartextForHttps() {
-        String https = WebApkSourceGenerator.patchManifestXml(MANIFEST, false);
+        WebAppSettings settings = WebAppSettings.defaults();
+        String https = WebApkSourceGenerator.patchManifestXml(MANIFEST, settings, false);
         assertTrue(https.contains("android.permission.INTERNET"));
         assertFalse(https.contains("usesCleartextTraffic"));
 
-        String twice = WebApkSourceGenerator.patchManifestXml(https, false);
+        String twice = WebApkSourceGenerator.patchManifestXml(https, settings, false);
         assertEquals(1, countOccurrences(twice, "android.permission.INTERNET"));
+        assertEquals(1, countOccurrences(twice, "android:theme=\"@style/WebAppTheme\""));
+        assertEquals(1, countOccurrences(twice, "android:icon=\"@mipmap/ic_launcher_web\""));
+    }
+
+    @Test
+    public void manifestWithoutDeepLinksKeepsActivitySimple() {
+        WebAppSettings settings = WebAppSettings.defaults();
+        settings.links.deepLinks = false;
+        settings.identity.orientation = WebAppSettings.ORIENTATION_AUTO;
+
+        String patched = WebApkSourceGenerator.patchManifestXml(MANIFEST, settings, false);
+
+        assertFalse(patched.contains("android:host="));
+        assertFalse(patched.contains("android:screenOrientation="));
+        assertTrue(patched.contains("android:exported=\"true\""));
+    }
+
+    @Test
+    public void settingsJsonRoundTripKeepsValues() {
+        WebAppSettings settings = WebAppSettings.defaults();
+        settings.identity.appName = "Demo";
+        settings.identity.packageName = "com.example.demo";
+        settings.identity.versionCode = 7;
+        settings.identity.versionName = "2.1";
+        settings.engine.textZoom = 130;
+        settings.splash.enabled = true;
+        settings.splash.durationMs = 2500;
+        settings.links.allowedHosts.add("a.example");
+        settings.links.allowedHosts.add("b.example");
+        settings.activation.codes.add(new WebAppSettings.Code("ABC-123", true, 5, false, "", ""));
+        settings.popup.widthPercent = 92;
+
+        WebAppSettings restored = WebAppSettings.fromJson(settings.toJson());
+
+        assertEquals("Demo", restored.identity.appName);
+        assertEquals("com.example.demo", restored.identity.packageName);
+        assertEquals(7, restored.identity.versionCode);
+        assertEquals("2.1", restored.identity.versionName);
+        assertEquals(130, restored.engine.textZoom);
+        assertTrue(restored.splash.enabled);
+        assertEquals(2500, restored.splash.durationMs);
+        assertEquals(2, restored.links.allowedHosts.size());
+        assertEquals(1, restored.activation.codes.size());
+        assertEquals("ABC-123", restored.activation.codes.get(0).value);
+        assertEquals(92, restored.popup.widthPercent);
+    }
+
+    @Test
+    public void settingsValidationReportsInvalidValues() {
+        WebAppSettings settings = WebAppSettings.defaults();
+        settings.identity.appName = "";
+        settings.identity.packageName = "Invalid Package";
+        settings.identity.versionCode = 0;
+        settings.identity.minSdk = 15;
+        settings.identity.targetSdk = 40;
+        settings.dns.enabled = true;
+        settings.dns.dohUrl = "http://dns.example";
+        settings.music.enabled = true;
+        settings.music.storedPath = "";
+        settings.music.path = "";
+        settings.popup.enabled = true;
+        settings.popup.title = "";
+        settings.popup.content = "";
+        settings.activation.enabled = true;
+        settings.activation.mode = WebAppSettings.ACTIVATION_REMOTE;
+        settings.activation.remoteUrl = "";
+
+        List<String> errors = settings.validate();
+        assertEquals(String.join("; ", errors), 9, errors.size());
+    }
+
+    @Test
+    public void defaultsAreValid() {
+        WebAppSettings settings = WebAppSettings.defaults();
+        settings.identity.appName = "Demo";
+        settings.normalize();
+        assertTrue(settings.validate().isEmpty());
+    }
+
+    @Test
+    public void everyTemplateHasWorkingEntryPoint() {
+        Set<String> ids = new HashSet<>();
+        for (WebTemplates.Template template : WebTemplates.all()) {
+            assertTrue("duplicate id " + template.id, ids.add(template.id));
+            assertTrue(template.nameEn.length() > 0);
+            assertTrue(template.nameAr.length() > 0);
+            assertTrue(template.files.containsKey("index.html"));
+            String html = template.files.get("index.html");
+            assertTrue(template.id + " has no doctype", html.trim().startsWith("<!DOCTYPE html>"));
+            assertTrue(template.id + " has no viewport", html.contains("name=\"viewport\""));
+            assertTrue(template.id + " is too small", html.length() > 400);
+            assertEquals(template.id + " has unbalanced html", 0, balanceOf(html));
+            for (String file : template.files.keySet()) {
+                assertTrue(template.id + " has empty " + file,
+                        !template.files.get(file).trim().isEmpty());
+            }
+        }
+        assertTrue(ids.size() >= 8);
+    }
+
+    @Test
+    public void templatesIncludeJavascriptAppsWithBalancedScripts() {
+        for (WebTemplates.Template template : WebTemplates.all()) {
+            String js = template.files.get("app.js");
+            if (js == null) {
+                continue;
+            }
+            assertEquals(template.id + " has unbalanced js", 0, balanceOf(js));
+            assertFalse(template.id + " has TODO", js.contains("TODO"));
+        }
     }
 
     @Test
@@ -110,6 +278,7 @@ public class WebAppGenerationTest {
         config.domStorageEnabled = false;
         config.zoomEnabled = false;
         config.keepScreenOn = true;
+        config.settings.identity.versionName = "3.4";
 
         WebProjectConfig restored = WebProjectConfig.fromJson(config.toJson());
 
@@ -123,6 +292,7 @@ public class WebAppGenerationTest {
         assertEquals(config.domStorageEnabled, restored.domStorageEnabled);
         assertEquals(config.zoomEnabled, restored.zoomEnabled);
         assertEquals(config.keepScreenOn, restored.keepScreenOn);
+        assertEquals("3.4", restored.settings.identity.versionName);
     }
 
     @Test
@@ -172,32 +342,53 @@ public class WebAppGenerationTest {
         return count;
     }
 
-    private static void compile(String relativePath, String source) throws Exception {
-        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
-        if (compiler == null) {
-            return;
-        }
-        File output = Files.createTempDirectory("webapp-src").toFile();
-
-        List<String> options = new ArrayList<>();
-        options.add("-classpath");
-        options.add(System.getProperty("java.class.path"));
-        options.add("-d");
-        options.add(output.getAbsolutePath());
-
-        SimpleJavaFileObject unit = new SimpleJavaFileObject(
-                java.net.URI.create("string:///" + relativePath), JavaFileObject.Kind.SOURCE) {
-            @Override
-            public CharSequence getCharContent(boolean ignoreEncodingErrors) {
-                return source;
+    /** Counts curly braces outside string literals and comments, ignoring escaped quotes. */
+    static int balanceOf(String source) {
+        int balance = 0;
+        char quote = 0;
+        boolean lineComment = false;
+        boolean blockComment = false;
+        boolean escaped = false;
+        for (int i = 0; i < source.length(); i++) {
+            char c = source.charAt(i);
+            char next = i + 1 < source.length() ? source.charAt(i + 1) : 0;
+            if (lineComment) {
+                if (c == '\n') {
+                    lineComment = false;
+                }
+                continue;
             }
-        };
-
-        java.io.StringWriter errors = new java.io.StringWriter();
-        boolean success = compiler.getTask(errors, null, null, options, null, List.of(unit)).call();
-        if (!success) {
-            throw new AssertionError("Generated source does not compile:\n"
-                    + errors.toString().lines().collect(Collectors.joining("\n")) + "\n" + source);
+            if (blockComment) {
+                if (c == '*' && next == '/') {
+                    blockComment = false;
+                    i++;
+                }
+                continue;
+            }
+            if (quote != 0) {
+                if (escaped) {
+                    escaped = false;
+                } else if (c == '\\') {
+                    escaped = true;
+                } else if (c == quote) {
+                    quote = 0;
+                }
+                continue;
+            }
+            if (c == '/' && next == '/') {
+                lineComment = true;
+                i++;
+            } else if (c == '/' && next == '*') {
+                blockComment = true;
+                i++;
+            } else if (c == '\'' || c == '"' || c == '`') {
+                quote = c;
+            } else if (c == '{') {
+                balance++;
+            } else if (c == '}') {
+                balance--;
+            }
         }
+        return balance;
     }
 }

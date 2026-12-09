@@ -1,26 +1,46 @@
 package pro.sketchware.activities.web;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
+import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import pro.sketchware.SketchApplication;
+import pro.sketchware.activities.web.gen.WebActivationBuilder;
+import pro.sketchware.activities.web.gen.WebPopupBuilder;
+import pro.sketchware.activities.web.gen.WebResBuilder;
+import pro.sketchware.activities.web.gen.WebSourceBuilder;
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.workspace.ProjectWorkspaceManager;
 
 /**
- * Turns a {@link WebProjectConfig} into compilable sources: it copies the web files into the APK
- * assets, writes a self-contained {@code MainActivity} hosting a WebView and makes sure the
- * generated manifest can reach the network.
+ * Turns a {@link WebProjectConfig} into a complete, compilable Android project: sources,
+ * resources, assets and the manifest entries required by every enabled feature.
  */
 public class WebApkSourceGenerator {
 
     private static final Pattern MANIFEST_ROOT = Pattern.compile("(<manifest[^>]*>)");
     private static final Pattern APPLICATION_TAG = Pattern.compile("<application([^>]*)>");
+    private static final Pattern MAIN_ACTIVITY = Pattern.compile(
+            "<activity\\b[^>]*android:name\\s*=\\s*\"\\.?MainActivity\"[^>]*>");
+    private static final Pattern ICON_ATTR = Pattern.compile("android:icon\\s*=\\s*\"[^\"]*\"");
+    private static final Pattern ROUND_ICON_ATTR = Pattern.compile("android:roundIcon\\s*=\\s*\"[^\"]*\"");
 
     public static void injectIntoWorkspace(String scId, ProjectWorkspaceManager workspace, WebProjectConfig config) {
         if (workspace == null || config == null) {
             return;
         }
+        WebAppSettings settings = config.settings == null ? WebAppSettings.defaults() : config.settings;
+        settings.normalize();
+        if (settings.identity.appName == null || settings.identity.appName.trim().isEmpty()) {
+            settings.identity.appName = config.appName;
+        }
+        if (settings.identity.packageName == null || settings.identity.packageName.trim().isEmpty()) {
+            settings.identity.packageName = workspace.packageName;
+        }
+
         String startUrl;
         if (config.isUrlMode()) {
             startUrl = config.url;
@@ -29,8 +49,22 @@ public class WebApkSourceGenerator {
             copyWebFiles(scId, workspace);
             startUrl = "file:///android_asset/www/" + page;
         }
-        writeMainActivity(workspace, config, startUrl);
-        patchManifest(workspace, config);
+
+        try {
+            WebMediaStore.generateIcons(scId, settings);
+        } catch (Exception ignored) {
+        }
+        if (settings.splash.enabled && settings.splash.showLogo) {
+            try {
+                WebMediaStore.generateSplashLogo(scId, settings);
+            } catch (Exception ignored) {
+            }
+        }
+
+        writeSources(workspace, settings, startUrl);
+        WebResBuilder.writeResources(scId, workspace, settings);
+        WebResBuilder.writeActivationAssets(workspace, settings);
+        patchManifest(workspace, settings, config);
     }
 
     private static void copyWebFiles(String scId, ProjectWorkspaceManager workspace) {
@@ -46,203 +80,164 @@ public class WebApkSourceGenerator {
         }
     }
 
-    private static void writeMainActivity(ProjectWorkspaceManager workspace, WebProjectConfig config, String startUrl) {
+    private static void writeSources(ProjectWorkspaceManager workspace, WebAppSettings settings, String startUrl) {
         String packageName = workspace.packageName == null ? "" : workspace.packageName.trim();
         File javaDir = (workspace.packageNameAsFolders == null || workspace.packageNameAsFolders.isEmpty())
                 ? new File(workspace.javaFilesPath)
                 : new File(workspace.javaFilesPath, workspace.packageNameAsFolders);
         FileUtil.makeDir(javaDir.getAbsolutePath());
-        FileUtil.writeFile(new File(javaDir, "MainActivity.java").getAbsolutePath(),
-                generateMainActivity(packageName, startUrl, config));
+
+        write(javaDir, "WebConfig.java", WebSourceBuilder.webConfig(settings, startUrl));
+        write(javaDir, "PopupConfig.java", WebPopupBuilder.popupConfig(packageName, settings,
+                !settings.popup.storedIcon.isEmpty(), !settings.popup.storedImage.isEmpty()));
+        write(javaDir, "WebPopup.java", WebPopupBuilder.popup(packageName));
+        write(javaDir, "WebActivation.java", WebActivationBuilder.activation(packageName));
+        write(javaDir, "WebMusicPlayer.java", WebSourceBuilder.musicPlayer(packageName));
+        write(javaDir, "MainActivity.java", mainActivityTemplate(packageName));
     }
 
-    public static String generateMainActivity(String packageName, String startUrl, WebProjectConfig config) {
-        boolean fileMode = startUrl != null && startUrl.startsWith("file:///android_asset/");
-        return "package " + packageName + ";\n"
-                + "\n"
-                + "import android.annotation.SuppressLint;\n"
-                + "import android.app.Activity;\n"
-                + "import android.content.Intent;\n"
-                + "import android.graphics.Color;\n"
-                + "import android.net.Uri;\n"
-                + "import android.os.Build;\n"
-                + "import android.os.Bundle;\n"
-                + "import android.view.Gravity;\n"
-                + "import android.view.KeyEvent;\n"
-                + "import android.view.View;\n"
-                + "import android.view.ViewGroup;\n"
-                + "import android.view.WindowManager;\n"
-                + "import android.webkit.WebChromeClient;\n"
-                + "import android.webkit.WebSettings;\n"
-                + "import android.webkit.WebView;\n"
-                + "import android.webkit.WebViewClient;\n"
-                + "import android.widget.FrameLayout;\n"
-                + "import android.widget.ProgressBar;\n"
-                + "\n"
-                + "public class MainActivity extends Activity {\n"
-                + "\n"
-                + "    private static final String START_URL = " + javaString(startUrl) + ";\n"
-                + "    private static final boolean ALLOW_IN_APP_NAVIGATION = " + config.allowNavigation + ";\n"
-                + "    private static final boolean FILE_MODE = " + fileMode + ";\n"
-                + "    private static final boolean JAVASCRIPT_ENABLED = " + config.javascriptEnabled + ";\n"
-                + "    private static final boolean DOM_STORAGE_ENABLED = " + config.domStorageEnabled + ";\n"
-                + "    private static final boolean ZOOM_ENABLED = " + config.zoomEnabled + ";\n"
-                + "    private static final boolean KEEP_SCREEN_ON = " + config.keepScreenOn + ";\n"
-                + "\n"
-                + "    private WebView webView;\n"
-                + "    private ProgressBar progressBar;\n"
-                + "\n"
-                + "    @SuppressLint(\"SetJavaScriptEnabled\")\n"
-                + "    @Override\n"
-                + "    protected void onCreate(Bundle savedInstanceState) {\n"
-                + "        super.onCreate(savedInstanceState);\n"
-                + "        FrameLayout root = new FrameLayout(this);\n"
-                + "        root.setBackgroundColor(Color.WHITE);\n"
-                + "\n"
-                + "        webView = new WebView(this);\n"
-                + "        webView.setLayoutParams(new FrameLayout.LayoutParams(\n"
-                + "                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));\n"
-                + "        root.addView(webView);\n"
-                + "\n"
-                + "        progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);\n"
-                + "        FrameLayout.LayoutParams progressParams = new FrameLayout.LayoutParams(\n"
-                + "                ViewGroup.LayoutParams.MATCH_PARENT, (int) (3 * getResources().getDisplayMetrics().density));\n"
-                + "        progressParams.gravity = Gravity.TOP;\n"
-                + "        progressBar.setLayoutParams(progressParams);\n"
-                + "        progressBar.setMax(100);\n"
-                + "        root.addView(progressBar);\n"
-                + "        setContentView(root);\n"
-                + "\n"
-                + "        WebSettings settings = webView.getSettings();\n"
-                + "        settings.setJavaScriptEnabled(JAVASCRIPT_ENABLED);\n"
-                + "        settings.setDomStorageEnabled(DOM_STORAGE_ENABLED);\n"
-                + "        settings.setSupportZoom(ZOOM_ENABLED);\n"
-                + "        settings.setBuiltInZoomControls(ZOOM_ENABLED);\n"
-                + "        settings.setDisplayZoomControls(false);\n"
-                + "        settings.setLoadWithOverviewMode(true);\n"
-                + "        settings.setUseWideViewPort(true);\n"
-                + "        settings.setAllowFileAccess(true);\n"
-                + "        if (FILE_MODE && Build.VERSION.SDK_INT >= 16) {\n"
-                + "            settings.setAllowFileAccessFromFileURLs(true);\n"
-                + "            settings.setAllowUniversalAccessFromFileURLs(true);\n"
-                + "        }\n"
-                + "        if (KEEP_SCREEN_ON) {\n"
-                + "            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);\n"
-                + "        }\n"
-                + "\n"
-                + "        webView.setWebChromeClient(new WebChromeClient() {\n"
-                + "            @Override\n"
-                + "            public void onProgressChanged(WebView view, int newProgress) {\n"
-                + "                progressBar.setProgress(newProgress);\n"
-                + "                progressBar.setVisibility(newProgress >= 100 ? View.GONE : View.VISIBLE);\n"
-                + "            }\n"
-                + "        });\n"
-                + "        webView.setWebViewClient(new WebViewClient() {\n"
-                + "            @Override\n"
-                + "            public boolean shouldOverrideUrlLoading(WebView view, String url) {\n"
-                + "                if (url == null) {\n"
-                + "                    return false;\n"
-                + "                }\n"
-                + "                boolean internal = url.startsWith(\"file://\")\n"
-                + "                        || url.startsWith(\"about:\")\n"
-                + "                        || url.startsWith(\"data:\")\n"
-                + "                        || url.startsWith(\"javascript:\");\n"
-                + "                if (internal || ALLOW_IN_APP_NAVIGATION) {\n"
-                + "                    return false;\n"
-                + "                }\n"
-                + "                try {\n"
-                + "                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));\n"
-                + "                } catch (Exception ignored) {\n"
-                + "                }\n"
-                + "                return true;\n"
-                + "            }\n"
-                + "\n"
-                + "            @Override\n"
-                + "            public void onPageFinished(WebView view, String url) {\n"
-                + "                progressBar.setVisibility(View.GONE);\n"
-                + "            }\n"
-                + "        });\n"
-                + "        if (savedInstanceState != null) {\n"
-                + "            webView.restoreState(savedInstanceState);\n"
-                + "        } else {\n"
-                + "            webView.loadUrl(START_URL);\n"
-                + "        }\n"
-                + "    }\n"
-                + "\n"
-                + "    @Override\n"
-                + "    protected void onSaveInstanceState(Bundle outState) {\n"
-                + "        super.onSaveInstanceState(outState);\n"
-                + "        if (webView != null) {\n"
-                + "            webView.saveState(outState);\n"
-                + "        }\n"
-                + "    }\n"
-                + "\n"
-                + "    @Override\n"
-                + "    public boolean onKeyDown(int keyCode, KeyEvent event) {\n"
-                + "        if (keyCode == KeyEvent.KEYCODE_BACK && webView != null && webView.canGoBack()) {\n"
-                + "            webView.goBack();\n"
-                + "            return true;\n"
-                + "        }\n"
-                + "        return super.onKeyDown(keyCode, event);\n"
-                + "    }\n"
-                + "\n"
-                + "    @Override\n"
-                + "    protected void onDestroy() {\n"
-                + "        if (webView != null) {\n"
-                + "            webView.stopLoading();\n"
-                + "            webView.loadUrl(\"about:blank\");\n"
-                + "            webView.destroy();\n"
-                + "            webView = null;\n"
-                + "        }\n"
-                + "        super.onDestroy();\n"
-                + "    }\n"
-                + "}\n";
+    private static void write(File dir, String name, String content) {
+        FileUtil.writeFile(new File(dir, name).getAbsolutePath(), content);
     }
 
-    private static void patchManifest(ProjectWorkspaceManager workspace, WebProjectConfig config) {
+    static String mainActivityTemplate(String packageName) {
+        try (InputStream input = SketchApplication.getContext().getAssets()
+                .open("web_templates/MainActivity.java.tpl")) {
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
+            return output.toString("UTF-8").replace("{{PACKAGE}}", packageName);
+        } catch (Exception e) {
+            throw new IllegalStateException("Missing MainActivity template", e);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Manifest
+    // ------------------------------------------------------------------
+
+    private static void patchManifest(ProjectWorkspaceManager workspace, WebAppSettings settings,
+                                      WebProjectConfig config) {
         String path = workspace.androidManifestPath;
         if (path == null || !new File(path).isFile()) {
             return;
         }
-        boolean cleartextNeeded = config.isUrlMode()
-                && config.url != null
-                && config.url.toLowerCase(java.util.Locale.ROOT).startsWith("http://");
-        FileUtil.writeFile(path, patchManifestXml(FileUtil.readFile(path), cleartextNeeded));
+        boolean cleartext = config.isUrlMode() && config.url != null
+                && config.url.toLowerCase(Locale.ROOT).startsWith("http://");
+        FileUtil.writeFile(path, patchManifestXml(FileUtil.readFile(path), settings, cleartext));
     }
 
-    static String patchManifestXml(String xml, boolean cleartextNeeded) {
-        if (!xml.contains("android.permission.INTERNET")) {
-            Matcher matcher = MANIFEST_ROOT.matcher(xml);
-            if (matcher.find()) {
-                xml = matcher.replaceFirst(Matcher.quoteReplacement(matcher.group(1)
-                        + "\n    <uses-permission android:name=\"android.permission.INTERNET\"/>"));
+    static String patchManifestXml(String xml, WebAppSettings settings, boolean cleartextNeeded) {
+        if (xml == null) {
+            return "";
+        }
+        StringBuilder permissions = new StringBuilder();
+        permissions.append(permission(xml, "android.permission.INTERNET", ""));
+        permissions.append(permission(xml, "android.permission.ACCESS_NETWORK_STATE", ""));
+        if (settings.permissions.camera) {
+            permissions.append(permission(xml, "android.permission.CAMERA", ""));
+            permissions.append(permission(xml, "android.permission.MODIFY_AUDIO_SETTINGS", ""));
+            permissions.append(feature(xml, "android.hardware.camera", "false"));
+        }
+        if (settings.permissions.microphone) {
+            permissions.append(permission(xml, "android.permission.RECORD_AUDIO", ""));
+            permissions.append(feature(xml, "android.hardware.microphone", "false"));
+        }
+        if (settings.permissions.storage) {
+            permissions.append(permission(xml, "android.permission.WRITE_EXTERNAL_STORAGE", "28"));
+            permissions.append(permission(xml, "android.permission.READ_EXTERNAL_STORAGE", "32"));
+        }
+        if (settings.permissions.location) {
+            permissions.append(permission(xml, "android.permission.ACCESS_FINE_LOCATION", ""));
+            permissions.append(permission(xml, "android.permission.ACCESS_COARSE_LOCATION", ""));
+        }
+        if (settings.permissions.notifications) {
+            permissions.append(permission(xml, "android.permission.POST_NOTIFICATIONS", ""));
+        }
+        if (permissions.length() > 0) {
+            Matcher root = MANIFEST_ROOT.matcher(xml);
+            if (root.find()) {
+                xml = xml.substring(0, root.end()) + "\n" + permissions + xml.substring(root.end());
             }
         }
-        if (cleartextNeeded && !xml.contains("usesCleartextTraffic")) {
-            Matcher matcher = APPLICATION_TAG.matcher(xml);
-            if (matcher.find()) {
-                xml = matcher.replaceFirst(Matcher.quoteReplacement(
-                        "<application" + matcher.group(1) + " android:usesCleartextTraffic=\"true\">"));
+
+        Matcher application = APPLICATION_TAG.matcher(xml);
+        if (application.find()) {
+            String attributes = application.group(1);
+            String tag = "<application" + attributes + ">";
+            if (cleartextNeeded && !attributes.contains("usesCleartextTraffic")) {
+                tag = tag.replace(">", " android:usesCleartextTraffic=\"true\">");
+            }
+            if (!attributes.contains("android:hardwareAccelerated")) {
+                tag = tag.replace(">", " android:hardwareAccelerated=\"true\">");
+            }
+            tag = ICON_ATTR.matcher(tag).replaceFirst("android:icon=\"@mipmap/ic_launcher_web\"");
+            if (tag.contains("android:roundIcon")) {
+                tag = ROUND_ICON_ATTR.matcher(tag)
+                        .replaceFirst("android:roundIcon=\"@mipmap/ic_launcher_web\"");
+            }
+            xml = xml.substring(0, application.start()) + tag + xml.substring(application.end());
+        }
+
+        Matcher activity = MAIN_ACTIVITY.matcher(xml);
+        if (activity.find()) {
+            String tag = activity.group();
+            String updated = tag;
+            if (updated.contains("android:theme=")) {
+                updated = updated.replaceAll("android:theme=\"[^\"]*\"", "android:theme=\"@style/WebAppTheme\"");
+            } else {
+                updated = updated.replace(">", " android:theme=\"@style/WebAppTheme\">");
+            }
+            String orientation = "portrait".equals(settings.identity.orientation) ? "portrait"
+                    : "landscape".equals(settings.identity.orientation) ? "landscape" : "";
+            if (!orientation.isEmpty()) {
+                if (updated.contains("android:screenOrientation=")) {
+                    updated = updated.replaceAll("android:screenOrientation=\"[^\"]*\"",
+                            "android:screenOrientation=\"" + orientation + "\"");
+                } else {
+                    updated = updated.replace(">", " android:screenOrientation=\"" + orientation + "\">");
+                }
+            }
+            if (settings.links.deepLinks && !settings.links.deepLinkHost.trim().isEmpty()
+                    && !updated.contains("android:launchMode=")) {
+                updated = updated.replace(">", " android:launchMode=\"singleTop\">");
+            }
+            xml = xml.substring(0, activity.start()) + updated + xml.substring(activity.end());
+
+            if (settings.links.deepLinks && !settings.links.deepLinkHost.trim().isEmpty()) {
+                int closing = xml.indexOf("</activity>", activity.start());
+                if (closing > 0) {
+                    String host = settings.links.deepLinkHost.trim().toLowerCase(Locale.ROOT);
+                    String filter = "\n            <intent-filter android:autoVerify=\"false\">\n"
+                            + "                <action android:name=\"android.intent.action.VIEW\"/>\n"
+                            + "                <category android:name=\"android.intent.category.DEFAULT\"/>\n"
+                            + "                <category android:name=\"android.intent.category.BROWSABLE\"/>\n"
+                            + "                <data android:scheme=\"https\" android:host=\"" + host + "\"/>\n"
+                            + "            </intent-filter>";
+                    xml = xml.substring(0, closing) + filter + xml.substring(closing);
+                }
             }
         }
         return xml;
     }
 
-    private static String javaString(String value) {
-        if (value == null) {
-            return "\"\"";
+    private static String permission(String xml, String name, String maxSdk) {
+        if (xml.contains("android:name=\"" + name + "\"")) {
+            return "";
         }
-        StringBuilder builder = new StringBuilder("\"");
-        for (char c : value.toCharArray()) {
-            switch (c) {
-                case '\\' -> builder.append("\\\\");
-                case '"' -> builder.append("\\\"");
-                case '\n' -> builder.append("\\n");
-                case '\r' -> builder.append("\\r");
-                case '\t' -> builder.append("\\t");
-                default -> builder.append(c);
-            }
+        if (maxSdk.isEmpty()) {
+            return "    <uses-permission android:name=\"" + name + "\"/>\n";
         }
-        return builder.append('"').toString();
+        return "    <uses-permission android:name=\"" + name + "\" android:maxSdkVersion=\"" + maxSdk + "\"/>\n";
+    }
+
+    private static String feature(String xml, String name, String required) {
+        if (xml.contains("android:name=\"" + name + "\"")) {
+            return "";
+        }
+        return "    <uses-feature android:name=\"" + name + "\" android:required=\"" + required + "\"/>\n";
     }
 }

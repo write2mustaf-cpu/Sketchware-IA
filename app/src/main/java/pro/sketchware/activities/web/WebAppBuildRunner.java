@@ -40,6 +40,8 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean running;
     private volatile boolean canceled;
+    private File logFile;
+    private WebAppSettings settings;
 
     public WebAppBuildRunner(Context context, String scId, Listener listener) {
         this.contextRef = new WeakReference<>(context.getApplicationContext());
@@ -71,6 +73,12 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
         }
         try {
             WebProjectConfig config = WebProjectConfig.load(scId);
+            settings = config.settings == null ? WebAppSettings.defaults() : config.settings;
+            settings.normalize();
+            WebProjectMetadataApplier.apply(scId, settings);
+            logFile = WebBuildHistory.newLogFile(scId);
+            log("Build started for project " + scId);
+            log("Mode: " + config.mode + ", version: " + settings.identity.versionName);
             HashMap<String, Object> metadata = RecentProjectsRegistry.b(scId);
             ProjectWorkspaceManager workspace = new ProjectWorkspaceManager(context, scId);
 
@@ -158,22 +166,48 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
             builder.buildApk();
             progress("Signing APK...", 20);
             builder.signDebugApk();
-            finish(true, "Build finished", workspace.finalToInstallApkPath);
+            String exported = WebBuildHistory.exportApk(workspace.finalToInstallApkPath, settings);
+            log("APK written to " + workspace.finalToInstallApkPath);
+            if (!exported.equals(workspace.finalToInstallApkPath)) {
+                log("APK copied to " + exported);
+            }
+            WebBuildHistory.record(scId, true, exported, settings.identity.versionName, "Build finished");
+            finish(true, "Build finished", exported);
         } catch (MissingFileException e) {
             String path = e.getMissingFile() != null ? e.getMissingFile().getAbsolutePath() : "";
-            finish(false, "Missing " + (e.isMissingDirectory() ? "directory" : "file") + ": " + path, null);
+            fail("Missing " + (e.isMissingDirectory() ? "directory" : "file") + ": " + path);
         } catch (ProjectResourceStore e) {
             new CompileErrorSaver(scId).writeLogsToFile(e.getMessage());
-            finish(false, e.getMessage(), null);
+            fail(e.getMessage());
         } catch (Throwable t) {
             String stackTrace = Log.getStackTraceString(t);
             new CompileErrorSaver(scId).writeLogsToFile(stackTrace);
-            finish(false, stackTrace, null);
+            fail(stackTrace);
         }
+    }
+
+    private void fail(String message) {
+        log("FAILED: " + message);
+        WebBuildHistory.record(scId, false, null,
+                settings == null ? "" : settings.identity.versionName, message);
+        finish(false, message, null);
+    }
+
+    private void log(String message) {
+        if (message == null) {
+            return;
+        }
+        Log.d("WebAppBuild", message);
+        WebBuildHistory.appendLog(logFile, message);
+    }
+
+    public File getLogFile() {
+        return logFile;
     }
 
     @Override
     public void onProgress(String progress, int step) {
+        log("[" + step + "/" + TOTAL_STEPS + "] " + progress);
         if (listener != null && progress != null) {
             int percent = step <= 0 ? 0 : (step * 100) / TOTAL_STEPS;
             listener.onBuildProgress(progress, percent);

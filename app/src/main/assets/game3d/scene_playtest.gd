@@ -1,4 +1,6 @@
 extends Node3D
+
+const I18n = preload("i18n.gd")
 ## Private runtime from a detached editor graph. Does not write any project files.
 
 const Graph = preload("scene_graph.gd")
@@ -39,12 +41,12 @@ var _trigger_events: Array[String] = []
 func configure(document: Dictionary, typed_program: Variant = null, asset_resolver: Callable = Callable()) -> bool:
 	last_error = ""
 	if is_inside_tree():
-		return _reject("O teste já está em execução.")
+		return _reject(I18n.t("playtest.busy"))
 	var validator := Graph.new()
 	if not validator.load_snapshot(document):
-		return _reject("Documento da cena 3D inválido.")
+		return _reject(I18n.t("playtest.invalid_doc"))
 	if typed_program != null and not validator.set_program(typed_program):
-		return _reject("Programa de blocos da cena inválido.")
+		return _reject(I18n.t("playtest.invalid_program"))
 	var state := validator.snapshot()
 
 	var models := {}
@@ -75,10 +77,10 @@ func _reject(message: String) -> bool:
 
 func _stage_models(records: Array, models: Dictionary, source: Callable) -> Dictionary:
 	if not source.is_valid():
-		_reject("O teste precisa dos arquivos GLB do projeto.")
+		_reject(I18n.t("playtest.missing_glb"))
 		return {}
 	if models.size() > Renderer.MAX_DISTINCT_MODELS:
-		_reject("A cena excede o limite de arquivos GLB para jogar.")
+		_reject(I18n.t("playtest.too_many_glb"))
 		return {}
 
 	# Verify and keep bytes only during preparation. The live runtime owns
@@ -89,10 +91,10 @@ func _stage_models(records: Array, models: Dictionary, source: Callable) -> Dict
 		var id: int = models[digest]
 		var data: Variant = source.call(digest)
 		if not data is PackedByteArray or data.is_empty():
-			_reject("Objeto #%d: arquivo GLB não encontrado no projeto." % id)
+			_reject(I18n.t("playtest.glb_missing_id") % id)
 			return {}
 		if data.size() > ModelLoader.MAX_FILE or source_bytes + data.size() > Renderer.MAX_MODEL_SOURCE_BYTES:
-			_reject("Objeto #%d: arquivos GLB excedem o tamanho de teste." % id)
+			_reject(I18n.t("playtest.glb_too_large_id") % id)
 			return {}
 		source_bytes += data.size()
 		assets[digest] = data
@@ -110,7 +112,7 @@ func _stage_models(records: Array, models: Dictionary, source: Callable) -> Dict
 	var errors := staged.model_load_errors()
 	if not errors.is_empty():
 		var id: int = errors.keys()[0]
-		_reject("Objeto #%d: %s" % [id, errors[id]])
+		_reject(I18n.t("playtest.object_error") % [id, errors[id]])
 		world.free()
 		return {}
 
@@ -122,7 +124,7 @@ func _stage_models(records: Array, models: Dictionary, source: Callable) -> Dict
 			continue
 		var checked := hidden.instantiate(assets[digest], digest)
 		if checked == null:
-			_reject("Objeto #%d: %s" % [models[digest], hidden.last_error])
+			_reject(I18n.t("playtest.object_error") % [models[digest], hidden.last_error])
 			world.free()
 			return {}
 		checked.free()
@@ -271,7 +273,7 @@ func _physics_process(_delta: float) -> void:
 	if _program_active and not actor.finished:
 		if not _run_frame_events(transitions):
 			_program_active = false
-			actor.show_program_message("Blocos pausados: " + _program.last_error)
+			actor.show_program_message(I18n.t("playtest.blocks_paused") + _program.last_error)
 		else:
 			_sync_solid_positions()
 	_sync_authored_trigger()
@@ -434,7 +436,7 @@ func _on_restart() -> void:
 	if _program_active and not _program.run_event("start"):
 		_program_active = false
 	if not _defined_program.is_empty() and not _program_active:
-		actor.show_program_message("Blocos pausados: " + _program.last_error)
+		actor.show_program_message(I18n.t("playtest.blocks_paused") + _program.last_error)
 	_sync_solid_positions()
 	_sync_authored_trigger()
 	actor.sync_authored_camera()

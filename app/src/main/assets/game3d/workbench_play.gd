@@ -1,4 +1,6 @@
 extends Node3D
+
+const I18n = preload("i18n.gd")
 ## Standalone entry point for a graph exported by the 3D editor.
 const Graph = preload("scene_graph.gd")
 const Storage = preload("editor_scene_storage.gd")
@@ -10,12 +12,12 @@ func _ready() -> void:
 	var graph := Graph.new()
 	var storage := Storage.new()
 	if storage.load_into(graph, BUNDLED) != "current":
-		_problem("Não foi possível abrir a cena 3D exportada.")
+		_problem(I18n.t("workbench.open_failed"))
 		return
 	var candidate := Runtime.new()
 	if not candidate.configure(graph.snapshot()):
 		candidate.free()
-		_problem("A cena 3D não pôde ser executada.")
+		_problem(I18n.t("workbench.run_failed"))
 		return
 	game = candidate
 	add_child(game)

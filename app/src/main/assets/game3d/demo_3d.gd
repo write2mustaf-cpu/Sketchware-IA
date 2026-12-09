@@ -1,4 +1,6 @@
 extends Node3D
+
+const I18n = preload("i18n.gd")
 ## Standalone demo. The editable "blocks" property in demo_3d.tscn is the
 ## visual-block interchange: {event: String, op: String, value: number}.
 ## Supported pairs: physics/move (m/s), physics/jump (m/s upward), coin/collect
@@ -128,7 +130,7 @@ func _update_hud_visibility() -> void:
 		_stick.visible = is_instance_valid(player) if fixture_play else _authored_joystick_enabled
 	if is_instance_valid(_jump_button):
 		_jump_button.visible = is_instance_valid(player) if fixture_play else _authored_button_enabled
-		_jump_button.text = "Pular" if fixture_play else _authored_button_name
+		_jump_button.text = I18n.t("demo.jump") if fixture_play else _authored_button_name
 
 func _set_joystick_state(value: Vector2) -> void:
 	_move_input = value.limit_length()
@@ -167,7 +169,7 @@ func restart() -> void:
 		camera.position = focus + CAMERA_OFFSET
 		camera.look_at(focus + LIFT)
 	coins_changed.emit(coins)
-	_set_status("Pegue a moeda e atravesse o portal." if fixture_play else ("Encontre a chegada." if playtest_has_goal else "Prévia da sua cena."))
+	_set_status(I18n.t("demo.pick_coin") if fixture_play else (I18n.t("demo.find_exit") if playtest_has_goal else I18n.t("demo.preview")))
 	restarted.emit()
 
 func _physics_process(delta: float) -> void:
@@ -199,18 +201,18 @@ func _on_coin_entered(body: Node3D) -> void:
 	coins += int(_program.collect)
 	coin.hide()
 	coins_changed.emit(coins)
-	_set_status("Moeda coletada. Agora entre no portal.")
+	_set_status(I18n.t("demo.coin_collected"))
 
 func _on_portal_entered(body: Node3D) -> void:
 	if body != player or finished or not _program.has("finish"):
 		return
 	var required := int(_program.finish)
 	if coins < required:
-		_set_status("O portal precisa de %d moeda(s)." % required)
+		_set_status(I18n.t("demo.portal_needs") % required)
 		return
 	finished = true
 	set_move_input(Vector2.ZERO)
-	_set_status("Você encontrou a saída! Toque em Reiniciar para jogar de novo.")
+	_set_status(I18n.t("demo.found_exit"))
 	completed.emit()
 
 func show_program_message(value: String) -> void:
@@ -220,11 +222,11 @@ func finish_from_block() -> void:
 	if not finished:
 		finished = true
 		set_move_input(Vector2.ZERO)
-		_set_status("Vitória!")
+		_set_status(I18n.t("demo.victory"))
 
 func _set_status(value: String) -> void:
 	if is_instance_valid(_hud):
-		_hud.text = "Moedas: %d  |  %s" % [coins, value] if fixture_play else value
+		_hud.text = I18n.t("demo.coins") % [coins, value] if fixture_play else value
 
 func _create_hud() -> void:
 	var overlay := CanvasLayer.new()
@@ -263,7 +265,7 @@ func _create_hud() -> void:
 	actions.offset_bottom = -margin
 	actions.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_reset_button = Button.new()
-	_reset_button.text = "Reiniciar"
+	_reset_button.text = I18n.t("demo.restart")
 	_reset_button.custom_minimum_size.y = 42
 	_reset_button.focus_mode = Control.FOCUS_NONE
 	actions.add_child(_reset_button)

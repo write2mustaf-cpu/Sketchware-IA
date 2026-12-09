@@ -1,4 +1,6 @@
 extends Node3D
+
+const I18n = preload("i18n.gd")
 ## Android embedding adapter. All editors, panels and menus are native Android views.
 const View = preload("native_3d_viewport.tscn")
 const Play = preload("scene_playtest.gd")
@@ -44,7 +46,7 @@ func _read_native_model(id: String, source: Object) -> PackedByteArray:
 	var value: Variant = source.model_bytes(id)
 	if value is PackedByteArray:
 		return value
-	push_warning("O plugin Android não retornou os dados do modelo GLB.")
+	push_warning(I18n.t("host.no_model_data"))
 	return PackedByteArray()
 
 func _start_immersive(source: String, resolver: Callable = Callable()) -> bool:

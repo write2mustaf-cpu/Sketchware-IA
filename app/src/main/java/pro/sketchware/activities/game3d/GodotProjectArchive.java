@@ -56,6 +56,7 @@ final class GodotProjectArchive {
             {"game3d/scene_graph.gd", "game3d/scene_graph.gd"},
             {"game3d/editor_scene_storage.gd", "game3d/editor_scene_storage.gd"},
             {"game3d/scene_model.gd", "game3d/scene_model.gd"},
+            {"game3d/i18n.gd", "game3d/i18n.gd"},
             {"game3d/scene_playtest.gd", "game3d/scene_playtest.gd"},
             {"game3d/scene_block_program.gd", "game3d/scene_block_program.gd"},
             {"game3d/glb_static_model_loader.gd", "game3d/glb_static_model_loader.gd"},

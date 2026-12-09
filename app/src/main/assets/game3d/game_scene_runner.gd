@@ -1,4 +1,6 @@
 extends Node
+
+const I18n = preload("i18n.gd")
 ## Renderer-neutral lifecycle for a whole validated game project. Every visit
 ## executes a private ScenePlaytest clone; no play state is written back.
 ## The owner supplies all project/scene controls. Call transition methods from
@@ -38,10 +40,10 @@ var _asset_resolver: Callable
 func open_project(snapshot: Dictionary, asset_resolver: Callable = Callable()) -> bool:
 	last_error = ""
 	if _changing:
-		return _reject("Uma troca de cena já está em andamento.")
+		return _reject(I18n.t("runner.switch_busy"))
 	var collection := Collection.new()
 	if not collection.load_snapshot(snapshot):
-		return _reject("Coleção de cenas 3D inválida.")
+		return _reject(I18n.t("runner.invalid_collection"))
 	return _activate(collection, collection.initial_id(), asset_resolver)
 
 ## Optional hook for a standalone host carrying a bundled SceneCollection.
@@ -50,10 +52,10 @@ func open_project(snapshot: Dictionary, asset_resolver: Callable = Callable()) -
 func open_bundle(path: String, asset_resolver: Callable = Callable()) -> bool:
 	last_error = ""
 	if _changing or path.is_empty():
-		return _reject("Caminho do projeto 3D inválido.")
+		return _reject(I18n.t("runner.invalid_project"))
 	var collection := Collection.new()
 	if not collection.open(path):
-		return _reject("Não foi possível abrir as cenas 3D exportadas.")
+		return _reject(I18n.t("runner.open_failed"))
 	var source := asset_resolver if asset_resolver.is_valid() else _read_bundled_asset
 	return _activate(collection, collection.initial_id(), source)
 
@@ -65,7 +67,7 @@ func list_scenes() -> Array:
 func switch_scene(id: int) -> bool:
 	last_error = ""
 	if _changing or _project == null or id <= 0:
-		return _reject("Selecione uma cena válida para jogar.")
+		return _reject(I18n.t("runner.select_scene"))
 	return id == current_scene_id or _activate(_project, id, _asset_resolver)
 
 ## Restart only the current scene, not the project's initial scene.
@@ -73,7 +75,7 @@ func restart_current() -> bool:
 	last_error = ""
 	var id := current_scene_id
 	if _changing or id <= 0:
-		return _reject("Não há cena ativa para reiniciar.")
+		return _reject(I18n.t("runner.no_active"))
 	return _activate(_project, id, _asset_resolver)
 
 ## Stop gameplay immediately. Labels and scene IDs remain available for resume.
@@ -92,14 +94,14 @@ func _reject(message: String) -> bool:
 func _activate(collection: RefCounted, id: int, source: Callable) -> bool:
 	var document: Dictionary = collection.read_scene(id)
 	if document.is_empty():
-		return _reject("Cena 3D não encontrada.")
+		return _reject(I18n.t("runner.scene_missing"))
 	var label := ""
 	for entry: Dictionary in collection.list_scenes():
 		if entry.id == id:
 			label = entry.name
 			break
 	if label.is_empty():
-		return _reject("Nome da cena 3D inválido.")
+		return _reject(I18n.t("runner.invalid_name"))
 
 	var candidate := Playtest.new()
 	if not candidate.configure(document, null, source):

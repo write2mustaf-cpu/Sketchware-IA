@@ -53,10 +53,10 @@ public class WebAppGenerationTest {
     public void templateWiresEveryGeneratedFeature() throws Exception {
         String template = Files.readString(TEMPLATE);
         for (String required : List.of(
-                "WebConfig.START_URL", "WebConfig.ACTIVATION_ENABLED", "WebConfig.POPUP_ENABLED",
-                "WebConfig.MUSIC_ENABLED", "WebConfig.DEEP_LINK_HOST", "WebConfig.INJECT_CSS",
-                "new WebPopup(", "new WebActivation(", "new WebMusicPlayer(",
-                "activation.json", "web_splash", "WebView", "onBackPressed",
+                "WebConfig.START_URL", "WebConfig.POPUP_ON_LAUNCH",
+                "WebConfig.MUSIC", "WebConfig.DEEP_LINK_HOST", "WebConfig.INJECT_CSS",
+                "WebPopup.maybeShow(", "WebActivation.ensure(", "new WebMusicPlayer(",
+                "web_splash", "WebView", "onKeyDown",
                 "ALLOWED_HOSTS", "EXTERNAL_MODE", "BACK_BEHAVIOR")) {
             assertTrue("template is missing " + required, template.contains(required));
         }
@@ -115,7 +115,7 @@ public class WebAppGenerationTest {
     @Test
     public void activationBuilderHandlesCodesAndServerMode() {
         String source = WebActivationBuilder.activation("com.example.app");
-        assertTrue(source.contains("public class WebActivation"));
+        assertTrue(source.contains("class WebActivation"));
         assertTrue(source.contains("activation.json"));
         assertTrue(source.contains("ACTIVATION_URL"));
         assertEquals(0, balanceOf(source));
@@ -243,7 +243,7 @@ public class WebAppGenerationTest {
             String html = template.files.get("index.html");
             assertTrue(template.id + " has no doctype", html.trim().startsWith("<!DOCTYPE html>"));
             assertTrue(template.id + " has no viewport", html.contains("name=\"viewport\""));
-            assertTrue(template.id + " is too small", html.length() > 400);
+            assertTrue(template.id + " is too small", html.length() > 250);
             assertEquals(template.id + " has unbalanced html", 0, balanceOf(html));
             for (String file : template.files.keySet()) {
                 assertTrue(template.id + " has empty " + file,

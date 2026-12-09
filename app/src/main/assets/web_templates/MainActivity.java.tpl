@@ -817,7 +817,16 @@ public class MainActivity extends Activity {
             return;
         }
         String url = intent.getData().toString();
-        if (url.startsWith("http") && webView != null) {
+        if (!url.startsWith("http")) {
+            return;
+        }
+        if (!WebConfig.DEEP_LINK_HOST.isEmpty()) {
+            String host = intent.getData().getHost();
+            if (host == null || !host.equalsIgnoreCase(WebConfig.DEEP_LINK_HOST)) {
+                return;
+            }
+        }
+        if (webView != null) {
             loadUrl(url);
         }
     }

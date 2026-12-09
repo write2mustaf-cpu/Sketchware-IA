@@ -2098,7 +2098,33 @@ ACTION_VIEW
     <string name="ai_layout_generator_example_login_prompt">شاشة تسجيل الدخول مع شعار التطبيق في الجزء العلوي الأوسط، وحقل البريد الإلكتروني، وحقل كلمة المرور، وزر تسجيل الدخول بالعرض الكامل، و\"هل نسيت كلمة المرور؟\" زر النص الموجود أسفله، كل ذلك داخل عمود تمرير عمودي مع حشوة 24dp</string>
     <string name="ai_layout_generator_example_login">شاشة تسجيل الدخول</string>
     <string name="ai_layout_generator_reference_title">مرجع مرئي (اختياري)</string>
-    <string name="ai_layout_generator_capabilities_body">المكوّنات: %1$s.\nالموارد: %2$d صورة، %3$d لونًا، %4$d تخطيطًا للتضمين.\nتدعم القواعد الخاصة بـ RelativeLayout وقيود ConstraintLayout ووسم &lt;include&gt;. تتحول النصوص إلى موارد نصية، وتُكتب المعرّفات بأسلوب snake_case.</string>
+    <string name="ai_layout_generator_capabilities_components">المكوّنات: %1$s.</string>
+    <string name="ai_layout_generator_capabilities_resources">الموارد: %1$s، %2$s، %3$s للتضمين.</string>
+    <string name="ai_layout_generator_capabilities_hint">تدعم القواعد الخاصة بـ RelativeLayout وقيود ConstraintLayout ووسم &lt;include&gt;. تتحول النصوص إلى موارد نصية، وتُكتب المعرّفات بأسلوب snake_case.</string>
+    <plurals name="ai_layout_generator_images_count">
+        <item quantity="zero">لا توجد صور</item>
+        <item quantity="one">صورة واحدة</item>
+        <item quantity="two">صورتان</item>
+        <item quantity="few">%1$d صور</item>
+        <item quantity="many">%1$d صورة</item>
+        <item quantity="other">%1$d صورة</item>
+    </plurals>
+    <plurals name="ai_layout_generator_colors_count">
+        <item quantity="zero">لا توجد ألوان</item>
+        <item quantity="one">لون واحد</item>
+        <item quantity="two">لونان</item>
+        <item quantity="few">%1$d ألوان</item>
+        <item quantity="many">%1$d لونًا</item>
+        <item quantity="other">%1$d لون</item>
+    </plurals>
+    <plurals name="ai_layout_generator_layouts_count">
+        <item quantity="zero">لا توجد تخطيطات</item>
+        <item quantity="one">تخطيط واحد</item>
+        <item quantity="two">تخطيطان</item>
+        <item quantity="few">%1$d تخطيطات</item>
+        <item quantity="many">%1$d تخطيطًا</item>
+        <item quantity="other">%1$d تخطيط</item>
+    </plurals>
     <string name="ai_layout_generator_capabilities_title">ما يمكن أن يستخدمه الذكاء الاصطناعي</string>
     <string name="ai_layout_generator_root_auto">تلقائي</string>
     <string name="ai_layout_generator_root_helper">يتيح الخيار التلقائي للذكاء الاصطناعي اختيار أفضل حاوية للطلب.</string>

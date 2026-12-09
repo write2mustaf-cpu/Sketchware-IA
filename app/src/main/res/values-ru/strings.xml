@@ -2621,7 +2621,27 @@ ACTION_VIEW
     <string name="ai_layout_generator_example_login_prompt">Экран входа в систему с логотипом приложения вверху по центру, полем электронной почты, полем пароля, полноразмерной кнопкой входа и надписью «Забыли пароль?» текстовая кнопка под ней, все внутри столбца с вертикальной прокруткой с отступом 24 dp</string>
     <string name="ai_layout_generator_example_login">Экран входа в систему</string>
     <string name="ai_layout_generator_reference_title">Визуальная ссылка (необязательно)</string>
-    <string name="ai_layout_generator_capabilities_body">Компоненты: %1$s.\nРесурсы: изображения %2$d, цвета %3$d, макеты %4$d для включения. Поддерживаются правила \nRelativeLayout, ограничения ConstraintLayout и &lt;include&gt;. Тексты становятся строковыми ресурсами; идентификаторы: Snake_case.</string>
+    <string name="ai_layout_generator_capabilities_components">Компоненты: %1$s.</string>
+    <string name="ai_layout_generator_capabilities_resources">Ресурсы: %1$s, %2$s, %3$s для включения.</string>
+    <string name="ai_layout_generator_capabilities_hint">Поддерживаются правила RelativeLayout, ограничения ConstraintLayout и &lt;include&gt;. Тексты становятся строковыми ресурсами; идентификаторы: snake_case.</string>
+    <plurals name="ai_layout_generator_images_count">
+        <item quantity="one">%1$d изображение</item>
+        <item quantity="few">%1$d изображения</item>
+        <item quantity="many">%1$d изображений</item>
+        <item quantity="other">%1$d изображений</item>
+    </plurals>
+    <plurals name="ai_layout_generator_colors_count">
+        <item quantity="one">%1$d цвет</item>
+        <item quantity="few">%1$d цвета</item>
+        <item quantity="many">%1$d цветов</item>
+        <item quantity="other">%1$d цветов</item>
+    </plurals>
+    <plurals name="ai_layout_generator_layouts_count">
+        <item quantity="one">%1$d макет</item>
+        <item quantity="few">%1$d макета</item>
+        <item quantity="many">%1$d макетов</item>
+        <item quantity="other">%1$d макетов</item>
+    </plurals>
     <string name="ai_layout_generator_capabilities_title">Что может использовать ИИ</string>
     <string name="ai_layout_generator_root_auto">Автоматический</string>
     <string name="ai_layout_generator_root_helper">Автоматически позволяет ИИ выбрать лучший контейнер для запроса.</string>

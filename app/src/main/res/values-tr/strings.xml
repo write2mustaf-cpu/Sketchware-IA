@@ -2603,7 +2603,21 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ai_layout_generator_example_login_prompt">Üst ortada uygulama logosu, bir e-posta alanı, bir şifre alanı, tam genişlikte bir Oturum açma düğmesi ve "Şifrenizi mi unuttunuz?" içeren giriş ekranı altındaki metin düğmesi, tamamı 24dp dolgulu dikey kayan bir sütunun içinde</string>
     <string name="ai_layout_generator_example_login">Giriş ekranı</string>
     <string name="ai_layout_generator_reference_title">Görsel referans (isteğe bağlı)</string>
-    <string name="ai_layout_generator_capabilities_body">Bileşenler: %1$s.\nKaynaklar: %2$d görüntüleri, %3$d renkleri, dahil edilecek %4$d düzenleri.\nRelativeLayout kuralları, ConstraintLayout kısıtlamaları ve &lt;include&gt; desteklenir. Metinler dize kaynakları haline gelir; kimlikler Snake_case\'dir.</string>
+    <string name="ai_layout_generator_capabilities_components">Bileşenler: %1$s.</string>
+    <string name="ai_layout_generator_capabilities_resources">Kaynaklar: %1$s, %2$s, %3$s dahil edilecek.</string>
+    <string name="ai_layout_generator_capabilities_hint">RelativeLayout kuralları, ConstraintLayout kısıtlamaları ve &lt;include&gt; desteklenir. Metinler dize kaynakları haline gelir; kimlikler snake_case\'dir.</string>
+    <plurals name="ai_layout_generator_images_count">
+        <item quantity="one">%1$d görsel</item>
+        <item quantity="other">%1$d görsel</item>
+    </plurals>
+    <plurals name="ai_layout_generator_colors_count">
+        <item quantity="one">%1$d renk</item>
+        <item quantity="other">%1$d renk</item>
+    </plurals>
+    <plurals name="ai_layout_generator_layouts_count">
+        <item quantity="one">%1$d düzen</item>
+        <item quantity="other">%1$d düzen</item>
+    </plurals>
     <string name="ai_layout_generator_capabilities_title">Yapay Zeka neler kullanabilir?</string>
     <string name="ai_layout_generator_root_auto">Otomatik</string>
     <string name="ai_layout_generator_root_helper">Otomatik, yapay zekanın istek için en iyi kapsayıcıyı seçmesine olanak tanır.</string>

@@ -2646,7 +2646,21 @@ Please try again later"</string>
     <string name="ai_layout_generator_example_login_prompt">Login screen with the app logo at the top center, an email field, a password field, a full-width Sign in button and a "Forgot password?" text button below it, all inside a vertical scrolling column with 24dp padding</string>
     <string name="ai_layout_generator_example_login">Login screen</string>
     <string name="ai_layout_generator_reference_title">Visual reference (optional)</string>
-    <string name="ai_layout_generator_capabilities_body">Components: %1$s.\nResources: %2$d images, %3$d colors, %4$d layouts to include.\nRelativeLayout rules, ConstraintLayout constraints and &lt;include&gt; are supported. Texts become string resources; ids are snake_case.</string>
+    <string name="ai_layout_generator_capabilities_components">Components: %1$s.</string>
+    <string name="ai_layout_generator_capabilities_resources">Resources: %1$s, %2$s, %3$s to include.</string>
+    <string name="ai_layout_generator_capabilities_hint">RelativeLayout rules, ConstraintLayout constraints and &lt;include&gt; are supported. Texts become string resources; ids are snake_case.</string>
+    <plurals name="ai_layout_generator_images_count">
+        <item quantity="one">%1$d image</item>
+        <item quantity="other">%1$d images</item>
+    </plurals>
+    <plurals name="ai_layout_generator_colors_count">
+        <item quantity="one">%1$d color</item>
+        <item quantity="other">%1$d colors</item>
+    </plurals>
+    <plurals name="ai_layout_generator_layouts_count">
+        <item quantity="one">%1$d layout</item>
+        <item quantity="other">%1$d layouts</item>
+    </plurals>
     <string name="ai_layout_generator_capabilities_title">What the AI can use</string>
     <string name="ai_layout_generator_root_auto">Automatic</string>
     <string name="ai_layout_generator_root_helper">Automatic lets the AI choose the best container for the request.</string>

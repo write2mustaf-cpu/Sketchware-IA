@@ -156,6 +156,8 @@ android {
         // files the installer extracted to nativeLibraryDir, so keep it extracted and unstripped.
         jniLibs.useLegacyPackaging = true
         jniLibs.excludes += "**/libunitycoherencenative.so"
+        // The 3D game engine section is removed from this build.
+        jniLibs.excludes += "**/libgodot_android.so"
         jniLibs.keepDebugSymbols += "**/libaapt2.so"
     }
 

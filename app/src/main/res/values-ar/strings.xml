@@ -5145,4 +5145,5 @@ ACTION_VIEW
         <item quantity="many">… %1$d أخرى</item>
         <item quantity="other">… %1$d أخرى</item>
     </plurals>
+    <string name="game_3d_engine_removed">تمت إزالة محرك ألعاب 3D من هذا الإصدار.</string>
 </resources>

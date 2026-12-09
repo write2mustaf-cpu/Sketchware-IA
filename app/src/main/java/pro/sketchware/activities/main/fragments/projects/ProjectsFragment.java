@@ -64,11 +64,10 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
                 String sc_id = data.getStringExtra("sc_id");
                 if (data.getBooleanExtra("is_new", false)) {
                     String projectKind = data.getStringExtra(MyProjectSettingActivity.EXTRA_PROJECT_KIND);
-                    if (RecentProjectsRegistry.PROJECT_KIND_GAME_3D.equals(projectKind)) {
-                        toGame3DEditor(sc_id);
-                    } else if (RecentProjectsRegistry.PROJECT_KIND_GAME_2D.equals(projectKind)) {
+                    if (RecentProjectsRegistry.PROJECT_KIND_GAME_2D.equals(projectKind)) {
                         toGameEngineActivity(sc_id);
-                    } else if (!RecentProjectsRegistry.PROJECT_KIND_ANDROID_STUDIO.equals(projectKind)) {
+                    } else if (!RecentProjectsRegistry.PROJECT_KIND_ANDROID_STUDIO.equals(projectKind)
+                            && !RecentProjectsRegistry.PROJECT_KIND_GAME_3D.equals(projectKind)) {
                         toDesignActivity(sc_id);
                     }
                 }
@@ -102,12 +101,6 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         intent.putExtra("sc_id", sc_id);
         intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
         requireActivity().startActivity(intent);
-    }
-
-    public void toGame3DEditor(String scId) {
-        Intent intent = new Intent(requireContext(), pro.sketchware.activities.game3d.Game3DEditorActivity.class);
-        intent.putExtra("sc_id", scId);
-        startActivity(intent);
     }
 
     public void toGameEngineActivity(String sc_id) {
@@ -262,10 +255,6 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
                 toProjectSettingsActivity(RecentProjectsRegistry.PROJECT_KIND_GAME_2D);
             });
         }
-        dialogView.findViewById(R.id.project_type_game_3d).setOnClickListener(v -> {
-            dialog.dismiss();
-            toProjectSettingsActivity(RecentProjectsRegistry.PROJECT_KIND_GAME_3D);
-        });
         dialog.show();
     }
 
@@ -308,6 +297,8 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         String pinnedId = preference.a("pinnedProject", "-1");
         executorService.execute(() -> {
             List<HashMap<String, Object>> loadedProjects = RecentProjectsRegistry.a();
+            // The 3D game engine section was removed; do not expose its projects.
+            loadedProjects.removeIf(RecentProjectsRegistry::isGame3DProject);
             loadedProjects.sort(new ProjectComparator(sortBy, pinnedId));
             host.runOnUiThread(() -> {
                 // The request can finish after this fragment's old view has been destroyed.

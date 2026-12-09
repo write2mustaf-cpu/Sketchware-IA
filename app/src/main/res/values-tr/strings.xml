@@ -5006,4 +5006,5 @@ Kanal oluşturmak için +\'ya dokunun.</string>
         <item quantity="many">… %1$d daha</item>
         <item quantity="other">… %1$d daha</item>
     </plurals>
+    <string name="game_3d_engine_removed">3D oyun motoru bu sürümden kaldırıldı.</string>
 </resources>

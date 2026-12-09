@@ -5162,4 +5162,5 @@ Tap + to create a channel.</string>
         <item quantity="many">… %1$d more</item>
         <item quantity="other">… %1$d more</item>
     </plurals>
+    <string name="game_3d_engine_removed">The 3D game engine has been removed from this build.</string>
 </resources>

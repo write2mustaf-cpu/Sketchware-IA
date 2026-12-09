@@ -5085,4 +5085,5 @@ ACTION_VIEW
         <item quantity="many">… ещё %1$d</item>
         <item quantity="other">… ещё %1$d</item>
     </plurals>
+    <string name="game_3d_engine_removed">Движок 3D-игр удалён из этой сборки.</string>
 </resources>

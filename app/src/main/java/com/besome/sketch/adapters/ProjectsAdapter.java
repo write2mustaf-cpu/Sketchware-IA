@@ -135,8 +135,6 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
             if (!EditorViewUtils.a()) {
                 if (RecentProjectsRegistry.isAndroidStudioProject(projectMap)) {
                     toAndroidStudioProjectActivity(projectMap);
-                } else if (RecentProjectsRegistry.isGame3DProject(projectMap)) {
-                    projectsFragment.toGame3DEditor(scId);
                 } else if (RecentProjectsRegistry.isGameProject(projectMap)) {
                     projectsFragment.toGameEngineActivity(scId);
                 } else {
@@ -213,8 +211,8 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
             holder.binding.projectTypeBadge.setBackgroundResource(R.drawable.bg_chat_status_chip);
             holder.binding.imgIconView.setStrokeColor(ContextCompat.getColor(activity, R.color.chat_accent));
             holder.binding.imgIconView.setStrokeWidth(dp(1));
-        } else if (gameProject || RecentProjectsRegistry.isGame3DProject(projectMap)) {
-            holder.binding.projectTypeBadge.setText(gameProject ? R.string.project_type_game_2d : R.string.project_type_game_3d);
+        } else if (gameProject) {
+            holder.binding.projectTypeBadge.setText(R.string.project_type_game_2d);
             holder.binding.projectTypeBadge.setTextColor(ContextCompat.getColor(activity, R.color.chat_accent));
             holder.binding.projectTypeBadge.setBackgroundResource(R.drawable.bg_chat_status_chip);
             holder.binding.imgIconView.setStrokeColor(ContextCompat.getColor(activity, R.color.chat_accent));
@@ -309,7 +307,6 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
             projectOptionsBSD.dismiss();
         });
 
-        if (RecentProjectsRegistry.isGame3DProject(projectMap)) binding.exportSign.setVisibility(View.GONE);
         binding.exportSign.setOnClickListener(v -> {
             toExportProjectActivity(projectMap);
             projectOptionsBSD.dismiss();

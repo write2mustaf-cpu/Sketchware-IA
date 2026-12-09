@@ -5047,4 +5047,5 @@ Toque em + para criar um canal.</string>
         <item quantity="many">… mais %1$d</item>
         <item quantity="other">… mais %1$d</item>
     </plurals>
+    <string name="game_3d_engine_removed">O motor de jogos 3D foi removido desta versão.</string>
 </resources>

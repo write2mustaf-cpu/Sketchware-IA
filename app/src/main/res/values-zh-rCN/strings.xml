@@ -4970,4 +4970,5 @@ ACTION_VIEW
         <item quantity="many">… 另有 %1$d 个</item>
         <item quantity="other">… 另有 %1$d 个</item>
     </plurals>
+    <string name="game_3d_engine_removed">此版本已移除 3D 游戏引擎。</string>
 </resources>

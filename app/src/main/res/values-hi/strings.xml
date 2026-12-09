@@ -5003,4 +5003,5 @@ ACTION_VIEW
         <item quantity="many">… %1$d और</item>
         <item quantity="other">… %1$d और</item>
     </plurals>
+    <string name="game_3d_engine_removed">इस बिल्ड से 3D गेम इंजन हटा दिया गया है।</string>
 </resources>

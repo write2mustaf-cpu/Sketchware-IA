@@ -276,4 +276,8 @@
     <string name="game_3d_hud_image_scene_changed">The image was not inserted because the scene or editor changed.</string>
     <string name="game_3d_save_failed_title">Could not save</string>
     <string name="game_3d_save_failed_message">Changes remain open. You can try again or exit without saving.</string>
+    <string name="game_3d_character_import_busy">A character GLB is already being selected or imported.</string>
+    <string name="game_3d_hud_image_requires_android9">Importing a HUD image requires Android 9 or newer.</string>
+    <string name="game_3d_hud_image_busy">An image is already being selected or imported.</string>
+    <string name="game_3d_hud_image_pick_hint">Choose the image with the Android document picker.</string>
 </resources>

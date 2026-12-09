@@ -403,4 +403,8 @@
     <string name="game_3d_hud_image_scene_changed">لم تُدرج الصورة لأن المشهد أو المحرر تغيّر.</string>
     <string name="game_3d_save_failed_title">تعذر الحفظ</string>
     <string name="game_3d_save_failed_message">تبقى التغييرات مفتوحة. يمكنك المحاولة مجددًا أو الخروج دون حفظ.</string>
+    <string name="game_3d_character_import_busy">يتم بالفعل اختيار أو استيراد ملف GLB لشخصية.</string>
+    <string name="game_3d_hud_image_requires_android9">يتطلب استيراد صورة HUD نظام Android 9 أو أحدث.</string>
+    <string name="game_3d_hud_image_busy">يتم بالفعل اختيار صورة أو استيرادها.</string>
+    <string name="game_3d_hud_image_pick_hint">اختر الصورة عبر منتقي المستندات في Android.</string>
 </resources>

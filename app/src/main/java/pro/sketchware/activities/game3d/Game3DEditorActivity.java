@@ -330,7 +330,7 @@ public final class Game3DEditorActivity extends GodotActivity {
 
     private boolean characterImportBusy() {
         if (!readingCharacterModel && pendingCharacterTarget == null) return false;
-        characterMessage("Já existe um GLB de personagem sendo selecionado ou importado.");
+        characterMessage(getString(R.string.game_3d_character_import_busy));
         return true;
     }
 
@@ -346,13 +346,10 @@ public final class Game3DEditorActivity extends GodotActivity {
                 try {
                     asset = read.run();
                 } catch (IOException | RuntimeException invalid) {
-                    // Exact IOExceptions without a cause come from validation; provider/filesystem internals stay private.
-                    String detail = invalid.getClass() == IOException.class && invalid.getCause() == null
-                            ? invalid.getMessage() : null;
                     runOnUiThread(() -> {
                         readingCharacterModel = false;
                         if (matchesCharacterTarget(target) && visit.equals(editor.characterEditVisit())) {
-                            characterMessage(detail == null ? fallback : detail);
+                            characterMessage(fallback);
                         }
                     });
                     return;
@@ -365,7 +362,7 @@ public final class Game3DEditorActivity extends GodotActivity {
             });
         } catch (java.util.concurrent.RejectedExecutionException busy) {
             readingCharacterModel = false;
-            characterMessage("O importador está ocupado. Tente novamente.");
+            characterMessage(getString(R.string.game_3d_importer_busy));
         }
     }
 
@@ -376,11 +373,11 @@ public final class Game3DEditorActivity extends GodotActivity {
     boolean pickHudImage(int x, int y) {
         if (readOnly || hudImageStore == null || editor == null || !editor.beforeOpeningBlocks()) return false;
         if (!Game3DHudImageAndroidDecoder.isSupported()) {
-            hudImageMessage("Importar Imagem HUD requer Android 9 ou mais recente.");
+            hudImageMessage(getString(R.string.game_3d_hud_image_requires_android9));
             return false;
         }
         if (importingHudImage || pendingImageScene != 0) {
-            hudImageMessage("Já existe uma imagem sendo selecionada ou importada.");
+            hudImageMessage(getString(R.string.game_3d_hud_image_busy));
             return false;
         }
         pendingImageScene = activeSceneId;
@@ -402,7 +399,7 @@ public final class Game3DEditorActivity extends GodotActivity {
         pendingImageScene = 0;
         if (uri == null || readOnly || editor == null || owningScene == 0 || activeSceneId != owningScene) return;
         if (!"content".equals(uri.getScheme())) {
-            hudImageMessage("Escolha a imagem pelo seletor de documentos do Android.");
+            hudImageMessage(getString(R.string.game_3d_hud_image_pick_hint));
             return;
         }
         final var store = hudImageStore;
@@ -416,9 +413,7 @@ public final class Game3DEditorActivity extends GodotActivity {
                 runOnUiThread(() -> {
                     importingHudImage = false;
                     if (!isDestroyed() && !isFinishing() && activeSceneId == owningScene) {
-                        String message = invalid instanceof IOException && invalid.getCause() == null
-                                ? invalid.getMessage() : null;
-                        hudImageMessage(message == null ? getString(R.string.game_3d_hud_image_import_failed) : message);
+                        hudImageMessage(getString(R.string.game_3d_hud_image_import_failed));
                     }
                 });
                 return;

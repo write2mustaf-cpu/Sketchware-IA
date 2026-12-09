@@ -43,7 +43,10 @@ final class Game3DPaletteCatalog {
                     analogous("spawn_point", Helper.getResString(R.string.game_3d_palette_spawn), GameObjectBean.TYPE_SPRITE, R.drawable.ic_mtrl_target))),
             new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_hud), List.of(
                     analogous("hud_button", Helper.getResString(R.string.game_3d_palette_button), GameObjectBean.TYPE_HUD_BUTTON),
-                    analogous("hud_joystick", Helper.getResString(R.string.game_3d_palette_joystick), GameObjectBean.TYPE_HUD_JOYSTICK))),
+                    analogous("hud_joystick", Helper.getResString(R.string.game_3d_palette_joystick), GameObjectBean.TYPE_HUD_JOYSTICK),
+                    analogous("hud_text", Helper.getResString(R.string.game_3d_palette_hud_text), GameObjectBean.TYPE_HUD_TEXT),
+                    analogous("hud_bar", Helper.getResString(R.string.game_3d_palette_hud_bar), GameObjectBean.TYPE_HUD_BAR),
+                    analogous("hud_image", Helper.getResString(R.string.game_3d_palette_hud_image), GameObjectBean.TYPE_HUD_IMAGE))),
             new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_camera), List.of(
                     analogous("camera", Helper.getResString(R.string.game_3d_palette_camera), GameObjectBean.TYPE_SPRITE, R.drawable.ic_mtrl_camera))),
             new GamePaletteView.PaletteSection(Helper.getResString(R.string.game_3d_palette_lighting), List.of(

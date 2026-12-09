@@ -105,6 +105,14 @@ const _EN := {
 	"renderer.render_space_limit": "Visible GLB files exceed the scene's rendering space.",
 	"renderer.bad_bounds": "The GLB model's geometric bounds are invalid.",
 	"renderer.instantiate_failed": "Could not instantiate the GLB model.",
+        "program.absolute_needs_number": "Absolute value requires a number.",
+        "program.animation_clip_missing": "Clip %s does not exist on this Character.",
+        "program.hud_text_unavailable": "HUD text is unavailable in this scene.",
+        "program.hud_bar_unavailable": "HUD bar is unavailable in this scene.",
+        "playtest.character_glb_missing_id": "Character #%d: GLB model not found in the project.",
+        "playtest.character_error": "Character #%d: %s",
+        "playtest.hud_image_format_mismatch": "Object #%d: HUD image format mismatch.",
+        "playtest.hud_image_invalid": "Object #%d: HUD image is invalid, missing, or over the limit.",
 }
 
 const _AR := {
@@ -208,6 +216,14 @@ const _AR := {
 	"renderer.render_space_limit": "الملفات المرئية GLB تتجاوز مساحة العرض في المشهد.",
 	"renderer.bad_bounds": "الحدود الهندسية لنموذج GLB غير صالحة.",
 	"renderer.instantiate_failed": "تعذر إنشاء نسخة من نموذج GLB.",
+        "program.absolute_needs_number": "القيمة المطلقة تتطلب رقمًا.",
+        "program.animation_clip_missing": "المقطع %s غير موجود في هذه الشخصية.",
+        "program.hud_text_unavailable": "نص HUD غير متاح في هذا المشهد.",
+        "program.hud_bar_unavailable": "شريط HUD غير متاح في هذا المشهد.",
+        "playtest.character_glb_missing_id": "الشخصية #%d: نموذج GLB غير موجود في المشروع.",
+        "playtest.character_error": "الشخصية #%d: %s",
+        "playtest.hud_image_format_mismatch": "الكائن #%d: تنسيق صورة HUD غير متطابق.",
+        "playtest.hud_image_invalid": "الكائن #%d: صورة HUD غير صالحة أو مفقودة أو تتجاوز الحد.",
 }
 
 const _HI := {

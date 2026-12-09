@@ -165,6 +165,15 @@ android {
         // JVM unit tests (the chat engine logs through android.util.Log)
         unitTests.returnDefaultValues = true
     }
+    sourceSets {
+        test {
+            // These upstream fixtures use java.awt/javax.imageio, unavailable on the Android unit-test bootclasspath.
+            java.exclude '**/Game3DModelAssetsTest.java'
+            java.exclude '**/Game3DModelImportJobTest.java'
+            java.exclude '**/Game3DModelArchiveAssetsTest.java'
+        }
+    }
+
 
     buildFeatures {
         viewBinding = true

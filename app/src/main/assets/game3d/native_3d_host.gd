@@ -21,7 +21,7 @@ func _ready() -> void:
 	_previous_idle_mode = OS.low_processor_usage_mode
 	if Engine.has_singleton(PLAYTEST_BRIDGE):
 		var playtest := Engine.get_singleton(PLAYTEST_BRIDGE)
-		if not _start_immersive(playtest.scene_json(), _read_native_model.bind(playtest)):
+		if not _start_immersive(playtest.scene_json(), _read_native_model.bind(playtest), _read_native_image.bind(playtest), _read_native_character.bind(playtest)):
 			playtest.playtest_failed()
 		return
 	OS.low_processor_usage_mode = true
@@ -34,6 +34,7 @@ func _ready() -> void:
 	if Engine.has_singleton(BRIDGE):
 		native = Engine.get_singleton(BRIDGE)
 		viewport.set_asset_resolver(_read_native_model.bind(native))
+		viewport.set_character_model_source(_read_native_character.bind(native))
 		native.connect("document_changed", _document_changed)
 		native.connect("viewport_command", _command)
 		native.viewport_ready()
@@ -49,14 +50,27 @@ func _read_native_model(id: String, source: Object) -> PackedByteArray:
 	push_warning(I18n.t("host.no_model_data"))
 	return PackedByteArray()
 
-func _start_immersive(source: String, resolver: Callable = Callable()) -> bool:
+func _read_native_image(id: String, format: String, source: Object) -> PackedByteArray:
+	if not is_instance_valid(source):
+		return PackedByteArray()
+	var value: Variant = source.image_bytes(id, format)
+	return value if value is PackedByteArray else PackedByteArray()
+
+func _read_native_character(id: String, source: Object) -> PackedByteArray:
+	if not is_instance_valid(source):
+		return PackedByteArray()
+	var value: Variant = source.character_bytes(id)
+	return value if value is PackedByteArray else PackedByteArray()
+
+func _start_immersive(source: String, resolver: Callable = Callable(), image_source: Callable = Callable(),
+                      character_model_source: Callable = Callable()) -> bool:
 	if active_game != null:
 		return false
 	var parser := JSON.new()
 	if parser.parse(source) != OK or not parser.data is Dictionary:
 		return false
 	var game := Play.new()
-	if not game.configure(parser.data, null, resolver):
+	if not game.configure(parser.data, null, resolver, image_source, character_model_source):
 		push_warning(game.last_error)
 		game.free()
 		return false
@@ -89,12 +103,15 @@ func _command(action: String, value: String) -> void:
 			viewport.set_scale_enabled(value == "free")
 		return
 	if action == "move":
-		if value in ["off", "free", "snap"]:
-			viewport.set_move_enabled(value != "off", 0.25 if value == "snap" else 0.0)
+		if value in ["off", "off_snap", "free", "snap"]:
+			viewport.set_move_enabled(value in ["free", "snap"], 0.25 if value.ends_with("snap") else 0.0)
 		return
 	if active_game != null:
 		return
 	match action:
+		"navigation_lock":
+			if value in ["true", "false"]:
+				viewport.set_navigation_locked(value == "true")
 		"arm":
 			viewport.set_placement_enabled(value == "true")
 		"drop":
@@ -111,7 +128,7 @@ func _command(action: String, value: String) -> void:
 func _preview(start: bool) -> void:
 	if start and active_game == null:
 		var game := Play.new()
-		if not game.configure(_document, null, _read_native_model.bind(native)):
+		if not game.configure(_document, null, _read_native_model.bind(native), _read_native_image.bind(native), _read_native_character.bind(native)):
 			game.free()
 			_notify_preview(false)
 			return

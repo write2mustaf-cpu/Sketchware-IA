@@ -40,6 +40,8 @@ public final class Game3DBlockCatalog {
         BOOLEAN_LITERAL("%m.bool", "true", null),
         VARIABLE_NAME("%s", "valor", null),
         CODE_SOURCE("%s", "", null),
+        HUD_TEXT_LITERAL("%s", "Texto", null),
+        CLIP_NAME("%s", "", null),
         OBJECT_ID("%m.game3dObject", "", null),
         NUMBER_EXPRESSION("%d", "0", NUMBER),
         BOOLEAN_EXPRESSION("%b", "", BOOLEAN);
@@ -67,15 +69,21 @@ public final class Game3DBlockCatalog {
                 if (text == null || text.length() > MAX_CODE_SOURCE_LENGTH) return false;
                 return text.codePoints().noneMatch(cp -> cp >= 0xd800 && cp <= 0xdfff);
             }
+            if (this == HUD_TEXT_LITERAL) {
+                if (text == null || text.codePointCount(0, text.length()) > 80) return false;
+                return text.codePoints().noneMatch(cp -> cp < 32 || cp == 0x2028 || cp == 0x2029
+                        || cp >= 0xd800 && cp <= 0xdfff);
+            }
             if (text == null || text.length() > 64) return false;
             return switch (this) {
                 case NUMBER_LITERAL, NUMBER_EXPRESSION -> NUMERIC_TEXT.matcher(text).matches()
                         && Math.abs(Double.parseDouble(text)) <= 1_000_000;
                 case BOOLEAN_LITERAL -> "true".equals(text) || "false".equals(text);
                 case VARIABLE_NAME -> VARIABLE_TEXT.matcher(text).matches();
+                case CLIP_NAME -> Game3DCharacterProfile.isClipName(text);
                 case OBJECT_ID -> OBJECT_ID_TEXT.matcher(text).matches()
                         && Long.parseLong(text) <= Integer.MAX_VALUE;
-                case BOOLEAN_EXPRESSION, CODE_SOURCE -> false;
+                case BOOLEAN_EXPRESSION, CODE_SOURCE, HUD_TEXT_LITERAL -> false;
             };
         }
     }
@@ -133,33 +141,48 @@ public final class Game3DBlockCatalog {
                     block("add", "%d + %d", NUMBER, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
                     block("subtract", "%d − %d", NUMBER, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
                     block("multiply", "%d × %d", NUMBER, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
-                    block("divide", "%d ÷ %d", NUMBER, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION)),
-            category("conditions", "Conditions", 0xFF59A85B,
-                    block("boolean", "boolean %m.bool", BOOLEAN, 0, BOOLEAN_LITERAL),
+                    block("divide", "%d ÷ %d", NUMBER, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
+                    block("absolute", "valor absoluto de %d", NUMBER, 0, NUMBER_EXPRESSION),
+                    block("minimum", "menor entre %d e %d", NUMBER, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
+                    block("maximum", "maior entre %d e %d", NUMBER, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
+                    block("remainder", "resto de %d ÷ %d", NUMBER, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION)),
+            category("conditions", "Condições", 0xFF59A85B,
+                    block("boolean", "valor lógico %m.bool", BOOLEAN, 0, BOOLEAN_LITERAL),
                     block("less_than", "%d < %d", BOOLEAN, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
                     block("greater_than", "%d > %d", BOOLEAN, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
                     block("equal", "%d = %d", BOOLEAN, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
-                    block("and", "%b and %b", BOOLEAN, 0, BOOLEAN_EXPRESSION, BOOLEAN_EXPRESSION),
-                    block("or", "%b or %b", BOOLEAN, 0, BOOLEAN_EXPRESSION, BOOLEAN_EXPRESSION),
-                    block("not", "not %b", BOOLEAN, 0, BOOLEAN_EXPRESSION)),
-            category("variables", "Variables", 0xFFEE7D16,
-                    block("get_var", "value of %s", NUMBER, 0, VARIABLE_NAME),
-                    block("set_var", "set %s to %d", STATEMENT, 0, VARIABLE_NAME, NUMBER_EXPRESSION)),
-            category("control", "Control", 0xFFE1A91A,
-                    block("if", "if %b then", STATEMENT, 1, BOOLEAN_EXPRESSION),
-                    block("repeat", "repeat %d times", STATEMENT, 1, NUMBER_EXPRESSION)),
-            category("input", "Input", 0xFFCB6D21,
-                    block("joystick_x", "X axis of %m.game3dObject", NUMBER, 0, OBJECT_ID),
-                    block("joystick_y", "Y axis of %m.game3dObject", NUMBER, 0, OBJECT_ID),
-                    block("button_pressed", "%m.game3dObject pressed", BOOLEAN, 0, OBJECT_ID)),
-            category("physics", "3D Physics", 0xFF407399,
-                    block("set_velocity", "set %m.game3dObject velocity X: %d Y: %d Z: %d", STATEMENT, 0,
+                    block("less_or_equal", "%d ≤ %d", BOOLEAN, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
+                    block("greater_or_equal", "%d ≥ %d", BOOLEAN, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
+                    block("not_equal", "%d ≠ %d", BOOLEAN, 0, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
+                    block("and", "%b e %b", BOOLEAN, 0, BOOLEAN_EXPRESSION, BOOLEAN_EXPRESSION),
+                    block("or", "%b ou %b", BOOLEAN, 0, BOOLEAN_EXPRESSION, BOOLEAN_EXPRESSION),
+                    block("not", "não %b", BOOLEAN, 0, BOOLEAN_EXPRESSION)),
+            category("variables", "Variáveis", 0xFFEE7D16,
+                    block("get_var", "valor de %s", NUMBER, 0, VARIABLE_NAME),
+                    block("set_var", "definir %s como %d", STATEMENT, 0, VARIABLE_NAME, NUMBER_EXPRESSION)),
+            category("control", "Controle", 0xFFE1A91A,
+                    block("if", "se %b então", STATEMENT, 1, BOOLEAN_EXPRESSION),
+                    block("repeat", "repetir %d vezes", STATEMENT, 1, NUMBER_EXPRESSION)),
+            category("input", "Controles", 0xFFCB6D21,
+                    block("joystick_x", "eixo X de %m.game3dObject", NUMBER, 0, OBJECT_ID),
+                    block("joystick_y", "eixo Y de %m.game3dObject", NUMBER, 0, OBJECT_ID),
+                    block("button_pressed", "%m.game3dObject pressionado", BOOLEAN, 0, OBJECT_ID)),
+            category("physics", "Física 3D", 0xFF407399,
+                    block("set_velocity", "definir velocidade de %m.game3dObject em X: %d Y: %d Z: %d", STATEMENT, 0,
                             OBJECT_ID, NUMBER_EXPRESSION, NUMBER_EXPRESSION, NUMBER_EXPRESSION),
-                    block("get_velocity_x", "X velocity of %m.game3dObject", NUMBER, 0, OBJECT_ID),
-                    block("get_velocity_y", "Y velocity of %m.game3dObject", NUMBER, 0, OBJECT_ID),
-                    block("get_velocity_z", "Z velocity of %m.game3dObject", NUMBER, 0, OBJECT_ID),
-                    block("is_grounded", "%m.game3dObject on ground", BOOLEAN, 0, OBJECT_ID)),
-            category("source", "Code", 0xFF7558BC,
+                    block("get_velocity_x", "velocidade X de %m.game3dObject", NUMBER, 0, OBJECT_ID),
+                    block("get_velocity_y", "velocidade Y de %m.game3dObject", NUMBER, 0, OBJECT_ID),
+                    block("get_velocity_z", "velocidade Z de %m.game3dObject", NUMBER, 0, OBJECT_ID),
+                    block("is_grounded", "%m.game3dObject no chão", BOOLEAN, 0, OBJECT_ID)),
+            category("hud", "HUD", 0xFF167E91,
+                    block("set_hud_text", "definir texto de %m.game3dObject para %s", STATEMENT, 0,
+                            OBJECT_ID, HUD_TEXT_LITERAL),
+                    block("set_hud_bar", "definir barra de %m.game3dObject para %d", STATEMENT, 0,
+                            OBJECT_ID, NUMBER_EXPRESSION)),
+            category("animation", "Animação", 0xFFC04F82,
+                    block("play_character_animation", "tocar animação de %m.game3dObject clipe %s", STATEMENT, 0, OBJECT_ID, CLIP_NAME),
+                    block("stop_character_animation", "parar animação de %m.game3dObject", STATEMENT, 0, OBJECT_ID)),
+            category("source", "Código", 0xFF7558BC,
                     block("add_source", "Add Source %s", STATEMENT, 0, CODE_SOURCE)));
 
     private static final List<EventDef> EVENTS = List.of(
@@ -185,15 +208,15 @@ public final class Game3DBlockCatalog {
                 blocks.add(new BlockDef(block.op(), block.categoryId(), blockSpec(block.op(), block.spec()),
                         block.nativeType(), block.color(), block.result(), block.arguments(), block.bodyCount()));
             }
-            localized.add(new CategoryDef(category.id(), categoryTitle(category.id()), category.color(), blocks));
+            localized.add(new CategoryDef(category.id(), categoryTitle(category.id()), category.color(), List.copyOf(blocks)));
         }
-        return localized;
+        return List.copyOf(localized);
     }
 
     public static List<EventDef> events() {
         List<EventDef> localized = new ArrayList<>(EVENTS.size());
         for (EventDef event : EVENTS) localized.add(new EventDef(event.id(), eventTitle(event.id())));
-        return localized;
+        return List.copyOf(localized);
     }
 
     public static BlockDef find(String op) {
@@ -203,7 +226,7 @@ public final class Game3DBlockCatalog {
     }
 
     private static String blockSpec(String op, String fallback) {
-        return switch (op) {
+        String localized = switch (op) {
             case "set_xyz" -> Helper.getResString(R.string.game_3d_block_set_xyz);
             case "move_xyz" -> Helper.getResString(R.string.game_3d_block_move_xyz);
             case "get_x" -> Helper.getResString(R.string.game_3d_block_get_x);
@@ -214,10 +237,17 @@ public final class Game3DBlockCatalog {
             case "subtract" -> Helper.getResString(R.string.game_3d_block_subtract);
             case "multiply" -> Helper.getResString(R.string.game_3d_block_multiply);
             case "divide" -> Helper.getResString(R.string.game_3d_block_divide);
+            case "absolute" -> Helper.getResString(R.string.game_3d_block_absolute);
+            case "minimum" -> Helper.getResString(R.string.game_3d_block_minimum);
+            case "maximum" -> Helper.getResString(R.string.game_3d_block_maximum);
+            case "remainder" -> Helper.getResString(R.string.game_3d_block_remainder);
             case "boolean" -> Helper.getResString(R.string.game_3d_block_boolean);
             case "less_than" -> Helper.getResString(R.string.game_3d_block_less_than);
             case "greater_than" -> Helper.getResString(R.string.game_3d_block_greater_than);
             case "equal" -> Helper.getResString(R.string.game_3d_block_equal);
+            case "less_or_equal" -> Helper.getResString(R.string.game_3d_block_less_or_equal);
+            case "greater_or_equal" -> Helper.getResString(R.string.game_3d_block_greater_or_equal);
+            case "not_equal" -> Helper.getResString(R.string.game_3d_block_not_equal);
             case "and" -> Helper.getResString(R.string.game_3d_block_and);
             case "or" -> Helper.getResString(R.string.game_3d_block_or);
             case "not" -> Helper.getResString(R.string.game_3d_block_not);
@@ -233,11 +263,16 @@ public final class Game3DBlockCatalog {
             case "get_velocity_y" -> Helper.getResString(R.string.game_3d_block_get_velocity_y);
             case "get_velocity_z" -> Helper.getResString(R.string.game_3d_block_get_velocity_z);
             case "is_grounded" -> Helper.getResString(R.string.game_3d_block_is_grounded);
+            case "set_hud_text" -> Helper.getResString(R.string.game_3d_block_set_hud_text);
+            case "set_hud_bar" -> Helper.getResString(R.string.game_3d_block_set_hud_bar);
+            case "play_character_animation" -> Helper.getResString(R.string.game_3d_block_play_character_animation);
+            case "stop_character_animation" -> Helper.getResString(R.string.game_3d_block_stop_character_animation);
             case "add_source" -> Helper.getResString(R.string.game_3d_block_add_source);
             case "bind_joystick" -> Helper.getResString(R.string.game_3d_block_bind_joystick);
             case "bind_jump" -> Helper.getResString(R.string.game_3d_block_bind_jump);
             default -> fallback;
         };
+        return localized == null || localized.isEmpty() ? fallback : localized;
     }
 
     private static String categoryTitle(String id) {
@@ -249,6 +284,8 @@ public final class Game3DBlockCatalog {
             case "control" -> Helper.getResString(R.string.game_3d_category_control);
             case "input" -> Helper.getResString(R.string.game_3d_category_input);
             case "physics" -> Helper.getResString(R.string.game_3d_category_physics);
+            case "hud" -> Helper.getResString(R.string.game_3d_category_hud);
+            case "animation" -> Helper.getResString(R.string.game_3d_category_animation);
             case "source" -> Helper.getResString(R.string.game_3d_category_source);
             case "legacy_input" -> Helper.getResString(R.string.game_3d_category_legacy);
             default -> id;
@@ -280,8 +317,10 @@ public final class Game3DBlockCatalog {
         return switch (op) {
             case "joystick_x", "joystick_y" -> "hud_joystick";
             case "button_pressed" -> "hud_button";
+            case "set_hud_text" -> "hud_text";
+            case "set_hud_bar" -> "hud_bar";
             case "set_velocity", "get_velocity_x", "get_velocity_y", "get_velocity_z", "is_grounded",
-                 "bind_joystick", "bind_jump" -> "character";
+                 "bind_joystick", "bind_jump", "play_character_animation", "stop_character_animation" -> "character";
             default -> null;
         };
     }

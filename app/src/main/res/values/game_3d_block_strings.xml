@@ -33,4 +33,15 @@
     <string name="game_3d_block_add_source" formatted="false">Add Source %s</string>
     <string name="game_3d_block_bind_joystick" formatted="false">Legacy: connect joystick to %m.game3dObject</string>
     <string name="game_3d_block_bind_jump" formatted="false">Legacy: connect jump button to %m.game3dObject</string>
+    <string name="game_3d_block_absolute" formatted="false">absolute value of %d</string>
+    <string name="game_3d_block_minimum" formatted="false">smaller of %d and %d</string>
+    <string name="game_3d_block_maximum" formatted="false">larger of %d and %d</string>
+    <string name="game_3d_block_remainder" formatted="false">remainder of %d ÷ %d</string>
+    <string name="game_3d_block_less_or_equal" formatted="false">%d ≤ %d</string>
+    <string name="game_3d_block_greater_or_equal" formatted="false">%d ≥ %d</string>
+    <string name="game_3d_block_not_equal" formatted="false">%d ≠ %d</string>
+    <string name="game_3d_block_set_hud_text" formatted="false">set %m.game3dObject text to %s</string>
+    <string name="game_3d_block_set_hud_bar" formatted="false">set %m.game3dObject bar to %d</string>
+    <string name="game_3d_block_play_character_animation" formatted="false">play %m.game3dObject animation clip %s</string>
+    <string name="game_3d_block_stop_character_animation" formatted="false">stop %m.game3dObject animation</string>
 </resources>

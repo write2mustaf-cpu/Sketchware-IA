@@ -373,4 +373,28 @@
     <string name="game_3d_ast_expected_text">متوقع وسيطة نصية.</string>
     <string name="game_3d_ast_expected_number">متوقع وسيطة رقمية.</string>
     <string name="game_3d_ast_number_out_of_range">رقم خارج النطاق.</string>
+    <string name="game_3d_category_hud">واجهة HUD</string>
+    <string name="game_3d_category_animation">الرسوم المتحركة</string>
+    <string name="game_3d_palette_hud_text">نص HUD</string>
+    <string name="game_3d_palette_hud_bar">شريط HUD</string>
+    <string name="game_3d_palette_hud_image">صورة HUD</string>
+    <string name="game_3d_select_hud_text">تحديد نص HUD</string>
+    <string name="game_3d_select_hud_bar">تحديد شريط HUD</string>
+    <string name="game_3d_hud_text_value">نص HUD</string>
+    <string name="game_3d_hud_text_error">استخدم حتى 80 حرفًا في سطر واحد.</string>
+    <string name="game_3d_draft_delete_failed">تعذّر حذف هذه المسودة بأمان. تم الحفاظ على الملف.</string>
+    <string name="game_3d_lock_edit_camera">تثبيت كاميرا التحرير</string>
+    <string name="game_3d_block_absolute" formatted="false">القيمة المطلقة لـ %d</string>
+    <string name="game_3d_block_minimum" formatted="false">الأصغر بين %d و%d</string>
+    <string name="game_3d_block_maximum" formatted="false">الأكبر بين %d و%d</string>
+    <string name="game_3d_block_remainder" formatted="false">باقي قسمة %d ÷ %d</string>
+    <string name="game_3d_block_less_or_equal" formatted="false">%d ≤ %d</string>
+    <string name="game_3d_block_greater_or_equal" formatted="false">%d ≥ %d</string>
+    <string name="game_3d_block_not_equal" formatted="false">%d ≠ %d</string>
+    <string name="game_3d_block_set_hud_text" formatted="false">عيّن نص %m.game3dObject إلى %s</string>
+    <string name="game_3d_block_set_hud_bar" formatted="false">عيّن شريط %m.game3dObject إلى %d</string>
+    <string name="game_3d_block_play_character_animation" formatted="false">شغّل مقطع الرسوم %s لكائن %m.game3dObject</string>
+    <string name="game_3d_block_stop_character_animation" formatted="false">أوقف رسوم %m.game3dObject</string>
+    <string name="game_3d_shape_limit_reached">بلغ المشهد الحد الأقصى لـ %1$s.</string>
+    <string name="game_3d_tap_to_place">اضغط على الشاشة لوضع: %1$s.</string>
 </resources>

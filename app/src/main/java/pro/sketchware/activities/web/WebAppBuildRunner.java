@@ -80,9 +80,21 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
             workspace.a();
             workspace.a(context, WorkspacePathManager.e("600"));
             if (ProjectMapUtils.getBoolean(metadata, "custom_icon")) {
-                File iconFile = new File(WorkspacePathManager.e(), scId + File.separator + "icon.png");
-                if (iconFile.isFile()) {
-                    workspace.a(iconFile.getAbsolutePath());
+                String projectDir = WorkspacePathManager.e() + File.separator + scId;
+                if (ProjectMapUtils.getBoolean(metadata, "isIconAdaptive", false)) {
+                    workspace.aa(projectDir + File.separator + "mipmaps");
+                    workspace.createLauncherIconXml(
+                            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
+                                    + "<adaptive-icon xmlns:android=\"http://schemas.android.com/apk/res/android\">\n"
+                                    + "    <background android:drawable=\"@mipmap/ic_launcher_background\"/>\n"
+                                    + "    <foreground android:drawable=\"@mipmap/ic_launcher_foreground\"/>\n"
+                                    + "    <monochrome android:drawable=\"@mipmap/ic_launcher_monochrome\"/>\n"
+                                    + "</adaptive-icon>");
+                } else {
+                    File iconFile = new File(projectDir, "icon.png");
+                    if (iconFile.isFile()) {
+                        workspace.a(iconFile.getAbsolutePath());
+                    }
                 }
             }
             if (canceled) {

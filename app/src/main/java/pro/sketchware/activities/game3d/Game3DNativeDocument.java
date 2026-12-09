@@ -164,7 +164,7 @@ public final class Game3DNativeDocument {
     }
 
     public int insert(String shape, double x, double y, double z) {
-        if (shape == null || !label(shape) != null) return 0;
+        if (shape == null || label(shape) == null) return 0;
         if ("physics_box".equals(shape)) return countShape(shape) >= PHYSICS_BOX_LIMIT ? 0
                 : insertObject(shape, label(shape), null, x, y + 3.0, z);
         if ("spawn_point".equals(shape) && hasShape(shape)) return 0;

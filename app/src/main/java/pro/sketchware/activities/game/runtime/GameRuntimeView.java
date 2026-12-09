@@ -3151,6 +3151,15 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
     private Object resolveBuiltInOrVar(String name, ScriptFiber fiber) {
         if (name == null) return 0.0;
+        // User variables win over built-ins so a variable named "timer" or
+        // "size" is not silently shadowed by the engine property.
+        if (variables.containsKey(name)) {
+            String raw = variables.get(name);
+            if (isNumericString(raw)) {
+                return Double.parseDouble(raw);
+            }
+            return raw == null ? "" : raw;
+        }
         switch (name) {
             case "joyX":
             case "joystickX":
@@ -3236,16 +3245,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 return fiber != null && fiber.self != null ? (double) fiber.self.bean.width : 0.0;
             case "selfHeight":
                 return fiber != null && fiber.self != null ? (double) fiber.self.bean.height : 0.0;
-            default: {
-                if (variables.containsKey(name)) {
-                    String raw = variables.get(name);
-                    if (isNumericString(raw)) {
-                        return Double.parseDouble(raw);
-                    }
-                    return raw == null ? "" : raw;
-                }
+            default:
                 return 0.0;
-            }
         }
     }
 

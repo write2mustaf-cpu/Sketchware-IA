@@ -23,3 +23,7 @@
 -keep class * implements org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar { *; }
 -keep class * implements org.jetbrains.kotlin.compiler.plugin.CommandLineProcessor { *; }
 -keep class * implements javax.annotation.processing.Processor { *; }
+# R8/D8 load their threading implementation reflectively by hard-coded class
+# name. Without these keep rules the providers are shrunk away and runtime
+# dexing fails with "Failure to find a provider for the threading module".
+-keep class com.android.tools.r8.threading.** { *; }

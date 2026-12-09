@@ -5133,4 +5133,31 @@ Tap + to create a channel.</string>
     <string name="settings_search_hint" tools:ignore="MissingTranslation">Search settings</string>
     <string name="settings_search_no_results" tools:ignore="MissingTranslation">No matching settings</string>
     <string name="settings_subtitle" tools:ignore="MissingTranslation">Customize the app, assistant, and tools</string>
+
+    <plurals name="common_more_count">
+        <item quantity="zero">+ %1$d more</item>
+        <item quantity="one">+ %1$d more</item>
+        <item quantity="two">+ %1$d more</item>
+        <item quantity="few">+ %1$d more</item>
+        <item quantity="many">+ %1$d more</item>
+        <item quantity="other">+ %1$d more</item>
+    </plurals>
+    <string name="make_block_parameter_hint">Parameter</string>
+
+    <plurals name="ai_layout_generator_failed_after_attempts">
+        <item quantity="zero">The AI layout still had problems after %1$d corrections:</item>
+        <item quantity="one">The AI layout still had problems after %1$d corrections:</item>
+        <item quantity="two">The AI layout still had problems after %1$d corrections:</item>
+        <item quantity="few">The AI layout still had problems after %1$d corrections:</item>
+        <item quantity="many">The AI layout still had problems after %1$d corrections:</item>
+        <item quantity="other">The AI layout still had problems after %1$d corrections:</item>
+    </plurals>
+    <plurals name="ai_layout_generator_more_errors">
+        <item quantity="zero">… %1$d more</item>
+        <item quantity="one">… %1$d more</item>
+        <item quantity="two">… %1$d more</item>
+        <item quantity="few">… %1$d more</item>
+        <item quantity="many">… %1$d more</item>
+        <item quantity="other">… %1$d more</item>
+    </plurals>
 </resources>

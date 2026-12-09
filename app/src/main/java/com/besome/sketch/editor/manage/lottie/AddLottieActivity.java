@@ -246,7 +246,8 @@ public class AddLottieActivity extends BaseDialogActivity implements View.OnClic
         layout_lottie_inform.setVisibility(View.VISIBLE);
         layout_lottie_modify.setVisibility(View.GONE);
         tv_lottiecnt.setVisibility(View.VISIBLE);
-        tv_lottiecnt.setText("+ " + (count - 1) + " more");
+        tv_lottiecnt.setText(getResources().getQuantityString(
+                R.plurals.common_more_count, count - 1, count - 1));
     }
 
     private boolean a(MultiSuffixNameInputValidator pb) {

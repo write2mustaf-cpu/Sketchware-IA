@@ -5018,4 +5018,31 @@ Toque em + para criar um canal.</string>
         <item quantity="other">%d anos atrás</item>
         <item quantity="many">%d anos atrás</item>
     </plurals>
+
+    <plurals name="common_more_count">
+        <item quantity="zero">+ %1$d mais</item>
+        <item quantity="one">+ %1$d mais</item>
+        <item quantity="two">+ %1$d mais</item>
+        <item quantity="few">+ %1$d mais</item>
+        <item quantity="many">+ %1$d mais</item>
+        <item quantity="other">+ %1$d mais</item>
+    </plurals>
+    <string name="make_block_parameter_hint">Parâmetro</string>
+
+    <plurals name="ai_layout_generator_failed_after_attempts">
+        <item quantity="zero">O layout da IA ainda apresentou problemas após %1$d correções:</item>
+        <item quantity="one">O layout da IA ainda apresentou problemas após %1$d correções:</item>
+        <item quantity="two">O layout da IA ainda apresentou problemas após %1$d correções:</item>
+        <item quantity="few">O layout da IA ainda apresentou problemas após %1$d correções:</item>
+        <item quantity="many">O layout da IA ainda apresentou problemas após %1$d correções:</item>
+        <item quantity="other">O layout da IA ainda apresentou problemas após %1$d correções:</item>
+    </plurals>
+    <plurals name="ai_layout_generator_more_errors">
+        <item quantity="zero">… mais %1$d</item>
+        <item quantity="one">… mais %1$d</item>
+        <item quantity="two">… mais %1$d</item>
+        <item quantity="few">… mais %1$d</item>
+        <item quantity="many">… mais %1$d</item>
+        <item quantity="other">… mais %1$d</item>
+    </plurals>
 </resources>

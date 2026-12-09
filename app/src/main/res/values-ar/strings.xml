@@ -5116,4 +5116,31 @@ ACTION_VIEW
     <string name="settings_search_no_results">لا توجد إعدادات مطابقة</string>
     <string name="settings_subtitle">خصّص التطبيق والمساعد والأدوات</string>
     <string name="template_author_credit">صنعه Fabio Silva</string>
+
+    <plurals name="common_more_count">
+        <item quantity="zero">+ %1$d أخرى</item>
+        <item quantity="one">+ %1$d أخرى</item>
+        <item quantity="two">+ %1$d أخرى</item>
+        <item quantity="few">+ %1$d أخرى</item>
+        <item quantity="many">+ %1$d أخرى</item>
+        <item quantity="other">+ %1$d أخرى</item>
+    </plurals>
+    <string name="make_block_parameter_hint">المعامل</string>
+
+    <plurals name="ai_layout_generator_failed_after_attempts">
+        <item quantity="zero">لا يزال تخطيط الذكاء الاصطناعي به مشكلات بعد %1$d محاولات تصحيح:</item>
+        <item quantity="one">لا يزال تخطيط الذكاء الاصطناعي به مشكلات بعد %1$d محاولات تصحيح:</item>
+        <item quantity="two">لا يزال تخطيط الذكاء الاصطناعي به مشكلات بعد %1$d محاولات تصحيح:</item>
+        <item quantity="few">لا يزال تخطيط الذكاء الاصطناعي به مشكلات بعد %1$d محاولات تصحيح:</item>
+        <item quantity="many">لا يزال تخطيط الذكاء الاصطناعي به مشكلات بعد %1$d محاولات تصحيح:</item>
+        <item quantity="other">لا يزال تخطيط الذكاء الاصطناعي به مشكلات بعد %1$d محاولات تصحيح:</item>
+    </plurals>
+    <plurals name="ai_layout_generator_more_errors">
+        <item quantity="zero">… %1$d أخرى</item>
+        <item quantity="one">… %1$d أخرى</item>
+        <item quantity="two">… %1$d أخرى</item>
+        <item quantity="few">… %1$d أخرى</item>
+        <item quantity="many">… %1$d أخرى</item>
+        <item quantity="other">… %1$d أخرى</item>
+    </plurals>
 </resources>

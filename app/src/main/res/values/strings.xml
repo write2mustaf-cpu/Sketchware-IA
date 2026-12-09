@@ -5183,6 +5183,7 @@ Tap + to create a channel.</string>
     <string name="web_open_editor">Open editor</string>
     <string name="web_done">Done</string>
     <string name="web_cancel">Cancel</string>
+    <string name="web_canceling">Canceling…</string>
     <string name="web_error_url_required">Enter a valid http or https link</string>
     <string name="web_error_name_required">Enter an app name</string>
     <string name="web_error_create_failed">Could not create the project: %1$s</string>
@@ -5205,4 +5206,20 @@ Tap + to create a channel.</string>
     <string name="web_copy_log">Copy log</string>
     <string name="web_log_missing">Build log not found</string>
     <string name="web_log_copied">Build log copied</string>
+    <string name="web_code_optional_section">Code (optional)</string>
+    <string name="web_code_optional_hint">Leave a field empty to start from a ready starter file. You can edit every file later in the code editor.</string>
+    <string name="web_code_html_label">HTML (index.html)</string>
+    <string name="web_code_css_label">CSS (style.css)</string>
+    <string name="web_code_js_label">JavaScript (app.js)</string>
+    <string name="web_field_start_page">Start page (optional)</string>
+    <string name="web_field_start_page_helper">Default: index.html</string>
+    <string name="web_create_open_editor">Create and open editor</string>
+    <string name="web_create_build_now">Create and build APK</string>
+    <string name="web_error_package_invalid">Enter a valid package name, for example com.example.app</string>
+    <string name="web_error_start_page_invalid">Start page must be a file inside the project</string>
+    <string name="web_editor_validate">Validate project</string>
+    <string name="web_validate_ok">No problems found</string>
+    <string name="web_validate_issues">Problems found</string>
+    <string name="web_build_validation_failed">Fix these problems before building:\n%1$s</string>
+    <string name="web_preview_title">Preview</string>
 </resources>

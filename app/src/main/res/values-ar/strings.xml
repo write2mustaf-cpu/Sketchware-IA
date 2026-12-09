@@ -5166,6 +5166,7 @@ ACTION_VIEW
     <string name="web_open_editor">فتح المحرر</string>
     <string name="web_done">تم</string>
     <string name="web_cancel">إلغاء</string>
+    <string name="web_canceling">جارٍ الإلغاء…</string>
     <string name="web_error_url_required">أدخل رابطاً صحيحاً يبدأ بـ http أو https</string>
     <string name="web_error_name_required">أدخل اسم التطبيق</string>
     <string name="web_error_create_failed">تعذّر إنشاء المشروع: %1$s</string>
@@ -5188,4 +5189,20 @@ ACTION_VIEW
     <string name="web_copy_log">نسخ السجل</string>
     <string name="web_log_missing">لم يتم العثور على سجل البناء</string>
     <string name="web_log_copied">تم نسخ سجل البناء</string>
+    <string name="web_code_optional_section">الكود (اختياري)</string>
+    <string name="web_code_optional_hint">اترك أي حقل فارغاً لتبدأ من ملف جاهز. يمكنك تعديل كل الملفات لاحقاً من محرر الأكواد.</string>
+    <string name="web_code_html_label">HTML (index.html)</string>
+    <string name="web_code_css_label">CSS (style.css)</string>
+    <string name="web_code_js_label">JavaScript (app.js)</string>
+    <string name="web_field_start_page">صفحة البداية (اختياري)</string>
+    <string name="web_field_start_page_helper">الافتراضي: index.html</string>
+    <string name="web_create_open_editor">إنشاء وفتح المحرر</string>
+    <string name="web_create_build_now">إنشاء وبناء APK</string>
+    <string name="web_error_package_invalid">أدخل اسم حزمة صحيحاً، مثل com.example.app</string>
+    <string name="web_error_start_page_invalid">يجب أن تكون صفحة البداية ملفاً داخل المشروع</string>
+    <string name="web_editor_validate">فحص المشروع</string>
+    <string name="web_validate_ok">لا توجد مشكلات</string>
+    <string name="web_validate_issues">تم العثور على مشكلات</string>
+    <string name="web_build_validation_failed">أصلح هذه المشكلات قبل البناء:\n%1$s</string>
+    <string name="web_preview_title">معاينة</string>
 </resources>

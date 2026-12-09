@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/action_save_template"
-        android:title="Save as template" />
+        android:id="@+id/action_save"
+        android:title="@string/common_word_save"
+        app:showAsAction="never" />
     <item
-        android:id="@+id/action_load_template"
-        android:title="Load template" />
+        android:id="@+id/action_build"
+        android:title="@string/web_create_and_build"
+        app:showAsAction="never" />
 </menu>

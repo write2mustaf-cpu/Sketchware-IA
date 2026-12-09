@@ -2,11 +2,10 @@ package pro.sketchware.activities.web.editor;
 
 import android.content.Context;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
+import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -33,7 +32,15 @@ public class WebFileTreeView extends LinearLayout {
     private String activePath;
 
     public WebFileTreeView(Context context) {
-        super(context);
+        this(context, null);
+    }
+
+    public WebFileTreeView(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
+    }
+
+    public WebFileTreeView(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
         this.context = context;
         setOrientation(VERTICAL);
         setPadding(0, dp(4), 0, dp(12));

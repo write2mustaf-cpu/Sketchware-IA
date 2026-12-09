@@ -5065,6 +5065,7 @@ Toque em + para criar um canal.</string>
     <string name="web_open_editor">Abrir editor</string>
     <string name="web_done">Concluir</string>
     <string name="web_cancel">Cancelar</string>
+    <string name="web_canceling">Cancelando…</string>
     <string name="web_error_url_required">Informe um link http ou https válido</string>
     <string name="web_error_name_required">Informe um nome para o app</string>
     <string name="web_error_create_failed">Não foi possível criar o projeto: %1$s</string>
@@ -5087,4 +5088,20 @@ Toque em + para criar um canal.</string>
     <string name="web_copy_log">Copiar registro</string>
     <string name="web_log_missing">Registro de compilação não encontrado</string>
     <string name="web_log_copied">Registro de compilação copiado</string>
+    <string name="web_code_optional_section">Código (opcional)</string>
+    <string name="web_code_optional_hint">Deixe um campo vazio para começar com um arquivo inicial pronto. Você pode editar todos os arquivos depois no editor de código.</string>
+    <string name="web_code_html_label">HTML (index.html)</string>
+    <string name="web_code_css_label">CSS (style.css)</string>
+    <string name="web_code_js_label">JavaScript (app.js)</string>
+    <string name="web_field_start_page">Página inicial (opcional)</string>
+    <string name="web_field_start_page_helper">Padrão: index.html</string>
+    <string name="web_create_open_editor">Criar e abrir editor</string>
+    <string name="web_create_build_now">Criar e compilar APK</string>
+    <string name="web_error_package_invalid">Insira um nome de pacote válido, por exemplo com.example.app</string>
+    <string name="web_error_start_page_invalid">A página inicial deve ser um arquivo dentro do projeto</string>
+    <string name="web_editor_validate">Validar projeto</string>
+    <string name="web_validate_ok">Nenhum problema encontrado</string>
+    <string name="web_validate_issues">Problemas encontrados</string>
+    <string name="web_build_validation_failed">Corrija estes problemas antes de compilar:\n%1$s</string>
+    <string name="web_preview_title">Visualizar</string>
 </resources>

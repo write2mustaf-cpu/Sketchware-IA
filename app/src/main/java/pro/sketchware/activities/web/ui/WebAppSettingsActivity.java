@@ -18,7 +18,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
+import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -34,6 +34,7 @@ import pro.sketchware.activities.web.WebAppSettings;
 import pro.sketchware.activities.web.WebBuildProgressDialog;
 import pro.sketchware.activities.web.WebMediaStore;
 import pro.sketchware.activities.web.WebProjectConfig;
+import pro.sketchware.activities.web.WebProjectStore;
 import pro.sketchware.activities.web.WebProjectMetadataApplier;
 import pro.sketchware.utility.SketchwareUtil;
 import pro.sketchware.workspace.RecentProjectsRegistry;
@@ -43,7 +44,7 @@ import mod.hey.studios.project.ProjectSettings;
 /**
  * Full settings editor of a web app project. Every option here is written into the generated APK.
  */
-public class WebAppSettingsActivity extends AppCompatActivity {
+public class WebAppSettingsActivity extends BaseAppCompatActivity {
 
     private static final String EXTRA_SC_ID = "sc_id";
 
@@ -61,7 +62,7 @@ public class WebAppSettingsActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         scId = getIntent().getStringExtra(EXTRA_SC_ID);
         if (scId == null) {
@@ -75,6 +76,9 @@ public class WebAppSettingsActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
         toolbar.inflateMenu(R.menu.menu_web_app_settings);
         toolbar.setOnMenuItemClickListener(this::onMenuItem);
+
+        findViewById(R.id.btn_save).setOnClickListener(v -> save(false));
+        findViewById(R.id.btn_build).setOnClickListener(v -> startBuild());
 
         filePicker = registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
             if (uri == null) {
@@ -113,68 +117,14 @@ public class WebAppSettingsActivity extends AppCompatActivity {
 
     private boolean onMenuItem(MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.action_save_template) {
-            promptTemplateName();
+        if (id == R.id.action_save) {
+            save(false);
             return true;
-        } else if (id == R.id.action_load_template) {
-            showTemplateList();
+        } else if (id == R.id.action_build) {
+            startBuild();
             return true;
         }
         return false;
-    }
-
-    private void promptTemplateName() {
-        EditText input = new EditText(this);
-        input.setHint(WebSettingsUi.t("Template name", "اسم القالب"));
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(WebSettingsUi.t("Save as template", "حفظ كقالب"))
-                .setView(input)
-                .setPositiveButton(WebSettingsUi.t("Save", "حفظ"), (d, w) -> {
-                    if (WebAppSettings.saveTemplate(input.getText().toString(), config.settings)) {
-                        Toast.makeText(this, WebSettingsUi.t("Template saved", "تم حفظ القالب"),
-                                Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton(WebSettingsUi.t("Cancel", "إلغاء"), null)
-                .show();
-    }
-
-    private void showTemplateList() {
-        List<String> templates = WebAppSettings.listTemplates();
-        if (templates.isEmpty()) {
-            Toast.makeText(this, WebSettingsUi.t("No templates yet", "لا توجد قوالب بعد"),
-                    Toast.LENGTH_SHORT).show();
-            return;
-        }
-        String[] items = templates.toArray(new String[0]);
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(WebSettingsUi.t("Load template", "تحميل قالب"))
-                .setItems(items, (d, which) -> {
-                    WebAppSettings loaded = WebAppSettings.loadTemplate(items[which]);
-                    if (loaded == null) {
-                        return;
-                    }
-                    String appName = config.settings.identity.appName;
-                    String packageName = config.settings.identity.packageName;
-                    config.settings = loaded.normalize();
-                    config.settings.identity.appName = appName;
-                    config.settings.identity.packageName = packageName;
-                    buildUi();
-                })
-                .setNeutralButton(WebSettingsUi.t("Delete", "حذف"), (d, w) -> deleteTemplate(items))
-                .setNegativeButton(WebSettingsUi.t("Cancel", "إلغاء"), null)
-                .show();
-    }
-
-    private void deleteTemplate(String[] templates) {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(WebSettingsUi.t("Delete template", "حذف قالب"))
-                .setItems(templates, (d, which) -> {
-                    WebAppSettings.deleteTemplate(templates[which]);
-                    Toast.makeText(this, WebSettingsUi.t("Deleted", "تم الحذف"), Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton(WebSettingsUi.t("Cancel", "إلغاء"), null)
-                .show();
     }
 
     private WebAppSettings s() {
@@ -193,7 +143,6 @@ public class WebAppSettingsActivity extends AppCompatActivity {
         buildPagesGroup();
         buildInjectionGroup();
         buildActivationGroup();
-        buildDnsGroup();
         buildPopupGroup();
         buildTranslateGroup();
         buildPermissionsGroup();
@@ -252,10 +201,6 @@ public class WebAppSettingsActivity extends AppCompatActivity {
                 s().identity.fullscreen, v -> s().identity.fullscreen = v);
         WebSettingsUi.switchRow(this, g, WebSettingsUi.t("Keep screen on", "إبقاء الشاشة مضاءة"), null,
                 s().identity.keepScreenOn, v -> s().identity.keepScreenOn = v);
-        WebSettingsUi.textRow(this, g, WebSettingsUi.t("Developer name", "اسم المطور"), "",
-                s().identity.developer, v -> s().identity.developer = v);
-        WebSettingsUi.textRow(this, g, WebSettingsUi.t("App description", "وصف التطبيق"), "",
-                s().identity.description, v -> s().identity.description = v);
         WebSettingsUi.actionRow(this, g, WebSettingsUi.t("APK output folder", "مجلد حفظ ملفات APK"),
                 s().identity.outputFolder.isEmpty()
                         ? WebSettingsUi.t("Default (Downloads)", "افتراضي (التنزيلات)")
@@ -485,6 +430,10 @@ public class WebAppSettingsActivity extends AppCompatActivity {
                 WebSettingsUi.t("Links and navigation", "الروابط والتنقل"),
                 WebSettingsUi.t("Internal hosts, external browser and deep links",
                         "النطاقات الداخلية والمتصفح الخارجي والروابط العميقة"), false);
+        if (config.isUrlMode()) {
+            WebSettingsUi.textRow(this, g, WebSettingsUi.t("Website URL", "رابط الموقع"),
+                    "https://example.com", config.url, v -> config.url = v.trim());
+        }
         WebSettingsUi.switchRow(this, g, WebSettingsUi.t("Keep navigation inside the app",
                         "إبقاء التنقل داخل التطبيق"), null,
                 s().links.allowInAppNavigation, v -> s().links.allowInAppNavigation = v);
@@ -526,6 +475,10 @@ public class WebAppSettingsActivity extends AppCompatActivity {
                 WebSettingsUi.t("Pages and errors", "الصفحات والأخطاء"),
                 WebSettingsUi.t("Restore state, offline and error screens",
                         "استعادة الحالة وصفحات الخطأ والانقطاع"), false);
+        if (!config.isUrlMode()) {
+            WebSettingsUi.textRow(this, g, WebSettingsUi.t("Start page", "صفحة البداية"),
+                    "index.html", config.startPage, v -> config.startPage = v.trim());
+        }
         WebSettingsUi.switchRow(this, g, WebSettingsUi.t("Restore last page", "استعادة آخر صفحة"), null,
                 s().pages.restoreLastPage, v -> s().pages.restoreLastPage = v);
         WebSettingsUi.switchRow(this, g, WebSettingsUi.t("Reload when returning to the app",
@@ -711,22 +664,6 @@ public class WebAppSettingsActivity extends AppCompatActivity {
         return input;
     }
 
-    private void buildDnsGroup() {
-        WebSettingsUi.Group g = WebSettingsUi.addGroup(this, container,
-                WebSettingsUi.t("Custom DNS", "DNS مخصص"),
-                WebSettingsUi.t("Secure DNS over HTTPS for the app's own requests",
-                        "DNS آمن عبر HTTPS لطلبات التطبيق الداخلية"), false);
-        WebSettingsUi.switchRow(this, g, WebSettingsUi.t("Enable custom DNS", "تفعيل DNS المخصص"), null,
-                s().dns.enabled, v -> s().dns.enabled = v);
-        WebSettingsUi.textRow(this, g, WebSettingsUi.t("DNS over HTTPS endpoint", "عنوان DNS الآمن"),
-                "https://cloudflare-dns.com/dns-query", s().dns.dohUrl, v -> s().dns.dohUrl = v.trim());
-        WebSettingsUi.note(this, g, WebSettingsUi.t(
-                "Android does not allow one app to change the system resolver, so this endpoint is used by "
-                        + "the app's own connectivity and activation checks only.",
-                "لا يسمح أندرويد لتطبيق واحد بتغيير محلل النظام، لذا يُستخدم هذا العنوان في فحوصات "
-                        + "الاتصال والتفعيل الخاصة بالتطبيق فقط."));
-    }
-
     private void buildPopupGroup() {
         WebSettingsUi.Group g = WebSettingsUi.addGroup(this, container,
                 WebSettingsUi.t("Popup notice", "الإعلان المنبثق"),
@@ -870,12 +807,29 @@ public class WebAppSettingsActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onPause() {
+    public void onPause() {
         super.onPause();
+        persistSilently();
     }
 
-    private void save(boolean finishAfter) {
+    private void persistSilently() {
+        if (s().identity.appName.trim().isEmpty()) {
+            return;
+        }
+        List<String> projectErrors = new ArrayList<>();
+        if (!normalizeProjectFields(projectErrors)) {
+            return;
+        }
+        config.syncFromSettings();
+        config.save(scId);
+        if (s().validate().isEmpty()) {
+            applyToProject();
+        }
+    }
+
+    private boolean save(boolean finishAfter) {
         List<String> errors = s().validate();
+        normalizeProjectFields(errors);
         if (!errors.isEmpty()) {
             StringBuilder message = new StringBuilder();
             for (String error : errors) {
@@ -886,7 +840,7 @@ public class WebAppSettingsActivity extends AppCompatActivity {
                     .setMessage(message.toString().trim())
                     .setPositiveButton(WebSettingsUi.t("OK", "حسناً"), null)
                     .show();
-            return;
+            return false;
         }
         config.syncFromSettings();
         config.save(scId);
@@ -896,6 +850,36 @@ public class WebAppSettingsActivity extends AppCompatActivity {
         if (finishAfter) {
             finish();
         }
+        return true;
+    }
+
+    /** Returns false and appends a message when the URL or start page is invalid. */
+    private boolean normalizeProjectFields(List<String> errors) {
+        if (config.isUrlMode()) {
+            try {
+                config.url = WebProjectStore.normalizeUrl(config.url);
+            } catch (Exception e) {
+                errors.add(WebSettingsUi.t("Website URL: ", "رابط الموقع: ")
+                        + (e.getMessage() == null ? "" : e.getMessage()));
+                return false;
+            }
+        } else {
+            String page = config.startPage == null ? "" : config.startPage.trim()
+                    .replace('\\', '/');
+            while (page.startsWith("/")) {
+                page = page.substring(1);
+            }
+            String lower = page.toLowerCase(java.util.Locale.ROOT);
+            if (page.isEmpty() || page.contains("..")
+                    || !(lower.endsWith(".html") || lower.endsWith(".htm"))) {
+                errors.add(WebSettingsUi.t(
+                        "Start page must be an .html file inside the project",
+                        "صفحة البداية يجب أن تكون ملف HTML داخل المشروع"));
+                return false;
+            }
+            config.startPage = page;
+        }
+        return true;
     }
 
     private void applyToProject() {
@@ -903,12 +887,9 @@ public class WebAppSettingsActivity extends AppCompatActivity {
     }
 
     private void startBuild() {
-        List<String> errors = s().validate();
-        if (!errors.isEmpty()) {
-            save(false);
+        if (!save(false)) {
             return;
         }
-        save(false);
         WebBuildProgressDialog dialog = new WebBuildProgressDialog(this, scId, apkPath -> {
         });
         dialog.start();

@@ -4988,6 +4988,7 @@ ACTION_VIEW
     <string name="web_open_editor">打开编辑器</string>
     <string name="web_done">完成</string>
     <string name="web_cancel">取消</string>
+    <string name="web_canceling">正在取消…</string>
     <string name="web_error_url_required">请输入有效的 http 或 https 链接</string>
     <string name="web_error_name_required">请输入应用名称</string>
     <string name="web_error_create_failed">无法创建项目：%1$s</string>
@@ -5010,4 +5011,20 @@ ACTION_VIEW
     <string name="web_copy_log">复制日志</string>
     <string name="web_log_missing">未找到构建日志</string>
     <string name="web_log_copied">构建日志已复制</string>
+    <string name="web_code_optional_section">代码（可选）</string>
+    <string name="web_code_optional_hint">将字段留空即可从现成的起始文件开始。之后可在代码编辑器中编辑每个文件。</string>
+    <string name="web_code_html_label">HTML (index.html)</string>
+    <string name="web_code_css_label">CSS (style.css)</string>
+    <string name="web_code_js_label">JavaScript (app.js)</string>
+    <string name="web_field_start_page">起始页（可选）</string>
+    <string name="web_field_start_page_helper">默认：index.html</string>
+    <string name="web_create_open_editor">创建并打开编辑器</string>
+    <string name="web_create_build_now">创建并构建 APK</string>
+    <string name="web_error_package_invalid">请输入有效的包名，例如 com.example.app</string>
+    <string name="web_error_start_page_invalid">起始页必须是项目内的文件</string>
+    <string name="web_editor_validate">验证项目</string>
+    <string name="web_validate_ok">未发现问题</string>
+    <string name="web_validate_issues">发现问题</string>
+    <string name="web_build_validation_failed">构建前请修复这些问题：\n%1$s</string>
+    <string name="web_preview_title">预览</string>
 </resources>

@@ -1,180 +1,161 @@
 package pro.sketchware.activities.web;
 
-import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.inputmethod.InputMethodManager;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
+import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-import java.util.List;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.regex.Pattern;
 
 import pro.sketchware.R;
-import pro.sketchware.activities.web.ui.WebAppSettingsActivity;
-import pro.sketchware.activities.web.ui.WebSettingsUi;
 
-/** Creates a web code project from one of the bundled templates and opens the editor. */
-public class CreateAppFromWebCodeActivity extends AppCompatActivity {
+/** Creates a web code project from the user's own files and opens the code editor or the build. */
+public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
+
+    private static final Pattern PACKAGE_PATTERN =
+            Pattern.compile("^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$");
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ActivityResultLauncher<String> iconPicker =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), this::onIconPicked);
+
     private TextInputLayout tilName;
     private TextInputLayout tilPackage;
+    private TextInputLayout tilStartPage;
     private TextInputEditText etName;
     private TextInputEditText etPackage;
+    private TextInputEditText etStartPage;
+    private TextInputEditText etHtml;
+    private TextInputEditText etCss;
+    private TextInputEditText etJs;
     private MaterialButton btnCreate;
-    private LinearLayout templatesContainer;
-    private List<WebTemplates.Template> templates;
-    private int selected = 0;
+    private MaterialButton btnBuild;
+    private String iconPath;
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_web_code);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle(WebSettingsUi.t("Create app from web code", "إنشاء تطبيق من كود الويب"));
         toolbar.setNavigationOnClickListener(v -> finish());
 
         tilName = findViewById(R.id.til_name);
         tilPackage = findViewById(R.id.til_package);
+        tilStartPage = findViewById(R.id.til_start_page);
         etName = findViewById(R.id.et_name);
         etPackage = findViewById(R.id.et_package);
+        etStartPage = findViewById(R.id.et_start_page);
+        etHtml = findViewById(R.id.et_html);
+        etCss = findViewById(R.id.et_css);
+        etJs = findViewById(R.id.et_js);
         btnCreate = findViewById(R.id.btn_create);
-        templatesContainer = findViewById(R.id.templates_container);
+        btnBuild = findViewById(R.id.btn_build);
 
-        templates = WebTemplates.all();
-        renderTemplates();
-        btnCreate.setOnClickListener(v -> create());
+        findViewById(R.id.btn_pick_icon).setOnClickListener(v -> iconPicker.launch("image/*"));
+        btnCreate.setOnClickListener(v -> create(false));
+        btnBuild.setOnClickListener(v -> create(true));
     }
 
-    private void renderTemplates() {
-        templatesContainer.removeAllViews();
-        for (int i = 0; i < templates.size(); i++) {
-            templatesContainer.addView(buildTemplateCard(templates.get(i), i));
-        }
-    }
-
-    private View buildTemplateCard(WebTemplates.Template template, int index) {
-        MaterialCardView card = new MaterialCardView(this);
-        card.setRadius(WebSettingsUi.dp(this, 14));
-        card.setStrokeWidth(WebSettingsUi.dp(this, index == selected ? 2 : 1));
-        card.setStrokeColor(index == selected ? 0xFF1F6FEB : 0xFFE5E7EB);
-        card.setCardElevation(0);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.bottomMargin = WebSettingsUi.dp(this, 8);
-        card.setLayoutParams(params);
-
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.setPadding(WebSettingsUi.dp(this, 14), WebSettingsUi.dp(this, 12),
-                WebSettingsUi.dp(this, 14), WebSettingsUi.dp(this, 12));
-
-        TextView badge = new TextView(this);
-        badge.setText(String.valueOf(index + 1));
-        badge.setTextSize(13f);
-        badge.setTextColor(0xFFFFFFFF);
-        badge.setGravity(android.view.Gravity.CENTER);
-        android.graphics.drawable.GradientDrawable background = new android.graphics.drawable.GradientDrawable();
-        background.setColor(android.graphics.Color.parseColor(template.accent));
-        background.setCornerRadius(WebSettingsUi.dp(this, 10));
-        badge.setBackground(background);
-        LinearLayout.LayoutParams badgeParams = new LinearLayout.LayoutParams(
-                WebSettingsUi.dp(this, 30), WebSettingsUi.dp(this, 30));
-        badgeParams.rightMargin = WebSettingsUi.dp(this, 12);
-        badge.setLayoutParams(badgeParams);
-        row.addView(badge);
-
-        LinearLayout texts = new LinearLayout(this);
-        texts.setOrientation(LinearLayout.VERTICAL);
-        texts.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView title = new TextView(this);
-        title.setText("ar".equals(java.util.Locale.getDefault().getLanguage())
-                ? template.nameAr : template.nameEn);
-        title.setTextSize(14.5f);
-        title.setTextColor(0xFF111827);
-        texts.addView(title);
-
-        TextView description = new TextView(this);
-        description.setText("ar".equals(java.util.Locale.getDefault().getLanguage())
-                ? template.descriptionAr : template.descriptionEn);
-        description.setTextSize(11.5f);
-        description.setTextColor(0xFF6B7280);
-        texts.addView(description);
-        row.addView(texts);
-
-        TextView check = new TextView(this);
-        check.setText(index == selected ? "✓" : "");
-        check.setTextSize(16f);
-        check.setTextColor(0xFF1F6FEB);
-        row.addView(check);
-
-        card.addView(row);
-        card.setOnClickListener(v -> {
-            selected = index;
-            renderTemplates();
-        });
-        return card;
-    }
-
-    private void create() {
+    private void create(boolean build) {
+        hideKeyboard();
         tilName.setError(null);
         tilPackage.setError(null);
-        String name = etName.getText() == null ? "" : etName.getText().toString().trim();
+        tilStartPage.setError(null);
+
+        String name = text(etName);
         if (name.isEmpty()) {
             tilName.setError(getString(R.string.web_error_name_required));
             return;
         }
+        String packageName = text(etPackage).toLowerCase(java.util.Locale.ROOT);
+        if (!packageName.isEmpty() && !PACKAGE_PATTERN.matcher(packageName).matches()) {
+            tilPackage.setError(getString(R.string.web_error_package_invalid));
+            return;
+        }
+        String startPage = text(etStartPage);
+        if (startPage.isEmpty()) {
+            startPage = "index.html";
+        }
+        startPage = startPage.replace('\\', '/');
+        while (startPage.startsWith("/")) {
+            startPage = startPage.substring(1);
+        }
+        if (startPage.isEmpty() || startPage.contains("..")
+                || !(startPage.toLowerCase(java.util.Locale.ROOT).endsWith(".html")
+                || startPage.toLowerCase(java.util.Locale.ROOT).endsWith(".htm"))) {
+            tilStartPage.setError(getString(R.string.web_error_start_page_invalid));
+            return;
+        }
+
         WebProjectConfig config = new WebProjectConfig();
         config.mode = WebProjectConfig.MODE_CODE;
         config.appName = name;
-        config.packageName = etPackage.getText() == null ? "" : etPackage.getText().toString().trim();
-        WebTemplates.Template template = templates.get(selected);
+        config.packageName = packageName;
+        config.startPage = startPage;
+
+        String html = raw(etHtml);
+        String css = raw(etCss);
+        String js = raw(etJs);
 
         btnCreate.setEnabled(false);
+        btnBuild.setEnabled(false);
+        String finalStartPage = startPage;
         executor.execute(() -> {
             try {
-                String scId = WebProjectStore.createProject(this, config, null);
-                WebTemplates.writeTo(scId, template);
+                String scId = WebProjectStore.createProject(this, config, iconPath);
+                config.appName = config.settings.identity.appName;
+                config.packageName = config.settings.identity.packageName;
+                WebProjectStore.writeFile(scId, finalStartPage,
+                        html.trim().isEmpty() ? starterHtml(name, finalStartPage) : html);
+                config.startPage = finalStartPage;
+                if (!css.trim().isEmpty()) {
+                    WebProjectStore.writeFile(scId, "style.css", css);
+                }
+                if (!js.trim().isEmpty()) {
+                    WebProjectStore.writeFile(scId, "app.js", js);
+                }
                 config.save(scId);
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) {
                         return;
                     }
-                    new MaterialAlertDialogBuilder(this)
-                            .setTitle(WebSettingsUi.t("Project created", "تم إنشاء المشروع"))
-                            .setMessage(WebSettingsUi.t("Start with the code editor or configure the app first.",
-                                    "ابدأ بمحرر الأكواد أو اضبط إعدادات التطبيق أولاً."))
-                            .setPositiveButton(WebSettingsUi.t("Open editor", "فتح المحرر"), (d, w) -> {
-                                WebAppEditorActivity.start(this, scId);
-                                finish();
-                            })
-                            .setNeutralButton(WebSettingsUi.t("App settings", "إعدادات التطبيق"), (d, w) -> {
-                                WebAppSettingsActivity.start(this, scId);
-                                finish();
-                            })
-                            .setNegativeButton(WebSettingsUi.t("Later", "لاحقاً"), (d, w) -> finish())
-                            .show();
+                    if (build) {
+                        new WebBuildProgressDialog(this, scId, path -> finish()).start();
+                    } else {
+                        WebAppEditorActivity.start(this, scId);
+                        finish();
+                    }
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
                     btnCreate.setEnabled(true);
+                    btnBuild.setEnabled(true);
+                    String message = e.getMessage() == null ? e.toString() : e.getMessage();
                     new MaterialAlertDialogBuilder(this)
-                            .setTitle(WebSettingsUi.t("Could not create project", "تعذر إنشاء المشروع"))
-                            .setMessage(e.getMessage() == null ? e.toString() : e.getMessage())
+                            .setTitle(R.string.web_build_failed_title)
+                            .setMessage(getString(R.string.web_error_create_failed, message))
                             .setPositiveButton(R.string.web_done, null)
                             .show();
                 });
@@ -182,8 +163,85 @@ public class CreateAppFromWebCodeActivity extends AppCompatActivity {
         });
     }
 
+    private void onIconPicked(Uri uri) {
+        if (uri == null) {
+            return;
+        }
+        try {
+            File target = new File(getCacheDir(), "web_code_icon.png");
+            try (InputStream input = getContentResolver().openInputStream(uri);
+                 OutputStream output = new FileOutputStream(target)) {
+                if (input == null) {
+                    throw new IllegalStateException("Cannot read image");
+                }
+                byte[] buffer = new byte[8192];
+                int read;
+                while ((read = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, read);
+                }
+            }
+            iconPath = target.getAbsolutePath();
+            android.widget.ImageView preview = findViewById(R.id.img_icon);
+            preview.setPadding(0, 0, 0, 0);
+            preview.setImageBitmap(decodeSampled(iconPath, 192));
+        } catch (Exception e) {
+            new MaterialAlertDialogBuilder(this)
+                    .setMessage(e.getMessage() == null ? e.toString() : e.getMessage())
+                    .setPositiveButton(R.string.web_done, null)
+                    .show();
+        }
+    }
+
+    private static Bitmap decodeSampled(String path, int maxSize) {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(path, options);
+        int sample = 1;
+        int largest = Math.max(options.outWidth, options.outHeight);
+        while (largest / sample > maxSize * 2) {
+            sample *= 2;
+        }
+        options.inJustDecodeBounds = false;
+        options.inSampleSize = sample;
+        return BitmapFactory.decodeFile(path, options);
+    }
+
+    private void hideKeyboard() {
+        android.view.View focus = getCurrentFocus();
+        if (focus == null) {
+            return;
+        }
+        InputMethodManager manager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (manager != null) {
+            manager.hideSoftInputFromWindow(focus.getWindowToken(), 0);
+        }
+    }
+
+    private static String text(TextInputEditText editText) {
+        return editText.getText() == null ? "" : editText.getText().toString().trim();
+    }
+
+    private static String raw(TextInputEditText editText) {
+        return editText.getText() == null ? "" : editText.getText().toString();
+    }
+
+    private static String starterHtml(String appName, String startPage) {
+        int depth = startPage.split("/").length - 1;
+        String prefix = "../".repeat(Math.max(0, depth));
+        String title = appName.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
+                + "  <meta charset=\"utf-8\">\n"
+                + "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+                + "  <title>" + title + "</title>\n"
+                + "  <link rel=\"stylesheet\" href=\"" + prefix + "style.css\">\n"
+                + "</head>\n<body>\n"
+                + "  <h1>" + title + "</h1>\n"
+                + "  <script src=\"" + prefix + "app.js\"></script>\n"
+                + "</body>\n</html>\n";
+    }
+
     @Override
-    protected void onDestroy() {
+    public void onDestroy() {
         executor.shutdown();
         super.onDestroy();
     }

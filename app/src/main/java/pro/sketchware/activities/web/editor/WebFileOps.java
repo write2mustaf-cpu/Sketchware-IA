@@ -308,10 +308,14 @@ public final class WebFileOps {
             ZipEntry entry;
             while ((entry = zip.getNextEntry()) != null) {
                 String name = entry.getName().replace('\\', '/');
-                if (name.startsWith("__MACOSX/") || name.contains("../")) {
+                if (name.startsWith("/") || name.startsWith("__MACOSX/") || name.contains("../")) {
                     continue;
                 }
                 File target = new File(root, name);
+                String rootPath = root.getCanonicalPath() + File.separator;
+                if (!target.getCanonicalPath().startsWith(rootPath)) {
+                    continue;
+                }
                 if (entry.isDirectory()) {
                     FileUtil.makeDir(target.getAbsolutePath());
                     continue;
@@ -371,6 +375,8 @@ public final class WebFileOps {
         List<String> results = new ArrayList<>();
         String needle = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         if (needle.isEmpty()) {
+            collectTextFiles(root(scId), root(scId), results);
+            Collections.sort(results);
             return results;
         }
         collectMatching(root(scId), root(scId), needle, results);

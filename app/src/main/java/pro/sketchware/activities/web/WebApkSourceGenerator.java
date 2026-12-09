@@ -24,7 +24,7 @@ public class WebApkSourceGenerator {
     private static final Pattern MANIFEST_ROOT = Pattern.compile("(<manifest[^>]*>)");
     private static final Pattern APPLICATION_TAG = Pattern.compile("<application([^>]*)>");
     private static final Pattern MAIN_ACTIVITY = Pattern.compile(
-            "<activity\\b[^>]*android:name\\s*=\\s*\"\\.?MainActivity\"[^>]*>");
+            "<activity\\b[^>]*android:name\\s*=\\s*\"[^\"]*MainActivity\"[^>]*>");
     private static final Pattern ICON_ATTR = Pattern.compile("android:icon\\s*=\\s*\"[^\"]*\"");
     private static final Pattern ROUND_ICON_ATTR = Pattern.compile("android:roundIcon\\s*=\\s*\"[^\"]*\"");
 
@@ -38,6 +38,9 @@ public class WebApkSourceGenerator {
             settings.identity.appName = config.appName;
         }
         if (settings.identity.packageName == null || settings.identity.packageName.trim().isEmpty()) {
+            settings.identity.packageName = workspace.packageName;
+        }
+        if (workspace.packageName != null && !workspace.packageName.trim().isEmpty()) {
             settings.identity.packageName = workspace.packageName;
         }
 
@@ -73,6 +76,9 @@ public class WebApkSourceGenerator {
             return;
         }
         File destination = new File(workspace.assetsPath, "www");
+        if (destination.exists()) {
+            FileUtil.deleteFile(destination.getAbsolutePath());
+        }
         FileUtil.makeDir(destination.getAbsolutePath());
         try {
             FileUtil.copyDirectory(source, destination);
@@ -82,6 +88,10 @@ public class WebApkSourceGenerator {
 
     private static void writeSources(ProjectWorkspaceManager workspace, WebAppSettings settings, String startUrl) {
         String packageName = workspace.packageName == null ? "" : workspace.packageName.trim();
+        if (packageName.isEmpty()) {
+            packageName = "pro.sketchware.webapp.generated";
+        }
+        settings.identity.packageName = packageName;
         File javaDir = (workspace.packageNameAsFolders == null || workspace.packageNameAsFolders.isEmpty())
                 ? new File(workspace.javaFilesPath)
                 : new File(workspace.javaFilesPath, workspace.packageNameAsFolders);
@@ -125,8 +135,12 @@ public class WebApkSourceGenerator {
         if (path == null || !new File(path).isFile()) {
             return;
         }
-        boolean cleartext = config.isUrlMode() && config.url != null
-                && config.url.toLowerCase(Locale.ROOT).startsWith("http://");
+        boolean cleartext = (config.isUrlMode() && config.url != null
+                && config.url.toLowerCase(Locale.ROOT).startsWith("http://"))
+                || (settings.activation.enabled
+                && WebAppSettings.ACTIVATION_REMOTE.equals(settings.activation.mode)
+                && settings.activation.remoteUrl != null
+                && settings.activation.remoteUrl.toLowerCase(Locale.ROOT).startsWith("http://"));
         FileUtil.writeFile(path, patchManifestXml(FileUtil.readFile(path), settings, cleartext));
     }
 
@@ -174,7 +188,11 @@ public class WebApkSourceGenerator {
             if (!attributes.contains("android:hardwareAccelerated")) {
                 tag = tag.replace(">", " android:hardwareAccelerated=\"true\">");
             }
-            tag = ICON_ATTR.matcher(tag).replaceFirst("android:icon=\"@mipmap/ic_launcher_web\"");
+            if (tag.contains("android:icon=")) {
+                tag = ICON_ATTR.matcher(tag).replaceFirst("android:icon=\"@mipmap/ic_launcher_web\"");
+            } else {
+                tag = tag.replace(">", " android:icon=\"@mipmap/ic_launcher_web\">");
+            }
             if (tag.contains("android:roundIcon")) {
                 tag = ROUND_ICON_ATTR.matcher(tag)
                         .replaceFirst("android:roundIcon=\"@mipmap/ic_launcher_web\"");

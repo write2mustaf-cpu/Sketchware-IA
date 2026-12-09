@@ -3,13 +3,10 @@ package pro.sketchware.activities.web;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.workspace.WorkspacePathManager;
 
 /**
  * Every option that ends up inside the generated APK of a web app project.
@@ -353,9 +350,6 @@ public class WebAppSettings {
         if (activation.enabled && ACTIVATION_LOCAL.equals(activation.mode) && usableCodes().isEmpty()) {
             errors.add("Add at least one activation code or disable activation");
         }
-        if (dns.enabled && !dns.dohUrl.startsWith("https://")) {
-            errors.add("Custom DNS endpoint must use https");
-        }
         if (music.enabled && music.storedPath.isEmpty() && music.path.isEmpty()) {
             errors.add("Pick a music file or disable background music");
         }
@@ -382,54 +376,5 @@ public class WebAppSettings {
         }
         String name = identity.appName == null ? "" : identity.appName.trim();
         return name.isEmpty() ? "A" : name.substring(0, 1).toUpperCase(Locale.ROOT);
-    }
-
-    // ---------------------------------------------------------------------
-    // Templates: reusable presets stored outside the project
-    // ---------------------------------------------------------------------
-
-    public static File templateDir() {
-        return new File(WorkspacePathManager.e(), "web_templates");
-    }
-
-    public static List<String> listTemplates() {
-        List<String> names = new ArrayList<>();
-        File[] files = templateDir().listFiles();
-        if (files == null) {
-            return names;
-        }
-        for (File file : files) {
-            if (file.isFile() && file.getName().endsWith(".json")) {
-                names.add(file.getName().substring(0, file.getName().length() - 5));
-            }
-        }
-        names.sort(String::compareToIgnoreCase);
-        return names;
-    }
-
-    public static boolean saveTemplate(String name, WebAppSettings settings) {
-        String safe = name == null ? "" : name.trim().replaceAll("[^\\p{L}\\p{N}_\\- ]", "_");
-        if (safe.isEmpty()) {
-            return false;
-        }
-        File dir = templateDir();
-        FileUtil.makeDir(dir.getAbsolutePath());
-        FileUtil.writeFile(new File(dir, safe + ".json").getAbsolutePath(), settings.toJson());
-        return true;
-    }
-
-    public static WebAppSettings loadTemplate(String name) {
-        File file = new File(templateDir(), name + ".json");
-        if (!file.isFile()) {
-            return null;
-        }
-        return fromJson(FileUtil.readFile(file.getAbsolutePath()));
-    }
-
-    public static void deleteTemplate(String name) {
-        File file = new File(templateDir(), name + ".json");
-        if (file.isFile()) {
-            FileUtil.deleteFile(file.getAbsolutePath());
-        }
     }
 }

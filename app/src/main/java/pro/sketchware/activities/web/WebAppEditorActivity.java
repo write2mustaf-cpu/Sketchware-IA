@@ -20,7 +20,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
+import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
@@ -48,7 +48,7 @@ import pro.sketchware.utility.EditorUtils;
  * Full screen code editor for web app projects: drawer explorer, tabs, syntax highlighting,
  * search/replace, snippets and autosave.
  */
-public class WebAppEditorActivity extends AppCompatActivity implements WebFileTreeView.Listener {
+public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFileTreeView.Listener {
 
     private static final String EXTRA_SC_ID = "sc_id";
 
@@ -81,7 +81,7 @@ public class WebAppEditorActivity extends AppCompatActivity implements WebFileTr
     }
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         scId = getIntent().getStringExtra(EXTRA_SC_ID);
         if (scId == null) {
@@ -182,6 +182,11 @@ public class WebAppEditorActivity extends AppCompatActivity implements WebFileTr
         } else if (id == R.id.action_app_settings) {
             saveAll(false);
             WebAppSettingsActivity.start(this, scId);
+        } else if (id == R.id.action_preview) {
+            saveAll(false);
+            WebPreviewActivity.start(this, scId);
+        } else if (id == R.id.action_validate) {
+            validateProject();
         } else if (id == R.id.action_build) {
             saveAll(false);
             new WebBuildProgressDialog(this, scId, apkPath -> {
@@ -283,7 +288,8 @@ public class WebAppEditorActivity extends AppCompatActivity implements WebFileTr
                                 openFile(parts[0]);
                                 if (parts.length > 1) {
                                     try {
-                                        int line = Integer.parseInt(parts[1]) - 1;
+                                        String lineText = parts[1].trim().split("\\s+", 2)[0];
+                                        int line = Integer.parseInt(lineText) - 1;
                                         int index = editor.getText().getCharIndex(
                                                 Math.min(line, editor.getText().getLineCount() - 1), 0);
                                         editor.setSelection(index, index);
@@ -336,6 +342,28 @@ public class WebAppEditorActivity extends AppCompatActivity implements WebFileTr
         } catch (Exception e) {
             Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void validateProject() {
+        saveAll(false);
+        List<String> fatal = WebProjectValidator.fatal(scId, config);
+        List<String> warnings = WebProjectValidator.warnings(scId, config);
+        if (fatal.isEmpty() && warnings.isEmpty()) {
+            Toast.makeText(this, R.string.web_validate_ok, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        StringBuilder message = new StringBuilder();
+        for (String error : fatal) {
+            message.append("• ").append(error).append('\n');
+        }
+        for (String warning : warnings) {
+            message.append("• ").append(warning).append('\n');
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.web_validate_issues)
+                .setMessage(message.toString().trim())
+                .setPositiveButton(R.string.web_done, null)
+                .show();
     }
 
     // ------------------------------------------------------------------
@@ -926,7 +954,7 @@ public class WebAppEditorActivity extends AppCompatActivity implements WebFileTr
     // ------------------------------------------------------------------
 
     @Override
-    protected void onPause() {
+    public void onPause() {
         super.onPause();
         storeActiveBuffer();
         saveAll(false);
@@ -957,7 +985,7 @@ public class WebAppEditorActivity extends AppCompatActivity implements WebFileTr
     }
 
     @Override
-    protected void onDestroy() {
+    public void onDestroy() {
         autosaveHandler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }

@@ -5103,6 +5103,7 @@ ACTION_VIEW
     <string name="web_open_editor">Открыть редактор</string>
     <string name="web_done">Готово</string>
     <string name="web_cancel">Отмена</string>
+    <string name="web_canceling">Отмена…</string>
     <string name="web_error_url_required">Введите корректную ссылку http или https</string>
     <string name="web_error_name_required">Введите название приложения</string>
     <string name="web_error_create_failed">Не удалось создать проект: %1$s</string>
@@ -5125,4 +5126,20 @@ ACTION_VIEW
     <string name="web_copy_log">Копировать журнал</string>
     <string name="web_log_missing">Журнал сборки не найден</string>
     <string name="web_log_copied">Журнал сборки скопирован</string>
+    <string name="web_code_optional_section">Код (необязательно)</string>
+    <string name="web_code_optional_hint">Оставьте поле пустым, чтобы начать с готового файла. Все файлы можно изменить позже в редакторе кода.</string>
+    <string name="web_code_html_label">HTML (index.html)</string>
+    <string name="web_code_css_label">CSS (style.css)</string>
+    <string name="web_code_js_label">JavaScript (app.js)</string>
+    <string name="web_field_start_page">Стартовая страница (необязательно)</string>
+    <string name="web_field_start_page_helper">По умолчанию: index.html</string>
+    <string name="web_create_open_editor">Создать и открыть редактор</string>
+    <string name="web_create_build_now">Создать и собрать APK</string>
+    <string name="web_error_package_invalid">Введите допустимое имя пакета, например com.example.app</string>
+    <string name="web_error_start_page_invalid">Стартовая страница должна быть файлом внутри проекта</string>
+    <string name="web_editor_validate">Проверить проект</string>
+    <string name="web_validate_ok">Проблем не найдено</string>
+    <string name="web_validate_issues">Найдены проблемы</string>
+    <string name="web_build_validation_failed">Исправьте эти проблемы перед сборкой:\n%1$s</string>
+    <string name="web_preview_title">Предпросмотр</string>
 </resources>

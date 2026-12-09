@@ -38,7 +38,7 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
         this.builder = new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.web_building_title)
                 .setCancelable(false)
-                .setNegativeButton(R.string.web_cancel, (d, which) -> runner.cancel());
+                .setNegativeButton(R.string.web_cancel, null);
     }
 
     public void start() {
@@ -49,6 +49,16 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
         progress.setIndeterminate(true);
         builder.setView(view);
         dialog = builder.create();
+        dialog.setOnShowListener(d -> dialog.getButton(
+                        android.content.DialogInterface.BUTTON_NEGATIVE)
+                .setOnClickListener(v -> {
+                    runner.cancel();
+                    dialog.getButton(android.content.DialogInterface.BUTTON_NEGATIVE)
+                            .setEnabled(false);
+                    if (message != null) {
+                        message.setText(R.string.web_canceling);
+                    }
+                }));
         dialog.show();
         runner.start();
     }

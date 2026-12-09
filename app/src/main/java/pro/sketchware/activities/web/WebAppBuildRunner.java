@@ -6,6 +6,7 @@ import android.util.Log;
 import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -40,6 +41,7 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean running;
     private volatile boolean canceled;
+    private volatile Thread worker;
     private File logFile;
     private WebAppSettings settings;
 
@@ -55,6 +57,10 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
 
     public void cancel() {
         canceled = true;
+        Thread thread = worker;
+        if (thread != null) {
+            thread.interrupt();
+        }
     }
 
     public void start() {
@@ -66,6 +72,7 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
     }
 
     private void runBuild() {
+        worker = Thread.currentThread();
         Context context = contextRef.get();
         if (context == null) {
             finish(false, "Context unavailable.", null);
@@ -75,10 +82,23 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
             WebProjectConfig config = WebProjectConfig.load(scId);
             settings = config.settings == null ? WebAppSettings.defaults() : config.settings;
             settings.normalize();
-            WebProjectMetadataApplier.apply(scId, settings);
             logFile = WebBuildHistory.newLogFile(scId);
             log("Build started for project " + scId);
             log("Mode: " + config.mode + ", version: " + settings.identity.versionName);
+            List<String> settingsErrors = settings.validate();
+            if (!settingsErrors.isEmpty()) {
+                fail(join(settingsErrors));
+                return;
+            }
+            List<String> projectErrors = WebProjectValidator.fatal(scId, config);
+            if (!projectErrors.isEmpty()) {
+                fail(join(projectErrors));
+                return;
+            }
+            for (String warning : WebProjectValidator.warnings(scId, config)) {
+                log("WARNING: " + warning);
+            }
+            WebProjectMetadataApplier.apply(scId, settings);
             HashMap<String, Object> metadata = RecentProjectsRegistry.b(scId);
             ProjectWorkspaceManager workspace = new ProjectWorkspaceManager(context, scId);
 
@@ -149,10 +169,18 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
 
             progress("Compiling resources...", 8);
             builder.compileResources();
+            if (canceled) {
+                finish(false, "Build canceled.", null);
+                return;
+            }
             progress("Generating view binding...", 11);
             builder.generateViewBinding();
             progress("Compiling Java...", 13);
             builder.compileJavaCode();
+            if (canceled) {
+                finish(false, "Build canceled.", null);
+                return;
+            }
             progress(builder.getDxRunningText(), 17);
             builder.createDexFilesFromClasses();
             progress("Merging DEX files...", 18);
@@ -174,12 +202,24 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
             WebBuildHistory.record(scId, true, exported, settings.identity.versionName, "Build finished");
             finish(true, "Build finished", exported);
         } catch (MissingFileException e) {
+            if (canceled) {
+                finish(false, "Build canceled.", null);
+                return;
+            }
             String path = e.getMissingFile() != null ? e.getMissingFile().getAbsolutePath() : "";
             fail("Missing " + (e.isMissingDirectory() ? "directory" : "file") + ": " + path);
         } catch (ProjectResourceStore e) {
+            if (canceled) {
+                finish(false, "Build canceled.", null);
+                return;
+            }
             new CompileErrorSaver(scId).writeLogsToFile(e.getMessage());
             fail(e.getMessage());
         } catch (Throwable t) {
+            if (canceled) {
+                finish(false, "Build canceled.", null);
+                return;
+            }
             String stackTrace = Log.getStackTraceString(t);
             new CompileErrorSaver(scId).writeLogsToFile(stackTrace);
             fail(stackTrace);
@@ -191,6 +231,17 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
         WebBuildHistory.record(scId, false, null,
                 settings == null ? "" : settings.identity.versionName, message);
         finish(false, message, null);
+    }
+
+    private static String join(List<String> messages) {
+        StringBuilder out = new StringBuilder();
+        for (String message : messages) {
+            if (out.length() > 0) {
+                out.append('\n');
+            }
+            out.append("• ").append(message);
+        }
+        return out.toString();
     }
 
     private void log(String message) {
@@ -220,6 +271,7 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
 
     private void finish(boolean success, String message, String apkPath) {
         running = false;
+        worker = null;
         executor.shutdown();
         if (listener != null) {
             listener.onBuildFinished(success, message, apkPath);

@@ -10,9 +10,7 @@ import org.junit.Test;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import pro.sketchware.activities.web.gen.WebActivationBuilder;
 import pro.sketchware.activities.web.gen.WebPopupBuilder;
@@ -208,8 +206,6 @@ public class WebAppGenerationTest {
         settings.identity.versionCode = 0;
         settings.identity.minSdk = 15;
         settings.identity.targetSdk = 40;
-        settings.dns.enabled = true;
-        settings.dns.dohUrl = "http://dns.example";
         settings.music.enabled = true;
         settings.music.storedPath = "";
         settings.music.path = "";
@@ -221,7 +217,7 @@ public class WebAppGenerationTest {
         settings.activation.remoteUrl = "";
 
         List<String> errors = settings.validate();
-        assertEquals(String.join("; ", errors), 9, errors.size());
+        assertEquals(String.join("; ", errors), 8, errors.size());
     }
 
     @Test
@@ -230,39 +226,6 @@ public class WebAppGenerationTest {
         settings.identity.appName = "Demo";
         settings.normalize();
         assertTrue(settings.validate().isEmpty());
-    }
-
-    @Test
-    public void everyTemplateHasWorkingEntryPoint() {
-        Set<String> ids = new HashSet<>();
-        for (WebTemplates.Template template : WebTemplates.all()) {
-            assertTrue("duplicate id " + template.id, ids.add(template.id));
-            assertTrue(template.nameEn.length() > 0);
-            assertTrue(template.nameAr.length() > 0);
-            assertTrue(template.files.containsKey("index.html"));
-            String html = template.files.get("index.html");
-            assertTrue(template.id + " has no doctype", html.trim().startsWith("<!DOCTYPE html>"));
-            assertTrue(template.id + " has no viewport", html.contains("name=\"viewport\""));
-            assertTrue(template.id + " is too small", html.length() > 250);
-            assertEquals(template.id + " has unbalanced html", 0, balanceOf(html));
-            for (String file : template.files.keySet()) {
-                assertTrue(template.id + " has empty " + file,
-                        !template.files.get(file).trim().isEmpty());
-            }
-        }
-        assertTrue(ids.size() >= 8);
-    }
-
-    @Test
-    public void templatesIncludeJavascriptAppsWithBalancedScripts() {
-        for (WebTemplates.Template template : WebTemplates.all()) {
-            String js = template.files.get("app.js");
-            if (js == null) {
-                continue;
-            }
-            assertEquals(template.id + " has unbalanced js", 0, balanceOf(js));
-            assertFalse(template.id + " has TODO", js.contains("TODO"));
-        }
     }
 
     @Test

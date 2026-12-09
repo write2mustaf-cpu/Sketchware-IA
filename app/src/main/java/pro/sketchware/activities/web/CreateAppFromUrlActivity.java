@@ -36,6 +36,7 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
 
     private TextInputLayout tilUrl;
     private TextInputLayout tilAppName;
+    private TextInputLayout tilPackage;
     private TextInputEditText etUrl;
     private TextInputEditText etAppName;
     private TextInputEditText etPackage;
@@ -45,19 +46,15 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        enableEdgeToEdgeNoContrast();
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_app_from_url);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
         toolbar.setNavigationOnClickListener(v -> finish());
 
         tilUrl = findViewById(R.id.til_url);
         tilAppName = findViewById(R.id.til_app_name);
+        tilPackage = findViewById(R.id.til_package);
         etUrl = findViewById(R.id.et_url);
         etAppName = findViewById(R.id.et_app_name);
         etPackage = findViewById(R.id.et_package);
@@ -81,6 +78,7 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
         hideKeyboard();
         tilUrl.setError(null);
         tilAppName.setError(null);
+        tilPackage.setError(null);
         String url;
         try {
             url = WebProjectStore.normalizeUrl(text(etUrl));
@@ -94,11 +92,17 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
             return;
         }
 
+        String packageName = text(etPackage).toLowerCase(java.util.Locale.ROOT);
+        if (!packageName.isEmpty() && !packageName.matches("^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$")) {
+            tilPackage.setError(getString(R.string.web_error_package_invalid));
+            return;
+        }
+
         WebProjectConfig config = new WebProjectConfig();
         config.mode = WebProjectConfig.MODE_URL;
         config.url = url;
         config.appName = appName;
-        config.packageName = text(etPackage);
+        config.packageName = packageName;
         config.allowNavigation = switchNavigation.isChecked();
 
         btnCreate.setEnabled(false);
@@ -159,10 +163,24 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
             iconPath = target.getAbsolutePath();
             ImageView preview = findViewById(R.id.img_icon);
             preview.setPadding(0, 0, 0, 0);
-            preview.setImageBitmap(BitmapFactory.decodeFile(iconPath));
+            preview.setImageBitmap(decodeSampled(iconPath, 192));
         } catch (Exception e) {
             SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
         }
+    }
+
+    private static android.graphics.Bitmap decodeSampled(String path, int maxSize) {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(path, options);
+        int sample = 1;
+        int largest = Math.max(options.outWidth, options.outHeight);
+        while (largest / sample > maxSize * 2) {
+            sample *= 2;
+        }
+        options.inJustDecodeBounds = false;
+        options.inSampleSize = sample;
+        return BitmapFactory.decodeFile(path, options);
     }
 
     private void hideKeyboard() {

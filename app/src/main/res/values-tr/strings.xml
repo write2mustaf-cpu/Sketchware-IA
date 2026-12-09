@@ -5024,6 +5024,7 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     <string name="web_open_editor">Düzenleyiciyi aç</string>
     <string name="web_done">Bitti</string>
     <string name="web_cancel">İptal</string>
+    <string name="web_canceling">İptal ediliyor…</string>
     <string name="web_error_url_required">Geçerli bir http veya https bağlantısı girin</string>
     <string name="web_error_name_required">Bir uygulama adı girin</string>
     <string name="web_error_create_failed">Proje oluşturulamadı: %1$s</string>
@@ -5046,4 +5047,20 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     <string name="web_copy_log">Günlüğü kopyala</string>
     <string name="web_log_missing">Derleme günlüğü bulunamadı</string>
     <string name="web_log_copied">Derleme günlüğü kopyalandı</string>
+    <string name="web_code_optional_section">Kod (isteğe bağlı)</string>
+    <string name="web_code_optional_hint">Bir alanı boş bırakırsanız hazır başlangıç dosyasıyla başlar. Tüm dosyaları daha sonra kod düzenleyicide düzenleyebilirsiniz.</string>
+    <string name="web_code_html_label">HTML (index.html)</string>
+    <string name="web_code_css_label">CSS (style.css)</string>
+    <string name="web_code_js_label">JavaScript (app.js)</string>
+    <string name="web_field_start_page">Başlangıç sayfası (isteğe bağlı)</string>
+    <string name="web_field_start_page_helper">Varsayılan: index.html</string>
+    <string name="web_create_open_editor">Oluştur ve düzenleyiciyi aç</string>
+    <string name="web_create_build_now">Oluştur ve APK derle</string>
+    <string name="web_error_package_invalid">Geçerli bir paket adı girin, örneğin com.example.app</string>
+    <string name="web_error_start_page_invalid">Başlangıç sayfası proje içindeki bir dosya olmalıdır</string>
+    <string name="web_editor_validate">Projeyi doğrula</string>
+    <string name="web_validate_ok">Sorun bulunamadı</string>
+    <string name="web_validate_issues">Sorunlar bulundu</string>
+    <string name="web_build_validation_failed">Derlemeden önce bu sorunları düzeltin:\n%1$s</string>
+    <string name="web_preview_title">Önizleme</string>
 </resources>

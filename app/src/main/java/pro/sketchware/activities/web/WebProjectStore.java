@@ -328,10 +328,14 @@ public class WebProjectStore {
             ZipEntry entry;
             while ((entry = zip.getNextEntry()) != null) {
                 String name = entry.getName().replace('\\', '/');
-                if (name.startsWith("__MACOSX/") || name.contains("../")) {
+                if (name.startsWith("/") || name.startsWith("__MACOSX/") || name.contains("../")) {
                     continue;
                 }
                 File target = new File(root, name);
+                String rootPath = root.getCanonicalPath() + File.separator;
+                if (!target.getCanonicalPath().startsWith(rootPath)) {
+                    continue;
+                }
                 if (entry.isDirectory()) {
                     FileUtil.makeDir(target.getAbsolutePath());
                     continue;
@@ -357,8 +361,12 @@ public class WebProjectStore {
     }
 
     public static String startPageOrDefault(String scId, WebProjectConfig config) {
-        String page = config.startPage == null ? "" : config.startPage.trim();
-        if (!page.isEmpty() && new File(WebProjectConfig.wwwDir(scId), page).isFile()) {
+        String page = config.startPage == null ? "" : config.startPage.trim().replace('\\', '/');
+        while (page.startsWith("/")) {
+            page = page.substring(1);
+        }
+        if (!page.isEmpty() && !page.contains("..")
+                && new File(WebProjectConfig.wwwDir(scId), page).isFile()) {
             return page;
         }
         if (new File(WebProjectConfig.wwwDir(scId), "index.html").isFile()) {

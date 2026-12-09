@@ -5021,6 +5021,7 @@ ACTION_VIEW
     <string name="web_open_editor">एडिटर खोलें</string>
     <string name="web_done">पूर्ण</string>
     <string name="web_cancel">रद्द करें</string>
+    <string name="web_canceling">रद्द किया जा रहा है…</string>
     <string name="web_error_url_required">मान्य http या https लिंक दर्ज करें</string>
     <string name="web_error_name_required">ऐप का नाम दर्ज करें</string>
     <string name="web_error_create_failed">प्रोजेक्ट नहीं बनाया जा सका: %1$s</string>
@@ -5043,4 +5044,20 @@ ACTION_VIEW
     <string name="web_copy_log">लॉग कॉपी करें</string>
     <string name="web_log_missing">बिल्ड लॉग नहीं मिला</string>
     <string name="web_log_copied">बिल्ड लॉग कॉपी हो गया</string>
+    <string name="web_code_optional_section">कोड (वैकल्पिक)</string>
+    <string name="web_code_optional_hint">किसी फ़ील्ड को खाली छोड़ें ताकि तैयार स्टार्टर फ़ाइल से शुरू हो। आप बाद में कोड एडिटर में हर फ़ाइल संपादित कर सकते हैं।</string>
+    <string name="web_code_html_label">HTML (index.html)</string>
+    <string name="web_code_css_label">CSS (style.css)</string>
+    <string name="web_code_js_label">JavaScript (app.js)</string>
+    <string name="web_field_start_page">स्टार्ट पेज (वैकल्पिक)</string>
+    <string name="web_field_start_page_helper">डिफ़ॉल्ट: index.html</string>
+    <string name="web_create_open_editor">बनाएं और एडिटर खोलें</string>
+    <string name="web_create_build_now">बनाएं और APK बिल्ड करें</string>
+    <string name="web_error_package_invalid">मान्य पैकेज नाम दर्ज करें, उदाहरण com.example.app</string>
+    <string name="web_error_start_page_invalid">स्टार्ट पेज प्रोजेक्ट के अंदर एक फ़ाइल होनी चाहिए</string>
+    <string name="web_editor_validate">प्रोजेक्ट जाँचें</string>
+    <string name="web_validate_ok">कोई समस्या नहीं मिली</string>
+    <string name="web_validate_issues">समस्याएँ मिलीं</string>
+    <string name="web_build_validation_failed">बिल्ड से पहले इन समस्याओं को ठीक करें:\n%1$s</string>
+    <string name="web_preview_title">पूर्वावलोकन</string>
 </resources>

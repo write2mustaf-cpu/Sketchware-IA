@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
 
     private static final int REQUEST_FILE_CHOOSER = 4711;
     private static final int REQUEST_WEB_PERMISSIONS = 4712;
+    private static final int REQUEST_LOCATION_PERMISSION = 4713;
     private static final String PREFS = "web_app";
 
     private WebView webView;
@@ -62,9 +63,12 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private ValueCallback<Uri[]> fileCallback;
     private PermissionRequest pendingPermissionRequest;
+    private String pendingGeoOrigin;
+    private GeolocationPermissions.Callback pendingGeoCallback;
     private WebMusicPlayer musicPlayer;
     private boolean pageFailed;
     private boolean initialLoadDone;
+    private String failedUrl;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -77,11 +81,22 @@ public class MainActivity extends Activity {
         int musicId = getResources().getIdentifier("web_music", "raw", getPackageName());
         if (WebConfig.MUSIC && musicId != 0) {
             musicPlayer = new WebMusicPlayer(this, musicId);
-            musicPlayer.start();
+            if (WebConfig.MUSIC_START_ON_LAUNCH) {
+                musicPlayer.start();
+            }
         }
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
             initialLoadDone = true;
+            WebActivation.ensure(this, () -> {
+                if (isFinishing()) {
+                    return;
+                }
+                setContentView(root);
+                if (!isOnline()) {
+                    showOfflinePage();
+                }
+            });
             return;
         }
         runStartupFlow();
@@ -132,8 +147,8 @@ public class MainActivity extends Activity {
         if (WebConfig.KEEP_SCREEN_ON) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
-        getWindow().setStatusBarColor(getColor(R.color.web_status_bar));
-        getWindow().setNavigationBarColor(getColor(R.color.web_navigation_bar));
+        getWindow().setStatusBarColor(getResources().getColor(R.color.web_status_bar));
+        getWindow().setNavigationBarColor(getResources().getColor(R.color.web_navigation_bar));
         if (Build.VERSION.SDK_INT >= 23) {
             int flags = getWindow().getDecorView().getSystemUiVisibility();
             if (getResources().getBoolean(R.bool.web_light_status_icons)) {
@@ -153,7 +168,7 @@ public class MainActivity extends Activity {
 
     private void buildLayout() {
         root = new FrameLayout(this);
-        root.setBackgroundColor(getColor(R.color.web_background));
+        root.setBackgroundColor(getResources().getColor(R.color.web_background));
 
         webView = new WebView(this);
         webView.setLayoutParams(new FrameLayout.LayoutParams(
@@ -236,14 +251,20 @@ public class MainActivity extends Activity {
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) {
                     pageFailed = true;
+                    failedUrl = request.getUrl().toString();
                     showErrorPage();
                 }
             }
 
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                pageFailed = true;
-                showErrorPage();
+                // The deprecated callback also fires for subresources; only replace the main page.
+                String current = view.getUrl();
+                if (failingUrl == null || current == null || failingUrl.equals(current)) {
+                    pageFailed = true;
+                    failedUrl = failingUrl;
+                    showErrorPage();
+                }
             }
 
             @Override
@@ -310,11 +331,22 @@ public class MainActivity extends Activity {
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin,
                                                            GeolocationPermissions.Callback callback) {
-                if (WebConfig.PERM_LOCATION && checkSelfPermissionGranted("android.permission.ACCESS_FINE_LOCATION")) {
-                    callback.invoke(origin, true, false);
-                } else {
+                if (!WebConfig.PERM_LOCATION) {
                     callback.invoke(origin, false, false);
+                    return;
                 }
+                if (checkSelfPermissionGranted("android.permission.ACCESS_FINE_LOCATION")) {
+                    callback.invoke(origin, true, false);
+                    return;
+                }
+                if (Build.VERSION.SDK_INT >= 23) {
+                    pendingGeoOrigin = origin;
+                    pendingGeoCallback = callback;
+                    requestPermissions(new String[]{"android.permission.ACCESS_FINE_LOCATION"},
+                            REQUEST_LOCATION_PERMISSION);
+                    return;
+                }
+                callback.invoke(origin, false, false);
             }
 
             @Override
@@ -416,6 +448,10 @@ public class MainActivity extends Activity {
             return false;
         }
         String lower = url.toLowerCase(Locale.ROOT);
+        if (lower.startsWith("sketchware-retry:")) {
+            retryNow();
+            return true;
+        }
         if (lower.startsWith("http://") || lower.startsWith("https://")) {
             if (isInternalHost(url)) {
                 return false;
@@ -503,18 +539,41 @@ public class MainActivity extends Activity {
     }
 
     private void loadStartUrl() {
-        String url = WebConfig.START_URL;
-        if (WebConfig.RESTORE_LAST_PAGE) {
+        String url = deepLinkUrl();
+        if (url == null && WebConfig.RESTORE_LAST_PAGE) {
             String saved = getSharedPreferences(PREFS, MODE_PRIVATE).getString("last_url", "");
-            if (saved != null && !saved.isEmpty() && saved.startsWith("http")) {
+            if (saved != null && !saved.isEmpty()
+                    && (saved.startsWith("http") || saved.startsWith("file:"))) {
                 url = saved;
             }
+        }
+        if (url == null) {
+            url = WebConfig.START_URL;
         }
         loadUrl(url);
     }
 
+    private String deepLinkUrl() {
+        Intent intent = getIntent();
+        Uri data = intent == null ? null : intent.getData();
+        if (data == null) {
+            return null;
+        }
+        String url = data.toString();
+        if (!url.startsWith("http")) {
+            return null;
+        }
+        if (!WebConfig.DEEP_LINK_HOST.isEmpty()) {
+            String host = data.getHost();
+            if (host == null || !host.equalsIgnoreCase(WebConfig.DEEP_LINK_HOST)) {
+                return null;
+            }
+        }
+        return url;
+    }
+
     private void rememberLastUrl(String url) {
-        if (url != null && url.startsWith("http")) {
+        if (url != null && !url.isEmpty() && !url.startsWith("about:")) {
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString("last_url", url).apply();
         }
     }
@@ -529,19 +588,18 @@ public class MainActivity extends Activity {
     }
 
     private void showOfflinePage() {
-        if (WebConfig.CUSTOM_OFFLINE) {
-            webView.loadDataWithBaseURL(null,
-                    messageHtml(WebConfig.OFFLINE_TITLE, WebConfig.OFFLINE_MESSAGE), "text/html", "UTF-8", null);
-        } else {
-            Toast.makeText(this, WebConfig.OFFLINE_TITLE, Toast.LENGTH_LONG).show();
-        }
+        failedUrl = null;
+        String title = WebConfig.CUSTOM_OFFLINE ? WebConfig.OFFLINE_TITLE : "You are offline";
+        String message = WebConfig.CUSTOM_OFFLINE ? WebConfig.OFFLINE_MESSAGE
+                : "Check your internet connection and try again.";
+        webView.loadDataWithBaseURL(null, messageHtml(title, message), "text/html", "UTF-8", null);
     }
 
     private void showErrorPage() {
-        if (WebConfig.CUSTOM_ERROR) {
-            webView.loadDataWithBaseURL(null,
-                    messageHtml(WebConfig.ERROR_TITLE, WebConfig.ERROR_MESSAGE), "text/html", "UTF-8", null);
-        }
+        String title = WebConfig.CUSTOM_ERROR ? WebConfig.ERROR_TITLE : "Something went wrong";
+        String message = WebConfig.CUSTOM_ERROR ? WebConfig.ERROR_MESSAGE
+                : "The page could not be loaded. Check the address and try again.";
+        webView.loadDataWithBaseURL(null, messageHtml(title, message), "text/html", "UTF-8", null);
     }
 
     private String messageHtml(String title, String message) {
@@ -552,7 +610,9 @@ public class MainActivity extends Activity {
                 + "p{opacity:.8;line-height:1.7;margin:0 0 18px}"
                 + "button{padding:12px 22px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:1rem}"
                 + "</style></head><body><div><h1>" + escapeHtml(title) + "</h1><p>" + escapeHtml(message) + "</p>"
-                + "<button onclick=\"location.reload()\">Retry</button></div></body></html>";
+                + "<a href=\"sketchware-retry://retry\" style=\"display:inline-block;padding:12px 22px;"
+                + "border-radius:12px;background:#2563eb;color:#fff;text-decoration:none\">Retry</a>"
+                + "</div></body></html>";
     }
 
     private String escapeHtml(String value) {
@@ -584,7 +644,7 @@ public class MainActivity extends Activity {
             return true;
         }
         if (host == null) {
-            return true;
+            return false;
         }
         for (String excluded : WebConfig.TRANSLATE_EXCLUDED) {
             if (excluded != null && !excluded.trim().isEmpty()
@@ -685,6 +745,14 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_LOCATION_PERMISSION && pendingGeoCallback != null) {
+            boolean granted = grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+            pendingGeoCallback.invoke(pendingGeoOrigin, granted, false);
+            pendingGeoOrigin = null;
+            pendingGeoCallback = null;
+            return;
+        }
         if (requestCode == REQUEST_WEB_PERMISSIONS && pendingPermissionRequest != null) {
             boolean granted = true;
             for (int result : grantResults) {
@@ -724,6 +792,23 @@ public class MainActivity extends Activity {
         fileCallback = null;
     }
 
+    private void retryNow() {
+        if (isFinishing() || webView == null) {
+            return;
+        }
+        if (!isOnline()) {
+            showOfflinePage();
+            return;
+        }
+        if (failedUrl != null && !failedUrl.isEmpty() && !failedUrl.startsWith("data:")) {
+            String target = failedUrl;
+            failedUrl = null;
+            loadUrl(target);
+        } else {
+            loadStartUrl();
+        }
+    }
+
     private void showSplash(Runnable onFinished) {
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         if (!WebConfig.SPLASH_EVERY_LAUNCH && prefs.getBoolean("splash_shown", false)) {
@@ -731,7 +816,7 @@ public class MainActivity extends Activity {
             return;
         }
         FrameLayout overlay = new FrameLayout(this);
-        overlay.setBackgroundColor(getColor(R.color.web_splash_background));
+        overlay.setBackgroundColor(getResources().getColor(R.color.web_splash_background));
         overlay.setClickable(true);
 
         int videoId = getResources().getIdentifier("web_splash_video", "raw", getPackageName());
@@ -779,7 +864,7 @@ public class MainActivity extends Activity {
         if (!WebConfig.SPLASH_TITLE.isEmpty()) {
             TextView title = new TextView(this);
             title.setText(WebConfig.SPLASH_TITLE);
-            title.setTextColor(getColor(R.color.web_splash_text));
+            title.setTextColor(getResources().getColor(R.color.web_splash_text));
             title.setTextSize(20f);
             title.setTypeface(Typeface.DEFAULT_BOLD);
             title.setGravity(Gravity.CENTER);
@@ -881,6 +966,10 @@ public class MainActivity extends Activity {
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK && webView != null) {
+            if ("exit".equals(WebConfig.BACK_BEHAVIOR)) {
+                finish();
+                return true;
+            }
             if (webView.canGoBack()) {
                 webView.goBack();
                 return true;

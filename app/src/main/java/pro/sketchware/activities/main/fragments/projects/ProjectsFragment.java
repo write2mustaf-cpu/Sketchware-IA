@@ -23,7 +23,6 @@ import androidx.appcompat.widget.SearchView;
 import androidx.core.view.MenuProvider;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.widget.NestedScrollView;
-import androidx.recyclerview.widget.DiffUtil;
 
 import com.besome.sketch.adapters.ProjectsAdapter;
 import com.besome.sketch.design.DesignActivity;
@@ -38,7 +37,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.stream.IntStream;
 
 import pro.sketchware.editor.StoragePermissionFragment;
 import pro.sketchware.core.PreferenceStore;
@@ -66,15 +64,15 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
                 String sc_id = data.getStringExtra("sc_id");
                 if (data.getBooleanExtra("is_new", false)) {
                     String projectKind = data.getStringExtra(MyProjectSettingActivity.EXTRA_PROJECT_KIND);
-                    if (RecentProjectsRegistry.PROJECT_KIND_GAME_2D.equals(projectKind)) {
+                    if (RecentProjectsRegistry.PROJECT_KIND_GAME_3D.equals(projectKind)) {
+                        toGame3DEditor(sc_id);
+                    } else if (RecentProjectsRegistry.PROJECT_KIND_GAME_2D.equals(projectKind)) {
                         toGameEngineActivity(sc_id);
                     } else if (!RecentProjectsRegistry.PROJECT_KIND_ANDROID_STUDIO.equals(projectKind)) {
                         toDesignActivity(sc_id);
                     }
-                    addProject(sc_id);
-                } else {
-                    updateProject(sc_id);
                 }
+                refreshProjectsList();
                 if (getActivity() instanceof MainActivity) {
                     ((MainActivity) getActivity()).refreshChatProjectsList();
                 }
@@ -104,6 +102,12 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         intent.putExtra("sc_id", sc_id);
         intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
         requireActivity().startActivity(intent);
+    }
+
+    public void toGame3DEditor(String scId) {
+        Intent intent = new Intent(requireContext(), pro.sketchware.activities.game3d.Game3DEditorActivity.class);
+        intent.putExtra("sc_id", scId);
+        startActivity(intent);
     }
 
     public void toGameEngineActivity(String sc_id) {
@@ -160,8 +164,8 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        binding = null; // avoid memory leaks
-
+        binding = null;
+        projectsAdapter = null;
     }
 
     @Override
@@ -258,6 +262,10 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
                 toProjectSettingsActivity(RecentProjectsRegistry.PROJECT_KIND_GAME_2D);
             });
         }
+        dialogView.findViewById(R.id.project_type_game_3d).setOnClickListener(v -> {
+            dialog.dismiss();
+            toProjectSettingsActivity(RecentProjectsRegistry.PROJECT_KIND_GAME_3D);
+        });
         dialog.show();
     }
 
@@ -283,62 +291,36 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     }
 
     public void refreshProjectsList() {
-        // Check if the fragment is still attached to the activity
-
-        if (!isAdded()) return;
-
-        // Don't load project list without having permissions
+        Activity host = getActivity();
+        MyprojectsBinding currentView = binding;
+        ProjectsAdapter adapter = projectsAdapter;
+        if (host == null || currentView == null || adapter == null || !isAdded()) return;
 
         if (!c()) {
-            if (binding.swipeRefresh.isRefreshing()) binding.swipeRefresh.setRefreshing(false);
-            ((MainActivity) requireActivity()).s(); // ask for permissions
-
+            currentView.swipeRefresh.setRefreshing(false);
+            if (host instanceof MainActivity mainActivity) {
+                mainActivity.s();
+            }
             return;
         }
 
+        int sortBy = preference.d("sortBy");
+        String pinnedId = preference.a("pinnedProject", "-1");
         executorService.execute(() -> {
             List<HashMap<String, Object>> loadedProjects = RecentProjectsRegistry.a();
-            loadedProjects.sort(new ProjectComparator(preference.d("sortBy"),preference.a("pinnedProject", "-1")));
-
-            DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(projectsList, loadedProjects));
-
-            requireActivity().runOnUiThread(() -> {
-                if (binding.swipeRefresh.isRefreshing()) binding.swipeRefresh.setRefreshing(false);
-                if (binding.loadingContainer.getVisibility() == View.VISIBLE) {
-                    binding.loadingContainer.setVisibility(View.GONE);
-                    binding.myprojects.setVisibility(View.VISIBLE);
+            loadedProjects.sort(new ProjectComparator(sortBy, pinnedId));
+            host.runOnUiThread(() -> {
+                // The request can finish after this fragment's old view has been destroyed.
+                if (binding != currentView || projectsAdapter != adapter || host.isFinishing()) return;
+                currentView.swipeRefresh.setRefreshing(false);
+                if (currentView.loadingContainer.getVisibility() == View.VISIBLE) {
+                    currentView.loadingContainer.setVisibility(View.GONE);
+                    currentView.myprojects.setVisibility(View.VISIBLE);
                 }
                 projectsList.clear();
                 projectsList.addAll(loadedProjects);
-                diffResult.dispatchUpdatesTo(projectsAdapter);
-                projectsAdapter.filterData(searchQuery);
+                adapter.filterData(searchQuery);
             });
-        });
-    }
-
-    private void addProject(String sc_id) {
-        executorService.execute(() -> {
-            HashMap<String, Object> newProject = RecentProjectsRegistry.b(sc_id);
-            if (newProject != null) {
-                requireActivity().runOnUiThread(() -> {
-                    projectsList.add(0, newProject);
-                    projectsAdapter.notifyDataSetChanged();
-                    binding.myprojects.scrollToPosition(0);
-                });
-            }
-        });
-    }
-
-    private void updateProject(String sc_id) {
-        executorService.execute(() -> {
-            HashMap<String, Object> updatedProject = RecentProjectsRegistry.b(sc_id);
-            if (updatedProject != null) {
-                int index = IntStream.range(0, projectsList.size()).filter(i -> projectsList.get(i).get("sc_id").equals(sc_id)).findFirst().orElse(-1);
-                if (index != -1) {
-                    projectsList.set(index, updatedProject);
-                    requireActivity().runOnUiThread(() -> projectsAdapter.notifyDataSetChanged());
-                }
-            }
         });
     }
 
@@ -385,39 +367,5 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         });
         dialog.setNegativeButton(R.string.common_word_cancel, null);
         dialog.show();
-    }
-
-    private static class ProjectDiffCallback extends DiffUtil.Callback {
-        private final List<HashMap<String, Object>> oldList;
-        private final List<HashMap<String, Object>> newList;
-
-        public ProjectDiffCallback(List<HashMap<String, Object>> oldList, List<HashMap<String, Object>> newList) {
-            this.oldList = oldList;
-            this.newList = newList;
-        }
-
-        @Override
-        public int getOldListSize() {
-            return oldList.size();
-        }
-
-        @Override
-        public int getNewListSize() {
-            return newList.size();
-        }
-
-        @Override
-        public boolean areItemsTheSame(int oldItemPosition, int newItemPosition) {
-            String oldId = (String) oldList.get(oldItemPosition).get("sc_id");
-            String newId = (String) newList.get(newItemPosition).get("sc_id");
-            return oldId.equals(newId);
-        }
-
-        @Override
-        public boolean areContentsTheSame(int oldItemPosition, int newItemPosition) {
-            HashMap<String, Object> oldItem = oldList.get(oldItemPosition);
-            HashMap<String, Object> newItem = newList.get(newItemPosition);
-            return oldItem.equals(newItem);
-        }
     }
 }

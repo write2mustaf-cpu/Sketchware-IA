@@ -205,6 +205,8 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
             }
             if (isAndroidStudioProject()) {
                 binding.toolbar.setTitle(Helper.getResString(R.string.ui_new_android_studio_project));
+            } else if (RecentProjectsRegistry.PROJECT_KIND_GAME_3D.equals(projectKind)) {
+                binding.toolbar.setTitle(Helper.getResString(R.string.project_type_game_3d));
             } else if (isGameProject()) {
                 binding.toolbar.setTitle(Helper.getResString(R.string.project_type_game_2d));
             }
@@ -628,6 +630,9 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
         if (RecentProjectsRegistry.PROJECT_KIND_GAME_2D.equals(value)) {
             return RecentProjectsRegistry.PROJECT_KIND_GAME_2D;
         }
+        if (RecentProjectsRegistry.PROJECT_KIND_GAME_3D.equals(value)) {
+            return RecentProjectsRegistry.PROJECT_KIND_GAME_3D;
+        }
         return RecentProjectsRegistry.PROJECT_KIND_SKETCHWARE;
     }
 
@@ -1021,10 +1026,21 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                         saveError = getString(R.string.ui_failed_to_create_studio_project) + e.getMessage();
                     }
                 } else {
-                    RecentProjectsRegistry.a(sc_id, data);
+                    boolean isGame3D = RecentProjectsRegistry.PROJECT_KIND_GAME_3D.equals(projectKind);
+                    if (isGame3D) {
+                        try {
+                            RecentProjectsRegistry.createGame3DProject(sc_id, data,
+                                    getString(R.string.game_3d_scene_default));
+                        } catch (IOException | RuntimeException failure) {
+                            saveError = "Falha ao criar o projeto 3D: " + failure.getMessage();
+                            return;
+                        }
+                    } else {
+                        RecentProjectsRegistry.a(sc_id, data);
+                    }
                     updateProjectResourcesContents(data);
                     WorkspacePathManager.a(getApplicationContext(), sc_id);
-                    new FileCryptoUtils().b(WorkspacePathManager.b(sc_id));
+                    if (!isGame3D) new FileCryptoUtils().b(WorkspacePathManager.b(sc_id));
                     ProjectSettings projectSettings = new ProjectSettings(sc_id);
                     projectSettings.setValue(ProjectSettings.SETTING_NEW_XML_COMMAND, ProjectSettings.SETTING_GENERIC_VALUE_TRUE);
                     projectSettings.setValue(ProjectSettings.SETTING_ENABLE_VIEWBINDING, ProjectSettings.SETTING_GENERIC_VALUE_TRUE);

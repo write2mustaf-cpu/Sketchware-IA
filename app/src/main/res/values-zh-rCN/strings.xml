@@ -4941,4 +4941,31 @@ ACTION_VIEW
     <plurals name="about_date_years_ago">
         <item quantity="other">%d 年前</item>
     </plurals>
+
+    <plurals name="common_more_count">
+        <item quantity="zero">+ 另外 %1$d 个</item>
+        <item quantity="one">+ 另外 %1$d 个</item>
+        <item quantity="two">+ 另外 %1$d 个</item>
+        <item quantity="few">+ 另外 %1$d 个</item>
+        <item quantity="many">+ 另外 %1$d 个</item>
+        <item quantity="other">+ 另外 %1$d 个</item>
+    </plurals>
+    <string name="make_block_parameter_hint">参数</string>
+
+    <plurals name="ai_layout_generator_failed_after_attempts">
+        <item quantity="zero">AI 布局经过 %1$d 次修正后仍存在问题：</item>
+        <item quantity="one">AI 布局经过 %1$d 次修正后仍存在问题：</item>
+        <item quantity="two">AI 布局经过 %1$d 次修正后仍存在问题：</item>
+        <item quantity="few">AI 布局经过 %1$d 次修正后仍存在问题：</item>
+        <item quantity="many">AI 布局经过 %1$d 次修正后仍存在问题：</item>
+        <item quantity="other">AI 布局经过 %1$d 次修正后仍存在问题：</item>
+    </plurals>
+    <plurals name="ai_layout_generator_more_errors">
+        <item quantity="zero">… 另有 %1$d 个</item>
+        <item quantity="one">… 另有 %1$d 个</item>
+        <item quantity="two">… 另有 %1$d 个</item>
+        <item quantity="few">… 另有 %1$d 个</item>
+        <item quantity="many">… 另有 %1$d 个</item>
+        <item quantity="other">… 另有 %1$d 个</item>
+    </plurals>
 </resources>

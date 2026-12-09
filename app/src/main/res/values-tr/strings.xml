@@ -4977,4 +4977,31 @@ Kanal oluşturmak için +\'ya dokunun.</string>
         <item quantity="one">%d yıl önce</item>
         <item quantity="other">%d yıl önce</item>
     </plurals>
+
+    <plurals name="common_more_count">
+        <item quantity="zero">+ %1$d daha</item>
+        <item quantity="one">+ %1$d daha</item>
+        <item quantity="two">+ %1$d daha</item>
+        <item quantity="few">+ %1$d daha</item>
+        <item quantity="many">+ %1$d daha</item>
+        <item quantity="other">+ %1$d daha</item>
+    </plurals>
+    <string name="make_block_parameter_hint">Parametre</string>
+
+    <plurals name="ai_layout_generator_failed_after_attempts">
+        <item quantity="zero">Yapay zeka düzeni %1$d düzeltmeden sonra hâlâ sorunlar içeriyor:</item>
+        <item quantity="one">Yapay zeka düzeni %1$d düzeltmeden sonra hâlâ sorunlar içeriyor:</item>
+        <item quantity="two">Yapay zeka düzeni %1$d düzeltmeden sonra hâlâ sorunlar içeriyor:</item>
+        <item quantity="few">Yapay zeka düzeni %1$d düzeltmeden sonra hâlâ sorunlar içeriyor:</item>
+        <item quantity="many">Yapay zeka düzeni %1$d düzeltmeden sonra hâlâ sorunlar içeriyor:</item>
+        <item quantity="other">Yapay zeka düzeni %1$d düzeltmeden sonra hâlâ sorunlar içeriyor:</item>
+    </plurals>
+    <plurals name="ai_layout_generator_more_errors">
+        <item quantity="zero">… %1$d daha</item>
+        <item quantity="one">… %1$d daha</item>
+        <item quantity="two">… %1$d daha</item>
+        <item quantity="few">… %1$d daha</item>
+        <item quantity="many">… %1$d daha</item>
+        <item quantity="other">… %1$d daha</item>
+    </plurals>
 </resources>

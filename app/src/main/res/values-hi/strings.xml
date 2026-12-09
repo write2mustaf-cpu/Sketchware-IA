@@ -4973,4 +4973,31 @@ ACTION_VIEW
         <item quantity="one">%d वर्ष पहले</item>
         <item quantity="other">%d वर्ष पहले</item>
     </plurals>
+
+    <plurals name="common_more_count">
+        <item quantity="zero">+ %1$d और</item>
+        <item quantity="one">+ %1$d और</item>
+        <item quantity="two">+ %1$d और</item>
+        <item quantity="few">+ %1$d और</item>
+        <item quantity="many">+ %1$d और</item>
+        <item quantity="other">+ %1$d और</item>
+    </plurals>
+    <string name="make_block_parameter_hint">पैरामीटर</string>
+
+    <plurals name="ai_layout_generator_failed_after_attempts">
+        <item quantity="zero">AI लेआउट में %1$d सुधारों के बाद भी समस्याएँ हैं:</item>
+        <item quantity="one">AI लेआउट में %1$d सुधारों के बाद भी समस्याएँ हैं:</item>
+        <item quantity="two">AI लेआउट में %1$d सुधारों के बाद भी समस्याएँ हैं:</item>
+        <item quantity="few">AI लेआउट में %1$d सुधारों के बाद भी समस्याएँ हैं:</item>
+        <item quantity="many">AI लेआउट में %1$d सुधारों के बाद भी समस्याएँ हैं:</item>
+        <item quantity="other">AI लेआउट में %1$d सुधारों के बाद भी समस्याएँ हैं:</item>
+    </plurals>
+    <plurals name="ai_layout_generator_more_errors">
+        <item quantity="zero">… %1$d और</item>
+        <item quantity="one">… %1$d और</item>
+        <item quantity="two">… %1$d और</item>
+        <item quantity="few">… %1$d और</item>
+        <item quantity="many">… %1$d और</item>
+        <item quantity="other">… %1$d और</item>
+    </plurals>
 </resources>

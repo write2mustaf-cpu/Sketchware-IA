@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import pro.sketchware.R;
 import pro.sketchware.SketchApplication;
 import pro.sketchware.ia.layout.LayoutComponentRegistry;
 import pro.sketchware.ia.layout.LayoutProjectContext;
@@ -85,9 +86,13 @@ public final class GeradorDeLayout {
             answer = service.sendTextMessage(model.providerId, model.modelName, system,
                     user + "\n\n" + LayoutPrompts.repair(answer, errors), images);
         }
-        StringBuilder message = new StringBuilder("The AI layout still had problems after " + MAX_REPAIR_ATTEMPTS + " corrections:");
+        StringBuilder message = new StringBuilder(
+                context.getResources().getQuantityString(
+                        R.plurals.ai_layout_generator_failed_after_attempts, MAX_REPAIR_ATTEMPTS, MAX_REPAIR_ATTEMPTS));
         for (int i = 0; i < Math.min(errors.size(), 6); i++) message.append("\n• ").append(errors.get(i));
-        if (errors.size() > 6) message.append("\n• … ").append(errors.size() - 6).append(" more");
+        if (errors.size() > 6) message.append("\n• ")
+                    .append(context.getResources().getQuantityString(
+                            R.plurals.ai_layout_generator_more_errors, errors.size() - 6, errors.size() - 6));
         throw new IOException(message.toString());
     }
 

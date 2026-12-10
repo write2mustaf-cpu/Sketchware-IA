@@ -1,5 +1,6 @@
 package pro.sketchware;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -31,10 +32,12 @@ public class LuxeUiResourcesTest {
         String styles = Files.readString(Path.of("src/main/res/values/button_styles.xml"));
         assertTrue(styles.contains("<item name=\"android:minHeight\">58dp</item>"));
         assertTrue(styles.contains("<item name=\"android:textSize\">17sp</item>"));
-        assertTrue(styles.contains("@drawable/bg_btn_primary"));
-        assertTrue(styles.contains("@drawable/bg_btn_secondary"));
-        assertTrue(styles.contains("@drawable/bg_btn_danger"));
-        assertTrue(styles.contains("@drawable/bg_btn_success"));
+        assertTrue(styles.contains("<item name=\"backgroundTint\">@color/luxe_accent_end</item>"));
+        assertTrue(styles.contains("<item name=\"backgroundTint\">@color/luxe_accent_soft</item>"));
+        assertTrue(styles.contains("@color/luxe_danger_end"));
+        assertTrue(styles.contains("@color/luxe_success_end"));
+        assertFalse(styles.contains("android:background\">@drawable/bg_btn_primary"));
+        assertFalse(styles.contains("android:background\">@drawable/bg_btn_secondary"));
     }
 
     @Test

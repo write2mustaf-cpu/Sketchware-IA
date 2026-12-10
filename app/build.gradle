@@ -157,6 +157,7 @@ android {
     testOptions {
         // JVM unit tests (the chat engine logs through android.util.Log)
         unitTests.returnDefaultValues = true
+        unitTests.includeAndroidResources = true
     }
 
     buildFeatures {
@@ -242,6 +243,7 @@ dependencies {
     coreLibraryDesugaring libs.desugar.jdk.libs.nio
     testImplementation libs.junit
     testImplementation libs.json
+    testImplementation "org.robolectric:robolectric:4.16.1"
 }
 
 tasks.register('createMockGoogleServices') {
@@ -295,3 +297,20 @@ tasks.register('createMockGoogleServices') {
 }
 
 preBuild.dependsOn createMockGoogleServices
+
+// base_libs.jar and the bundled apksigner jar contain old ASM and Conscrypt classes.
+// Robolectric needs the modern ASM jars first, and the host JVM cannot load Conscrypt's native lib.
+configurations.matching { it.name == 'debugUnitTestRuntimeClasspath' }.configureEach {
+    exclude group: 'org.conscrypt', module: 'conscrypt-openjdk-uber'
+}
+
+tasks.withType(Test).configureEach {
+    doFirst {
+        def asmJars = configurations.debugUnitTestRuntimeClasspath.files
+                .findAll { it.name.startsWith('asm-') }
+                .sort { a, b -> a.name <=> b.name }
+        if (!asmJars.isEmpty()) {
+            classpath = files(asmJars) + classpath
+        }
+    }
+}

@@ -20,6 +20,7 @@ import android.util.Log;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewParent;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.animation.DecelerateInterpolator;
@@ -171,6 +172,17 @@ public final class LuxeUi {
         return false;
     }
 
+    private static boolean isInsideButtonGroup(View view) {
+        ViewParent parent = view.getParent();
+        while (parent != null) {
+            if (parent instanceof com.google.android.material.button.MaterialButtonGroup) {
+                return true;
+            }
+            parent = parent.getParent();
+        }
+        return false;
+    }
+
     private static void decorateButton(MaterialButton button) {
         if (button.getTag(R.id.luxe_decorated) != null) {
             button.setAlpha(button.isEnabled() ? 1f : 0.55f);
@@ -179,7 +191,15 @@ public final class LuxeUi {
         button.setTag(R.id.luxe_decorated, Boolean.TRUE);
 
         int kind = resolveKind(button);
-        button.setBackgroundResource(buttonBackground(kind, button.getContext()));
+        if (isInsideButtonGroup(button)) {
+            // MaterialButtonGroup reads each child's ShapeAppearance while adding it, so a
+            // custom drawable here would make a later addView throw.
+            button.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(
+                    button.getContext(), kind == KIND_SECONDARY || kind == KIND_ICON
+                            ? R.color.luxe_accent_soft : R.color.luxe_accent_end)));
+        } else {
+            button.setBackgroundResource(buttonBackground(kind, button.getContext()));
+        }
         button.setStrokeWidth(0);
         button.setCornerRadius(dp(button.getContext(), 100));
         button.setAllCaps(false);

@@ -3,6 +3,7 @@ package com.besome.sketch.help;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.core.graphics.Insets;
@@ -10,8 +11,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.SwitchPreferenceCompat;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.BaseTransientBottomBar;
+import com.google.android.material.snackbar.Snackbar;
 
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -71,6 +76,35 @@ public class SystemSettingActivity extends BaseAppCompatActivity {
             if (diagnostics != null) {
                 diagnostics.setOnPreferenceClickListener(preference -> {
                     startActivity(new Intent(requireContext(), DiagnosticsActivity.class));
+                    return true;
+                });
+            }
+
+            for (String key : new String[]{"P12I0", "P12I2"}) {
+                SwitchPreferenceCompat switchPreference = findPreference(key);
+                if (switchPreference != null) {
+                    switchPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+                        Snackbar.make(requireView(), R.string.settings_saved,
+                                BaseTransientBottomBar.LENGTH_SHORT).show();
+                        return true;
+                    });
+                }
+            }
+
+            Preference reset = findPreference("reset-system-settings");
+            if (reset != null) {
+                reset.setOnPreferenceClickListener(preference -> {
+                    new MaterialAlertDialogBuilder(requireContext())
+                            .setTitle(R.string.settings_reset_system_settings)
+                            .setMessage(R.string.settings_reset_system_settings_description)
+                            .setNegativeButton(R.string.common_word_cancel, null)
+                            .setPositiveButton(R.string.settings_reset_system_settings, (dialog, which) -> {
+                                getPreferenceManager().getSharedPreferences().edit().clear().apply();
+                                Toast.makeText(requireContext(), R.string.settings_system_reset_done,
+                                        Toast.LENGTH_SHORT).show();
+                                requireActivity().recreate();
+                            })
+                            .show();
                     return true;
                 });
             }

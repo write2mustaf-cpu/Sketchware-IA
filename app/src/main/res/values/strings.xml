@@ -5126,6 +5126,8 @@ Tap + to create a channel.</string>
         <item quantity="other">%d years ago</item>
     </plurals>
     <string name="settings_ai_response_language" tools:ignore="MissingTranslation">AI response language</string>
+    <string name="settings_voice_language" tools:ignore="MissingTranslation">Voice output language</string>
+    <string name="settings_voice_language_description" tools:ignore="MissingTranslation">Language used for text-to-speech playback of assistant replies.</string>
     <string name="settings_current_value" tools:ignore="MissingTranslation">Current: %1$s</string>
     <string name="ai_language_auto" tools:ignore="MissingTranslation">Follow app language</string>
     <string name="ai_language_arabic" tools:ignore="MissingTranslation">Always Arabic</string>
@@ -5364,4 +5366,71 @@ Tap + to create a channel.</string>
     <string name="web_snippet_css_rule">CSS rule</string>
     <string name="web_snippet_css_center">CSS centering</string>
     <string name="web_snippet_fetch">Fetch JSON</string>
+    <string name="settings_category_customize">Customize app</string>
+    <string name="settings_category_assistant">Assistant</string>
+    <string name="settings_category_tools">Tools</string>
+    <string name="settings_theme_choose_title">Choose a theme</string>
+    <string name="settings_theme_choose_description">Pick a theme to preview its colours and apply it to the whole app instantly.</string>
+    <string name="settings_theme_note">The theme applies to all screens and dialogs and stays selected after restarting the app.</string>
+    <string name="settings_theme_applied">Theme applied: %1$s</string>
+    <string name="settings_theme_selected">Selected theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_system_description">Follows your device light or dark mode</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_light_description">Bright surfaces with a blue accent</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_dark_description">Comfortable dark surfaces with a blue accent</string>
+    <string name="theme_amoled">AMOLED black</string>
+    <string name="theme_amoled_description">Pure black surfaces that save power on OLED screens</string>
+    <string name="theme_blue">Blue</string>
+    <string name="theme_blue_description">Deep blue surfaces with a sky-blue accent</string>
+    <string name="theme_green">Green</string>
+    <string name="theme_green_description">Forest surfaces with a mint-green accent</string>
+    <string name="theme_purple">Purple</string>
+    <string name="theme_purple_description">Deep purple surfaces with a violet accent</string>
+    <string name="theme_gold">Gold</string>
+    <string name="theme_gold_description">Warm dark surfaces with a golden accent</string>
+    <string name="settings_app_icon">App icon</string>
+    <string name="settings_app_icon_title">App icon</string>
+    <string name="settings_app_icon_choose_title">Choose an app icon</string>
+    <string name="settings_app_icon_choose_description">Pick the icon that appears on your home screen and in the launcher.</string>
+    <string name="settings_app_icon_note">Some launchers take a few seconds to refresh the icon. Restart the launcher if it does not update.</string>
+    <string name="settings_app_icon_applied">App icon changed. Some launchers may need a moment to refresh.</string>
+    <string name="settings_app_icon_failed">Could not change the app icon. Try again.</string>
+    <string name="icon_classic">Classic</string>
+    <string name="icon_classic_description">The original blue Sketchware icon</string>
+    <string name="icon_code">Code</string>
+    <string name="icon_code_description">Code brackets on a light background</string>
+    <string name="icon_terminal">Terminal</string>
+    <string name="icon_terminal_description">Green terminal prompt on a dark background</string>
+    <string name="icon_bolt">Bolt</string>
+    <string name="icon_bolt_description">White lightning bolt on a warm gradient</string>
+    <string name="icon_crown">Crown</string>
+    <string name="icon_crown_description">Golden crown on deep purple</string>
+    <string name="settings_chat_mode">Assistant chat mode</string>
+    <string name="settings_chat_mode_description">Choose how the assistant handles your requests.</string>
+    <string name="settings_chat_mode_normal">Normal chat</string>
+    <string name="settings_chat_mode_gather">Gather context</string>
+    <string name="settings_chat_mode_agent">Agent</string>
+    <string name="settings_permission_mode">Assistant permissions</string>
+    <string name="settings_permission_ask">Ask every time</string>
+    <string name="settings_permission_read">Read only</string>
+    <string name="settings_permission_full">Full access</string>
+    <string name="settings_permission_full_warning">Full access lets the assistant change project files without asking. Only enable it for projects you trust.</string>
+    <string name="settings_web_search">Web search</string>
+    <string name="settings_web_search_description">Allow the assistant to search the web for current information.</string>
+    <string name="settings_category_blocks_editor">Blocks and editor</string>
+    <string name="settings_category_backup">Backup</string>
+    <string name="settings_category_build">Build and root</string>
+    <string name="settings_reset_app_settings">Reset app settings</string>
+    <string name="settings_reset_app_settings_description">Restore all settings on this screen to their defaults</string>
+    <string name="settings_reset_confirm_title">Reset app settings?</string>
+    <string name="settings_reset_confirm_message">This restores all app settings to their defaults. Your projects and files are not affected.</string>
+    <string name="settings_reset_done">App settings restored to defaults</string>
+    <string name="settings_backup_dir_saved">Backup directory saved</string>
+    <string name="settings_backup_filename_saved">Backup filename format saved</string>
+    <string name="settings_reset_system_settings">Reset system settings</string>
+    <string name="settings_reset_system_settings_description">Restore auto-save, vibration, and other system settings</string>
+    <string name="settings_system_reset_done">System settings restored to defaults</string>
+    <string name="settings_category_system">System</string>
 </resources>

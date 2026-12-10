@@ -38,6 +38,7 @@ public final class VoidPortSettings {
     public static final String PREF_AUTO_REFRESH_MODELS = "local_auto_detect_models";
     public static final String PREF_AI_INSTRUCTIONS = "void_ai_instructions";
     public static final String PREF_AI_RESPONSE_LANGUAGE = "ai_response_language";
+    public static final String PREF_AI_VOICE_LANGUAGE = "ai_voice_language";
     public static final String AI_LANGUAGE_AUTO = "auto";
     public static final String AI_LANGUAGE_ARABIC = "ar";
     public static final String AI_LANGUAGE_ENGLISH = "en";
@@ -156,6 +157,25 @@ public final class VoidPortSettings {
                 ? mode
                 : AI_LANGUAGE_AUTO;
         prefs(context).edit().putString(PREF_AI_RESPONSE_LANGUAGE, normalized).apply();
+    }
+
+    public static String getAiVoiceLanguage(Context context) {
+        return prefs(context).getString(PREF_AI_VOICE_LANGUAGE, AI_LANGUAGE_AUTO);
+    }
+
+    public static void setAiVoiceLanguage(Context context, String mode) {
+        String normalized = AI_LANGUAGE_ARABIC.equals(mode) || AI_LANGUAGE_ENGLISH.equals(mode)
+                ? mode
+                : AI_LANGUAGE_AUTO;
+        prefs(context).edit().putString(PREF_AI_VOICE_LANGUAGE, normalized).apply();
+    }
+
+    public static Locale getAiVoiceLocale(Context context) {
+        return switch (getAiVoiceLanguage(context)) {
+            case AI_LANGUAGE_ARABIC -> new Locale("ar");
+            case AI_LANGUAGE_ENGLISH -> Locale.ENGLISH;
+            default -> Locale.getDefault();
+        };
     }
 
     private static synchronized void initializeGemini(SharedPreferences prefs) {

@@ -12,6 +12,7 @@ import pro.sketchware.diagnostics.Diagnostics;
 import pro.sketchware.utility.AdManager;
 import pro.sketchware.utility.LanguageManager;
 import pro.sketchware.utility.TranslationFunction;
+import pro.sketchware.utility.theme.AppIconManager;
 import pro.sketchware.utility.theme.ThemeManager;
 
 import java.util.Locale;
@@ -71,6 +72,7 @@ public class SketchApplication extends Application {
         super.onCreate();
         LanguageManager.applySavedLanguage(this);
         ThemeManager.applyTheme(this, ThemeManager.getCurrentTheme(this));
+        AppIconManager.ensureApplied(this);
         AdManager.initialize(this);
     }
 }

@@ -16,6 +16,7 @@ public class SplashActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        pro.sketchware.utility.theme.ThemeManager.applyThemeOverlay(this);
         super.onCreate(savedInstanceState);
         try {
             if (getActionBar() != null) getActionBar().hide();

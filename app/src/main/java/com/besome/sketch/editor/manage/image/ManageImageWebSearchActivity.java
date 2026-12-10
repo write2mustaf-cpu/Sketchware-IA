@@ -91,6 +91,7 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        pro.sketchware.utility.theme.ThemeManager.applyThemeOverlay(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_image_web_search);
 
@@ -109,6 +110,14 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
         adapter = new ResultsAdapter();
         resultsList.setAdapter(adapter);
         updateEmptyState();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (pro.sketchware.utility.theme.ThemeManager.recreateIfThemeChanged(this)) {
+            return;
+        }
     }
 
     @Override

@@ -36,6 +36,7 @@ import pro.sketchware.dialogs.ProgressDialog;
 import pro.sketchware.utility.StoragePermission;
 import pro.sketchware.utility.SystemBarInsets;
 import pro.sketchware.utility.TranslationFunction;
+import pro.sketchware.utility.theme.ThemeManager;
 
 public abstract class BaseAppCompatActivity extends AppCompatActivity {
     /**
@@ -122,6 +123,7 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyThemeOverlay(this);
         super.onCreate(savedInstanceState);
         e = getApplicationContext();
         taskList = new ArrayList<>();
@@ -151,6 +153,9 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
+        if (ThemeManager.recreateIfThemeChanged(this)) {
+            return;
+        }
         if (lottieDialog != null && lottieDialog.isShowing()) {
             lottieDialog.resumeAnimation();
         }

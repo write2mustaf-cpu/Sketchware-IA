@@ -1871,13 +1871,13 @@ public class ChatActivity extends BaseAppCompatActivity {
         if (textToSpeech == null) {
             textToSpeech = new TextToSpeech(this, status -> {
                 if (status == TextToSpeech.SUCCESS && textToSpeech != null) {
-                    textToSpeech.setLanguage(Locale.getDefault());
+                    textToSpeech.setLanguage(VoidPortSettings.getAiVoiceLocale(this));
                     textToSpeech.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kelivo_chat");
                 }
             });
             return;
         }
-        textToSpeech.setLanguage(Locale.getDefault());
+        textToSpeech.setLanguage(VoidPortSettings.getAiVoiceLocale(this));
         textToSpeech.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kelivo_chat");
     }
 
@@ -2412,7 +2412,7 @@ public class ChatActivity extends BaseAppCompatActivity {
     private void startVoiceInput() {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, VoidPortSettings.getAiVoiceLocale(this).toLanguageTag());
         intent.putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.chat_voice_prompt));
         try {
             startActivityForResult(intent, 1001);

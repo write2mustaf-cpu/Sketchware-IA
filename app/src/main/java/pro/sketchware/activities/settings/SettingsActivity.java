@@ -10,6 +10,7 @@ import pro.sketchware.databinding.ActivitySettingsBinding;
 import pro.sketchware.fragments.settings.appearance.SettingsAppearanceFragment;
 import pro.sketchware.fragments.settings.block.selector.BlockSelectorManagerFragment;
 import pro.sketchware.fragments.settings.events.EventsManagerFragment;
+import pro.sketchware.fragments.settings.icons.SettingsIconsFragment;
 import pro.sketchware.fragments.settings.language.SettingsLanguageFragment;
 import pro.sketchware.utility.TranslationFunction;
 
@@ -17,6 +18,7 @@ public class SettingsActivity extends BaseAppCompatActivity {
 
     public static final String FRAGMENT_TAG_EXTRA = "fragment_tag";
     public static final String SETTINGS_APPEARANCE_FRAGMENT = "settings_appearance";
+    public static final String SETTINGS_ICONS_FRAGMENT = "settings_icons";
     public static final String SETTINGS_LANGUAGE_FRAGMENT = "settings_language";
     public static final String EVENTS_MANAGER_FRAGMENT = "events_manager";
     public static final String BLOCK_SELECTOR_MANAGER_FRAGMENT = "block_selector_manager";
@@ -32,6 +34,7 @@ public class SettingsActivity extends BaseAppCompatActivity {
         String fragmentTag = getIntent().getStringExtra(FRAGMENT_TAG_EXTRA);
         Fragment fragment = switch (fragmentTag) {
             case SETTINGS_APPEARANCE_FRAGMENT -> new SettingsAppearanceFragment();
+            case SETTINGS_ICONS_FRAGMENT -> new SettingsIconsFragment();
             case SETTINGS_LANGUAGE_FRAGMENT -> new SettingsLanguageFragment();
             case EVENTS_MANAGER_FRAGMENT -> new EventsManagerFragment();
             case BLOCK_SELECTOR_MANAGER_FRAGMENT -> new BlockSelectorManagerFragment();

@@ -12,6 +12,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import pro.sketchware.utility.theme.ThemeManager;
+
 /**
  * Base activity that keeps the app usable under targetSdk 35 (Android 15),
  * where edge-to-edge is mandatory: the window draws behind the status bar and
@@ -28,8 +30,17 @@ public class BaseAppCompatActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        ThemeManager.applyThemeOverlay(this);
         super.onCreate(savedInstanceState);
         applyEdgeToEdgePadding();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ThemeManager.recreateIfThemeChanged(this)) {
+            return;
+        }
     }
 
     @Override

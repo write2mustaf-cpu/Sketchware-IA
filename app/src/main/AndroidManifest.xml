@@ -164,12 +164,78 @@
         <activity
             android:name="pro.sketchware.activities.splash.SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.SketchwarePro">
+            android:theme="@style/Theme.SketchwarePro" />
+
+        <!-- Launcher aliases: exactly one is enabled at a time by AppIconManager. -->
+        <activity-alias
+            android:name="pro.sketchware.LauncherIconClassic"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity="pro.sketchware.activities.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <activity-alias
+            android:name="pro.sketchware.LauncherIconCode"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_code"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_code"
+            android:targetActivity="pro.sketchware.activities.splash.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="pro.sketchware.LauncherIconTerminal"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_terminal"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_terminal"
+            android:targetActivity="pro.sketchware.activities.splash.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="pro.sketchware.LauncherIconBolt"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_bolt"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_bolt"
+            android:targetActivity="pro.sketchware.activities.splash.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="pro.sketchware.LauncherIconCrown"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_crown"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_crown"
+            android:targetActivity="pro.sketchware.activities.splash.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <activity
             android:name="pro.sketchware.activities.main.activities.MainActivity"

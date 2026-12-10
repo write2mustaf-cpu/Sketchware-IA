@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -53,7 +54,6 @@ public class ConfigActivity extends BaseAppCompatActivity {
     public static final String SETTING_SHOW_EVERY_SINGLE_BLOCK = "show-every-single-block";
     public static final String SETTING_USE_NEW_VERSION_CONTROL = "use-new-version-control";
     public static final String SETTING_USE_ASD_HIGHLIGHTER = "use-asd-highlighter";
-    public static final String SETTING_CRITICAL_UPDATE_REMINDER = "critical-update-reminder";
     public static final String SETTING_BLOCKMANAGER_DIRECTORY_PALETTE_FILE_PATH = "palletteDir";
     public static final String SETTING_BLOCKMANAGER_DIRECTORY_BLOCK_FILE_PATH = "blockDir";
 
@@ -126,13 +126,14 @@ public class ConfigActivity extends BaseAppCompatActivity {
         return settings;
     }
 
-    private static void restoreDefaultSettings(HashMap<String, Object> settings) {
+    private static void restoreDefaultSettings(Map<String, Object> settings) {
         settings.clear();
 
         List<String> keys = Arrays.asList(SETTING_ALWAYS_SHOW_BLOCKS,
                 SETTING_BACKUP_DIRECTORY,
                 SETTING_ROOT_AUTO_INSTALL_PROJECTS,
                 SETTING_ROOT_AUTO_OPEN_AFTER_INSTALLING,
+                SETTING_BACKUP_FILENAME,
                 SETTING_SHOW_BUILT_IN_BLOCKS,
                 SETTING_SHOW_EVERY_SINGLE_BLOCK,
                 SETTING_USE_NEW_VERSION_CONTROL,
@@ -153,6 +154,8 @@ public class ConfigActivity extends BaseAppCompatActivity {
                  SETTING_SHOW_EVERY_SINGLE_BLOCK, SETTING_USE_NEW_VERSION_CONTROL,
                  SETTING_USE_ASD_HIGHLIGHTER -> false;
             case SETTING_BACKUP_DIRECTORY -> "/.sketchware/backups/";
+            case SETTING_BACKUP_FILENAME ->
+                    "$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd'T'HHmmss)";
             case SETTING_ROOT_AUTO_OPEN_AFTER_INSTALLING -> true;
             case SETTING_BLOCKMANAGER_DIRECTORY_PALETTE_FILE_PATH ->
                     "/.sketchware/resources/block/My Block/palette.json";
@@ -236,6 +239,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
                     positiveButton.setOnClickListener(view -> {
                         getDataStore().putString(SETTING_BACKUP_DIRECTORY, Helper.getText(binding.inputText));
                         dialog.dismiss();
+                        Snackbar.make(snackbarView, R.string.settings_backup_dir_saved, BaseTransientBottomBar.LENGTH_SHORT).show();
                     });
 
                     dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
@@ -285,6 +289,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
                     positiveButton.setOnClickListener(view -> {
                         getDataStore().putString(SETTING_BACKUP_FILENAME, Helper.getText(binding.inputText));
                         dialog.dismiss();
+                        Snackbar.make(snackbarView, R.string.settings_backup_filename_saved, BaseTransientBottomBar.LENGTH_SHORT).show();
                     });
                     dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
                     binding.inputText.requestFocus();
@@ -292,6 +297,40 @@ public class ConfigActivity extends BaseAppCompatActivity {
                 dialog.show();
                 return true;
             });
+
+            for (String key : new String[]{
+                    SETTING_SHOW_BUILT_IN_BLOCKS, SETTING_ALWAYS_SHOW_BLOCKS,
+                    SETTING_SHOW_EVERY_SINGLE_BLOCK, SETTING_USE_ASD_HIGHLIGHTER,
+                    SETTING_USE_NEW_VERSION_CONTROL, SETTING_ROOT_AUTO_INSTALL_PROJECTS,
+                    SETTING_ROOT_AUTO_OPEN_AFTER_INSTALLING
+            }) {
+                SwitchPreferenceCompat switchPreference = findPreference(key);
+                if (switchPreference != null) {
+                    switchPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+                        Snackbar.make(snackbarView, R.string.settings_saved,
+                                BaseTransientBottomBar.LENGTH_SHORT).show();
+                        return true;
+                    });
+                }
+            }
+
+            Preference reset = findPreference("reset-app-settings");
+            if (reset != null) {
+                reset.setOnPreferenceClickListener(preference -> {
+                    new MaterialAlertDialogBuilder(requireContext())
+                            .setTitle(R.string.settings_reset_confirm_title)
+                            .setMessage(R.string.settings_reset_confirm_message)
+                            .setNegativeButton(R.string.common_word_cancel, null)
+                            .setPositiveButton(R.string.settings_reset_app_settings, (dialog, which) -> {
+                                getDataStore().resetToDefaults();
+                                Toast.makeText(requireContext(), R.string.settings_reset_done,
+                                        Toast.LENGTH_SHORT).show();
+                                requireActivity().recreate();
+                            })
+                            .show();
+                    return true;
+                });
+            }
         }
 
         public DataStore getDataStore() {
@@ -331,6 +370,11 @@ public class ConfigActivity extends BaseAppCompatActivity {
          */
         public void persist() {
             FileUtil.writeFile(SETTINGS_FILE.getAbsolutePath(), getGson().toJson(settings));
+        }
+
+        public void resetToDefaults() {
+            restoreDefaultSettings(settings);
+            persist();
         }
 
         @Override

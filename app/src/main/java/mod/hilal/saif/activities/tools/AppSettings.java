@@ -58,6 +58,7 @@ import pro.sketchware.utility.FileUtil;
 import pro.sketchware.utility.LanguageManager;
 import pro.sketchware.utility.SketchwareUtil;
 import pro.sketchware.utility.TranslationFunction;
+import pro.sketchware.utility.theme.AppIconManager;
 import pro.sketchware.utility.theme.ThemeManager;
 
 public class AppSettings extends BaseAppCompatActivity {
@@ -66,6 +67,12 @@ public class AppSettings extends BaseAppCompatActivity {
     private TextView settingsEmptyView;
     private LibraryItemView languagePreference;
     private LibraryItemView appearancePreference;
+    private LibraryItemView appIconPreference;
+    private LibraryItemView aiLanguagePreference;
+    private LibraryItemView voiceLanguagePreference;
+    private LibraryItemView chatModePreference;
+    private LibraryItemView permissionModePreference;
+    private LibraryItemView webSearchPreference;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -109,6 +116,70 @@ public class AppSettings extends BaseAppCompatActivity {
     private void setupPreferences(ViewGroup content) {
         content.addView(createSearchField());
 
+        LibraryCategoryView customizeCategory = new LibraryCategoryView(this);
+        customizeCategory.setTitle(Helper.getResString(R.string.settings_category_customize));
+
+        appearancePreference = createPreference(R.drawable.ic_mtrl_palette,
+                Helper.getResString(R.string.settings_appearance), appearanceSummary(),
+                openSettingsActivity(SettingsActivity.SETTINGS_APPEARANCE_FRAGMENT));
+        customizeCategory.addLibraryItem(appearancePreference, true);
+        appIconPreference = createPreference(R.drawable.ic_mtrl_android,
+                Helper.getResString(R.string.settings_app_icon), appIconSummary(),
+                openSettingsActivity(SettingsActivity.SETTINGS_ICONS_FRAGMENT));
+        customizeCategory.addLibraryItem(appIconPreference, true);
+        languagePreference = createPreference(R.drawable.ic_mtrl_language,
+                Helper.getResString(R.string.settings_language), languageSummary(),
+                openSettingsActivity(SettingsActivity.SETTINGS_LANGUAGE_FRAGMENT));
+        customizeCategory.addLibraryItem(languagePreference, false);
+
+        LibraryCategoryView assistantCategory = new LibraryCategoryView(this);
+        assistantCategory.setTitle(Helper.getResString(R.string.settings_category_assistant));
+
+        assistantCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_auto_awesome,
+                Helper.getResString(R.string.ia_settings_title),
+                Helper.getResString(R.string.ia_settings_subtitle),
+                new ActivityLauncher(new Intent(getApplicationContext(), IaSettingsActivity.class))), true);
+        aiLanguagePreference = createPreference(R.drawable.ic_mtrl_chat,
+                Helper.getResString(R.string.settings_ai_response_language), aiResponseLanguageSummary());
+        aiLanguagePreference.setOnClickListener(v -> showAiResponseLanguageDialog(aiLanguagePreference));
+        assistantCategory.addLibraryItem(aiLanguagePreference, true);
+        voiceLanguagePreference = createPreference(R.drawable.ic_mtrl_volume_up,
+                Helper.getResString(R.string.settings_voice_language), voiceLanguageSummary());
+        voiceLanguagePreference.setOnClickListener(v -> showVoiceLanguageDialog(voiceLanguagePreference));
+        assistantCategory.addLibraryItem(voiceLanguagePreference, true);
+        chatModePreference = createPreference(R.drawable.ic_mtrl_tune,
+                Helper.getResString(R.string.settings_chat_mode), chatModeSummary());
+        chatModePreference.setOnClickListener(v -> showChatModeDialog(chatModePreference));
+        assistantCategory.addLibraryItem(chatModePreference, true);
+        permissionModePreference = createPreference(R.drawable.ic_mtrl_shield_check,
+                Helper.getResString(R.string.settings_permission_mode), permissionModeSummary());
+        permissionModePreference.setOnClickListener(v -> showPermissionModeDialog(permissionModePreference));
+        assistantCategory.addLibraryItem(permissionModePreference, true);
+        webSearchPreference = createPreference(R.drawable.ic_mtrl_search,
+                Helper.getResString(R.string.settings_web_search), webSearchSummary());
+        webSearchPreference.setOnClickListener(v -> showWebSearchDialog(webSearchPreference));
+        assistantCategory.addLibraryItem(webSearchPreference, false);
+
+        LibraryCategoryView toolsCategory = new LibraryCategoryView(this);
+        toolsCategory.setTitle(Helper.getResString(R.string.settings_category_tools));
+
+        toolsCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings_applications,
+                Helper.getResString(R.string.settings_app_settings),
+                Helper.getResString(R.string.settings_app_settings_description),
+                new ActivityLauncher(new Intent(getApplicationContext(), ConfigActivity.class))), true);
+        toolsCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings,
+                Helper.getResString(R.string.main_drawer_title_system_settings),
+                Helper.getResString(R.string.settings_system_settings_description),
+                new ActivityLauncher(new Intent(getApplicationContext(), SystemSettingActivity.class))), true);
+        toolsCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_folder,
+                Helper.getResString(R.string.settings_open_working_directory),
+                Helper.getResString(R.string.settings_open_working_directory_description),
+                v -> openWorkingDirectory()), true);
+        toolsCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document,
+                Helper.getResString(R.string.settings_sign_apk_testkey),
+                Helper.getResString(R.string.settings_sign_apk_testkey_description),
+                v -> signApkFileDialog()), false);
+
         LibraryCategoryView managersCategory = new LibraryCategoryView(this);
         managersCategory.setTitle(Helper.getResString(R.string.settings_category_managers));
 
@@ -119,28 +190,14 @@ public class AppSettings extends BaseAppCompatActivity {
         managersCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_box, Helper.getResString(R.string.settings_local_library_manager), Helper.getResString(R.string.settings_local_library_manager_description), new ActivityLauncher(new Intent(getApplicationContext(), ManageLocalLibraryActivity.class), new Pair<>("sc_id", "system"))), true);
         managersCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_article, Helper.getResString(R.string.design_drawer_menu_title_logcat_reader), Helper.getResString(R.string.design_drawer_menu_subtitle_logcat_reader), new ActivityLauncher(new Intent(getApplicationContext(), LogReaderActivity.class))), false);
 
-        LibraryCategoryView generalCategory = new LibraryCategoryView(this);
-        generalCategory.setTitle(Helper.getResString(R.string.settings_category_general));
-
-        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings_applications, Helper.getResString(R.string.settings_app_settings), Helper.getResString(R.string.settings_app_settings_description), new ActivityLauncher(new Intent(getApplicationContext(), ConfigActivity.class))), true);
-        appearancePreference = createPreference(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.settings_appearance), appearanceSummary(), openSettingsActivity(SettingsActivity.SETTINGS_APPEARANCE_FRAGMENT));
-        generalCategory.addLibraryItem(appearancePreference, true);
-        languagePreference = createPreference(R.drawable.ic_mtrl_language, Helper.getResString(R.string.settings_language), languageSummary(), openSettingsActivity(SettingsActivity.SETTINGS_LANGUAGE_FRAGMENT));
-        generalCategory.addLibraryItem(languagePreference, true);
-        LibraryItemView aiLanguage = createPreference(R.drawable.ic_mtrl_language,
-                Helper.getResString(R.string.settings_ai_response_language), aiResponseLanguageSummary());
-        aiLanguage.setOnClickListener(v -> showAiResponseLanguageDialog(aiLanguage));
-        generalCategory.addLibraryItem(aiLanguage, true);
-        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.ia_settings_title), Helper.getResString(R.string.ia_settings_subtitle), new ActivityLauncher(new Intent(getApplicationContext(), IaSettingsActivity.class))), true);
-        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_folder, Helper.getResString(R.string.settings_open_working_directory), Helper.getResString(R.string.settings_open_working_directory_description), v -> openWorkingDirectory()), true);
-        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, Helper.getResString(R.string.settings_sign_apk_testkey), Helper.getResString(R.string.settings_sign_apk_testkey_description), v -> signApkFileDialog()), true);
-        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.main_drawer_title_system_settings), Helper.getResString(R.string.settings_system_settings_description), new ActivityLauncher(new Intent(getApplicationContext(), SystemSettingActivity.class))), false);
-
-        settingsCategories.add(generalCategory);
+        settingsCategories.add(customizeCategory);
+        settingsCategories.add(assistantCategory);
+        settingsCategories.add(toolsCategory);
         settingsCategories.add(managersCategory);
 
-        // Most-used preferences first, manager tools second, ad last so it never splits a card.
-        content.addView(generalCategory);
+        content.addView(customizeCategory);
+        content.addView(assistantCategory);
+        content.addView(toolsCategory);
         content.addView(managersCategory);
         settingsAdSlot = createAdSlot();
         content.addView(settingsAdSlot);
@@ -158,8 +215,26 @@ public class AppSettings extends BaseAppCompatActivity {
         if (appearancePreference != null) {
             appearancePreference.description.setText(appearanceSummary());
         }
+        if (appIconPreference != null) {
+            appIconPreference.description.setText(appIconSummary());
+        }
         if (languagePreference != null) {
             languagePreference.description.setText(languageSummary());
+        }
+        if (aiLanguagePreference != null) {
+            aiLanguagePreference.description.setText(aiResponseLanguageSummary());
+        }
+        if (voiceLanguagePreference != null) {
+            voiceLanguagePreference.description.setText(voiceLanguageSummary());
+        }
+        if (chatModePreference != null) {
+            chatModePreference.description.setText(chatModeSummary());
+        }
+        if (permissionModePreference != null) {
+            permissionModePreference.description.setText(permissionModeSummary());
+        }
+        if (webSearchPreference != null) {
+            webSearchPreference.description.setText(webSearchSummary());
         }
     }
 
@@ -180,12 +255,38 @@ public class AppSettings extends BaseAppCompatActivity {
 
     private String appearanceSummary() {
         int theme = ThemeManager.getCurrentTheme(this);
-        int label = switch (theme) {
-            case ThemeManager.THEME_LIGHT -> R.string.ui_light;
-            case ThemeManager.THEME_DARK -> R.string.ui_dark;
-            default -> R.string.ui_system_default;
+        return getString(R.string.settings_current_value, getString(ThemeManager.labelFor(theme)));
+    }
+
+    private String appIconSummary() {
+        int icon = AppIconManager.getSelected(this);
+        return getString(R.string.settings_current_value, getString(AppIconManager.nameRes(icon)));
+    }
+
+    private String chatModeSummary() {
+        String mode = VoidPortSettings.getChatMode(VoidPortSettings.prefs(this));
+        int label = switch (mode) {
+            case "normal" -> R.string.settings_chat_mode_normal;
+            case "gather" -> R.string.settings_chat_mode_gather;
+            default -> R.string.settings_chat_mode_agent;
         };
         return getString(R.string.settings_current_value, getString(label));
+    }
+
+    private String permissionModeSummary() {
+        String mode = VoidPortSettings.getPermissionMode(VoidPortSettings.prefs(this));
+        int label = switch (mode) {
+            case VoidPortSettings.PERMISSION_MODE_READ -> R.string.settings_permission_read;
+            case VoidPortSettings.PERMISSION_MODE_FULL -> R.string.settings_permission_full;
+            default -> R.string.settings_permission_ask;
+        };
+        return getString(R.string.settings_current_value, getString(label));
+    }
+
+    private String webSearchSummary() {
+        boolean enabled = VoidPortSettings.isChatWebSearchEnabled(VoidPortSettings.prefs(this));
+        return getString(R.string.settings_current_value,
+                getString(enabled ? R.string.common_word_on : R.string.common_word_off));
     }
 
     private View createSearchField() {
@@ -299,6 +400,16 @@ public class AppSettings extends BaseAppCompatActivity {
         return getString(R.string.settings_current_value, getString(label));
     }
 
+    private String voiceLanguageSummary() {
+        String mode = VoidPortSettings.getAiVoiceLanguage(this);
+        int label = switch (mode) {
+            case VoidPortSettings.AI_LANGUAGE_ARABIC -> R.string.ai_language_arabic;
+            case VoidPortSettings.AI_LANGUAGE_ENGLISH -> R.string.ai_language_english;
+            default -> R.string.ai_language_auto;
+        };
+        return getString(R.string.settings_current_value, getString(label));
+    }
+
     private void showAiResponseLanguageDialog(LibraryItemView preference) {
         String current = VoidPortSettings.getAiResponseLanguage(this);
         String[] values = {
@@ -327,6 +438,138 @@ public class AppSettings extends BaseAppCompatActivity {
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
+    }
+
+    private void showVoiceLanguageDialog(LibraryItemView preference) {
+        String current = VoidPortSettings.getAiVoiceLanguage(this);
+        String[] values = {
+                VoidPortSettings.AI_LANGUAGE_AUTO,
+                VoidPortSettings.AI_LANGUAGE_ARABIC,
+                VoidPortSettings.AI_LANGUAGE_ENGLISH
+        };
+        String[] labels = {
+                getString(R.string.ai_language_auto),
+                getString(R.string.ai_language_arabic),
+                getString(R.string.ai_language_english)
+        };
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i].equals(current)) {
+                checked = i;
+                break;
+            }
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_voice_language)
+                .setMessage(R.string.settings_voice_language_description)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    VoidPortSettings.setAiVoiceLanguage(this, values[which]);
+                    preference.description.setText(voiceLanguageSummary());
+                    dialog.dismiss();
+                    showSavedToast();
+                })
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
+    }
+
+    private void showChatModeDialog(LibraryItemView preference) {
+        String[] values = {"normal", "gather", "agent"};
+        String[] labels = {
+                getString(R.string.settings_chat_mode_normal),
+                getString(R.string.settings_chat_mode_gather),
+                getString(R.string.settings_chat_mode_agent)
+        };
+        String current = VoidPortSettings.getChatMode(VoidPortSettings.prefs(this));
+        int checked = 2;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i].equals(current)) {
+                checked = i;
+                break;
+            }
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_chat_mode)
+                .setMessage(R.string.settings_chat_mode_description)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    VoidPortSettings.setChatMode(VoidPortSettings.prefs(this), values[which]);
+                    preference.description.setText(chatModeSummary());
+                    dialog.dismiss();
+                    showSavedToast();
+                })
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
+    }
+
+    private void showPermissionModeDialog(LibraryItemView preference) {
+        String[] values = {
+                VoidPortSettings.PERMISSION_MODE_ASK,
+                VoidPortSettings.PERMISSION_MODE_READ,
+                VoidPortSettings.PERMISSION_MODE_FULL
+        };
+        String[] labels = {
+                getString(R.string.settings_permission_ask),
+                getString(R.string.settings_permission_read),
+                getString(R.string.settings_permission_full)
+        };
+        String current = VoidPortSettings.getPermissionMode(VoidPortSettings.prefs(this));
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i].equals(current)) {
+                checked = i;
+                break;
+            }
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_permission_mode)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (VoidPortSettings.PERMISSION_MODE_FULL.equals(values[which])) {
+                        confirmFullAccess(preference);
+                    } else {
+                        applyPermissionMode(preference, values[which]);
+                    }
+                })
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
+    }
+
+    private void confirmFullAccess(LibraryItemView preference) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_permission_full)
+                .setMessage(R.string.settings_permission_full_warning)
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .setPositiveButton(R.string.common_word_continue, (dialog, which) ->
+                        applyPermissionMode(preference, VoidPortSettings.PERMISSION_MODE_FULL))
+                .show();
+    }
+
+    private void applyPermissionMode(LibraryItemView preference, String mode) {
+        VoidPortSettings.setPermissionMode(VoidPortSettings.prefs(this), mode);
+        preference.description.setText(permissionModeSummary());
+        showSavedToast();
+    }
+
+    private void showWebSearchDialog(LibraryItemView preference) {
+        boolean enabled = VoidPortSettings.isChatWebSearchEnabled(VoidPortSettings.prefs(this));
+        String[] labels = {
+                getString(R.string.common_word_on),
+                getString(R.string.common_word_off)
+        };
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_web_search)
+                .setMessage(R.string.settings_web_search_description)
+                .setSingleChoiceItems(labels, enabled ? 0 : 1, (dialog, which) -> {
+                    VoidPortSettings.setChatWebSearchEnabled(VoidPortSettings.prefs(this), which == 0);
+                    preference.description.setText(webSearchSummary());
+                    dialog.dismiss();
+                    showSavedToast();
+                })
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
+    }
+
+    private void showSavedToast() {
+        Toast.makeText(this, R.string.settings_saved, Toast.LENGTH_SHORT).show();
     }
 
     private void openWorkingDirectory() {

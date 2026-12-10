@@ -164,6 +164,9 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     private boolean projectLoaded = false;
     private boolean paletteVisible = true;
     private boolean inspectorVisible = false;
+    private boolean undoMenuEnabled = false;
+    private boolean redoMenuEnabled = false;
+    private String lastSceneLabel;
     private int currentTab = TAB_DESIGN;
     private View bottomBar;
 
@@ -259,12 +262,14 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         if (currentTab == TAB_DESIGN) {
             getMenuInflater().inflate(R.menu.design_view_menu, menu);
+            undoMenuEnabled = projectLoaded && gameStage != null && gameStage.canUndo();
+            redoMenuEnabled = projectLoaded && gameStage != null && gameStage.canRedo();
             menu.findItem(R.id.menu_view_undo)
                     .setTitle(Helper.getResString(R.string.game_engine_action_undo))
-                    .setEnabled(projectLoaded && gameStage != null && gameStage.canUndo());
+                    .setEnabled(undoMenuEnabled);
             menu.findItem(R.id.menu_view_redo)
                     .setTitle(Helper.getResString(R.string.game_engine_action_redo))
-                    .setEnabled(projectLoaded && gameStage != null && gameStage.canRedo());
+                    .setEnabled(redoMenuEnabled);
         }
         getMenuInflater().inflate(R.menu.game_design_menu, menu);
         return true;
@@ -1048,10 +1053,12 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         if (fileName == null) {
             return;
         }
-        if (currentScene != null && !TextUtils.isEmpty(currentScene.name)) {
-            fileName.setText(currentScene.name);
-        } else {
-            fileName.setText(R.string.ui_scene_1);
+        String label = (currentScene != null && !TextUtils.isEmpty(currentScene.name))
+                ? currentScene.name
+                : Helper.getResString(R.string.ui_scene_1);
+        if (!label.equals(lastSceneLabel)) {
+            lastSceneLabel = label;
+            fileName.setText(label);
         }
     }
 
@@ -1059,7 +1066,13 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         if (!projectLoaded || gameProject == null) {
             return;
         }
-        invalidateOptionsMenu();
+        boolean canUndo = gameStage != null && gameStage.canUndo();
+        boolean canRedo = gameStage != null && gameStage.canRedo();
+        if (canUndo != undoMenuEnabled || canRedo != redoMenuEnabled) {
+            undoMenuEnabled = canUndo;
+            redoMenuEnabled = canRedo;
+            invalidateOptionsMenu();
+        }
         refreshSceneLabel();
         saveHandler.removeCallbacks(pendingSave);
         saveHandler.postDelayed(pendingSave, 350L);

@@ -98,7 +98,7 @@
                             android:gravity="center"
                             android:orientation="vertical"
                             android:paddingHorizontal="32dp"
-                            android:paddingBottom="72dp"
+                            android:paddingBottom="112dp"
                             android:visibility="gone">
 
                             <FrameLayout
@@ -150,7 +150,7 @@
                             android:gravity="center"
                             android:orientation="vertical"
                             android:paddingHorizontal="32dp"
-                            android:paddingBottom="72dp"
+                            android:paddingBottom="112dp"
                             android:visibility="gone">
 
                             <FrameLayout

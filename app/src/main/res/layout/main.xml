@@ -83,9 +83,11 @@
             tools:ignore="ContentDescription" />
 
         <LinearLayout
+            android:id="@+id/bottom_nav_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
+            android:background="@color/chat_surface"
             android:orientation="vertical">
 
             <com.google.android.material.divider.MaterialDivider
@@ -102,6 +104,7 @@
                 app:itemIconTint="@color/main_bottom_nav_item"
                 app:itemRippleColor="@color/chat_accent_soft"
                 app:itemTextColor="@color/main_bottom_nav_item"
+                app:labelVisibilityMode="labeled"
                 app:menu="@menu/main_menu" />
 
         </LinearLayout>

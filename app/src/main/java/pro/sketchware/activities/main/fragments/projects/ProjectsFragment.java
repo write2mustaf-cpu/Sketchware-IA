@@ -191,6 +191,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         ExtendedFloatingActionButton fab = requireActivity().findViewById(R.id.create_new_project);
         fab.setOnClickListener((v) -> showNewProjectTypeDialog());
         Insetter.builder().margin(WindowInsetsCompat.Type.navigationBars()).applyToView(fab);
+        setCreateFabVisible(false);
 
         binding.swipeRefresh.setOnRefreshListener(this::refreshProjectsList);
 
@@ -384,6 +385,26 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         uiBinding.emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
         uiBinding.errorState.setVisibility(View.GONE);
         uiBinding.myprojects.setVisibility(empty ? View.GONE : View.VISIBLE);
+        setCreateFabVisible(!empty);
+    }
+
+    public boolean shouldShowCreateFab() {
+        return binding != null && binding.myprojects.getVisibility() == View.VISIBLE;
+    }
+
+    private void setCreateFabVisible(boolean visible) {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        boolean show = visible;
+        if (activity instanceof MainActivity mainActivity) {
+            show &= mainActivity.isProjectsTabSelected();
+        }
+        View fab = activity.findViewById(R.id.create_new_project);
+        if (fab != null) {
+            fab.setVisibility(show ? View.VISIBLE : View.GONE);
+        }
     }
 
     private void showErrorState() {
@@ -396,6 +417,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         uiBinding.emptyState.setVisibility(View.GONE);
         uiBinding.errorState.setVisibility(View.VISIBLE);
         uiBinding.myprojects.setVisibility(View.GONE);
+        setCreateFabVisible(false);
     }
 
     private void addProject(String sc_id) {
@@ -415,6 +437,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
                     projectsList.add(0, newProject);
                     adapter.notifyDataSetChanged();
                     uiBinding.myprojects.scrollToPosition(0);
+                    updateContentState();
                 });
             }
         });

@@ -102,6 +102,22 @@ public class UI {
         });
     }
 
+    /**
+     * Adds the navigation-bar inset to the view's bottom padding and consumes it, so a child
+     * such as BottomNavigationView does not apply the same inset to itself.
+     */
+    public static void addNavigationBarInsetToPadding(View view) {
+        int initialBottom = view.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
+            Insets navInsets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.navigationBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(),
+                    initialBottom + navInsets.bottom);
+            v.requestLayout();
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
+
     /** Keeps the keyboard out of the bottom inset when the IME was not requested. */
     private static int nonImeBottomInset(View view, int reportedBottom) {
         int navBarHeight = 0;

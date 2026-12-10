@@ -204,6 +204,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
 
         binding.statusBarOverlapper.setMinimumHeight(UI.getStatusBarHeight(this));
         UI.addSystemWindowInsetToPadding(binding.appbar, true, false, true, false);
+        UI.addNavigationBarInsetToPadding(binding.bottomNavContainer);
 
         u = new PreferenceStore(getApplicationContext(), "U1");
         adsNoticeOpenCountForLaunch = savedInstanceState == null ? recordAdsNoticeAppOpen() : 0;
@@ -401,6 +402,10 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         outState.putInt("selected_tab_id", currentNavItemId);
     }
 
+    public boolean isProjectsTabSelected() {
+        return binding != null && binding.container.getCurrentItem() == PAGE_PROJECTS;
+    }
+
     private void navigateToProjectsFragment() {
         selectMainPage(PAGE_PROJECTS);
     }
@@ -472,7 +477,10 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         if (fragment instanceof MainSearchable searchable) {
             searchable.onMainSearch(mainSearchQuery);
         }
-        if (page == PAGE_PROJECTS) {
+        boolean showCreateProject = page == PAGE_PROJECTS
+                && projectsFragment != null
+                && projectsFragment.shouldShowCreateFab();
+        if (showCreateProject) {
             binding.createNewProject.show();
         } else {
             binding.createNewProject.hide();

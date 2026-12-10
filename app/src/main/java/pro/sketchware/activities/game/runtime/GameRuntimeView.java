@@ -125,6 +125,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
     // Media & asset caches
     private final HashMap<String, Bitmap> bitmapCache = new HashMap<>();
+    private volatile int bitmapCacheGeneration;
     private final HashMap<String, Typeface> fontCache = new HashMap<>();
     private final HashMap<String, Integer> soundIdMap = new HashMap<>();
     private final Set<Integer> loadedSoundIds = new HashSet<>();
@@ -252,6 +253,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             }
             bitmapCache.clear();
             fontCache.clear();
+            bitmapCacheGeneration++;
         }
     }
 
@@ -3833,7 +3835,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         float startY = tileVert ? (camY + visTop - modY - tileH) : (b.y + camY * (1f - py) + obj.scrollOffsetY);
         float endY = tileVert ? (camY + visBottom + tileH) : (startY + 1f);
 
-        Bitmap bmp = loadBitmap(b.spriteResName);
+        Bitmap bmp = bitmapFor(obj);
         if (bmp != null && !bmp.isRecycled()) {
             bitmapPaint.setAlpha(alphaInt);
             for (float ty = startY; ty < endY; ty += tileH) {
@@ -3995,14 +3997,14 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             canvas.scale(b.scaleX, b.scaleY);
         }
 
-        Bitmap bmp = loadBitmap(b.spriteResName);
+        Bitmap bmp = bitmapFor(obj);
         if (bmp != null && !bmp.isRecycled()) {
             bitmapPaint.setAlpha(alphaInt);
             tempRect.set(-w * 0.5f, -h * 0.5f, w * 0.5f, h * 0.5f);
             canvas.drawBitmap(bmp, null, tempRect, bitmapPaint);
             bitmapPaint.setAlpha(255);
         } else if (GameObjectBean.TYPE_WORLD_TEXT.equals(b.type)) {
-            Typeface tf = loadFont(b.fontResName);
+            Typeface tf = fontFor(obj);
             textPaint.setTypeface(tf != null ? tf : Typeface.DEFAULT_BOLD);
             textPaint.setTextSize(Math.max(18f, h * 0.6f));
             textPaint.setTextAlign(Paint.Align.CENTER);
@@ -4205,7 +4207,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
         switch (b.type) {
             case GameObjectBean.TYPE_HUD_TEXT: {
-                Typeface tf = loadFont(b.fontResName);
+                Typeface tf = fontFor(obj);
                 textPaint.setTypeface(tf != null ? tf : Typeface.DEFAULT_BOLD);
                 textPaint.setTextSize(Math.max(18f, b.height * 0.56f));
                 textPaint.setTextAlign(Paint.Align.LEFT);
@@ -4260,7 +4262,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
                 String label = (b.text != null && !b.text.isEmpty()) ? b.text : b.actionKey;
                 if (label != null && !label.isEmpty()) {
-                    Typeface tf = loadFont(b.fontResName);
+                    Typeface tf = fontFor(obj);
                     textPaint.setTypeface(tf != null ? tf : Typeface.DEFAULT_BOLD);
                     textPaint.setTextSize(Math.max(16f, Math.min(h * 0.28f, 34f)));
                     textPaint.setTextAlign(Paint.Align.CENTER);
@@ -4334,7 +4336,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             case GameObjectBean.TYPE_HUD_PANEL: {
                 float radius = Math.min(20f, Math.min(b.width, b.height) * 0.25f);
                 tempRect.set(b.x, b.y, b.x + b.width, b.y + b.height);
-                Bitmap bmp = loadBitmap(b.spriteResName);
+                Bitmap bmp = bitmapFor(obj);
                 if (bmp != null && !bmp.isRecycled()) {
                     bitmapPaint.setAlpha(alphaInt);
                     canvas.drawBitmap(bmp, null, tempRect, bitmapPaint);
@@ -4355,7 +4357,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             }
             case GameObjectBean.TYPE_HUD_IMAGE: {
                 tempRect.set(b.x, b.y, b.x + b.width, b.y + b.height);
-                Bitmap bmp = loadBitmap(b.spriteResName);
+                Bitmap bmp = bitmapFor(obj);
                 if (bmp != null && !bmp.isRecycled()) {
                     bitmapPaint.setAlpha(alphaInt);
                     canvas.drawBitmap(bmp, null, tempRect, bitmapPaint);
@@ -4454,7 +4456,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 String raw = b.text == null ? "" : b.text;
                 int visLen = Math.max(0, Math.min(raw.length(), (int) Math.ceil(obj.dialogVisibleChars)));
                 String shown = raw.substring(0, visLen);
-                Typeface tf = loadFont(b.fontResName);
+                Typeface tf = fontFor(obj);
                 textPaint.setTypeface(tf != null ? tf : Typeface.DEFAULT_BOLD);
                 textPaint.setTextSize(Math.max(18f, Math.min(30f, b.height * 0.22f)));
                 textPaint.setTextAlign(Paint.Align.LEFT);
@@ -4505,7 +4507,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 canvas.drawCircle(kx, ty + rad, knobR, fillPaint);
 
                 if (b.text != null && !b.text.trim().isEmpty() && b.width > trackW + 16f) {
-                    Typeface tf = loadFont(b.fontResName);
+                    Typeface tf = fontFor(obj);
                     textPaint.setTypeface(tf != null ? tf : Typeface.DEFAULT_BOLD);
                     textPaint.setTextSize(Math.max(16f, Math.min(28f, trackH * 0.52f)));
                     textPaint.setTextAlign(Paint.Align.LEFT);
@@ -4526,6 +4528,34 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     }
 
     // ==================== Asset & Audio Loading ====================
+
+    private Bitmap bitmapFor(RuntimeObject obj) {
+        String raw = obj.bean.spriteResName;
+        String key = raw == null ? "" : raw.trim();
+        if (obj.cachedBitmapResolved && obj.cachedBitmapGeneration == bitmapCacheGeneration
+                && key.equals(obj.cachedBitmapName)) {
+            return obj.cachedBitmap;
+        }
+        Bitmap bmp = loadBitmap(key);
+        obj.cachedBitmapName = key;
+        obj.cachedBitmap = bmp;
+        obj.cachedBitmapGeneration = bitmapCacheGeneration;
+        obj.cachedBitmapResolved = true;
+        return bmp;
+    }
+
+    private Typeface fontFor(RuntimeObject obj) {
+        String raw = obj.bean.fontResName;
+        String key = raw == null ? "" : raw.trim();
+        if (obj.cachedFontResolved && key.equals(obj.cachedFontName)) {
+            return obj.cachedTypeface;
+        }
+        Typeface tf = loadFont(key);
+        obj.cachedFontName = key;
+        obj.cachedTypeface = tf;
+        obj.cachedFontResolved = true;
+        return tf;
+    }
 
     private Bitmap loadBitmap(String resName) {
         if (resName == null || resName.trim().isEmpty()) {
@@ -4949,6 +4979,13 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         final Set<String> prevColliders = new HashSet<>();
         final Set<String> currentColliders = new HashSet<>();
         final HashSet<String> runningUpdateScriptIds = new HashSet<>();
+        String cachedBitmapName;
+        Bitmap cachedBitmap;
+        boolean cachedBitmapResolved;
+        int cachedBitmapGeneration = -1;
+        String cachedFontName;
+        Typeface cachedTypeface;
+        boolean cachedFontResolved;
         String cachedActionKeyRaw;
         String cachedActionKeyNormalized = "";
         RadialGradient lightCutShader;

@@ -145,6 +145,10 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     private final RectF tempRect = new RectF();
     private final ArrayList<RuntimeObject> drawWorldScratch = new ArrayList<>();
     private final ArrayList<RuntimeObject> drawHudScratch = new ArrayList<>();
+    private float worldCullLeft;
+    private float worldCullTop;
+    private float worldCullRight;
+    private float worldCullBottom;
     private final ArrayList<ScriptFiber> fiberSnapshotScratch = new ArrayList<>();
     private final HashSet<String> sceneRunningUpdateScriptIds = new HashSet<>();
     private final HashMap<Long, ArrayList<RuntimeObject>> spatialGrid = new HashMap<>();
@@ -1191,6 +1195,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             spatialBucketPool.add(bucket);
         }
         spatialGrid.clear();
+        objectsByIdScratch.clear();
         final float cellSize = 128f;
         for (RuntimeObject obj : objects) {
             obj.prevColliders.clear();
@@ -3741,11 +3746,15 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         // Draw World objects
         canvas.save();
         canvas.translate(-camX + shakeX, -camY + shakeY);
+        worldCullLeft = camX - shakeX + visLeft - 32f;
+        worldCullTop = camY - shakeY + visTop - 32f;
+        worldCullRight = camX - shakeX + visRight + 32f;
+        worldCullBottom = camY - shakeY + visBottom + 32f;
         ArrayList<RuntimeObject> world = getWorldObjectsSorted();
         for (RuntimeObject obj : world) {
             if (GameObjectBean.TYPE_PARALLAX_BG.equals(obj.bean.type)) {
                 drawParallaxBackground(canvas, obj, visLeft, visTop, visRight, visBottom, vh);
-            } else {
+            } else if (isWorldObjectVisible(obj)) {
                 drawWorldObject(canvas, obj);
             }
         }
@@ -3871,19 +3880,28 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         lightCutPaint.setXfermode(dstOutXfermode);
         for (RuntimeObject obj : world) {
             if (obj.destroyed || !obj.bean.visible || obj.bean.alpha <= 0f
-                    || !GameObjectBean.TYPE_LIGHT_2D.equals(obj.bean.type)) {
+                    || !GameObjectBean.TYPE_LIGHT_2D.equals(obj.bean.type)
+                    || !isWorldObjectVisible(obj)) {
                 continue;
             }
             float cx = obj.bean.x + obj.bean.width * 0.5f;
             float cy = obj.bean.y + obj.bean.height * 0.5f;
             float radius = Math.max(24f, Math.max(obj.bean.width, obj.bean.height) * 0.5f);
             int centerCut = Math.round(clamp(obj.bean.alpha, 0f, 1f) * 255f);
-            lightCutPaint.setShader(new RadialGradient(
-                    cx, cy, radius,
-                    Color.argb(centerCut, 0, 0, 0),
-                    0x00000000,
-                    Shader.TileMode.CLAMP
-            ));
+            if (obj.lightCutShader == null || obj.lightCutCx != cx || obj.lightCutCy != cy
+                    || obj.lightCutRadius != radius || obj.lightCutAlpha != centerCut) {
+                obj.lightCutCx = cx;
+                obj.lightCutCy = cy;
+                obj.lightCutRadius = radius;
+                obj.lightCutAlpha = centerCut;
+                obj.lightCutShader = new RadialGradient(
+                        cx, cy, radius,
+                        Color.argb(centerCut, 0, 0, 0),
+                        0x00000000,
+                        Shader.TileMode.CLAMP
+                );
+            }
+            lightCutPaint.setShader(obj.lightCutShader);
             canvas.drawCircle(cx, cy, radius, lightCutPaint);
         }
         lightCutPaint.setShader(null);
@@ -3893,7 +3911,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         // Subtle warm/colored glow halo for lights
         for (RuntimeObject obj : world) {
             if (obj.destroyed || !obj.bean.visible || obj.bean.alpha <= 0f
-                    || !GameObjectBean.TYPE_LIGHT_2D.equals(obj.bean.type)) {
+                    || !GameObjectBean.TYPE_LIGHT_2D.equals(obj.bean.type)
+                    || !isWorldObjectVisible(obj)) {
                 continue;
             }
             float cx = obj.bean.x + obj.bean.width * 0.5f;
@@ -3902,16 +3921,42 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             int c = obj.bean.color;
             int tintAlpha = Math.round(clamp(obj.bean.alpha, 0f, 1f) * 52f);
             fillPaint.setStyle(Paint.Style.FILL);
-            fillPaint.setShader(new RadialGradient(
-                    cx, cy, radius,
-                    Color.argb(tintAlpha, Color.red(c), Color.green(c), Color.blue(c)),
-                    0x00000000,
-                    Shader.TileMode.CLAMP
-            ));
+            if (obj.lightGlowShader == null || obj.lightGlowCx != cx || obj.lightGlowCy != cy
+                    || obj.lightGlowRadius != radius || obj.lightGlowAlpha != tintAlpha
+                    || obj.lightGlowColor != c) {
+                obj.lightGlowCx = cx;
+                obj.lightGlowCy = cy;
+                obj.lightGlowRadius = radius;
+                obj.lightGlowAlpha = tintAlpha;
+                obj.lightGlowColor = c;
+                obj.lightGlowShader = new RadialGradient(
+                        cx, cy, radius,
+                        Color.argb(tintAlpha, Color.red(c), Color.green(c), Color.blue(c)),
+                        0x00000000,
+                        Shader.TileMode.CLAMP
+                );
+            }
+            fillPaint.setShader(obj.lightGlowShader);
             canvas.drawCircle(cx, cy, radius, fillPaint);
             fillPaint.setShader(null);
         }
         fillPaint.setAlpha(255);
+    }
+
+    private boolean isWorldObjectVisible(RuntimeObject obj) {
+        GameObjectBean b = obj.bean;
+        float w = Math.max(1f, b.width);
+        float h = Math.max(1f, b.height);
+        float sx = Math.abs(b.scaleX == 0f ? 1f : b.scaleX);
+        float sy = Math.abs(b.scaleY == 0f ? 1f : b.scaleY);
+        float cx = b.x + w * 0.5f;
+        float cy = b.y + h * 0.5f;
+        float radius = (w * sx + h * sy) * 0.5f;
+        if (GameObjectBean.TYPE_LIGHT_2D.equals(b.type)) {
+            radius = Math.max(radius, 24f);
+        }
+        return cx + radius >= worldCullLeft && cx - radius <= worldCullRight
+                && cy + radius >= worldCullTop && cy - radius <= worldCullBottom;
     }
 
     private void drawWorldObject(Canvas canvas, RuntimeObject obj) {
@@ -4879,6 +4924,17 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         final Set<String> prevColliders = new HashSet<>();
         final Set<String> currentColliders = new HashSet<>();
         final HashSet<String> runningUpdateScriptIds = new HashSet<>();
+        RadialGradient lightCutShader;
+        float lightCutCx;
+        float lightCutCy;
+        float lightCutRadius;
+        int lightCutAlpha;
+        RadialGradient lightGlowShader;
+        float lightGlowCx;
+        float lightGlowCy;
+        float lightGlowRadius;
+        int lightGlowAlpha;
+        int lightGlowColor;
 
         RuntimeObject(GameObjectBean source) {
             this.bean = source.copy();

@@ -178,6 +178,7 @@ public class GameStageEditorView extends View {
     private final RectF trashRect = new RectF();
     private final RectF eventChipRect = new RectF();
     private final RectF crosshairRect = new RectF();
+    private final RectF visibleBounds = new RectF();
     private final Path tempPath = new Path();
     private float[] gridLineBuffer = new float[256];
     private final HashMap<Long, DashPathEffect> zoomDashEffects = new HashMap<>();
@@ -587,6 +588,7 @@ public class GameStageEditorView extends View {
         canvas.save();
         canvas.translate(panX, panY);
         canvas.scale(zoom, zoom);
+        updateVisibleBounds(worldW, worldH);
 
         // Stage background spans the full scene world bounds
         tempRect.set(0f, 0f, worldW, worldH);
@@ -603,8 +605,8 @@ public class GameStageEditorView extends View {
             }
         }
 
-        // Grid lines across full world
-        drawStageGrid(canvas, worldW, worldH, bgColor);
+        // Grid lines within the visible viewport
+        drawStageGrid(canvas, bgColor);
 
         // Render World pass first, then HUD pass on top (matching GameRuntimeView layer order)
         if (scene != null && scene.objects != null) {
@@ -616,7 +618,7 @@ public class GameStageEditorView extends View {
                 }
                 if (isHudObject(obj)) {
                     hudSorted.add(obj);
-                } else {
+                } else if (isObjectVisible(obj, 24f)) {
                     worldSorted.add(obj);
                 }
             }
@@ -711,7 +713,27 @@ public class GameStageEditorView extends View {
                 | (Float.floatToIntBits(off) & 0xffffffffL);
     }
 
-    private void drawStageGrid(Canvas canvas, int virtualW, int virtualH, int bgColor) {
+    private void updateVisibleBounds(int worldW, int worldH) {
+        visibleBounds.set(
+                clamp(-panX / zoom, 0f, worldW),
+                clamp(-panY / zoom, 0f, worldH),
+                clamp((getWidth() - panX) / zoom, 0f, worldW),
+                clamp((getHeight() - panY) / zoom, 0f, worldH));
+    }
+
+    private boolean isObjectVisible(GameObjectBean obj, float margin) {
+        float w = Math.max(MIN_OBJECT_SIZE, obj.width);
+        float h = Math.max(MIN_OBJECT_SIZE, obj.height);
+        float sx = Math.abs(obj.scaleX == 0f ? 1f : obj.scaleX);
+        float sy = Math.abs(obj.scaleY == 0f ? 1f : obj.scaleY);
+        float cx = obj.x + w * 0.5f;
+        float cy = obj.y + h * 0.5f;
+        float radius = (w * sx + h * sy) * 0.5f + margin;
+        return cx + radius >= visibleBounds.left && cx - radius <= visibleBounds.right
+                && cy + radius >= visibleBounds.top && cy - radius <= visibleBounds.bottom;
+    }
+
+    private void drawStageGrid(Canvas canvas, int bgColor) {
         float step = snapToGrid ? VISUAL_GRID_PX : 64f;
         strokePaint.setStrokeWidth(Math.max(0.5f, 1f / zoom));
         double lum = (0.299 * Color.red(bgColor) + 0.587 * Color.green(bgColor) + 0.114 * Color.blue(bgColor)) / 255.0;
@@ -721,10 +743,10 @@ public class GameStageEditorView extends View {
             strokePaint.setColor(snapToGrid ? 0x26FFFFFF : 0x14FFFFFF);
         }
 
-        float left = clamp(-panX / zoom, 0f, virtualW);
-        float right = clamp((getWidth() - panX) / zoom, 0f, virtualW);
-        float top = clamp(-panY / zoom, 0f, virtualH);
-        float bottom = clamp((getHeight() - panY) / zoom, 0f, virtualH);
+        float left = visibleBounds.left;
+        float right = visibleBounds.right;
+        float top = visibleBounds.top;
+        float bottom = visibleBounds.bottom;
 
         int count = 0;
         float firstX = Math.max(step, (float) Math.ceil(left / step) * step);

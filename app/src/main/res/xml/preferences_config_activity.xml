@@ -4,25 +4,29 @@
 
     <PreferenceCategory app:title="@string/settings_category_blocks_editor">
         <SwitchPreferenceCompat
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_block"
+            app:iconSpaceReserved="true"
             app:key="built-in-blocks"
             app:summary="@string/ui_may_slow_down_loading_blocks_in_logic_editor"
             app:title="@string/ui_built_in_blocks" />
 
         <SwitchPreferenceCompat
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_moreblock"
+            app:iconSpaceReserved="true"
             app:key="always-show-blocks"
             app:summary="@string/ui_all_variable_blocks_will_be_visible_even_if_you_"
             app:title="@string/ui_show_all_variable_blocks" />
 
         <SwitchPreferenceCompat
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_list"
+            app:iconSpaceReserved="true"
             app:key="show-every-single-block"
             app:summary="@string/ui_every_single_available_block_will_be_shown_will_"
             app:title="@string/ui_show_all_blocks_of_palettes" />
 
         <SwitchPreferenceCompat
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_code"
+            app:iconSpaceReserved="true"
             app:key="use-asd-highlighter"
             app:summary="@string/ui_enables_syntax_highlighting_while_editing_blocks"
             app:title="@string/ui_enable_block_text_input_highlighting" />
@@ -30,13 +34,15 @@
 
     <PreferenceCategory app:title="@string/settings_category_backup">
         <Preference
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_folder"
+            app:iconSpaceReserved="true"
             app:key="backup-dir"
             app:summary="@string/ui_the_default_directory_is_internal_storage_sketch"
             app:title="@string/ui_backup_directory" />
 
         <Preference
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_save"
+            app:iconSpaceReserved="true"
             app:key="backup-filename"
             app:summary="@string/ui_default_is_projectname_v_versionname_pkgname_ver"
             app:title="@string/ui_backup_filename_format" />
@@ -44,27 +50,37 @@
 
     <PreferenceCategory app:title="@string/settings_category_build">
         <SwitchPreferenceCompat
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_version_control"
+            app:iconSpaceReserved="true"
             app:key="use-new-version-control"
             app:summary="@string/ui_enables_custom_version_code_and_name_for_project"
             app:title="@string/ui_use_new_version_control" />
 
         <SwitchPreferenceCompat
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_download"
+            app:iconSpaceReserved="true"
             app:key="root-auto-install-projects"
             app:summary="@string/ui_automatically_installs_project_apks_after_buildi"
             app:title="@string/ui_install_projects_with_root_access" />
 
         <SwitchPreferenceCompat
             android:dependency="root-auto-install-projects"
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_mtrl_deployed_code"
+            app:iconSpaceReserved="true"
             app:key="root-auto-open-after-installing"
             app:summary="@string/ui_opens_projects_automatically_after_auto_installa"
             app:title="@string/ui_launch_projects_after_installing" />
     </PreferenceCategory>
 
     <Preference
-        app:iconSpaceReserved="false"
+        app:icon="@drawable/ic_mtrl_info"
+        app:iconSpaceReserved="true"
+        app:key="about-app"
+        app:title="@string/about_title" />
+
+    <Preference
+        app:icon="@drawable/ic_mtrl_refresh"
+        app:iconSpaceReserved="true"
         app:key="reset-app-settings"
         app:summary="@string/settings_reset_app_settings_description"
         app:title="@string/settings_reset_app_settings" />

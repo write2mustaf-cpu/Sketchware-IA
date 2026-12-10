@@ -61,7 +61,7 @@ public class MainNavigationInsetsTest {
                 View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
         root.layout(0, 0, width, height);
 
-        assertEquals(dp(activity, 64), navigation.getMeasuredHeight());
+        assertEquals(dp(activity, 72), navigation.getMeasuredHeight());
         assertTrue(container.getMeasuredHeight() >= dp(activity, 112));
         assertEquals(0, navigation.getPaddingBottom());
         assertEquals(0, ((ViewGroup) navigation).getChildAt(0).getTop());

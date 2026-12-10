@@ -57,7 +57,9 @@ import mod.alucard.tn.apksigner.ApkSigner;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
 import mod.khaled.logcat.LogReaderActivity;
+import pro.sketchware.BuildConfig;
 import pro.sketchware.R;
+import pro.sketchware.activities.about.AboutActivity;
 import pro.sketchware.activities.editor.component.ManageCustomComponentActivity;
 import pro.sketchware.activities.settings.ButtonSettingsActivity;
 import pro.sketchware.activities.settings.SettingsActivity;
@@ -216,6 +218,10 @@ public class AppSettings extends BaseAppCompatActivity {
                 Helper.getResString(R.string.settings_open_working_directory),
                 Helper.getResString(R.string.settings_open_working_directory_description),
                 v -> openWorkingDirectory()), true);
+        toolsCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_info,
+                Helper.getResString(R.string.about_title),
+                Helper.getResString(R.string.about_version_subtitle, BuildConfig.VERSION_NAME),
+                new ActivityLauncher(new Intent(getApplicationContext(), AboutActivity.class))), true);
         toolsCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document,
                 Helper.getResString(R.string.settings_sign_apk_testkey),
                 Helper.getResString(R.string.settings_sign_apk_testkey_description),

@@ -379,7 +379,10 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         if (uiBinding == null || adapter == null) {
             return;
         }
-        boolean empty = adapter.getItemCount() == 0;
+        int itemCount = adapter.getItemCount();
+        boolean empty = itemCount == 0;
+        uiBinding.projectCount.setText(String.valueOf(itemCount));
+        uiBinding.projectCount.setVisibility(empty ? View.GONE : View.VISIBLE);
         uiBinding.loadingProgress.setVisibility(View.GONE);
         uiBinding.loadingContainer.setVisibility(empty ? View.VISIBLE : View.GONE);
         uiBinding.emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);

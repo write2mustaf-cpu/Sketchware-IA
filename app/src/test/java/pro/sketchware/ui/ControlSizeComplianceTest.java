@@ -46,7 +46,7 @@ public class ControlSizeComplianceTest {
     private static final int BUTTON = 48; // view height incl. 4dp insets; visual is 40dp
     private static final int ICON = 48;
     private static final int FIELD = 52;
-    private static final int NAV = 64;
+    private static final int NAV = 72;
     private static final int CARD = 72;
 
     @Test
@@ -159,7 +159,7 @@ public class ControlSizeComplianceTest {
             }
         } else if (v instanceof BottomNavigationView nav) {
             expect(out, layout, d, v.getMeasuredHeight(), NAV, a);
-            if (Math.abs(nav.getItemIconSize() - dp(a, 24)) > dp(a, 1)) {
+            if (Math.abs(nav.getItemIconSize() - dp(a, 28)) > dp(a, 1)) {
                 out.add(layout + ": nav icon size " + d + " size=" + nav.getItemIconSize());
             }
         } else if (v instanceof MaterialCardView card && card.isClickable()) {

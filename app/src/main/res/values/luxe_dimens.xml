@@ -23,8 +23,8 @@
     <dimen name="luxe_card_min_height">72dp</dimen>
     <dimen name="luxe_card_icon_size">40dp</dimen>
     <dimen name="luxe_card_icon_radius">20dp</dimen>
-    <dimen name="luxe_bottom_nav_height">64dp</dimen>
-    <dimen name="luxe_bottom_nav_icon_size">24dp</dimen>
+    <dimen name="luxe_bottom_nav_height">72dp</dimen>
+    <dimen name="luxe_bottom_nav_icon_size">28dp</dimen>
     <dimen name="luxe_touch_target">48dp</dimen>
     <dimen name="luxe_screen_margin">16dp</dimen>
     <dimen name="luxe_button_gap">8dp</dimen>

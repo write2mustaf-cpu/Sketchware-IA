@@ -14,10 +14,16 @@
         <item name="android:background">@color/chat_surface</item>
         <item name="android:minHeight">@dimen/luxe_bottom_nav_height</item>
         <item name="itemIconSize">@dimen/luxe_bottom_nav_icon_size</item>
-        <item name="itemPaddingTop">4dp</item>
-        <item name="itemPaddingBottom">2dp</item>
+        <item name="itemPaddingTop">8dp</item>
+        <item name="itemPaddingBottom">6dp</item>
+        <item name="itemTextAppearance">@style/TextAppearance.SketchwarePro.BottomNavigationView</item>
         <item name="elevation">0dp</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.SketchwarePro.BottomNavigationView.ActiveIndicator</item>
+    </style>
+
+    <style name="TextAppearance.SketchwarePro.BottomNavigationView" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Widget.SketchwarePro.BottomNavigationView.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">

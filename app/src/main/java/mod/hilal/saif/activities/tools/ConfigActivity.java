@@ -3,6 +3,7 @@ package mod.hilal.saif.activities.tools;
 import static pro.sketchware.utility.GsonUtils.getGson;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -35,7 +36,9 @@ import java.util.Map;
 
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
+import pro.sketchware.BuildConfig;
 import pro.sketchware.R;
+import pro.sketchware.activities.about.AboutActivity;
 import pro.sketchware.databinding.DialogCreateNewFileLayoutBinding;
 import pro.sketchware.databinding.PreferenceActivityBinding;
 import pro.sketchware.utility.FileUtil;
@@ -220,6 +223,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
             setPreferencesFromResource(R.xml.preferences_config_activity, rootKey);
             Preference backupDir = findPreference("backup-dir");
             assert backupDir != null;
+            backupDir.setSummary(getBackupPath());
             backupDir.setOnPreferenceClickListener(preference -> {
                 DialogCreateNewFileLayoutBinding binding = DialogCreateNewFileLayoutBinding.inflate(getLayoutInflater());
                 binding.inputText.setText(getBackupPath());
@@ -238,6 +242,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
                     Button positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
                     positiveButton.setOnClickListener(view -> {
                         getDataStore().putString(SETTING_BACKUP_DIRECTORY, Helper.getText(binding.inputText));
+                        backupDir.setSummary(getBackupPath());
                         dialog.dismiss();
                         Snackbar.make(snackbarView, R.string.settings_backup_dir_saved, BaseTransientBottomBar.LENGTH_SHORT).show();
                     });
@@ -265,6 +270,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
 
             Preference backupFilename = findPreference("backup-filename");
             assert backupFilename != null;
+            backupFilename.setSummary(getBackupFileName());
             backupFilename.setOnPreferenceClickListener(preference -> {
                 DialogCreateNewFileLayoutBinding binding = DialogCreateNewFileLayoutBinding.inflate(getLayoutInflater());
                 binding.chipGroupTypes.setVisibility(View.GONE);
@@ -278,6 +284,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
                         .setPositiveButton(R.string.common_word_save, null)
                         .setNeutralButton(R.string.common_word_reset, (dialogInterface, which) -> {
                             getDataStore().putString(SETTING_BACKUP_FILENAME, null);
+                            backupFilename.setSummary(getBackupFileName());
                             Snackbar.make(snackbarView, R.string.ui_reset_to_default_complete, BaseTransientBottomBar.LENGTH_SHORT).show();
                         })
                         .create();
@@ -288,6 +295,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
                     Button positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
                     positiveButton.setOnClickListener(view -> {
                         getDataStore().putString(SETTING_BACKUP_FILENAME, Helper.getText(binding.inputText));
+                        backupFilename.setSummary(getBackupFileName());
                         dialog.dismiss();
                         Snackbar.make(snackbarView, R.string.settings_backup_filename_saved, BaseTransientBottomBar.LENGTH_SHORT).show();
                     });
@@ -312,6 +320,15 @@ public class ConfigActivity extends BaseAppCompatActivity {
                         return true;
                     });
                 }
+            }
+
+            Preference about = findPreference("about-app");
+            if (about != null) {
+                about.setSummary(getString(R.string.about_version_subtitle, BuildConfig.VERSION_NAME));
+                about.setOnPreferenceClickListener(preference -> {
+                    startActivity(new Intent(requireContext(), AboutActivity.class));
+                    return true;
+                });
             }
 
             Preference reset = findPreference("reset-app-settings");

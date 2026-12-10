@@ -16,6 +16,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
@@ -56,6 +57,7 @@ public final class LuxeUi {
     public static final int KIND_SUCCESS = 3;
     public static final int KIND_ICON = 4;
 
+    private static final String TAG = "LuxeUi";
     private static final long TAP_GUARD_MS = 450L;
     private static final long DECORATE_INTERVAL_MS = 180L;
 
@@ -64,41 +66,66 @@ public final class LuxeUi {
 
     /** Installs the skin on an activity and keeps decorating views added later. */
     public static void install(@NonNull Activity activity) {
-        View decor = activity.getWindow().getDecorView();
-        if (decor.getTag(R.id.luxe_installed) == null) {
-            decor.setTag(R.id.luxe_installed, Boolean.TRUE);
-            ViewTreeObserver observer = decor.getViewTreeObserver();
-            if (observer.isAlive()) {
-                observer.addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
-                    private long lastRun;
+        try {
+            View decor = activity.getWindow().getDecorView();
+            if (decor.getTag(R.id.luxe_installed) == null) {
+                decor.setTag(R.id.luxe_installed, Boolean.TRUE);
+                ViewTreeObserver observer = decor.getViewTreeObserver();
+                if (observer.isAlive()) {
+                    observer.addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                        private long lastRun;
 
-                    @Override
-                    public void onGlobalLayout() {
-                        long now = SystemClock.uptimeMillis();
-                        if (now - lastRun < DECORATE_INTERVAL_MS) {
-                            return;
+                        @Override
+                        public void onGlobalLayout() {
+                            long now = SystemClock.uptimeMillis();
+                            if (now - lastRun < DECORATE_INTERVAL_MS) {
+                                return;
+                            }
+                            lastRun = now;
+                            decorateTree(decor);
                         }
-                        lastRun = now;
-                        decorateTree(decor);
-                    }
-                });
+                    });
+                }
             }
+            decorateTree(decor);
+        } catch (RuntimeException error) {
+            Log.w(TAG, "Unable to install the Luxe skin", error);
         }
-        decorateTree(decor);
     }
 
     /** Applies the skin to a dialog window once it becomes visible. */
     public static void decorateDialog(@Nullable Dialog dialog) {
-        if (dialog == null || dialog.getWindow() == null) {
-            return;
+        try {
+            if (dialog == null || dialog.getWindow() == null) {
+                return;
+            }
+            decorateTree(dialog.getWindow().getDecorView());
+        } catch (RuntimeException error) {
+            Log.w(TAG, "Unable to decorate dialog", error);
         }
-        decorateTree(dialog.getWindow().getDecorView());
     }
 
+    /**
+     * Decoration is best-effort: a third-party view or a screen that is mid-layout must never
+     * take the app down because of a cosmetic skin.
+     */
     public static void decorateTree(@Nullable View root) {
         if (root == null) {
             return;
         }
+        try {
+            decorateView(root);
+        } catch (RuntimeException error) {
+            Log.w(TAG, "Skipping " + root.getClass().getName(), error);
+        }
+        if (root instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                decorateTree(group.getChildAt(i));
+            }
+        }
+    }
+
+    private static void decorateView(View root) {
         if (root instanceof ExtendedFloatingActionButton fab) {
             decorateExtendedFab(fab);
         } else if (root instanceof FloatingActionButton fab) {
@@ -119,12 +146,6 @@ public final class LuxeUi {
             decorateField(field);
         } else if (root instanceof SwitchCompat switchView) {
             decorateSwitch(switchView);
-        }
-
-        if (root instanceof ViewGroup group) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                decorateTree(group.getChildAt(i));
-            }
         }
     }
 

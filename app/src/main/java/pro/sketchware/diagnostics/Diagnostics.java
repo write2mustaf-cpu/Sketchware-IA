@@ -134,6 +134,7 @@ public final class Diagnostics {
     private static volatile String cachedNetwork;
     private static volatile long metadataCachedAt;
     private static volatile long networkCachedAt;
+    private static volatile Thread.UncaughtExceptionHandler previousCrashHandler;
 
     private Diagnostics() {
     }
@@ -789,13 +790,22 @@ public final class Diagnostics {
     }
 
     private static void installCrashHandler() {
+        previousCrashHandler = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
             try {
                 recordCrash(thread, throwable);
             } catch (Throwable ignored) {
             }
-            Process.killProcess(Process.myPid());
-            System.exit(10);
+            try {
+                Thread.UncaughtExceptionHandler previous = previousCrashHandler;
+                if (previous != null) {
+                    previous.uncaughtException(thread, throwable);
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                Process.killProcess(Process.myPid());
+                System.exit(10);
+            }
         });
     }
 

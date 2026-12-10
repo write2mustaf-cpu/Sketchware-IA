@@ -155,8 +155,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center|start"
-                        android:orientation="vertical"
-                        android:padding="3dp">
+                        android:orientation="vertical">
 
                         <EditText
                             android:id="@+id/name"
@@ -175,8 +174,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center|start"
-                        android:orientation="vertical"
-                        android:padding="3dp">
+                        android:orientation="vertical">
 
                         <EditText
                             android:id="@+id/title"
@@ -205,11 +203,9 @@
                             android:layout_height="wrap_content"
                             android:background="#ff008dcd"
                             android:gravity="center"
-                            android:padding="8dp"
                             android:text="@string/ui_cancel"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Button"
-                            android:textColor="#ffffffff"
-                            android:textSize="11sp" />
+                            android:textColor="#ffffffff" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/save"
@@ -219,11 +215,9 @@
                             android:layout_marginStart="8dp"
                             android:background="#ff008dcd"
                             android:gravity="center"
-                            android:padding="8dp"
                             android:text="@string/ui_save"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Button"
-                            android:textColor="#ffffffff"
-                            android:textSize="11sp" />
+                            android:textColor="#ffffffff" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>

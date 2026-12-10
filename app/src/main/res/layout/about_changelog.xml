@@ -97,10 +97,10 @@
             </LinearLayout>
 
             <ImageButton
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="@dimen/luxe_touch_target"
+                android:layout_height="@dimen/luxe_touch_target"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:padding="8dp"
+                android:padding="@dimen/luxe_icon_button_padding"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_expand_less_grey600_24dp"
                 android:id="@+id/ic_arrow"

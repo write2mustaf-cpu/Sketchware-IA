@@ -25,7 +25,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?selectableItemBackground"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="@dimen/luxe_screen_margin"
                 android:paddingVertical="6dp"
                 android:gravity="center"
                 android:orientation="horizontal">

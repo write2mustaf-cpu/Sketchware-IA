@@ -73,7 +73,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingHorizontal="14dp"
+                    android:paddingHorizontal="@dimen/luxe_screen_margin"
                     android:paddingVertical="10dp"
                     android:text="@string/web_editor_files"
                     android:textAppearance="?attr/textAppearanceLabelLarge" />

@@ -8,7 +8,7 @@
     android:gravity="center_vertical"
     android:minHeight="64dp"
     android:orientation="horizontal"
-    android:paddingStart="14dp"
+    android:paddingStart="@dimen/luxe_screen_margin"
     android:paddingTop="10dp"
     android:paddingEnd="6dp"
     android:paddingBottom="10dp"
@@ -25,7 +25,7 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="14dp"
+        android:layout_marginStart="@dimen/luxe_screen_margin"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -52,8 +52,8 @@
 
     <ImageButton
         android:id="@+id/action"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="@dimen/luxe_touch_target"
+        android:layout_height="@dimen/luxe_touch_target"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:visibility="gone"
         app:tint="@color/chat_text_secondary" />

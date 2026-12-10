@@ -146,8 +146,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/chat_tool_reject"
-                android:textColor="@color/chat_error"
-                android:textSize="13sp" />
+                android:textColor="@color/chat_error" />
 
             <Button
                 android:id="@+id/btn_approve_tool"
@@ -156,8 +155,7 @@
                 android:layout_marginStart="8dp"
                 android:backgroundTint="@color/chat_accent"
                 android:text="@string/chat_tool_approve"
-                android:textColor="@android:color/white"
-                android:textSize="13sp" />
+                android:textColor="@android:color/white" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

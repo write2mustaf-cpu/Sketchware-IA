@@ -1106,7 +1106,7 @@
         android:background="@color/chat_surface"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingHorizontal="14dp"
+        android:paddingHorizontal="@dimen/luxe_screen_margin"
         android:paddingVertical="10dp">
 
         <Button

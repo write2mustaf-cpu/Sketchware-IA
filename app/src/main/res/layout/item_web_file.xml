@@ -6,7 +6,7 @@
     android:background="?attr/selectableItemBackground"
     android:ellipsize="middle"
     android:maxLines="1"
-    android:paddingHorizontal="14dp"
+    android:paddingHorizontal="@dimen/luxe_screen_margin"
     android:paddingVertical="12dp"
     android:textAppearance="?attr/textAppearanceBodyMedium"
     android:textDirection="ltr" />

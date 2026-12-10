@@ -257,15 +257,13 @@
                             style="@style/Widget.SketchwarePro.Button.Elevated"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/theme_generate_random"
-                            android:textSize="12sp" />
+                            android:text="@string/theme_generate_random" />
 
                         <Button
                             android:id="@+id/btnReset"
                             style="@style/Widget.SketchwarePro.Button.Icon.Tonal"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:padding="8dp"
                             app:icon="@drawable/ic_mtrl_reset" />
                     </LinearLayout>
 

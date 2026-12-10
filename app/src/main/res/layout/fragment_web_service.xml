@@ -36,7 +36,7 @@
             android:layout_height="wrap_content"
             android:clipToPadding="false"
             android:nestedScrollingEnabled="false"
-            android:paddingHorizontal="14dp"
+            android:paddingHorizontal="@dimen/luxe_screen_margin"
             android:paddingBottom="96dp"
             android:transitionGroup="true"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"

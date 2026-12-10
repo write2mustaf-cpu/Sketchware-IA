@@ -43,7 +43,7 @@
                     android:id="@+id/common_dialog_icon"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:layout_marginEnd="14dp"
+                    android:layout_marginEnd="@dimen/luxe_screen_margin"
                     app:tint="@color/chat_accent"
                     tools:src="@drawable/ic_mtrl_tune" />
 

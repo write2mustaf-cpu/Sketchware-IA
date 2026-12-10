@@ -10,11 +10,11 @@
     android:paddingEnd="12dp">
 
     <com.google.android.material.card.MaterialCardView
-        android:layout_width="34dp"
-        android:layout_height="34dp"
-        android:layout_marginEnd="14dp"
+        android:layout_width="@dimen/luxe_card_icon_size"
+        android:layout_height="@dimen/luxe_card_icon_size"
+        android:layout_marginEnd="@dimen/luxe_screen_margin"
         app:cardBackgroundColor="@color/chat_surface_soft"
-        app:cardCornerRadius="17dp"
+        app:cardCornerRadius="@dimen/luxe_card_icon_radius"
         app:cardElevation="0dp"
         app:strokeColor="@color/chat_divider"
         app:strokeWidth="1dp">

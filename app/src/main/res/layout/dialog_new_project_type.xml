@@ -5,7 +5,7 @@
     android:alignmentMode="alignMargins"
     android:background="@color/chat_surface"
     android:columnCount="2"
-    android:paddingHorizontal="14dp"
+    android:paddingHorizontal="@dimen/luxe_screen_margin"
     android:paddingTop="4dp"
     android:paddingBottom="14dp"
     android:useDefaultMargins="true">

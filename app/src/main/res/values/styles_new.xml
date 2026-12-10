@@ -12,6 +12,10 @@
 
     <style name="Widget.SketchwarePro.BottomNavigationView" parent="Widget.Material3.BottomNavigationView">
         <item name="android:background">@color/chat_surface</item>
+        <item name="android:minHeight">@dimen/luxe_bottom_nav_height</item>
+        <item name="itemIconSize">@dimen/luxe_bottom_nav_icon_size</item>
+        <item name="itemPaddingTop">4dp</item>
+        <item name="itemPaddingBottom">2dp</item>
         <item name="elevation">0dp</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.SketchwarePro.BottomNavigationView.ActiveIndicator</item>
     </style>
@@ -50,6 +54,7 @@
     </style>
 
     <style name="Widget.SketchwarePro.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:minHeight">@dimen/luxe_field_height</item>
         <item name="shapeAppearance">@style/ShapeAppearance.SketchwarePro.Field</item>
         <item name="boxBackgroundColor">@color/chat_surface</item>
         <item name="boxStrokeColor">@color/luxe_field_stroke_state</item>

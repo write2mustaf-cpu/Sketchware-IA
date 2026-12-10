@@ -10,11 +10,11 @@
         android:background="@color/color_primary"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="14dp"
+        android:paddingHorizontal="@dimen/luxe_screen_margin"
         android:paddingVertical="8dp"
-        android:paddingStart="14dp"
+        android:paddingStart="@dimen/luxe_screen_margin"
         android:paddingTop="8dp"
-        android:paddingEnd="14dp"
+        android:paddingEnd="@dimen/luxe_screen_margin"
         android:paddingBottom="8dp">
 
         <ImageView

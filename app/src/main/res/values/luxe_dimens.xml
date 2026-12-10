@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Single source of truth for interactive control sizing. Screens must reference these
+         tokens (directly or through Widget.SketchwarePro.*) instead of hard-coded dp values. -->
+    <dimen name="luxe_button_height">40dp</dimen>
+    <dimen name="luxe_button_touch_height">48dp</dimen>
+    <dimen name="luxe_button_inset_vertical">4dp</dimen>
+    <dimen name="luxe_button_padding_horizontal">20dp</dimen>
+    <dimen name="luxe_button_text_size">14sp</dimen>
+    <dimen name="luxe_button_corner_radius">100dp</dimen>
+
+    <dimen name="luxe_fab_size">48dp</dimen>
+    <dimen name="luxe_fab_icon_size">20dp</dimen>
+    <dimen name="luxe_fab_text_size">14sp</dimen>
+
+    <dimen name="luxe_icon_button_size">40dp</dimen>
+    <dimen name="luxe_icon_button_touch_size">48dp</dimen>
+    <dimen name="luxe_icon_button_inset">4dp</dimen>
+    <dimen name="luxe_icon_button_padding">14dp</dimen>
+    <dimen name="luxe_icon_size">20dp</dimen>
+
+    <dimen name="luxe_field_height">52dp</dimen>
+    <dimen name="luxe_card_min_height">72dp</dimen>
+    <dimen name="luxe_card_icon_size">40dp</dimen>
+    <dimen name="luxe_card_icon_radius">20dp</dimen>
+    <dimen name="luxe_bottom_nav_height">64dp</dimen>
+    <dimen name="luxe_bottom_nav_icon_size">24dp</dimen>
+    <dimen name="luxe_touch_target">48dp</dimen>
+    <dimen name="luxe_screen_margin">16dp</dimen>
+    <dimen name="luxe_button_gap">8dp</dimen>
+</resources>

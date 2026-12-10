@@ -27,16 +27,16 @@
 
         <ImageButton
             android:id="@+id/img_delete"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/luxe_touch_target"
+            android:layout_height="@dimen/luxe_touch_target"
             android:layout_marginHorizontal="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_mtrl_delete" />
 
         <ImageButton
             android:id="@+id/img_save"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/luxe_touch_target"
+            android:layout_height="@dimen/luxe_touch_target"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_mtrl_save" />
 

@@ -3,9 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="14dp"
+    android:layout_marginStart="@dimen/luxe_screen_margin"
     android:layout_marginTop="6dp"
-    android:layout_marginEnd="14dp"
+    android:layout_marginEnd="@dimen/luxe_screen_margin"
     android:layout_marginBottom="6dp"
     android:background="@drawable/bg_chat_thread_item"
     android:clickable="true"
@@ -21,10 +21,10 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/img_icon_view"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
+        android:layout_width="@dimen/luxe_card_icon_size"
+        android:layout_height="@dimen/luxe_card_icon_size"
         app:cardBackgroundColor="@color/chat_surface_soft"
-        app:cardCornerRadius="8dp"
+        app:cardCornerRadius="@dimen/luxe_card_icon_radius"
         app:cardElevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -141,11 +141,11 @@
 
     <ImageButton
         android:id="@+id/expand"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
-        android:background="@drawable/bg_btn_icon"
+        android:layout_width="@dimen/luxe_touch_target"
+        android:layout_height="@dimen/luxe_touch_target"
+        android:background="@drawable/bg_btn_icon_inset"
         android:contentDescription="@string/kelivo_action_more"
-        android:padding="14dp"
+        android:padding="@dimen/luxe_icon_button_padding"
         android:scaleType="centerInside"
         android:src="@drawable/kelivo_lucide_more_horizontal"
         app:tint="@color/chat_accent" />

@@ -30,8 +30,9 @@ public class LuxeUiResourcesTest {
     @Test
     public void buttonStylesCarryPillSizingAndTypography() throws Exception {
         String styles = Files.readString(Path.of("src/main/res/values/button_styles.xml"));
-        assertTrue(styles.contains("<item name=\"android:minHeight\">58dp</item>"));
-        assertTrue(styles.contains("<item name=\"android:textSize\">17sp</item>"));
+        assertTrue(styles.contains("<item name=\"android:minHeight\">@dimen/luxe_button_touch_height</item>"));
+        assertTrue(styles.contains("<item name=\"android:textSize\">@dimen/luxe_button_text_size</item>"));
+        assertTrue(styles.contains("<item name=\"android:minHeight\">@dimen/luxe_fab_size</item>"));
         assertTrue(styles.contains("<item name=\"backgroundTint\">@color/luxe_accent_end</item>"));
         assertTrue(styles.contains("<item name=\"backgroundTint\">@color/luxe_accent_soft</item>"));
         assertTrue(styles.contains("@color/luxe_danger_end"));

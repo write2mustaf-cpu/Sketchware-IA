@@ -266,8 +266,8 @@
 
                 <ImageButton
                     android:id="@+id/add_activity"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="@dimen/luxe_touch_target"
+                    android:layout_height="@dimen/luxe_touch_target"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/common_word_add_activtiy"
                     android:src="@drawable/ic_mtrl_add"

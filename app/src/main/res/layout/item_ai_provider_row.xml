@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="14dp"
+        android:paddingHorizontal="@dimen/luxe_screen_margin"
         android:paddingVertical="12dp">
 
         <ImageView
@@ -74,21 +74,21 @@
 
         <ImageButton
             android:id="@+id/provider_edit"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/luxe_touch_target"
+            android:layout_height="@dimen/luxe_touch_target"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/ia_provider_edit"
-            android:padding="10dp"
+            android:padding="@dimen/luxe_icon_button_padding"
             android:src="@drawable/ic_mtrl_edit"
             app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageButton
             android:id="@+id/provider_delete"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/luxe_touch_target"
+            android:layout_height="@dimen/luxe_touch_target"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/ia_delete_provider"
-            android:padding="10dp"
+            android:padding="@dimen/luxe_icon_button_padding"
             android:src="@drawable/ic_mtrl_delete"
             app:tint="?attr/colorError" />
     </LinearLayout>

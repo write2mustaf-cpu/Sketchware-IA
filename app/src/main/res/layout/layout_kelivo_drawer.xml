@@ -26,8 +26,8 @@
         android:background="@drawable/bg_kelivo_search"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp">
+        android:paddingStart="@dimen/luxe_screen_margin"
+        android:paddingEnd="@dimen/luxe_screen_margin">
 
         <ImageView
           android:layout_width="16dp"

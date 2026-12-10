@@ -3,7 +3,7 @@
     android:id="@+id/layout_item"
     style="?attr/materialCardViewElevatedStyle"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="@dimen/luxe_card_min_height"
     android:layout_marginHorizontal="8dp"
     android:layout_marginVertical="4dp"
     android:clickable="true"

@@ -66,7 +66,7 @@
                 android:gravity="center_vertical"
                 android:minHeight="58dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="@dimen/luxe_screen_margin"
                 android:paddingVertical="12dp">
 
                 <ImageView
@@ -80,7 +80,7 @@
                     android:id="@+id/pin_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="@dimen/luxe_screen_margin"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:text="@string/project_options_pin"
@@ -102,7 +102,7 @@
                 android:gravity="center_vertical"
                 android:minHeight="58dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="@dimen/luxe_screen_margin"
                 android:paddingVertical="12dp">
 
                 <ImageView
@@ -114,7 +114,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="@dimen/luxe_screen_margin"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:text="@string/project_options_backup"
@@ -136,7 +136,7 @@
                 android:gravity="center_vertical"
                 android:minHeight="58dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="@dimen/luxe_screen_margin"
                 android:paddingVertical="12dp">
 
                 <ImageView
@@ -148,7 +148,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="@dimen/luxe_screen_margin"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:text="@string/project_options_export_sign"
@@ -170,7 +170,7 @@
                 android:gravity="center_vertical"
                 android:minHeight="58dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="@dimen/luxe_screen_margin"
                 android:paddingVertical="12dp">
 
                 <ImageView
@@ -182,7 +182,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="@dimen/luxe_screen_margin"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:text="@string/project_options_change_settings"
@@ -204,7 +204,7 @@
                 android:gravity="center_vertical"
                 android:minHeight="58dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="@dimen/luxe_screen_margin"
                 android:paddingVertical="12dp">
 
                 <ImageView
@@ -216,7 +216,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="@dimen/luxe_screen_margin"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:text="@string/project_options_configuration"
@@ -238,7 +238,7 @@
                 android:gravity="center_vertical"
                 android:minHeight="58dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="@dimen/luxe_screen_margin"
                 android:paddingVertical="12dp">
 
                 <ImageView
@@ -250,7 +250,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="@dimen/luxe_screen_margin"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:text="@string/project_options_delete"

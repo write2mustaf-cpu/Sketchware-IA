@@ -26,6 +26,7 @@ import android.view.ViewTreeObserver;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageButton;
 
+import androidx.annotation.DimenRes;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -33,6 +34,7 @@ import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.Chip;
@@ -133,6 +135,8 @@ public final class LuxeUi {
             decorateFab(fab);
         } else if (root instanceof MaterialButton button) {
             decorateButton(button);
+        } else if (root instanceof BottomNavigationView bottomNavigation) {
+            decorateBottomNav(bottomNavigation);
         } else if (root instanceof ImageButton imageButton) {
             if (!isInsideTextInput(imageButton) && !isInsideSearchView(imageButton)) {
                 decorateImageButton(imageButton);
@@ -183,6 +187,23 @@ public final class LuxeUi {
         return false;
     }
 
+    private static void decorateBottomNav(BottomNavigationView navigation) {
+        if (navigation.getTag(R.id.luxe_decorated) != null) {
+            return;
+        }
+        navigation.setTag(R.id.luxe_decorated, Boolean.TRUE);
+        navigation.setItemIconSize(dimen(navigation.getContext(), R.dimen.luxe_bottom_nav_icon_size));
+        ViewGroup.LayoutParams params = navigation.getLayoutParams();
+        if (params != null && params.height != ViewGroup.LayoutParams.MATCH_PARENT) {
+            params.height = dimen(navigation.getContext(), R.dimen.luxe_bottom_nav_height);
+            navigation.setLayoutParams(params);
+        }
+    }
+
+    private static int dimen(Context context, @DimenRes int resId) {
+        return context.getResources().getDimensionPixelSize(resId);
+    }
+
     private static void decorateButton(MaterialButton button) {
         if (button.getTag(R.id.luxe_decorated) != null) {
             button.setAlpha(button.isEnabled() ? 1f : 0.55f);
@@ -201,14 +222,15 @@ public final class LuxeUi {
             button.setBackgroundResource(buttonBackground(kind, button.getContext()));
         }
         button.setStrokeWidth(0);
-        button.setCornerRadius(dp(button.getContext(), 100));
+        button.setCornerRadius(dimen(button.getContext(), R.dimen.luxe_button_corner_radius));
         button.setAllCaps(false);
         button.setTypeface(Typeface.create(button.getTypeface(), Typeface.BOLD));
         button.setLetterSpacing(0.01f);
         button.setGravity(android.view.Gravity.CENTER);
         button.setIncludeFontPadding(false);
         if (kind != KIND_ICON) {
-            button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 17);
+            button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,
+                    dimen(button.getContext(), R.dimen.luxe_button_text_size));
         }
         button.setTextColor(kind == KIND_SECONDARY
                 ? ContextCompat.getColor(button.getContext(), R.color.chat_text_primary)
@@ -218,20 +240,29 @@ public final class LuxeUi {
         button.setHapticFeedbackEnabled(true);
 
         if (kind == KIND_ICON) {
-            applySquareSize(button, 52);
-        } else {
-            applySize(button, 58);
-        }
-        if (kind == KIND_ICON) {
-            button.setPadding(dp(button.getContext(), 14), dp(button.getContext(), 14),
-                    dp(button.getContext(), 14), dp(button.getContext(), 14));
+            int inset = dimen(button.getContext(), R.dimen.luxe_icon_button_inset);
+            button.setInsetLeft(inset);
+            button.setInsetTop(inset);
+            button.setInsetRight(inset);
+            button.setInsetBottom(inset);
+            applySquareSize(button, dimen(button.getContext(), R.dimen.luxe_icon_button_touch_size));
+            int padding = dimen(button.getContext(), R.dimen.luxe_icon_button_padding);
+            button.setPadding(padding, padding, padding, padding);
+            button.setIconSize(dimen(button.getContext(), R.dimen.luxe_icon_size));
             button.setIconTint(ColorStateList.valueOf(ContextCompat.getColor(
                     button.getContext(), R.color.chat_accent)));
             button.setIconPadding(0);
         } else {
-            button.setPaddingRelative(dp(button.getContext(), 24), 0,
-                    dp(button.getContext(), 24), 0);
+            int inset = dimen(button.getContext(), R.dimen.luxe_button_inset_vertical);
+            button.setInsetLeft(0);
+            button.setInsetTop(inset);
+            button.setInsetRight(0);
+            button.setInsetBottom(inset);
+            applySize(button, dimen(button.getContext(), R.dimen.luxe_button_touch_height));
+            int padding = dimen(button.getContext(), R.dimen.luxe_button_padding_horizontal);
+            button.setPaddingRelative(padding, 0, padding, 0);
             if (button.getIcon() != null) {
+                button.setIconSize(dimen(button.getContext(), R.dimen.luxe_icon_size));
                 button.setIconTint(ColorStateList.valueOf(kind == KIND_SECONDARY
                         ? ContextCompat.getColor(button.getContext(), R.color.chat_accent)
                         : ContextCompat.getColor(button.getContext(), R.color.luxe_text_on_accent)));
@@ -256,7 +287,8 @@ public final class LuxeUi {
                 fab.getContext(), R.color.luxe_text_on_accent)));
         fab.setRippleColor(ColorStateList.valueOf(ContextCompat.getColor(
                 fab.getContext(), R.color.luxe_ripple)));
-        applySquareSize(fab, 66);
+        fab.setCustomSize(dimen(fab.getContext(), R.dimen.luxe_fab_size));
+        applySquareSize(fab, dimen(fab.getContext(), R.dimen.luxe_fab_size));
         applyElevation(fab, 10);
         installPressFeedback(fab);
     }
@@ -269,11 +301,17 @@ public final class LuxeUi {
         fab.setTag(R.id.luxe_decorated, Boolean.TRUE);
         fab.setBackgroundResource(buttonBackground(KIND_PRIMARY, fab.getContext()));
         fab.setTextColor(ContextCompat.getColor(fab.getContext(), R.color.luxe_text_on_accent));
-        fab.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 17);
+        fab.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,
+                dimen(fab.getContext(), R.dimen.luxe_fab_text_size));
+        fab.setIconSize(dimen(fab.getContext(), R.dimen.luxe_fab_icon_size));
         fab.setTypeface(Typeface.create(fab.getTypeface(), Typeface.BOLD));
         fab.setRippleColor(ColorStateList.valueOf(ContextCompat.getColor(
                 fab.getContext(), R.color.luxe_ripple)));
-        applySize(fab, 58);
+        fab.setInsetTop(0);
+        fab.setInsetBottom(0);
+        applySize(fab, dimen(fab.getContext(), R.dimen.luxe_fab_size));
+        int padding = dimen(fab.getContext(), R.dimen.luxe_button_padding_horizontal);
+        fab.setPaddingRelative(padding, 0, padding, 0);
         applyElevation(fab, 10);
         installPressFeedback(fab);
     }
@@ -284,11 +322,11 @@ public final class LuxeUi {
             return;
         }
         button.setTag(R.id.luxe_decorated, Boolean.TRUE);
-        button.setBackgroundResource(R.drawable.bg_btn_icon);
+        button.setBackgroundResource(R.drawable.bg_btn_icon_inset);
         button.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
-        button.setPadding(dp(button.getContext(), 14), dp(button.getContext(), 14),
-                dp(button.getContext(), 14), dp(button.getContext(), 14));
-        applySquareSize(button, 52);
+        int padding = dimen(button.getContext(), R.dimen.luxe_icon_button_padding);
+        button.setPadding(padding, padding, padding, padding);
+        applySquareSize(button, dimen(button.getContext(), R.dimen.luxe_icon_button_touch_size));
         applyElevation(button, 4);
         installPressFeedback(button);
     }
@@ -298,6 +336,9 @@ public final class LuxeUi {
             return;
         }
         card.setTag(R.id.luxe_decorated, Boolean.TRUE);
+        if (card.isClickable()) {
+            card.setMinimumHeight(dimen(card.getContext(), R.dimen.luxe_card_min_height));
+        }
         card.setRadius(dp(card.getContext(), 28));
         card.setStrokeWidth(dp(card.getContext(), 1));
         card.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(
@@ -310,6 +351,13 @@ public final class LuxeUi {
             return;
         }
         field.setTag(R.id.luxe_decorated, Boolean.TRUE);
+        int fieldHeight = dimen(field.getContext(), R.dimen.luxe_field_height);
+        field.setMinimumHeight(fieldHeight);
+        ViewGroup.LayoutParams params = field.getLayoutParams();
+        if (params != null && params.height != ViewGroup.LayoutParams.MATCH_PARENT) {
+            params.height = fieldHeight;
+            field.setLayoutParams(params);
+        }
         int radius = dp(field.getContext(), 22);
         field.setBoxCornerRadii(radius, radius, radius, radius);
         field.setBoxStrokeWidth(dp(field.getContext(), 2));
@@ -437,8 +485,8 @@ public final class LuxeUi {
         return KIND_PRIMARY;
     }
 
-    private static void applySize(View view, int sizeDp) {
-        int size = dp(view.getContext(), sizeDp);
+    private static void applySize(View view, int sizePx) {
+        int size = sizePx;
         view.setMinimumWidth(size);
         view.setMinimumHeight(size);
         ViewGroup.LayoutParams params = view.getLayoutParams();
@@ -456,8 +504,8 @@ public final class LuxeUi {
         }
     }
 
-    private static void applySquareSize(View view, int sizeDp) {
-        int size = dp(view.getContext(), sizeDp);
+    private static void applySquareSize(View view, int sizePx) {
+        int size = sizePx;
         view.setMinimumWidth(size);
         view.setMinimumHeight(size);
         ViewGroup.LayoutParams params = view.getLayoutParams();

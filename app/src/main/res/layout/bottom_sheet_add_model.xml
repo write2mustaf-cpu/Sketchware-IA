@@ -25,11 +25,11 @@
 
         <ImageButton
             android:id="@+id/btn_close_add_model"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/luxe_touch_target"
+            android:layout_height="@dimen/luxe_touch_target"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/common_word_cancel"
-            android:padding="8dp"
+            android:padding="@dimen/luxe_icon_button_padding"
             android:src="@drawable/ic_mtrl_close"
             app:tint="@color/chat_text_primary" />
 
@@ -197,7 +197,6 @@
                         android:text="@string/ia_model_type_chat"
                         android:textAllCaps="false"
                         android:textColor="@color/chat_accent"
-                        android:textSize="12sp"
                         app:icon="@drawable/ic_mtrl_check"
                         app:iconGravity="textStart"
                         app:iconTint="@color/chat_accent"
@@ -212,7 +211,6 @@
                         android:text="@string/ia_model_type_embedding"
                         android:textAllCaps="false"
                         android:textColor="@color/chat_text_secondary"
-                        android:textSize="12sp"
                         app:strokeColor="@color/chat_border" />
                 </LinearLayout>
 
@@ -240,7 +238,6 @@
                         android:text="@string/ia_modality_text"
                         android:textAllCaps="false"
                         android:textColor="@color/chat_accent"
-                        android:textSize="12sp"
                         app:icon="@drawable/ic_mtrl_check"
                         app:iconGravity="textStart"
                         app:iconTint="@color/chat_accent"
@@ -255,7 +252,6 @@
                         android:text="@string/ia_modality_image"
                         android:textAllCaps="false"
                         android:textColor="@color/chat_text_secondary"
-                        android:textSize="12sp"
                         app:strokeColor="@color/chat_border" />
                 </LinearLayout>
 
@@ -283,7 +279,6 @@
                         android:text="@string/ia_modality_text"
                         android:textAllCaps="false"
                         android:textColor="@color/chat_accent"
-                        android:textSize="12sp"
                         app:icon="@drawable/ic_mtrl_check"
                         app:iconGravity="textStart"
                         app:iconTint="@color/chat_accent"
@@ -298,7 +293,6 @@
                         android:text="@string/ia_modality_image"
                         android:textAllCaps="false"
                         android:textColor="@color/chat_text_secondary"
-                        android:textSize="12sp"
                         app:strokeColor="@color/chat_border" />
                 </LinearLayout>
 
@@ -325,7 +319,6 @@
                         android:text="@string/ia_ability_tools"
                         android:textAllCaps="false"
                         android:textColor="@color/chat_text_secondary"
-                        android:textSize="12sp"
                         app:strokeColor="@color/chat_border" />
 
                     <com.google.android.material.button.MaterialButton
@@ -337,7 +330,6 @@
                         android:text="@string/ia_ability_reasoning"
                         android:textAllCaps="false"
                         android:textColor="@color/chat_text_secondary"
-                        android:textSize="12sp"
                         app:strokeColor="@color/chat_border" />
                 </LinearLayout>
 
@@ -368,7 +360,6 @@
                     android:text="@string/ia_add_provider_override"
                     android:textAllCaps="false"
                     android:textColor="@color/chat_accent"
-                    android:textSize="12sp"
                     app:icon="@drawable/ic_mtrl_add"
                     app:iconGravity="textStart"
                     app:iconTint="@color/chat_accent"
@@ -392,7 +383,6 @@
                     android:text="@string/ia_add_header"
                     android:textAllCaps="false"
                     android:textColor="@color/chat_accent"
-                    android:textSize="12sp"
                     app:icon="@drawable/ic_mtrl_add"
                     app:iconGravity="textStart"
                     app:iconTint="@color/chat_accent"
@@ -415,7 +405,6 @@
                     android:text="@string/ia_add_body"
                     android:textAllCaps="false"
                     android:textColor="@color/chat_accent"
-                    android:textSize="12sp"
                     app:icon="@drawable/ic_mtrl_add"
                     app:iconGravity="textStart"
                     app:iconTint="@color/chat_accent"
@@ -534,12 +523,11 @@
         android:id="@+id/btn_confirm_add_model"
         style="@style/Widget.SketchwarePro.Button"
         android:layout_width="match_parent"
-        android:layout_height="46dp"
+        android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="16dp"
         android:text="@string/ia_add_model"
         android:textAllCaps="false"
-        android:textSize="13sp"
         app:backgroundTint="@color/chat_accent_soft"
         app:icon="@drawable/ic_mtrl_add"
         app:iconGravity="textStart"

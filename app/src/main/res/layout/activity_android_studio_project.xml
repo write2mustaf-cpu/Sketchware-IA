@@ -401,7 +401,7 @@
                     android:foreground="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="14dp"
+                    android:paddingStart="@dimen/luxe_screen_margin"
                     android:paddingEnd="6dp">
 
                     <ImageView
@@ -442,21 +442,21 @@
 
                     <ImageButton
                         android:id="@+id/studio_output_clear"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="@dimen/luxe_touch_target"
+                        android:layout_height="@dimen/luxe_touch_target"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/studio_output_clear"
-                        android:padding="10dp"
+                        android:padding="@dimen/luxe_icon_button_padding"
                         android:src="@drawable/ic_mtrl_clear_all"
                         app:tint="@color/studio_text_secondary" />
 
                     <ImageButton
                         android:id="@+id/studio_output_toggle"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="@dimen/luxe_touch_target"
+                        android:layout_height="@dimen/luxe_touch_target"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/studio_output_expand"
-                        android:padding="10dp"
+                        android:padding="@dimen/luxe_icon_button_padding"
                         android:src="@drawable/ic_mtrl_arrow_up"
                         app:tint="@color/studio_text_secondary" />
                 </LinearLayout>

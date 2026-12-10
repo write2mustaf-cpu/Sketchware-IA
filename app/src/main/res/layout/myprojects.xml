@@ -64,11 +64,11 @@
 
                         <ImageButton
                             android:id="@+id/icon_sort"
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
-                            android:background="@drawable/bg_btn_icon"
+                            android:layout_width="@dimen/luxe_touch_target"
+                            android:layout_height="@dimen/luxe_touch_target"
+                            android:background="@drawable/bg_btn_icon_inset"
                             android:contentDescription="@string/ui_sort_options"
-                            android:padding="14dp"
+                            android:padding="@dimen/luxe_icon_button_padding"
                             android:scaleType="centerInside"
                             app:srcCompat="@drawable/ic_mtrl_sort"
                             app:tint="@color/chat_accent" />
@@ -138,7 +138,7 @@
                                 android:id="@+id/empty_create"
                                 style="@style/Widget.SketchwarePro.Button"
                                 android:layout_width="wrap_content"
-                                android:layout_height="58dp"
+                                android:layout_height="wrap_content"
                                 android:layout_marginTop="22dp"
                                 android:text="@string/myprojects_empty_action" />
                         </LinearLayout>
@@ -190,7 +190,7 @@
                                 android:id="@+id/error_retry"
                                 style="@style/Widget.SketchwarePro.Button.Secondary"
                                 android:layout_width="wrap_content"
-                                android:layout_height="58dp"
+                                android:layout_height="wrap_content"
                                 android:layout_marginTop="22dp"
                                 android:text="@string/myprojects_error_retry" />
                         </LinearLayout>

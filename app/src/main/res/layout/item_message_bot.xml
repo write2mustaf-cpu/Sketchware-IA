@@ -141,9 +141,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:lineSpacingExtra="4dp"
-            android:paddingStart="14dp"
+            android:paddingStart="@dimen/luxe_screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="14dp"
+            android:paddingEnd="@dimen/luxe_screen_margin"
             android:paddingBottom="12dp"
             android:textColor="@color/chat_text_primary"
             android:textSize="15sp" />

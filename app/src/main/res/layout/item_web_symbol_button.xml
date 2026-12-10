@@ -2,9 +2,8 @@
 <com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Widget.WebEditor.SymbolButton"
     android:layout_width="48dp"
-    android:layout_height="48dp"
+    android:layout_height="wrap_content"
     android:minWidth="48dp"
-    android:minHeight="48dp"
     android:paddingStart="4dp"
     android:paddingEnd="4dp"
     android:textAllCaps="false" />

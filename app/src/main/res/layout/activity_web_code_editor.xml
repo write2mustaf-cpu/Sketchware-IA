@@ -24,7 +24,7 @@
                 android:id="@+id/btn_back"
                 style="@style/Widget.WebEditor.IconButton"
                 android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/web_editor_back"
                 app:icon="@drawable/ic_mtrl_back"
                 app:iconTint="?attr/colorOnSurface" />
@@ -77,7 +77,7 @@
                 android:id="@+id/btn_more"
                 style="@style/Widget.WebEditor.IconButton"
                 android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/web_editor_menu"
                 app:icon="@drawable/ic_mtrl_more_vertical"
                 app:iconTint="?attr/colorOnSurface" />
@@ -105,7 +105,7 @@
                     android:layout_width="48dp"
                     android:alpha="0.38"
                     android:enabled="false"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:contentDescription="@string/web_editor_undo"
                     app:icon="@drawable/ic_mtrl_undo"
                     app:iconTint="?attr/colorOnSurfaceVariant" />
@@ -116,7 +116,7 @@
                     android:layout_width="48dp"
                     android:alpha="0.38"
                     android:enabled="false"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:contentDescription="@string/web_editor_redo"
                     app:icon="@drawable/ic_mtrl_redo"
                     app:iconTint="?attr/colorOnSurfaceVariant" />
@@ -127,7 +127,7 @@
                     android:layout_width="48dp"
                     android:alpha="0.38"
                     android:enabled="false"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:contentDescription="@string/web_editor_save"
                     app:icon="@drawable/ic_mtrl_save"
                     app:iconTint="?attr/colorOnSurfaceVariant" />
@@ -136,7 +136,7 @@
                     android:id="@+id/btn_preview"
                     style="@style/Widget.WebEditor.SecondaryButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:text="@string/web_editor_preview"
                     android:textColor="?attr/colorOnSecondaryContainer"
@@ -157,7 +157,7 @@
                     android:id="@+id/btn_build"
                     style="@style/Widget.WebEditor.PrimaryButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="@string/web_editor_build"
                     app:icon="@drawable/ic_mtrl_apk_document"
@@ -219,7 +219,7 @@
                     android:id="@+id/find_prev"
                     style="@style/Widget.WebEditor.IconButton"
                     android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:contentDescription="@string/web_editor_find_prev"
                     app:icon="@drawable/ic_mtrl_arrow_up"
                     app:iconTint="?attr/colorOnSurfaceVariant" />
@@ -228,7 +228,7 @@
                     android:id="@+id/find_next"
                     style="@style/Widget.WebEditor.IconButton"
                     android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:contentDescription="@string/web_editor_find_next"
                     app:icon="@drawable/ic_mtrl_arrow_down"
                     app:iconTint="?attr/colorOnSurfaceVariant" />
@@ -237,7 +237,7 @@
                     android:id="@+id/find_close"
                     style="@style/Widget.WebEditor.IconButton"
                     android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:contentDescription="@string/web_editor_close_find"
                     app:icon="@drawable/ic_mtrl_close"
                     app:iconTint="?attr/colorOnSurfaceVariant" />
@@ -269,21 +269,19 @@
                     android:id="@+id/replace_one"
                     style="@style/Widget.WebEditor.SecondaryButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:minWidth="0dp"
-                    android:text="@string/web_editor_replace_one"
-                    android:textSize="11sp" />
+                    android:text="@string/web_editor_replace_one" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/replace_all"
                     style="@style/Widget.WebEditor.SecondaryButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:minWidth="0dp"
-                    android:text="@string/web_editor_replace_all"
-                    android:textSize="11sp" />
+                    android:text="@string/web_editor_replace_all" />
             </LinearLayout>
         </LinearLayout>
 
@@ -412,7 +410,7 @@
                 android:id="@+id/btn_close_drawer"
                 style="@style/Widget.WebEditor.IconButton"
                 android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/web_editor_drawer_close"
                 app:icon="@drawable/ic_mtrl_close"
                 app:iconTint="?attr/colorOnSurfaceVariant" />
@@ -461,7 +459,7 @@
                 android:id="@+id/btn_new_file"
                 style="@style/Widget.WebEditor.DrawerAction"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="wrap_content"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
                 android:maxLines="1"
@@ -473,7 +471,7 @@
                 android:id="@+id/btn_new_folder"
                 style="@style/Widget.WebEditor.DrawerAction"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
@@ -486,7 +484,7 @@
                 android:id="@+id/btn_import"
                 style="@style/Widget.WebEditor.DrawerAction"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
                 android:maxLines="1"

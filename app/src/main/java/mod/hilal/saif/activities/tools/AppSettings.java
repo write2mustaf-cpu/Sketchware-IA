@@ -17,6 +17,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.graphics.Insets;
@@ -32,10 +34,19 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import org.jetbrains.annotations.NotNull;
+import org.json.JSONException;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 import dev.aldi.sayuti.editor.manage.ManageLocalLibraryActivity;
 import dev.pranav.filepicker.FilePickerCallback;
@@ -60,6 +71,7 @@ import pro.sketchware.utility.LanguageManager;
 import pro.sketchware.utility.SketchwareUtil;
 import pro.sketchware.utility.TranslationFunction;
 import pro.sketchware.utility.theme.AppIconManager;
+import pro.sketchware.utility.theme.AppearanceProfile;
 import pro.sketchware.utility.theme.ButtonStyleManager;
 import pro.sketchware.utility.theme.ThemeManager;
 
@@ -76,6 +88,8 @@ public class AppSettings extends BaseAppCompatActivity {
     private LibraryItemView chatModePreference;
     private LibraryItemView permissionModePreference;
     private LibraryItemView webSearchPreference;
+    private ActivityResultLauncher<String> backupAppearanceLauncher;
+    private ActivityResultLauncher<String[]> restoreAppearanceLauncher;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -113,6 +127,12 @@ public class AppSettings extends BaseAppCompatActivity {
         }
 
         binding.topAppBar.setNavigationOnClickListener(Helper.getBackPressedClickListener(this));
+        backupAppearanceLauncher = registerForActivityResult(
+                new ActivityResultContracts.CreateDocument("application/json"),
+                this::writeAppearanceBackup);
+        restoreAppearanceLauncher = registerForActivityResult(
+                new ActivityResultContracts.OpenDocument(),
+                this::restoreAppearanceBackup);
         setupPreferences(binding.content);
     }
 
@@ -134,6 +154,20 @@ public class AppSettings extends BaseAppCompatActivity {
                 Helper.getResString(R.string.settings_buttons), buttonsSummary(),
                 new ActivityLauncher(new Intent(getApplicationContext(), ButtonSettingsActivity.class)));
         customizeCategory.addLibraryItem(buttonsPreference, true);
+        customizeCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_save,
+                Helper.getResString(R.string.settings_backup_appearance),
+                Helper.getResString(R.string.settings_backup_appearance_description),
+                v -> backupAppearanceLauncher.launch(backupFileName())), true);
+        customizeCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_upload,
+                Helper.getResString(R.string.settings_restore_appearance),
+                Helper.getResString(R.string.settings_restore_appearance_description),
+                v -> restoreAppearanceLauncher.launch(new String[]{
+                        "application/json", "text/plain", "application/octet-stream"
+                })), true);
+        customizeCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_refresh,
+                Helper.getResString(R.string.settings_reset_appearance),
+                Helper.getResString(R.string.settings_reset_appearance_description),
+                v -> confirmResetAppearance()), false);
         languagePreference = createPreference(R.drawable.ic_mtrl_language,
                 Helper.getResString(R.string.settings_language), languageSummary(),
                 openSettingsActivity(SettingsActivity.SETTINGS_LANGUAGE_FRAGMENT));
@@ -580,6 +614,78 @@ public class AppSettings extends BaseAppCompatActivity {
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
+    }
+
+    private String backupFileName() {
+        String stamp = new SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(new Date());
+        return "sketchware-appearance-" + stamp + ".json";
+    }
+
+    private void writeAppearanceBackup(Uri uri) {
+        if (uri == null) {
+            return;
+        }
+        try (OutputStream output = getContentResolver().openOutputStream(uri)) {
+            if (output == null) {
+                throw new IOException("No output stream");
+            }
+            output.write(AppearanceProfile.snapshot(this).toString(2)
+                    .getBytes(StandardCharsets.UTF_8));
+            Toast.makeText(this, R.string.settings_appearance_backup_saved, Toast.LENGTH_LONG).show();
+        } catch (IOException | JSONException e) {
+            Toast.makeText(this, R.string.settings_appearance_backup_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void restoreAppearanceBackup(Uri uri) {
+        if (uri == null) {
+            return;
+        }
+        int previousTheme = ThemeManager.getCurrentTheme(this);
+        try (InputStream input = getContentResolver().openInputStream(uri)) {
+            if (input == null) {
+                throw new IOException("No input stream");
+            }
+            boolean iconApplied = AppearanceProfile.restore(this, readText(input));
+            Toast.makeText(this, iconApplied
+                            ? R.string.settings_appearance_restored
+                            : R.string.settings_app_icon_failed,
+                    Toast.LENGTH_LONG).show();
+            recreateIfNightModeUnchanged(previousTheme);
+        } catch (IOException | JSONException e) {
+            Toast.makeText(this, R.string.settings_appearance_restore_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void confirmResetAppearance() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_reset_appearance)
+                .setMessage(R.string.settings_reset_appearance_confirm_message)
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .setPositiveButton(R.string.common_word_reset, (dialog, which) -> {
+                    int previousTheme = ThemeManager.getCurrentTheme(this);
+                    AppearanceProfile.reset(this);
+                    Toast.makeText(this, R.string.settings_appearance_reset, Toast.LENGTH_SHORT).show();
+                    recreateIfNightModeUnchanged(previousTheme);
+                })
+                .show();
+    }
+
+    private void recreateIfNightModeUnchanged(int previousTheme) {
+        int currentTheme = ThemeManager.getCurrentTheme(this);
+        if (ThemeManager.nightModeFor(previousTheme) == ThemeManager.nightModeFor(currentTheme)) {
+            recreate();
+        }
+    }
+
+    private String readText(InputStream input) throws IOException {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        byte[] buffer = new byte[4096];
+        int read;
+        while ((read = input.read(buffer)) != -1) {
+            output.write(buffer, 0, read);
+        }
+        return output.toString(StandardCharsets.UTF_8.name());
     }
 
     private void showSavedToast() {

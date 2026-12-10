@@ -25,11 +25,16 @@ public final class ThemeManager {
     public static final int THEME_SUNSET = 9;
     public static final int THEME_ROSE = 10;
     public static final int THEME_CYBER = 11;
+    public static final int THEME_COFFEE = 12;
+    public static final int THEME_MINT = 13;
+    public static final int THEME_LAVENDER = 14;
+    public static final int THEME_CRIMSON = 15;
 
     public static final int[] THEMES = {
             THEME_SYSTEM, THEME_LIGHT, THEME_DARK, THEME_AMOLED,
             THEME_BLUE, THEME_GREEN, THEME_PURPLE, THEME_GOLD,
-            THEME_OCEAN, THEME_SUNSET, THEME_ROSE, THEME_CYBER
+            THEME_OCEAN, THEME_SUNSET, THEME_ROSE, THEME_CYBER,
+            THEME_COFFEE, THEME_MINT, THEME_LAVENDER, THEME_CRIMSON
     };
 
     private static final String THEME_PREF = "themedata";
@@ -115,6 +120,10 @@ public final class ThemeManager {
             case THEME_SUNSET -> R.style.ThemeOverlay_SketchwarePro_Sunset;
             case THEME_ROSE -> R.style.ThemeOverlay_SketchwarePro_Rose;
             case THEME_CYBER -> R.style.ThemeOverlay_SketchwarePro_Cyber;
+            case THEME_COFFEE -> R.style.ThemeOverlay_SketchwarePro_Coffee;
+            case THEME_MINT -> R.style.ThemeOverlay_SketchwarePro_Mint;
+            case THEME_LAVENDER -> R.style.ThemeOverlay_SketchwarePro_Lavender;
+            case THEME_CRIMSON -> R.style.ThemeOverlay_SketchwarePro_Crimson;
             default -> 0;
         };
     }
@@ -140,6 +149,10 @@ public final class ThemeManager {
             case THEME_SUNSET -> R.string.theme_sunset;
             case THEME_ROSE -> R.string.theme_rose;
             case THEME_CYBER -> R.string.theme_cyber;
+            case THEME_COFFEE -> R.string.theme_coffee;
+            case THEME_MINT -> R.string.theme_mint;
+            case THEME_LAVENDER -> R.string.theme_lavender;
+            case THEME_CRIMSON -> R.string.theme_crimson;
             default -> R.string.theme_system;
         };
     }
@@ -157,6 +170,10 @@ public final class ThemeManager {
             case THEME_SUNSET -> R.string.theme_sunset_description;
             case THEME_ROSE -> R.string.theme_rose_description;
             case THEME_CYBER -> R.string.theme_cyber_description;
+            case THEME_COFFEE -> R.string.theme_coffee_description;
+            case THEME_MINT -> R.string.theme_mint_description;
+            case THEME_LAVENDER -> R.string.theme_lavender_description;
+            case THEME_CRIMSON -> R.string.theme_crimson_description;
             default -> R.string.theme_system_description;
         };
     }
@@ -174,6 +191,10 @@ public final class ThemeManager {
             case THEME_SUNSET -> R.drawable.ic_mtrl_light_mode;
             case THEME_ROSE -> R.drawable.ic_mtrl_auto_awesome;
             case THEME_CYBER -> R.drawable.ic_mtrl_bolt;
+            case THEME_COFFEE -> R.drawable.ic_mtrl_coffee;
+            case THEME_MINT -> R.drawable.ic_mtrl_eco;
+            case THEME_LAVENDER -> R.drawable.ic_mtrl_auto_awesome;
+            case THEME_CRIMSON -> R.drawable.ic_mtrl_local_fire_department;
             default -> R.drawable.ic_mtrl_palette;
         };
     }
@@ -202,6 +223,14 @@ public final class ThemeManager {
                     0xFFFF9EC4, 0xFF6B0D3E, 0xFFD8B0C0);
             case THEME_CYBER -> new PreviewPalette(0xFF07120A, 0xFF0D2414, 0xFFF0FFE6,
                     0xFF9CFF57, 0xFF2E5C00, 0xFFB2CDA1);
+            case THEME_COFFEE -> new PreviewPalette(0xFF150F0B, 0xFF1E1611, 0xFFF6EADF,
+                    0xFFD8A46A, 0xFF4A2E17, 0xFFCBB6A3);
+            case THEME_MINT -> new PreviewPalette(0xFF071514, 0xFF0C1F1D, 0xFFE4FFF8,
+                    0xFF5FE3C0, 0xFF00513F, 0xFFA9CCC4);
+            case THEME_LAVENDER -> new PreviewPalette(0xFF0E0B1A, 0xFF171226, 0xFFF1ECFF,
+                    0xFFC4B5FD, 0xFF3B2D6B, 0xFFC3B9D9);
+            case THEME_CRIMSON -> new PreviewPalette(0xFF170708, 0xFF240C0E, 0xFFFFECEC,
+                    0xFFFF8A8A, 0xFF5C0F14, 0xFFD9B3B3);
             default -> {
                 boolean dark = getSystemAppliedTheme(context) == THEME_DARK;
                 yield dark

@@ -20,6 +20,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.os.Process;
 import android.os.StatFs;
 import android.os.SystemClock;
@@ -111,6 +112,8 @@ public final class Diagnostics {
         return thread;
     });
     private static final AtomicBoolean WRITE_SCHEDULED = new AtomicBoolean();
+    private static final AtomicLong LAST_MAIN_BEAT = new AtomicLong();
+    private static final AtomicBoolean ANR_REPORTED = new AtomicBoolean();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private static volatile Context context;
@@ -876,13 +879,13 @@ public final class Diagnostics {
 
     private static void startAnrWatchdog() {
         try {
-            AtomicLong lastBeat = new AtomicLong(SystemClock.uptimeMillis());
-            AtomicBoolean reported = new AtomicBoolean(false);
+            LAST_MAIN_BEAT.set(SystemClock.uptimeMillis());
+            ANR_REPORTED.set(false);
             Runnable beat = new Runnable() {
                 @Override
                 public void run() {
-                    lastBeat.set(SystemClock.uptimeMillis());
-                    reported.set(false);
+                    LAST_MAIN_BEAT.set(SystemClock.uptimeMillis());
+                    ANR_REPORTED.set(false);
                     MAIN.postDelayed(this, 1000L);
                 }
             };
@@ -891,8 +894,15 @@ public final class Diagnostics {
                 while (true) {
                     try {
                         Thread.sleep(2000L);
-                        long blocked = SystemClock.uptimeMillis() - lastBeat.get();
-                        if (blocked >= ANR_THRESHOLD_MS && reported.compareAndSet(false, true)) {
+                        // The OS may freeze backgrounded processes or turn the screen off;
+                        // neither should be reported as a main-thread ANR.
+                        if (!resumed || currentActivity == null || !isScreenInteractive()) {
+                            LAST_MAIN_BEAT.set(SystemClock.uptimeMillis());
+                            ANR_REPORTED.set(false);
+                            continue;
+                        }
+                        long blocked = SystemClock.uptimeMillis() - LAST_MAIN_BEAT.get();
+                        if (blocked >= ANR_THRESHOLD_MS && ANR_REPORTED.compareAndSet(false, true)) {
                             log(WARNING, SECTION_ANR,
                                     "Main thread unresponsive for " + blocked + " ms\n"
                                             + stackOf(Looper.getMainLooper().getThread()));
@@ -907,6 +917,15 @@ public final class Diagnostics {
             watchdog.start();
         } catch (Throwable ignored) {
         }
+    }
+
+    private static boolean isScreenInteractive() {
+        Context ctx = context;
+        if (ctx == null) {
+            return false;
+        }
+        PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
+        return pm == null || pm.isInteractive();
     }
 
     private static void registerLifecycle(Application application) {
@@ -925,6 +944,8 @@ public final class Diagnostics {
                         currentActivity = activity;
                         resumed = true;
                         currentScreen = activity.getClass().getSimpleName();
+                        LAST_MAIN_BEAT.set(SystemClock.uptimeMillis());
+                        ANR_REPORTED.set(false);
                         breadcrumb("screen " + currentScreen);
                     }
 
@@ -933,11 +954,15 @@ public final class Diagnostics {
                         if (currentActivity == activity) {
                             resumed = false;
                         }
+                        LAST_MAIN_BEAT.set(SystemClock.uptimeMillis());
+                        ANR_REPORTED.set(false);
                         breadcrumb("leave " + activity.getClass().getSimpleName());
                     }
 
                     @Override
                     public void onActivityStopped(Activity activity) {
+                        LAST_MAIN_BEAT.set(SystemClock.uptimeMillis());
+                        ANR_REPORTED.set(false);
                     }
 
                     @Override

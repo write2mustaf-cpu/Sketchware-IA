@@ -1,439 +1,203 @@
-Sketchware IA
+<p align="center">
+  <img src="assets/sketchware-ia-icon.png" width="150" alt="Sketchware IA">
+</p>
+
+<h1 align="center">Sketchware IA</h1>
+
+<h3 align="center">
+  بيئة تطوير Android متكاملة داخل هاتفك: Blocks وJava/Kotlin وذكاء اصطناعي.
+</h3>
 
 <p align="center">
-  <img src="assets/sketchware-ia-icon.png" width="160" alt="Sketchware IA Logo">
-</p><h3 align="center">
-  Crie apps Android direto do celular com blocos, Java/Kotlin e inteligência artificial.
-</h3><p align="center">
-  O <strong>Sketchware IA</strong> é uma IDE mobile baseada no Sketchware, mantida pela comunidade, com foco em editor visual, desenvolvimento Android no celular e integração com IA.
-</p><p align="center">
-  <a href="https://github.com/FabioSilva11/Sketchware-IA/releases">
-    <strong>Baixar APK</strong>
-  </a>
+  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.24-preview-r91"><strong>تحميل أحدث إصدار</strong></a>
   ·
-  <a href="#como-contribuir">
-    <strong>Contribuir</strong>
-  </a>
+  <a href="#لقطات-الشاشات"><strong>لقطات الشاشات</strong></a>
   ·
-  <a href="#roadmap">
-    <strong>Roadmap</strong>
-  </a>
+  <a href="#المساهمة"><strong>المساهمة</strong></a>
   ·
-  <a href="https://github.com/FabioSilva11/Sketchware-IA/issues">
-    <strong>Reportar bug</strong>
-  </a>
-</p><p align="center">
-  <img src="https://img.shields.io/github/stars/FabioSilva11/Sketchware-IA?style=social" alt="GitHub Stars">
-  <img src="https://img.shields.io/github/forks/FabioSilva11/Sketchware-IA?style=social" alt="GitHub Forks">
-  <img src="https://img.shields.io/github/v/release/FabioSilva11/Sketchware-IA?include_prereleases" alt="Latest Release">
-  <img src="https://img.shields.io/badge/platform-Android-green" alt="Android">
-  <img src="https://img.shields.io/badge/language-Java%20%2F%20Kotlin-blue" alt="Java Kotlin">
-  <img src="https://img.shields.io/badge/license-source--available-orange" alt="Source Available">
+  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/issues"><strong>الإبلاغ عن مشكلة</strong></a>
 </p>
 
 ---
-✨ O que é o Sketchware IA?
 
-O Sketchware IA é uma continuação moderna do Sketchware para Android, criada para permitir que pessoas desenvolvam aplicativos diretamente pelo celular.
+## أحدث إصدار — 9.7.24 Preview r91
 
-A proposta é unir:
+إصدار يراجع ويوحّد أحجام عناصر التحكم في كل الشاشات على عرض **360dp**، مع إصلاح تداخل لوحة المنطق مع شريط الأدوات.
 
-- editor visual com blocos;
-- desenvolvimento Android com Java/Kotlin;
-- assistente de IA integrado;
-- correção de erros de código;
-- geração de funcionalidades;
-- compilação de APK no próprio dispositivo;
-- comunidade colaborativa para manter o projeto vivo.
+| النسخة | النوع | الحجم | التحميل |
+|---|---|---:|---|
+| Universal Debug | تعمل على جميع المعماريات | 183.1 MB | [تحميل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.24-preview-r91/Sketchware-IA-r91-universal-debug.apk) |
+| Universal Release | تعمل على جميع المعماريات | 137.1 MB | [تحميل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.24-preview-r91/Sketchware-IA-r91-universal-release.apk) |
+| ARM64 Release | أجهزة ARM64 فقط | 130.7 MB | [تحميل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.24-preview-r91/Sketchware-IA-r91-arm64-v8a-release.apk) |
+| ARMv7 Release | أجهزة ARMv7 فقط | 130.3 MB | [تحميل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.24-preview-r91/Sketchware-IA-r91-armeabi-v7a-release.apk) |
 
-«O objetivo é transformar o celular em um ambiente real de desenvolvimento mobile.»
-
----
-
-🚀 Por que este projeto existe?
-
-Muita gente quer criar aplicativos Android, mas nem todo mundo tem acesso a um computador potente, Android Studio ou uma estrutura profissional de desenvolvimento.
-
-O Sketchware IA nasce para resolver isso:
-
-«Criar, editar, corrigir e compilar apps Android direto do celular, com ajuda de IA.»
-
-Este projeto busca manter viva a ideia do Sketchware original, mas com uma visão mais moderna: inteligência artificial, colaboração, versionamento, novos blocos, melhorias no editor e uma comunidade ativa de desenvolvimento.
+- [كل ملفات الإصدار وملف التحقق checksums.txt](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.24-preview-r91)
+- [كل لقطات الشاشات — 332 لقطة](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.24-preview-r91/screens-360dp.zip)
 
 ---
 
-📱 Demonstração
+## لقطات الشاشات
 
-https://github.com/user-attachments/assets/651ff6f4-8d62-4327-a524-92030e795eb3
-
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <img src="assets/readme/include-editor.jpg" width="200" alt="Editor desenhando o conteúdo de dois includes do mesmo layout"><br>
-      <sub>O editor desenha o layout incluído, como o Android Studio</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="assets/readme/include-logica.jpg" width="200" alt="Seletor de widgets da lógica listando os widgets de cada include"><br>
-      <sub>Os widgets de cada include aparecem na lógica</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="assets/readme/include-eventos.jpg" width="200" alt="Eventos de clique, texto e switch dos widgets de um include"><br>
-      <sub>Clique, texto e switch com eventos próprios</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="assets/readme/include-app.jpg" width="200" alt="App compilado com duas instâncias do mesmo include, cada uma com seu texto"><br>
-      <sub>No app, cada instância tem seus próprios widgets</sub>
-    </td>
-  </tr>
-</table>
-
-Ideias para o GIF:
-
-- criando um novo projeto;
-- usando blocos visuais;
-- pedindo ajuda para a IA;
-- corrigindo um erro de compilação;
-- gerando um APK no próprio celular.
-
----
-
-🔥 Recursos principais
-
-🧩 Editor visual com blocos
-
-Crie interfaces e lógicas de aplicativo usando blocos visuais, eventos e componentes Android.
-
-💻 Java e Kotlin
-
-Use código customizado em Java/Kotlin para expandir seus projetos além dos blocos tradicionais.
-
-🤖 IA integrada
-
-Use inteligência artificial para:
-
-- gerar código;
-- explicar erros;
-- sugerir melhorias;
-- refatorar trechos;
-- criar funcionalidades;
-- ajudar na criação de módulos.
-
-🛠️ Correção de erros
-
-O objetivo é permitir que a IA ajude a interpretar erros de build e sugira correções diretamente no ambiente mobile.
-
-📦 Compilação no Android
-
-Crie, compile e teste seus projetos Android diretamente no celular.
-
-🌎 Projeto mantido pela comunidade
-
-O Sketchware IA é mantido por pessoas interessadas em desenvolvimento Android mobile, IA, ferramentas visuais e educação tecnológica.
-
----
-
-📥 Instalação
-
-Baixe a versão mais recente na página de releases:
-
-👉 "Download do APK" (https://github.com/FabioSilva11/Sketchware-IA/releases)
-
-«Recomendação: baixe APKs apenas pela página oficial de Releases deste repositório.»
-
----
-
-⚡ Como usar
-
-1. Baixe e instale o APK.
-2. Abra o Sketchware IA.
-3. Crie um novo projeto.
-4. Monte a interface usando o editor visual.
-5. Use blocos, Java ou Kotlin para criar a lógica.
-6. Peça ajuda para a IA quando precisar.
-7. Compile e teste seu aplicativo no próprio Android.
-
----
-
-👨‍💻 Para desenvolvedores
-
-O projeto é uma oportunidade para contribuir com uma ferramenta real usada por pessoas que criam apps pelo celular.
-
-Você pode contribuir com:
-
-- Android;
-- Java;
-- Kotlin;
-- UI/UX;
-- IA e prompts;
-- correção de bugs;
-- performance;
-- documentação;
-- testes;
-- novos blocos;
-- ferramentas MCP;
-- integração com GitHub;
-- melhorias no sistema de build.
-
----
-
-🧭 Roadmap
-
-✅ Atual
-
-- Continuação comunitária do Sketchware.
-- Editor visual Android.
-- Suporte a blocos.
-- Suporte a Java/Kotlin.
-- Builds e releases no GitHub.
-- Integração inicial com recursos de IA.
-
-🔜 Próximos passos
-
-- Melhorar onboarding para novos usuários.
-- Criar exemplos e templates prontos.
-- Melhorar estabilidade do editor.
-- Melhorar o assistente de IA.
-- Criar documentação para contribuidores.
-- Organizar issues com "good first issue".
-- Melhorar sistema de feedback e reporte de bugs.
-- Publicar changelogs mais detalhados nas releases.
-
-🧠 IA e automação
-
-- Melhorar prompts de correção de erro.
-- Criar ferramentas para análise de projeto.
-- Permitir sugestões automáticas de código.
-- Explorar integrações com MCP.
-- Criar fluxos para IA auxiliar em commits, PRs e documentação.
-
-🔗 Integração com GitHub
-
-Funcionalidade planejada para transformar o Sketchware IA em um ambiente de desenvolvimento mobile com versionamento completo.
-
-Ideias previstas:
-
-- login com GitHub;
-- criação de repositórios;
-- backup automático dos projetos;
-- histórico de versões;
-- commits automáticos;
-- comparação de mudanças;
-- colaboração via pull requests.
-
-🔮 Futuro: migração para Flutter
-
-Existe uma visão de longo prazo para migrar gradualmente o Sketchware IA para Flutter/Dart, modernizando a interface e permitindo expansão futura para múltiplas plataformas.
-
-Possibilidades futuras:
-
-Plataforma| Objetivo
-Android| Suporte principal
-Web| Planejado
-Windows| Planejado
-Linux| Planejado
-macOS| Planejado
-iOS| Planejado
-
-«Importante: a base atual em Java/Kotlin continua ativa e seguirá recebendo melhorias.»
-
----
-
-🗂️ Estrutura rápida do projeto
-
-Sketchware-IA/
-├── app/                  # Código principal do app Android
-├── assets/               # Recursos auxiliares
-├── gradle/               # Configurações do Gradle
-├── scripts/              # Scripts auxiliares
-├── .github/              # Workflows, templates e automações
-├── build.gradle          # Configuração principal de build
-├── settings.gradle       # Configuração dos módulos
-├── CONTRIBUTING.md       # Guia de contribuição
-├── LICENSE.md            # Licença e observações legais
-└── README.md             # Documentação principal
-
-«Uma documentação mais completa da arquitetura pode ser criada em "ARCHITECTURE.md".»
-
----
-
-🧑‍🤝‍🧑 Como contribuir
-
-Contribuições são bem-vindas.
-
-1. Escolha uma tarefa
-
-Veja as issues abertas:
-
-👉 "Issues do projeto" (https://github.com/FabioSilva11/Sketchware-IA/issues)
-
-Boas primeiras contribuições devem ser marcadas com:
-
-- "good first issue"
-- "help wanted"
-- "documentation"
-- "ui/ux"
-- "bug"
-- "android"
-- "ai"
-
-2. Faça um fork
-
-git clone https://github.com/FabioSilva11/Sketchware-IA.git
-cd Sketchware-IA
-
-3. Crie uma branch
-
-git checkout -b feat/minha-funcionalidade
-
-4. Faça sua alteração
-
-Mantenha o foco em uma mudança por pull request.
-
-Exemplos:
-
-fix: corrigir crash ao abrir projeto antigo
-feat: adicionar novo bloco visual
-docs: melhorar instruções de build
-refactor: organizar módulo de IA
-
-5. Abra um Pull Request
-
-No PR, explique:
-
-- o que foi alterado;
-- por que a mudança é necessária;
-- como testar;
-- prints ou vídeos, se houver mudança visual.
-
----
-
-🧪 Build do projeto
-
-Pré-requisitos
-
-- Android Studio Hedgehog ou superior;
-- JDK 17;
-- Android SDK 35;
-- Gradle configurado corretamente.
-
-Compilar localmente
-
-git clone https://github.com/FabioSilva11/Sketchware-IA.git
-cd Sketchware-IA
-./gradlew assembleDebug
-
-No Windows:
-
-gradlew.bat assembleDebug
-
----
-
-🔐 Variáveis de ambiente para CI
-
-Variável| Descrição
-"SKETCHUB_API_KEY"| Chave da API do Sketchub, opcional
-"KEYSTORE_FILE"| Keystore em base64 para assinar o APK
-"KEY_ALIAS"| Alias da chave
-"KEY_PASSWORD"| Senha da chave
-"KEYSTORE_PASSWORD"| Senha do keystore
-
-«Nunca publique chaves privadas, tokens ou credenciais pessoais no repositório.»
-
----
-
-🛡️ Segurança dos APKs
-
-Para segurança dos usuários:
-
-- baixe o APK apenas pela aba oficial de Releases;
-- verifique se o APK veio deste repositório;
-- evite builds compartilhados por terceiros;
-- sempre que possível, confira o hash/checksum publicado na release.
-
-Sugestão para releases futuras:
-
-SHA-256:
-adicione_aqui_o_hash_do_apk
-
----
-
-🤖 Use IA para contribuir
-
-Você pode usar inteligência artificial para ajudar no desenvolvimento do próprio Sketchware IA.
-
-A IA pode ajudar a:
-
-- entender partes antigas do código;
-- documentar classes;
-- sugerir refatorações;
-- criar testes;
-- gerar novos blocos;
-- melhorar prompts;
-- revisar pull requests;
-- criar exemplos;
-- escrever tutoriais.
-
-A ideia do projeto é justamente expandir os limites do desenvolvimento mobile usando IA.
-
----
-
-📢 Ajude a divulgar
-
-Se você acredita no projeto, ajude compartilhando.
-
-Sugestão de texto:
-
-Conheça o Sketchware IA 🚀
-
-Uma IDE Android com blocos visuais, Java/Kotlin e inteligência artificial, criada para desenvolver apps direto do celular.
-
-O projeto é mantido pela comunidade e está buscando contribuidores em Android, Java, Kotlin, IA, UI/UX e documentação.
-
-GitHub:
-https://github.com/FabioSilva11/Sketchware-IA
-
----
-
-📌 Ideias para primeiras contribuições
-
-Se você quer contribuir mas não sabe por onde começar, aqui estão algumas ideias:
-
-- melhorar este README;
-- criar README em inglês;
-- criar screenshots do app;
-- criar GIF de demonstração;
-- revisar textos da interface;
-- corrigir bugs simples;
-- criar templates de projetos;
-- documentar o sistema de build;
-- melhorar mensagens de erro;
-- criar exemplos de uso da IA;
-- testar o app em versões diferentes do Android.
-
----
-
-⚖️ Licença
-
-O Sketchware IA é um projeto source-available, não um projeto open source convencional.
-
-Leia o arquivo "LICENSE.md" (LICENSE.md) antes de reutilizar código fora deste repositório.
-
-Algumas partes do projeto têm origem em bases anteriores do ecossistema Sketchware, então a reutilização em projetos externos deve ser feita com cuidado.
-
----
-
-❤️ Comunidade
-
-Este projeto existe porque a comunidade ainda acredita no potencial de criar aplicativos Android direto do celular.
-
-Se você é desenvolvedor, estudante, designer, criador de conteúdo ou entusiasta de IA, sua contribuição pode ajudar a tornar o Sketchware IA melhor para todos.
+لقطات مولّدة عبر Robolectric بعرض **360dp** وكثافة **xhdpi**، وتعرض الحالة الافتراضية/الفارغة. تم تضخيم **332 تخطيطًا**، وتعذّر تضخيم 8 تخطيطات تحتوي Custom Views تحتاج بيئة جهاز. الفحص الآلي: **0 مخالفة** في أحجام عناصر التحكم أو التداخل عند 360dp.
 
 <p align="center">
-  <a href="https://github.com/FabioSilva11/Sketchware-IA/releases">Baixar APK</a>
+  <a href="screenshots/activity_icon_creator.png"><img src="screenshots/activity_icon_creator.png" width="24%" alt="منشئ الأيقونات"></a>
+  <a href="screenshots/logic_editor.png"><img src="screenshots/logic_editor.png" width="24%" alt="محرر المنطق"></a>
+  <a href="screenshots/dialog_ai_layout_generation.png"><img src="screenshots/dialog_ai_layout_generation.png" width="24%" alt="توليد الواجهة بالذكاء الاصطناعي"></a>
+  <a href="screenshots/myprojects.png"><img src="screenshots/myprojects.png" width="24%" alt="قائمة المشاريع"></a>
+</p>
+
+<p align="center">
+  <a href="screenshots/modified-1.png"><img src="screenshots/modified-1.png" width="100%" alt="مراجعة الشاشات المعدلة 1"></a>
+</p>
+
+<p align="center">
+  <a href="screenshots/modified-2.png"><img src="screenshots/modified-2.png" width="100%" alt="مراجعة الشاشات المعدلة 2"></a>
+</p>
+
+<p align="center">
+  <a href="screenshots/modified-3.png"><img src="screenshots/modified-3.png" width="100%" alt="مراجعة الشاشات المعدلة 3"></a>
+</p>
+
+<p align="center">
+  <a href="screenshots/modified-4.png"><img src="screenshots/modified-4.png" width="100%" alt="مراجعة الشاشات المعدلة 4"></a>
+</p>
+
+<p align="center">
+  <a href="screenshots/modified-5.png"><img src="screenshots/modified-5.png" width="100%" alt="مراجعة الشاشات المعدلة 5"></a>
+</p>
+
+- [عرض كل شاشة معدّلة على حدة داخل المستودع](screenshots/README.md)
+- [تخطيطات لم تُضخَّم في بيئة JVM](screenshots/render-failures.txt)
+- [تقرير مخالفات الأحجام والتداخل](screenshots/control-violations.txt)
+
+### المقاسات الموحّدة
+
+| العنصر | المقاس |
+|---|---|
+| الأزرار الأساسية/الثانوية | 40dp مرئي + 48dp مساحة لمس، نص 14sp |
+| أزرار الأيقونات | 40dp مرئي + 48dp مساحة لمس، أيقونة 20dp |
+| FAB | 48dp، أيقونة 20dp |
+| حقول الإدخال | 52dp |
+| البطاقات القابلة للنقر | 72dp أدنى، دائرة أيقونة 40dp |
+| شريط التنقل السفلي | 64dp، أيقونة 24dp |
+
+---
+
+## ما هو Sketchware IA؟
+
+Sketchware IA هو تطوير حديث لفكرة Sketchware: بيئة تطوير Android تعمل من الهاتف، وتجمع بين:
+
+- محرر واجهات مرئي؛
+- Blocks لبناء المنطق؛
+- Java وKotlin للتخصيص المتقدم؛
+- مساعد ذكاء اصطناعي للشرح والتوليد والإصلاح؛
+- بناء وتوقيع APK على الجهاز نفسه؛
+- مشروع مجتمعي مفتوح للمساهمات.
+
+## المزايا
+
+- **محرر مرئي:** تصميم الشاشات بالسحب والإفلات مع دعم `include` والمظاهر.
+- **Blocks وJava/Kotlin:** بناء التطبيقات بصريًا أو بكود مخصص.
+- **ذكاء اصطناعي:** توليد أكواد، شرح أخطاء البناء، اقتراح تحسينات، ومساعدة في إنشاء الميزات.
+- **بناء محلي:** إنشاء APK وتجربته مباشرة من الهاتف.
+- **دعم متعدد اللغات:** واجهة عربية أساسية مع عدة لغات إضافية.
+- **تصميم موحّد:** أحجام وأزرار وحقول وبطاقات متناسقة على مختلف الشاشات.
+
+## التثبيت
+
+1. نزّل نسخة APK من قسم الإصدارات أعلاه.
+2. اسمح بتثبيت التطبيقات من المصدر غير المعروف إن طلب Android ذلك.
+3. افتح Sketchware IA وأنشئ مشروعك الأول.
+
+> نزّل APKs فقط من صفحة الإصدارات الرسمية لهذا المستودع، وتأكد من ملف `checksums.txt`.
+
+## البناء من المصدر
+
+المتطلبات:
+
+- JDK 17 أو أحدث؛
+- Android SDK 35 أو أحدث؛
+- Android Studio حديث أو Gradle متوافق.
+
+```bash
+git clone https://github.com/write2mustaf-cpu/Sketchware-IA.git
+cd Sketchware-IA
+./gradlew assembleDebug
+```
+
+على Windows:
+
+```bat
+gradlew.bat assembleDebug
+```
+
+لإنشاء نسخة release:
+
+```bash
+./gradlew assembleRelease
+```
+
+لإنشاء نسخة مخصصة لمعمارية واحدة:
+
+```bash
+./gradlew assembleRelease -PabiFilter=arm64-v8a
+./gradlew assembleRelease -PabiFilter=armeabi-v7a
+```
+
+## بنية المشروع
+
+```text
+Sketchware-IA/
+├── app/                  # كود تطبيق Android
+├── assets/               # أيقونات وصور المشروع
+├── screenshots/          # لقطات مراجعة الواجهة 360dp
+├── gradle/               # إعدادات Gradle
+├── scripts/              # سكربتات مساعدة
+├── .github/              # workflows وقوالب المساهمة
+├── build.gradle          # إعدادات البناء الرئيسية
+├── settings.gradle       # تعريف الوحدات
+├── CONTRIBUTING.md       # دليل المساهمة
+├── CODE_OF_CONDUCT.md    # قواعد السلوك
+├── LICENSE.md            # الرخصة وملاحظات الاستخدام
+└── README.md             # هذه الصفحة
+```
+
+## المساهمة
+
+المساهمات مرحّب بها في Android وJava وKotlin وUI/UX والذكاء الاصطناعي والتوثيق والاختبارات.
+
+1. افتح [قائمة المشكلات](https://github.com/write2mustaf-cpu/Sketchware-IA/issues) واختر مهمة.
+2. اعمل fork للمستودع.
+3. أنشئ فرعًا واضح الاسم، مثل `feat/my-feature`.
+4. أرسل Pull Request يشرح التغيير وطريقة اختباره.
+5. أرفق لقطات شاشة عند وجود تغيير بصري.
+
+اقرأ [CONTRIBUTING.md](CONTRIBUTING.md) قبل البدء.
+
+## الأمان والتحقق
+
+- نزّل APK فقط من [صفحة الإصدارات](https://github.com/write2mustaf-cpu/Sketchware-IA/releases) الرسمية.
+- تحقق من SHA-256 باستخدام `checksums.txt` المرفق مع كل إصدار.
+- لا تشارك مفاتيح التوقيع أو كلمات المرور أو رموز الوصول في Issues أو Pull Requests.
+- أبلغ عن أي مشكلة أمنية عبر [Issues](https://github.com/write2mustaf-cpu/Sketchware-IA/issues) دون نشر بيانات حساسة.
+
+## الرخصة
+
+هذا المشروع **source-available** وليس open source تقليديًا. راجع [LICENSE.md](LICENSE.md) قبل إعادة استخدام الكود خارج هذا المستودع.
+
+## المجتمع
+
+Sketchware IA موجود لأن المجتمع ما زال يؤمن بإمكانية تطوير تطبيقات Android من الهاتف.
+
+<p align="center">
+  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.24-preview-r91">تحميل أحدث إصدار</a>
   ·
-  <a href="https://github.com/FabioSilva11/Sketchware-IA/issues">Reportar bug</a>
+  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/issues">الإبلاغ عن مشكلة</a>
   ·
-  <a href="https://github.com/FabioSilva11/Sketchware-IA/pulls">Contribuir</a>
-</p><p align="center">
-  Feito com ❤️ pela comunidade Sketchware IA
+  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/pulls">المساهمة</a>
+</p>
+
+<p align="center">
+  صُنع بحب ❤️ بواسطة مجتمع Sketchware IA
 </p>

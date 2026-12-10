@@ -1,0 +1,8 @@
+activity_game_engine: InflateException: Binary XML file line #199 in pro.sketchware:layout/activity_game_engine: Binary XML file line #199 in pro.sketchware:layout/activity_game_engine: Error inflating class pro.sketchware.activities.game.ui.GamePropertyPanelView
+activity_layout_preview: InflateException: Binary XML file line #28 in pro.sketchware:layout/activity_layout_preview: Binary XML file line #28 in pro.sketchware:layout/activity_layout_preview: Error inflating class com.besome.sketch.editor.view.ViewPane
+design: InflateException: Binary XML file line #204 in pro.sketchware:layout/design: Binary XML file line #204 in pro.sketchware:layout/design: Error inflating class com.besome.sketch.design.DesignDrawer
+fr_graphic_editor: InflateException: Binary XML file line #11 in pro.sketchware:layout/fr_graphic_editor: Binary XML file line #11 in pro.sketchware:layout/fr_graphic_editor: Error inflating class com.besome.sketch.editor.view.ViewEditor
+manage_collection_show_widget: InflateException: Binary XML file line #29 in pro.sketchware:layout/manage_collection_show_widget: Binary XML file line #29 in pro.sketchware:layout/manage_collection_show_widget: Error inflating class <unknown>
+mtrl_alert_select_dialog_singlechoice: NullPointerException: Cannot read field "height" because "this.mLayoutParams" is null
+support_simple_spinner_dropdown_item: NullPointerException: Cannot read field "height" because "this.mLayoutParams" is null
+widget_layout: InflateException: Binary XML file line #2 in pro.sketchware:layout/widget_layout: <merge /> can be used only with a valid ViewGroup root and attachToRoot=true

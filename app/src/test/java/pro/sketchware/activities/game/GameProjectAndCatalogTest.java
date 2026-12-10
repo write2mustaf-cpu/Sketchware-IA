@@ -218,6 +218,16 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void saveToFileReportsFailureWhenParentIsNotDirectory() throws Exception {
+        File blocker = tempFolder.newFile("not-a-directory");
+        File target = new File(blocker, "game_project.json");
+
+        assertFalse(GameProjectRepository.saveToFile(
+                target, "601", GameProject.createDefault("601")));
+        assertFalse(target.exists());
+    }
+
+    @Test
     public void repositoryAtomicSaveBackupRecoveryAndQuarantine() throws Exception {
         File dir = tempFolder.newFolder("game_repo");
         File projectFile = new File(dir, "game_project.json");

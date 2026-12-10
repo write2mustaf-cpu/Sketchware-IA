@@ -258,6 +258,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         outState.putBoolean(STATE_PALETTE_OPEN, paletteVisible);
         outState.putBoolean(STATE_INSPECTOR_OPEN, inspectorVisible);
         outState.putInt(STATE_ACTIVE_TAB, currentTab);
+        saveNow();
     }
 
     @Override
@@ -1084,7 +1085,9 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     private void saveNow() {
         saveHandler.removeCallbacks(pendingSave);
         if (projectLoaded && gameProject != null && projectDirty.getAndSet(false)) {
-            GameProjectRepository.save(scId, gameProject);
+            if (!GameProjectRepository.save(scId, gameProject)) {
+                projectDirty.set(true);
+            }
         }
     }
 

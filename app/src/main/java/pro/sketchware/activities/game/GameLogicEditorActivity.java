@@ -190,6 +190,8 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
     // Undo / Redo history
     private final Deque<PaneSnapshot> undoStack = new ArrayDeque<>();
     private final Deque<PaneSnapshot> redoStack = new ArrayDeque<>();
+    private boolean undoMenuEnabled = false;
+    private boolean redoMenuEnabled = false;
 
     private final Runnable startDragRunnable = this::startBlockDrag;
 
@@ -2199,7 +2201,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
         syncCurrentScriptFromPane();
         markProjectDirty();
-        invalidateOptionsMenu();
+        syncHistoryMenuState();
     }
 
     private void performUndo() {
@@ -2211,7 +2213,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         restoreSnapshot(target);
         syncCurrentScriptFromPane();
         markProjectDirty();
-        invalidateOptionsMenu();
+        syncHistoryMenuState();
     }
 
     private void performRedo() {
@@ -2223,7 +2225,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         restoreSnapshot(target);
         syncCurrentScriptFromPane();
         markProjectDirty();
-        invalidateOptionsMenu();
+        syncHistoryMenuState();
     }
 
     private void restoreSnapshot(@NonNull PaneSnapshot snap) {
@@ -2432,9 +2434,21 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
 
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
-        applyMenuItemEnabled(menu.findItem(R.id.menu_logic_undo), !undoStack.isEmpty());
-        applyMenuItemEnabled(menu.findItem(R.id.menu_logic_redo), !redoStack.isEmpty());
+        undoMenuEnabled = !undoStack.isEmpty();
+        redoMenuEnabled = !redoStack.isEmpty();
+        applyMenuItemEnabled(menu.findItem(R.id.menu_logic_undo), undoMenuEnabled);
+        applyMenuItemEnabled(menu.findItem(R.id.menu_logic_redo), redoMenuEnabled);
         return super.onPrepareOptionsMenu(menu);
+    }
+
+    private void syncHistoryMenuState() {
+        boolean canUndo = !undoStack.isEmpty();
+        boolean canRedo = !redoStack.isEmpty();
+        if (canUndo != undoMenuEnabled || canRedo != redoMenuEnabled) {
+            undoMenuEnabled = canUndo;
+            redoMenuEnabled = canRedo;
+            invalidateOptionsMenu();
+        }
     }
 
     private static void applyMenuItemEnabled(@Nullable MenuItem item, boolean enabled) {
@@ -2563,7 +2577,10 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         if (currentScene != null && currentScene.scripts == null) {
             currentScene.scripts = new ArrayList<>();
         }
-        GameProjectRepository.save(scId, gameProject);
+        if (!GameProjectRepository.save(scId, gameProject)) {
+            projectDirty.set(true);
+            return;
+        }
         if (hasUnsavedChanges) {
             setResult(RESULT_OK);
         }

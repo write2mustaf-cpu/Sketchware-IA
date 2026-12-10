@@ -129,12 +129,12 @@ public final class GameProjectRepository {
         return new LoadResult(created, false, true, null);
     }
 
-    public static void save(String scId, GameProject project) {
+    public static boolean save(String scId, GameProject project) {
         if (project == null) {
-            return;
+            return false;
         }
         String safeId = safeScId(scId);
-        saveToFile(getGameProjectFile(safeId), safeId, project);
+        return saveToFile(getGameProjectFile(safeId), safeId, project);
     }
 
     public static boolean saveToFile(File file, String scId, GameProject project) {

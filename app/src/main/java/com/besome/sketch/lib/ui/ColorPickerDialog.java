@@ -615,7 +615,10 @@ public class ColorPickerDialog extends PopupWindow {
         ArrayList<ColorModel> colorNightList = new ArrayList<>();
 
         colorsEditorManager.parseColorsXML(colorList, workspace.getXMLColor());
-        colorsEditorManager.parseColorsXML(colorNightList, FileUtil.readFileIfExist(fileNightPath));
+        String nightColors = FileUtil.readFileIfExist(fileNightPath);
+        if (!nightColors.isEmpty()) {
+            colorsEditorManager.parseColorsXML(colorNightList, nightColors);
+        }
 
         HashMap<String, String> nightColorsMap = new HashMap<>();
         for (ColorModel nightColorModel : colorNightList) {

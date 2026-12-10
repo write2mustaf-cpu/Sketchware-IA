@@ -36,6 +36,7 @@ import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -194,6 +195,8 @@ public class FileUtil {
             while ((length = fr.read(buff)) > 0) {
                 sb.append(new String(buff, 0, length));
             }
+        } catch (FileNotFoundException ignored) {
+            // The file can disappear between the isFile() check and opening it.
         } catch (IOException e) {
             Diagnostics.storage("read", path, e);
         }

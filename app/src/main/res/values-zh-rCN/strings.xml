@@ -5157,4 +5157,15 @@ ACTION_VIEW
     <string name="web_preview_error">Could not load the preview. Check the network connection or project files.</string>
     <string name="web_editor_open_editor_short">Open editor</string>
     <string name="web_editor_create_open_short">Create &amp; open</string>
+    <string name="web_snippet_html5">HTML5 页面</string>
+    <string name="web_snippet_div">&lt;div&gt; 区块</string>
+    <string name="web_snippet_link">&lt;a&gt; 链接</string>
+    <string name="web_snippet_image">&lt;img&gt; 图片</string>
+    <string name="web_snippet_script">&lt;script&gt; 标签</string>
+    <string name="web_snippet_style">&lt;style&gt; 标签</string>
+    <string name="web_snippet_function">JavaScript 函数</string>
+    <string name="web_snippet_dom">DOM 监听器</string>
+    <string name="web_snippet_css_rule">CSS 规则</string>
+    <string name="web_snippet_css_center">CSS 居中</string>
+    <string name="web_snippet_fetch">获取 JSON</string>
 </resources>

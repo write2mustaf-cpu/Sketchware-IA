@@ -5234,4 +5234,15 @@ Toque em + para criar um canal.</string>
     <string name="web_preview_error">Could not load the preview. Check the network connection or project files.</string>
     <string name="web_editor_open_editor_short">Open editor</string>
     <string name="web_editor_create_open_short">Create &amp; open</string>
+    <string name="web_snippet_html5">Página HTML5</string>
+    <string name="web_snippet_div">Bloco &lt;div&gt;</string>
+    <string name="web_snippet_link">Link &lt;a&gt;</string>
+    <string name="web_snippet_image">Imagem &lt;img&gt;</string>
+    <string name="web_snippet_script">Tag &lt;script&gt;</string>
+    <string name="web_snippet_style">Tag &lt;style&gt;</string>
+    <string name="web_snippet_function">Função JavaScript</string>
+    <string name="web_snippet_dom">Listener DOM</string>
+    <string name="web_snippet_css_rule">Regra CSS</string>
+    <string name="web_snippet_css_center">Centralização CSS</string>
+    <string name="web_snippet_fetch">Buscar JSON</string>
 </resources>

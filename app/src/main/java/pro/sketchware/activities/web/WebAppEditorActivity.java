@@ -41,6 +41,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import io.github.rosemoe.sora.event.ContentChangeEvent;
@@ -244,7 +245,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
         dirtyDot.setVisibility(dirty.containsValue(true) ? View.VISIBLE : View.GONE);
         boolean canUndo = editor.canUndo();
         boolean canRedo = editor.canRedo();
-        boolean canSave = activePath != null && Boolean.TRUE.equals(dirty.get(activePath));
+        boolean canSave = dirty.containsValue(true);
         btnUndo.setEnabled(canUndo);
         btnRedo.setEnabled(canRedo);
         btnSave.setEnabled(canSave);
@@ -277,7 +278,10 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
         } else if (id == R.id.action_export_zip) {
             exportZip();
         } else if (id == R.id.action_app_settings) {
-            saveAll(false);
+            if (!saveAll(false)) {
+                Toast.makeText(this, R.string.web_editor_save_failed, Toast.LENGTH_SHORT).show();
+                return;
+            }
             WebAppSettingsActivity.start(this, scId);
         } else if (id == R.id.action_preview) {
             openPreview();
@@ -471,21 +475,25 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     }
 
     private void showSnippets() {
+        boolean rtl = getResources().getConfiguration().getLayoutDirection()
+                == View.LAYOUT_DIRECTION_RTL;
+        String htmlSnippet = "<!DOCTYPE html>\n<html lang=\"" + Locale.getDefault().getLanguage()
+                + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">\n<head>\n"
+                + "  <meta charset=\"utf-8\">\n"
+                + "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+                + "  <title></title>\n</head>\n<body>\n  \n</body>\n</html>\n";
         final String[][] snippets = {
-                {"صفحة HTML5", "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n"
-                        + "  <meta charset=\"utf-8\">\n"
-                        + "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-                        + "  <title></title>\n</head>\n<body>\n  \n</body>\n</html>\n"},
-                {"كتلة <div>", "<div class=\"\">\n  \n</div>\n"},
-                {"رابط <a>", "<a href=\"\"></a>\n"},
-                {"صورة <img>", "<img src=\"\" alt=\"\">\n"},
-                {"وسم <script>", "<script>\n  \n</script>\n"},
-                {"وسم <style>", "<style>\n  \n</style>\n"},
-                {"دالة JavaScript", "function name() {\n  \n}\n"},
-                {"مستمع DOM", "document.addEventListener('DOMContentLoaded', () => {\n  \n});\n"},
-                {"قاعدة CSS", ".selector {\n  \n}\n"},
-                {"توسيط CSS", "display: flex;\nalign-items: center;\njustify-content: center;\n"},
-                {"جلب JSON", "fetch('url')\n  .then(r => r.json())\n  .then(data => console.log(data));\n"},
+                {getString(R.string.web_snippet_html5), htmlSnippet},
+                {getString(R.string.web_snippet_div), "<div class=\"\">\n  \n</div>\n"},
+                {getString(R.string.web_snippet_link), "<a href=\"\"></a>\n"},
+                {getString(R.string.web_snippet_image), "<img src=\"\" alt=\"\">\n"},
+                {getString(R.string.web_snippet_script), "<script>\n  \n</script>\n"},
+                {getString(R.string.web_snippet_style), "<style>\n  \n</style>\n"},
+                {getString(R.string.web_snippet_function), "function name() {\n  \n}\n"},
+                {getString(R.string.web_snippet_dom), "document.addEventListener('DOMContentLoaded', () => {\n  \n});\n"},
+                {getString(R.string.web_snippet_css_rule), ".selector {\n  \n}\n"},
+                {getString(R.string.web_snippet_css_center), "display: flex;\nalign-items: center;\njustify-content: center;\n"},
+                {getString(R.string.web_snippet_fetch), "fetch('url')\n  .then(r => r.json())\n  .then(data => console.log(data));\n"},
         };
         String[] labels = new String[snippets.length];
         for (int i = 0; i < snippets.length; i++) {
@@ -509,7 +517,8 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
                     }
                     List<String> results = searchInFiles(query);
                     if (results.isEmpty()) {
-                        Toast.makeText(this, R.string.web_validate_ok, Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.web_editor_results, 0),
+                                Toast.LENGTH_SHORT).show();
                         return;
                     }
                     new MaterialAlertDialogBuilder(this)
@@ -536,13 +545,15 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     }
 
     private List<String> searchInFiles(String query) {
+        storeActiveBuffer();
         List<String> results = new ArrayList<>();
         for (String file : WebFileOps.search(scId, "")) {
             if (!WebFileOps.isText(file)) {
                 continue;
             }
             try {
-                String content = WebFileOps.read(scId, file);
+                String content = buffers.containsKey(file)
+                        ? buffers.get(file) : WebFileOps.read(scId, file);
                 int lineNumber = 0;
                 for (String line : content.split("\n", -1)) {
                     lineNumber++;
@@ -578,7 +589,10 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     }
 
     private void validateProject() {
-        saveAll(false);
+        if (!saveAll(false)) {
+            Toast.makeText(this, R.string.web_editor_save_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
         List<String> fatal = WebProjectValidator.fatal(scId, config);
         List<String> warnings = WebProjectValidator.warnings(scId, config);
         if (fatal.isEmpty() && warnings.isEmpty()) {
@@ -939,15 +953,19 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
                 .setView(dialogInputContainer(input))
                 .setPositiveButton(R.string.web_editor_save, (d, w) -> {
                     try {
-                        saveAll(false);
+                        if (!saveAll(false)) {
+                            Toast.makeText(WebAppEditorActivity.this,
+                                    R.string.web_editor_save_failed, Toast.LENGTH_SHORT).show();
+                            return;
+                        }
                         String newName = input.getText().toString().trim();
                         String renamed = parentOf(path).isEmpty()
                                 ? newName : parentOf(path) + "/" + newName;
                         String activeSuffix = activePath != null && activePath.startsWith(path + "/")
                                 ? activePath.substring(path.length()) : null;
                         boolean wasActive = path.equals(activePath);
-                        closeTabsUnder(path);
                         WebFileOps.rename(scId, path, newName);
+                        closeTabsUnder(path);
                         if (wasActive) {
                             openFile(renamed);
                         } else if (activeSuffix != null) {
@@ -968,9 +986,13 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
                 .setMessage(path)
                 .setPositiveButton(R.string.web_editor_delete, (d, w) -> {
                     try {
-                        saveAll(false);
-                        closeTabsUnder(path);
+                        if (!saveAll(false)) {
+                            Toast.makeText(WebAppEditorActivity.this,
+                                    R.string.web_editor_save_failed, Toast.LENGTH_SHORT).show();
+                            return;
+                        }
                         WebFileOps.delete(scId, path);
+                        closeTabsUnder(path);
                         refreshTree();
                     } catch (Exception e) {
                         Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -1061,6 +1083,13 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
                     try {
                         WebFileOps.importZip(this, scId, uri, "");
                         refreshTree();
+                        if (activePath == null) {
+                            String start = WebProjectStore.startPageOrDefault(scId, config);
+                            if (WebFileOps.isText(start)
+                                    && new File(WebProjectConfig.wwwDir(scId), start).isFile()) {
+                                openFile(start);
+                            }
+                        }
                     } catch (Exception e) {
                         Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
                     }

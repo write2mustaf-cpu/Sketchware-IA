@@ -5336,4 +5336,15 @@ ACTION_VIEW
     <string name="web_preview_error">تعذّر تحميل المعاينة. تحقّق من اتصال الشبكة أو الملفات.</string>
     <string name="web_editor_open_editor_short">فتح المحرر</string>
     <string name="web_editor_create_open_short">إنشاء وفتح</string>
+    <string name="web_snippet_html5">صفحة HTML5</string>
+    <string name="web_snippet_div">كتلة &lt;div&gt;</string>
+    <string name="web_snippet_link">رابط &lt;a&gt;</string>
+    <string name="web_snippet_image">صورة &lt;img&gt;</string>
+    <string name="web_snippet_script">وسم &lt;script&gt;</string>
+    <string name="web_snippet_style">وسم &lt;style&gt;</string>
+    <string name="web_snippet_function">دالة JavaScript</string>
+    <string name="web_snippet_dom">مستمع DOM</string>
+    <string name="web_snippet_css_rule">قاعدة CSS</string>
+    <string name="web_snippet_css_center">توسيط CSS</string>
+    <string name="web_snippet_fetch">جلب JSON</string>
 </resources>

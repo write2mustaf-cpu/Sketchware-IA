@@ -5193,4 +5193,15 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     <string name="web_preview_error">Could not load the preview. Check the network connection or project files.</string>
     <string name="web_editor_open_editor_short">Open editor</string>
     <string name="web_editor_create_open_short">Create &amp; open</string>
+    <string name="web_snippet_html5">HTML5 sayfası</string>
+    <string name="web_snippet_div">&lt;div&gt; bloğu</string>
+    <string name="web_snippet_link">&lt;a&gt; bağlantısı</string>
+    <string name="web_snippet_image">&lt;img&gt; görseli</string>
+    <string name="web_snippet_script">&lt;script&gt; etiketi</string>
+    <string name="web_snippet_style">&lt;style&gt; etiketi</string>
+    <string name="web_snippet_function">JavaScript işlevi</string>
+    <string name="web_snippet_dom">DOM dinleyicisi</string>
+    <string name="web_snippet_css_rule">CSS kuralı</string>
+    <string name="web_snippet_css_center">CSS ortalama</string>
+    <string name="web_snippet_fetch">JSON getir</string>
 </resources>

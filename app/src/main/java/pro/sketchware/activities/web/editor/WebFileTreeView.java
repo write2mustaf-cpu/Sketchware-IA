@@ -104,15 +104,16 @@ public class WebFileTreeView extends LinearLayout {
     }
 
     private void render(String dir, int depth) {
+        boolean searching = highlight != null && !highlight.trim().isEmpty();
+        String query = searching ? highlight.trim().toLowerCase(Locale.ROOT) : "";
         List<WebFileOps.Node> nodes = WebFileOps.list(scId, dir, sortMode);
         for (WebFileOps.Node node : nodes) {
-            if (highlight != null && !highlight.trim().isEmpty()
-                    && !node.path.toLowerCase(Locale.ROOT).contains(highlight.trim().toLowerCase(Locale.ROOT))
-                    && !node.directory) {
+            if (searching && !node.directory
+                    && !node.path.toLowerCase(Locale.ROOT).contains(query)) {
                 continue;
             }
             addRow(node, depth);
-            if (node.directory && expanded.contains(node.path)) {
+            if (node.directory && (expanded.contains(node.path) || searching)) {
                 render(node.path, depth + 1);
             }
         }

@@ -5190,4 +5190,15 @@ ACTION_VIEW
     <string name="web_preview_error">Could not load the preview. Check the network connection or project files.</string>
     <string name="web_editor_open_editor_short">Open editor</string>
     <string name="web_editor_create_open_short">Create &amp; open</string>
+    <string name="web_snippet_html5">HTML5 पेज</string>
+    <string name="web_snippet_div">&lt;div&gt; ब्लॉक</string>
+    <string name="web_snippet_link">&lt;a&gt; लिंक</string>
+    <string name="web_snippet_image">&lt;img&gt; छवि</string>
+    <string name="web_snippet_script">&lt;script&gt; टैग</string>
+    <string name="web_snippet_style">&lt;style&gt; टैग</string>
+    <string name="web_snippet_function">JavaScript फ़ंक्शन</string>
+    <string name="web_snippet_dom">DOM लिसनर</string>
+    <string name="web_snippet_css_rule">CSS नियम</string>
+    <string name="web_snippet_css_center">CSS सेंटरिंग</string>
+    <string name="web_snippet_fetch">JSON प्राप्त करें</string>
 </resources>

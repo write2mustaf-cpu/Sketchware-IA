@@ -320,11 +320,11 @@ public class WebProjectStore {
 
     public static void importZip(Context context, String scId, Uri uri) throws IOException {
         File root = new File(WebProjectConfig.wwwDir(scId));
-        try (InputStream input = context.getContentResolver().openInputStream(uri);
-             ZipInputStream zip = new ZipInputStream(input)) {
-            if (input == null) {
-                throw new IOException("Cannot read " + uri);
-            }
+        InputStream input = context.getContentResolver().openInputStream(uri);
+        if (input == null) {
+            throw new IOException("Cannot read " + uri);
+        }
+        try (ZipInputStream zip = new ZipInputStream(input)) {
             ZipEntry entry;
             while ((entry = zip.getNextEntry()) != null) {
                 String name = entry.getName().replace('\\', '/');
@@ -355,9 +355,55 @@ public class WebProjectStore {
         }
     }
 
+    /** Checks an archive before creating a project so an empty ZIP does not leave a broken project. */
+    public static boolean zipContainsHtml(Context context, Uri uri) throws IOException {
+        InputStream input = context.getContentResolver().openInputStream(uri);
+        if (input == null) {
+            throw new IOException("Cannot read " + uri);
+        }
+        try (ZipInputStream zip = new ZipInputStream(input)) {
+            ZipEntry entry;
+            while ((entry = zip.getNextEntry()) != null) {
+                String name = entry.getName().toLowerCase(Locale.ROOT);
+                if (!entry.isDirectory() && (name.endsWith(".html") || name.endsWith(".htm"))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private static String sanitizeFileName(String name) {
         String cleaned = name.replace('/', '_').replace('\\', '_').trim();
         return cleaned.isEmpty() ? "imported" : cleaned;
+    }
+
+    /** First HTML page in the project, preferring a root index page. */
+    public static String firstHtmlPage(String scId) {
+        String fallback = null;
+        int fallbackDepth = Integer.MAX_VALUE;
+        for (String file : listFiles(scId)) {
+            String extension = extensionOf(file);
+            if (!extension.equals("html") && !extension.equals("htm")) {
+                continue;
+            }
+            int slash = file.lastIndexOf('/');
+            String name = slash >= 0 ? file.substring(slash + 1) : file;
+            int depth = slash < 0 ? 0 : (int) file.chars().filter(c -> c == '/').count();
+            if (name.equalsIgnoreCase("index.html") || name.equalsIgnoreCase("index.htm")) {
+                if (depth == 0) {
+                    return file;
+                }
+                if (fallback == null || depth < fallbackDepth) {
+                    fallback = file;
+                    fallbackDepth = depth;
+                }
+            } else if (fallback == null || depth < fallbackDepth) {
+                fallback = file;
+                fallbackDepth = depth;
+            }
+        }
+        return fallback;
     }
 
     public static String startPageOrDefault(String scId, WebProjectConfig config) {
@@ -369,16 +415,7 @@ public class WebProjectStore {
                 && new File(WebProjectConfig.wwwDir(scId), page).isFile()) {
             return page;
         }
-        if (new File(WebProjectConfig.wwwDir(scId), "index.html").isFile()) {
-            return "index.html";
-        }
-        List<String> files = listFiles(scId);
-        for (String file : files) {
-            String ext = extensionOf(file);
-            if (ext.equals("html") || ext.equals("htm")) {
-                return file;
-            }
-        }
-        return "index.html";
+        String first = firstHtmlPage(scId);
+        return first == null ? "index.html" : first;
     }
 }

@@ -42,8 +42,13 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
     private TextInputEditText etPackage;
     private MaterialSwitch switchNavigation;
     private MaterialButton btnCreate;
+    private MaterialButton btnPreview;
+    private MaterialButton btnDetect;
     private com.google.android.material.progressindicator.CircularProgressIndicator createProgress;
-    private String iconPath;
+    private com.google.android.material.progressindicator.CircularProgressIndicator detectProgress;
+    private volatile String iconPath;
+    private boolean creating;
+    private boolean metadataBusy;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -61,10 +66,15 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
         etPackage = findViewById(R.id.et_package);
         switchNavigation = findViewById(R.id.switch_allow_navigation);
         btnCreate = findViewById(R.id.btn_create);
+        btnPreview = findViewById(R.id.btn_preview);
+        btnDetect = findViewById(R.id.btn_detect);
         createProgress = findViewById(R.id.create_progress);
+        detectProgress = findViewById(R.id.detect_progress);
 
         findViewById(R.id.btn_pick_icon).setOnClickListener(v -> iconPicker.launch("image/*"));
         btnCreate.setOnClickListener(v -> createProject());
+        btnPreview.setOnClickListener(v -> previewSite());
+        btnDetect.setOnClickListener(v -> detectSite());
 
         etUrl.setOnFocusChangeListener((v, hasFocus) -> {
             if (!hasFocus && etAppName.getText() != null && etAppName.getText().toString().trim().isEmpty()) {
@@ -74,6 +84,80 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                 }
             }
         });
+    }
+
+    private void previewSite() {
+        String url = normalizedUrl();
+        if (url == null) {
+            return;
+        }
+        WebPreviewActivity.startUrl(this, url, text(etAppName));
+    }
+
+    private void detectSite() {
+        String url = normalizedUrl();
+        if (url == null || metadataBusy) {
+            return;
+        }
+        setMetadataBusy(true);
+        executor.execute(() -> {
+            String title = "";
+            String downloadedIcon = null;
+            String error = null;
+            try {
+                WebMetadataFetcher.Metadata metadata = WebMetadataFetcher.fetch(url);
+                title = metadata.title;
+                if (iconPath == null && !metadata.iconUrl.isEmpty()) {
+                    File target = new File(getCacheDir(), "web_app_icon_auto.png");
+                    try {
+                        WebMetadataFetcher.download(metadata.iconUrl, target);
+                        if (BitmapFactory.decodeFile(target.getAbsolutePath()) != null) {
+                            downloadedIcon = target.getAbsolutePath();
+                        }
+                    } catch (Exception ignored) {
+                    }
+                }
+            } catch (Exception e) {
+                error = e.getMessage() == null ? e.toString() : e.getMessage();
+            }
+            String finalTitle = title;
+            String finalIcon = downloadedIcon;
+            String finalError = error;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                setMetadataBusy(false);
+                if (finalError != null) {
+                    SketchwareUtil.toastError(getString(R.string.web_metadata_failed, finalError));
+                    return;
+                }
+                String currentName = text(etAppName);
+                if (!finalTitle.isEmpty()
+                        && (currentName.isEmpty() || currentName.equalsIgnoreCase(hostOf(url)))) {
+                    etAppName.setText(finalTitle);
+                }
+                if (finalIcon != null && iconPath == null) {
+                    iconPath = finalIcon;
+                    showIcon(finalIcon);
+                }
+                if (finalTitle.isEmpty() && finalIcon == null) {
+                    SketchwareUtil.toast(getString(R.string.web_metadata_not_found));
+                } else {
+                    SketchwareUtil.toast(getString(R.string.web_metadata_found));
+                }
+            });
+        });
+    }
+
+    private String normalizedUrl() {
+        tilUrl.setError(null);
+        try {
+            return WebProjectStore.normalizeUrl(text(etUrl));
+        } catch (Exception e) {
+            tilUrl.setError(getString(R.string.web_error_url_required));
+            return null;
+        }
     }
 
     private void createProject() {
@@ -151,9 +235,20 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
     }
 
     private void setCreating(boolean creating) {
-        btnCreate.setEnabled(!creating);
+        this.creating = creating;
+        btnCreate.setEnabled(!creating && !metadataBusy);
+        btnPreview.setEnabled(!creating && !metadataBusy);
+        btnDetect.setEnabled(!creating && !metadataBusy);
         createProgress.setVisibility(creating ? View.VISIBLE : View.GONE);
         btnCreate.setText(creating ? R.string.web_editor_creating : R.string.web_create_and_build);
+    }
+
+    private void setMetadataBusy(boolean busy) {
+        metadataBusy = busy;
+        btnDetect.setEnabled(!busy && !creating);
+        btnPreview.setEnabled(!busy && !creating);
+        btnCreate.setEnabled(!busy && !creating);
+        detectProgress.setVisibility(busy ? View.VISIBLE : View.GONE);
     }
 
     private void onIconPicked(Uri uri) {
@@ -174,12 +269,16 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                 }
             }
             iconPath = target.getAbsolutePath();
-            ImageView preview = findViewById(R.id.img_icon);
-            preview.setPadding(0, 0, 0, 0);
-            preview.setImageBitmap(decodeSampled(iconPath, 192));
+            showIcon(iconPath);
         } catch (Exception e) {
             SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
         }
+    }
+
+    private void showIcon(String path) {
+        ImageView preview = findViewById(R.id.img_icon);
+        preview.setPadding(0, 0, 0, 0);
+        preview.setImageBitmap(decodeSampled(path, 192));
     }
 
     private static android.graphics.Bitmap decodeSampled(String path, int maxSize) {

@@ -5024,6 +5024,16 @@ ACTION_VIEW
     <string name="web_validate_issues">发现问题</string>
     <string name="web_build_validation_failed">构建前请修复这些问题：\n%1$s</string>
     <string name="web_preview_title">预览</string>
+    <string name="web_preview_site">预览</string>
+    <string name="web_detect_site">自动填充</string>
+    <string name="web_metadata_found">已填入网站标题和图标</string>
+    <string name="web_metadata_not_found">未在此页找到标题或图标</string>
+    <string name="web_metadata_failed">无法访问网站：%1$s</string>
+    <string name="web_code_import_zip_title">从 ZIP 项目开始</string>
+    <string name="web_code_import_zip_hint">导入现有网站。压缩包将替换 HTML、CSS 和 JS 字段。</string>
+    <string name="web_code_import_zip_button">选择 ZIP</string>
+    <string name="web_code_import_zip_selected">已选择：%1$s</string>
+    <string name="web_code_import_zip_empty">压缩包中没有 HTML 页面</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>
     <string name="diagnostics_open">Open diagnostic log</string>

@@ -5139,6 +5139,16 @@ ACTION_VIEW
     <string name="web_validate_issues">Найдены проблемы</string>
     <string name="web_build_validation_failed">Исправьте эти проблемы перед сборкой:\n%1$s</string>
     <string name="web_preview_title">Предпросмотр</string>
+    <string name="web_preview_site">Просмотр</string>
+    <string name="web_detect_site">Автозаполнение</string>
+    <string name="web_metadata_found">Название и значок сайта заполнены</string>
+    <string name="web_metadata_not_found">Не удалось найти название или значок на странице</string>
+    <string name="web_metadata_failed">Не удалось открыть сайт: %1$s</string>
+    <string name="web_code_import_zip_title">Начать из ZIP-проекта</string>
+    <string name="web_code_import_zip_hint">Импортируйте готовый сайт. Архив заменит поля HTML, CSS и JS.</string>
+    <string name="web_code_import_zip_button">Выбрать ZIP</string>
+    <string name="web_code_import_zip_selected">Выбрано: %1$s</string>
+    <string name="web_code_import_zip_empty">В архиве нет HTML-страницы</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>
     <string name="diagnostics_open">Open diagnostic log</string>

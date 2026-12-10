@@ -5057,6 +5057,16 @@ ACTION_VIEW
     <string name="web_validate_issues">समस्याएँ मिलीं</string>
     <string name="web_build_validation_failed">बिल्ड से पहले इन समस्याओं को ठीक करें:\n%1$s</string>
     <string name="web_preview_title">पूर्वावलोकन</string>
+    <string name="web_preview_site">पूर्वावलोकन</string>
+    <string name="web_detect_site">स्वतः भरें</string>
+    <string name="web_metadata_found">साइट का शीर्षक और आइकन भर दिया गया</string>
+    <string name="web_metadata_not_found">पृष्ठ पर शीर्षक या आइकन नहीं मिला</string>
+    <string name="web_metadata_failed">साइट तक नहीं पहुँच सके: %1$s</string>
+    <string name="web_code_import_zip_title">ZIP प्रोजेक्ट से शुरू करें</string>
+    <string name="web_code_import_zip_hint">मौजूदा साइट आयात करें। संग्रह HTML, CSS और JS फ़ील्ड को बदल देगा।</string>
+    <string name="web_code_import_zip_button">ZIP चुनें</string>
+    <string name="web_code_import_zip_selected">चयनित: %1$s</string>
+    <string name="web_code_import_zip_empty">संग्रह में कोई HTML पृष्ठ नहीं है</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>
     <string name="diagnostics_open">Open diagnostic log</string>

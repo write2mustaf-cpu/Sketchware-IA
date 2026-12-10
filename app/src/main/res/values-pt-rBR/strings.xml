@@ -5101,6 +5101,16 @@ Toque em + para criar um canal.</string>
     <string name="web_validate_issues">Problemas encontrados</string>
     <string name="web_build_validation_failed">Corrija estes problemas antes de compilar:\n%1$s</string>
     <string name="web_preview_title">Visualizar</string>
+    <string name="web_preview_site">Pré-visualizar</string>
+    <string name="web_detect_site">Preencher automático</string>
+    <string name="web_metadata_found">Título e ícone do site preenchidos</string>
+    <string name="web_metadata_not_found">Não foi possível encontrar título ou ícone nesta página</string>
+    <string name="web_metadata_failed">Não foi possível acessar o site: %1$s</string>
+    <string name="web_code_import_zip_title">Começar de um projeto ZIP</string>
+    <string name="web_code_import_zip_hint">Importe um site existente. O arquivo substitui os campos HTML, CSS e JS.</string>
+    <string name="web_code_import_zip_button">Escolher ZIP</string>
+    <string name="web_code_import_zip_selected">Selecionado: %1$s</string>
+    <string name="web_code_import_zip_empty">O arquivo não contém uma página HTML</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>
     <string name="diagnostics_open">Open diagnostic log</string>

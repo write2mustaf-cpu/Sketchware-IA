@@ -5219,6 +5219,16 @@ Tap + to create a channel.</string>
     <string name="web_validate_issues">Problems found</string>
     <string name="web_build_validation_failed">Fix these problems before building:\n%1$s</string>
     <string name="web_preview_title">Preview</string>
+    <string name="web_preview_site">Preview</string>
+    <string name="web_detect_site">Auto-fill</string>
+    <string name="web_metadata_found">Website title and icon filled in</string>
+    <string name="web_metadata_not_found">Could not find a title or icon on this page</string>
+    <string name="web_metadata_failed">Could not reach the website: %1$s</string>
+    <string name="web_code_import_zip_title">Start from a ZIP project</string>
+    <string name="web_code_import_zip_hint">Import an existing site. The archive replaces the HTML, CSS and JS fields.</string>
+    <string name="web_code_import_zip_button">Choose ZIP</string>
+    <string name="web_code_import_zip_selected">Selected: %1$s</string>
+    <string name="web_code_import_zip_empty">The archive does not contain an HTML page</string>
 
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>

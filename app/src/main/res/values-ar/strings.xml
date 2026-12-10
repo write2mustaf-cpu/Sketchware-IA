@@ -5202,6 +5202,16 @@ ACTION_VIEW
     <string name="web_validate_issues">تم العثور على مشكلات</string>
     <string name="web_build_validation_failed">أصلح هذه المشكلات قبل البناء:\n%1$s</string>
     <string name="web_preview_title">معاينة</string>
+    <string name="web_preview_site">معاينة</string>
+    <string name="web_detect_site">تعبئة تلقائية</string>
+    <string name="web_metadata_found">تم جلب اسم الموقع وأيقونته</string>
+    <string name="web_metadata_not_found">تعذر العثور على اسم أو أيقونة في الصفحة</string>
+    <string name="web_metadata_failed">تعذر الوصول إلى الموقع: %1$s</string>
+    <string name="web_code_import_zip_title">البدء من مشروع ZIP</string>
+    <string name="web_code_import_zip_hint">استورد موقعًا جاهزًا. يستبدل الأرشيف حقول HTML وCSS وJS.</string>
+    <string name="web_code_import_zip_button">اختيار ZIP</string>
+    <string name="web_code_import_zip_selected">المحدد: %1$s</string>
+    <string name="web_code_import_zip_empty">الأرشيف لا يحتوي على صفحة HTML</string>
 
     <string name="diagnostics_title">سجل التشخيص</string>
     <string name="diagnostics_summary">الانهيارات والأخطاء والتحذيرات المسجّلة</string>

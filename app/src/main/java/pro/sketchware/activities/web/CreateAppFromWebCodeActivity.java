@@ -1,10 +1,13 @@
 package pro.sketchware.activities.web;
 
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.OpenableColumns;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -36,6 +39,8 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final ActivityResultLauncher<String> iconPicker =
             registerForActivityResult(new ActivityResultContracts.GetContent(), this::onIconPicked);
+    private final ActivityResultLauncher<String[]> zipPicker =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onZipPicked);
 
     private TextInputLayout tilName;
     private TextInputLayout tilPackage;
@@ -48,8 +53,11 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
     private TextInputEditText etJs;
     private MaterialButton btnCreate;
     private MaterialButton btnBuild;
+    private MaterialButton btnImportZip;
     private com.google.android.material.progressindicator.CircularProgressIndicator createProgress;
-    private String iconPath;
+    private TextView tvZipName;
+    private Uri zipUri;
+    private volatile String iconPath;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -70,11 +78,49 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
         etJs = findViewById(R.id.et_js);
         btnCreate = findViewById(R.id.btn_create);
         btnBuild = findViewById(R.id.btn_build);
+        btnImportZip = findViewById(R.id.btn_import_zip);
         createProgress = findViewById(R.id.create_progress);
+        tvZipName = findViewById(R.id.tv_zip_name);
 
         findViewById(R.id.btn_pick_icon).setOnClickListener(v -> iconPicker.launch("image/*"));
+        btnImportZip.setOnClickListener(v -> zipPicker.launch(
+                new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"}));
         btnCreate.setOnClickListener(v -> create(false));
         btnBuild.setOnClickListener(v -> create(true));
+    }
+
+    private void onZipPicked(Uri uri) {
+        if (uri == null) {
+            return;
+        }
+        zipUri = uri;
+        String name = displayName(uri);
+        tvZipName.setText(getString(R.string.web_code_import_zip_selected, name));
+        tvZipName.setVisibility(android.view.View.VISIBLE);
+        setCodeFieldsEnabled(false);
+    }
+
+    private void setCodeFieldsEnabled(boolean enabled) {
+        etHtml.setEnabled(enabled);
+        etCss.setEnabled(enabled);
+        etJs.setEnabled(enabled);
+    }
+
+    private String displayName(Uri uri) {
+        try (Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (index >= 0) {
+                    String name = cursor.getString(index);
+                    if (name != null && !name.trim().isEmpty()) {
+                        return name;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        String last = uri.getLastPathSegment();
+        return last == null || last.trim().isEmpty() ? "project.zip" : last;
     }
 
     private void create(boolean build) {
@@ -114,25 +160,42 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
         config.packageName = packageName;
         config.startPage = startPage;
 
-        String html = raw(etHtml);
-        String css = raw(etCss);
-        String js = raw(etJs);
+        String html = zipUri == null ? raw(etHtml) : "";
+        String css = zipUri == null ? raw(etCss) : "";
+        String js = zipUri == null ? raw(etJs) : "";
+        Uri selectedZip = zipUri;
 
         setCreating(true);
         String finalStartPage = startPage;
         executor.execute(() -> {
             try {
+                if (selectedZip != null && !WebProjectStore.zipContainsHtml(this, selectedZip)) {
+                    throw new IllegalStateException(getString(R.string.web_code_import_zip_empty));
+                }
                 String scId = WebProjectStore.createProject(this, config, iconPath);
                 config.appName = config.settings.identity.appName;
                 config.packageName = config.settings.identity.packageName;
-                WebProjectStore.writeFile(scId, finalStartPage,
-                        html.trim().isEmpty() ? starterHtml(name, finalStartPage) : html);
-                config.startPage = finalStartPage;
-                if (!css.trim().isEmpty()) {
-                    WebProjectStore.writeFile(scId, "style.css", css);
-                }
-                if (!js.trim().isEmpty()) {
-                    WebProjectStore.writeFile(scId, "app.js", js);
+                if (selectedZip != null) {
+                    WebProjectStore.deleteFile(scId, "index.html");
+                    WebProjectStore.deleteFile(scId, "style.css");
+                    WebProjectStore.deleteFile(scId, "app.js");
+                    WebProjectStore.importZip(this, scId, selectedZip);
+                    String firstPage = WebProjectStore.firstHtmlPage(scId);
+                    if (firstPage == null) {
+                        throw new IllegalStateException(getString(R.string.web_code_import_zip_empty));
+                    }
+                    config.startPage = new File(WebProjectConfig.wwwDir(scId), finalStartPage).isFile()
+                            ? finalStartPage : firstPage;
+                } else {
+                    WebProjectStore.writeFile(scId, finalStartPage,
+                            html.trim().isEmpty() ? starterHtml(name, finalStartPage) : html);
+                    config.startPage = finalStartPage;
+                    if (!css.trim().isEmpty()) {
+                        WebProjectStore.writeFile(scId, "style.css", css);
+                    }
+                    if (!js.trim().isEmpty()) {
+                        WebProjectStore.writeFile(scId, "app.js", js);
+                    }
                 }
                 config.save(scId);
                 runOnUiThread(() -> {
@@ -173,6 +236,7 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
     private void setCreating(boolean creating) {
         btnCreate.setEnabled(!creating);
         btnBuild.setEnabled(!creating);
+        btnImportZip.setEnabled(!creating);
         createProgress.setVisibility(creating ? android.view.View.VISIBLE : android.view.View.GONE);
         btnCreate.setText(creating ? R.string.web_editor_creating : R.string.web_editor_create_open_short);
     }

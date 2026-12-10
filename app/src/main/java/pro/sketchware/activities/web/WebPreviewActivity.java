@@ -26,6 +26,8 @@ import pro.sketchware.R;
 public class WebPreviewActivity extends BaseAppCompatActivity {
 
     private static final String EXTRA_SC_ID = "sc_id";
+    private static final String EXTRA_URL = "url";
+    private static final String EXTRA_TITLE = "title";
 
     private WebView webView;
 
@@ -35,12 +37,21 @@ public class WebPreviewActivity extends BaseAppCompatActivity {
         context.startActivity(intent);
     }
 
+    /** Previews a website before the project is created. */
+    public static void startUrl(Context context, String url, String title) {
+        Intent intent = new Intent(context, WebPreviewActivity.class);
+        intent.putExtra(EXTRA_URL, url);
+        intent.putExtra(EXTRA_TITLE, title);
+        context.startActivity(intent);
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         String scId = getIntent().getStringExtra(EXTRA_SC_ID);
-        if (scId == null) {
+        String previewUrl = getIntent().getStringExtra(EXTRA_URL);
+        if (scId == null && previewUrl == null) {
             finish();
             return;
         }
@@ -48,11 +59,19 @@ public class WebPreviewActivity extends BaseAppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        WebProjectConfig config = WebProjectConfig.load(scId);
-        WebAppSettings settings = config.settings == null
-                ? WebAppSettings.defaults() : config.settings.normalize();
-        toolbar.setTitle(settings.identity.appName.isEmpty()
-                ? getString(R.string.web_preview_title) : settings.identity.appName);
+        WebAppSettings settings;
+        WebProjectConfig config = previewUrl == null ? WebProjectConfig.load(scId) : null;
+        if (previewUrl != null) {
+            settings = WebAppSettings.defaults().normalize();
+            String title = getIntent().getStringExtra(EXTRA_TITLE);
+            toolbar.setTitle(title == null || title.trim().isEmpty()
+                    ? getString(R.string.web_preview_title) : title.trim());
+        } else {
+            settings = config.settings == null
+                    ? WebAppSettings.defaults() : config.settings.normalize();
+            toolbar.setTitle(settings.identity.appName.isEmpty()
+                    ? getString(R.string.web_preview_title) : settings.identity.appName);
+        }
 
         LinearProgressIndicator progress = findViewById(R.id.preview_progress);
         TextView previewError = findViewById(R.id.preview_error);
@@ -98,7 +117,9 @@ public class WebPreviewActivity extends BaseAppCompatActivity {
             }
         });
 
-        if (config.isUrlMode()) {
+        if (previewUrl != null) {
+            webView.loadUrl(previewUrl);
+        } else if (config.isUrlMode()) {
             webView.loadUrl(config.url);
         } else {
             String page = WebProjectStore.startPageOrDefault(scId, config);

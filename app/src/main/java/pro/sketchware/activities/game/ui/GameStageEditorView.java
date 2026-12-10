@@ -32,6 +32,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.File;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -176,7 +177,9 @@ public class GameStageEditorView extends View {
     private final Rect srcRect = new Rect();
     private final RectF trashRect = new RectF();
     private final RectF eventChipRect = new RectF();
+    private final RectF crosshairRect = new RectF();
     private final Path tempPath = new Path();
+    private float[] gridLineBuffer = new float[256];
     private final HashMap<Long, DashPathEffect> zoomDashEffects = new HashMap<>();
     private final HashMap<Long, DashPathEffect> screenDashEffects = new HashMap<>();
     private float zoomDashScale = Float.NaN;
@@ -718,12 +721,37 @@ public class GameStageEditorView extends View {
             strokePaint.setColor(snapToGrid ? 0x26FFFFFF : 0x14FFFFFF);
         }
 
-        for (float x = step; x < virtualW; x += step) {
-            canvas.drawLine(x, 0f, x, virtualH, strokePaint);
+        float left = clamp(-panX / zoom, 0f, virtualW);
+        float right = clamp((getWidth() - panX) / zoom, 0f, virtualW);
+        float top = clamp(-panY / zoom, 0f, virtualH);
+        float bottom = clamp((getHeight() - panY) / zoom, 0f, virtualH);
+
+        int count = 0;
+        float firstX = Math.max(step, (float) Math.ceil(left / step) * step);
+        for (float x = firstX; x <= right; x += step) {
+            count = ensureGridCapacity(count, 4);
+            gridLineBuffer[count++] = x;
+            gridLineBuffer[count++] = top;
+            gridLineBuffer[count++] = x;
+            gridLineBuffer[count++] = bottom;
         }
-        for (float y = step; y < virtualH; y += step) {
-            canvas.drawLine(0f, y, virtualW, y, strokePaint);
+        float firstY = Math.max(step, (float) Math.ceil(top / step) * step);
+        for (float y = firstY; y <= bottom; y += step) {
+            count = ensureGridCapacity(count, 4);
+            gridLineBuffer[count++] = left;
+            gridLineBuffer[count++] = y;
+            gridLineBuffer[count++] = right;
+            gridLineBuffer[count++] = y;
         }
+        canvas.drawLines(gridLineBuffer, 0, count, strokePaint);
+    }
+
+    private int ensureGridCapacity(int used, int extra) {
+        int required = used + extra;
+        if (required > gridLineBuffer.length) {
+            gridLineBuffer = Arrays.copyOf(gridLineBuffer, Math.max(required, gridLineBuffer.length * 2));
+        }
+        return used;
     }
 
     private void drawGameObject(Canvas canvas, GameObjectBean obj) {
@@ -1023,8 +1051,10 @@ public class GameStageEditorView extends View {
                 float arm = minDim * 0.17f;
                 float half = minDim * 0.46f;
                 fillPaint.setColor(applyAlpha(baseColor, Math.min(170, alpha255)));
-                canvas.drawRoundRect(new RectF(-half, -arm, half, arm), 8f, 8f, fillPaint);
-                canvas.drawRoundRect(new RectF(-arm, -half, arm, half), 8f, 8f, fillPaint);
+                crosshairRect.set(-half, -arm, half, arm);
+                canvas.drawRoundRect(crosshairRect, 8f, 8f, fillPaint);
+                crosshairRect.set(-arm, -half, arm, half);
+                canvas.drawRoundRect(crosshairRect, 8f, 8f, fillPaint);
                 drawCenteredLabel(canvas, "D-PAD", 0f, 0f, applyAlpha(0xFFFFFFFF, alpha255), 10f);
             }
             case GameObjectBean.TYPE_HUD_JOYSTICK -> {

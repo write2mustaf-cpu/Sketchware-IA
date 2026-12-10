@@ -145,7 +145,10 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     private final RectF tempRect = new RectF();
     private final ArrayList<RuntimeObject> drawWorldScratch = new ArrayList<>();
     private final ArrayList<RuntimeObject> drawHudScratch = new ArrayList<>();
+    private final ArrayList<ScriptFiber> fiberSnapshotScratch = new ArrayList<>();
+    private final HashSet<String> runningUpdateKeysScratch = new HashSet<>();
     private final HashMap<Long, ArrayList<RuntimeObject>> spatialGrid = new HashMap<>();
+    private final ArrayList<ArrayList<RuntimeObject>> spatialBucketPool = new ArrayList<>();
     private final HashMap<String, RuntimeObject> objectsByIdScratch = new HashMap<>();
     private int ambientParticleCounter = 0;
 
@@ -1187,6 +1190,10 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
         // Update current collision sets using 128px Spatial Hash Grid broadphase
         objectsByIdScratch.clear();
+        for (ArrayList<RuntimeObject> bucket : spatialGrid.values()) {
+            bucket.clear();
+            spatialBucketPool.add(bucket);
+        }
         spatialGrid.clear();
         final float cellSize = 128f;
         for (RuntimeObject obj : objects) {
@@ -1208,7 +1215,10 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     long key = (((long) cx) << 32) ^ (cy & 0xffffffffL);
                     ArrayList<RuntimeObject> bucket = spatialGrid.get(key);
                     if (bucket == null) {
-                        bucket = new ArrayList<>(4);
+                        int pooled = spatialBucketPool.size();
+                        bucket = pooled > 0
+                                ? spatialBucketPool.remove(pooled - 1)
+                                : new ArrayList<>(4);
                         spatialGrid.put(key, bucket);
                     }
                     bucket.add(obj);
@@ -1659,7 +1669,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     // ==================== Block VM / Fiber Interpreter ====================
 
     private void enqueueUpdateScripts() {
-        Set<String> runningUpdateKeys = new HashSet<>();
+        Set<String> runningUpdateKeys = runningUpdateKeysScratch;
+        runningUpdateKeys.clear();
         for (ScriptFiber f : activeFibers) {
             if (GameScriptNode.EVENT_UPDATE.equals(f.script.eventType)) {
                 String ownerKey = f.self != null ? f.self.bean.id : GameScriptNode.SCENE_TARGET_ID;
@@ -1754,7 +1765,9 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         if (activeFibers.isEmpty()) {
             return;
         }
-        ArrayList<ScriptFiber> snapshot = new ArrayList<>(activeFibers);
+        ArrayList<ScriptFiber> snapshot = fiberSnapshotScratch;
+        snapshot.clear();
+        snapshot.addAll(activeFibers);
         for (ScriptFiber fiber : snapshot) {
             if (fiber.finished) {
                 activeFibers.remove(fiber);
@@ -4749,11 +4762,13 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     }
 
     private static boolean valuesEqual(Object a, Object b) {
-        if ((a instanceof Number || isNumericString(valueToString(a)))
-                && (b instanceof Number || isNumericString(valueToString(b)))) {
+        String as = valueToString(a);
+        String bs = valueToString(b);
+        if ((a instanceof Number || isNumericString(as))
+                && (b instanceof Number || isNumericString(bs))) {
             return Math.abs(toDouble(a) - toDouble(b)) < 1e-6;
         }
-        return valueToString(a).equals(valueToString(b));
+        return as.equals(bs);
     }
 
     private static String formatNumber(double d) {
@@ -4764,10 +4779,14 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             return Long.toString(Math.round(d));
         }
         String formatted = String.format(Locale.US, "%.2f", d);
-        if (formatted.contains(".")) {
-            formatted = formatted.replaceAll("0+$", "").replaceAll("\\.$", "");
+        int end = formatted.length();
+        while (end > 0 && formatted.charAt(end - 1) == '0') {
+            end--;
         }
-        return formatted;
+        if (end > 0 && formatted.charAt(end - 1) == '.') {
+            end--;
+        }
+        return end == formatted.length() ? formatted : formatted.substring(0, end);
     }
 
     private boolean isInCameraViewport(RuntimeObject obj, float margin) {

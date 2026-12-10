@@ -181,7 +181,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     public void onDestroyView() {
         super.onDestroyView();
         binding = null; // avoid memory leaks
-
+        projectsAdapter = null;
     }
 
     @Override
@@ -311,26 +311,36 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     }
 
     public void refreshProjectsList() {
-        // Check if the fragment is still attached to the activity
-
-        if (!isAdded()) return;
+        // Async work can outlive the view, so never touch binding without checking it.
+        if (!isAdded() || binding == null) {
+            return;
+        }
 
         // Don't load project list without having permissions
-
         if (!c()) {
             if (binding.swipeRefresh.isRefreshing()) binding.swipeRefresh.setRefreshing(false);
-            ((MainActivity) requireActivity()).s(); // ask for permissions
+            Activity activity = getActivity();
+            if (activity instanceof MainActivity) {
+                ((MainActivity) activity).s(); // ask for permissions
+            }
+            return;
+        }
 
+        Activity activity = getActivity();
+        if (activity == null) {
             return;
         }
 
         executorService.execute(() -> {
             List<HashMap<String, Object>> loadedProjects = RecentProjectsRegistry.a();
-            loadedProjects.sort(new ProjectComparator(preference.d("sortBy"),preference.a("pinnedProject", "-1")));
+            loadedProjects.sort(new ProjectComparator(preference.d("sortBy"), preference.a("pinnedProject", "-1")));
 
             DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(projectsList, loadedProjects));
 
-            requireActivity().runOnUiThread(() -> {
+            activity.runOnUiThread(() -> {
+                if (binding == null || projectsAdapter == null || !isAdded()) {
+                    return;
+                }
                 if (binding.swipeRefresh.isRefreshing()) binding.swipeRefresh.setRefreshing(false);
                 if (binding.loadingContainer.getVisibility() == View.VISIBLE) {
                     binding.loadingContainer.setVisibility(View.GONE);
@@ -345,10 +355,17 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     }
 
     private void addProject(String sc_id) {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
         executorService.execute(() -> {
             HashMap<String, Object> newProject = RecentProjectsRegistry.b(sc_id);
             if (newProject != null) {
-                requireActivity().runOnUiThread(() -> {
+                activity.runOnUiThread(() -> {
+                    if (binding == null || projectsAdapter == null || !isAdded()) {
+                        return;
+                    }
                     projectsList.add(0, newProject);
                     projectsAdapter.notifyDataSetChanged();
                     binding.myprojects.scrollToPosition(0);
@@ -358,13 +375,21 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     }
 
     private void updateProject(String sc_id) {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
         executorService.execute(() -> {
             HashMap<String, Object> updatedProject = RecentProjectsRegistry.b(sc_id);
             if (updatedProject != null) {
                 int index = IntStream.range(0, projectsList.size()).filter(i -> projectsList.get(i).get("sc_id").equals(sc_id)).findFirst().orElse(-1);
                 if (index != -1) {
                     projectsList.set(index, updatedProject);
-                    requireActivity().runOnUiThread(() -> projectsAdapter.notifyDataSetChanged());
+                    activity.runOnUiThread(() -> {
+                        if (projectsAdapter != null && isAdded()) {
+                            projectsAdapter.notifyDataSetChanged();
+                        }
+                    });
                 }
             }
         });

@@ -14,6 +14,7 @@ import android.os.CountDownTimer;
 import android.os.Environment;
 import android.provider.Settings;
 import android.util.Log;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
@@ -24,6 +25,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.widget.SearchView;
 import androidx.core.app.ActivityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
@@ -87,6 +89,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
             binding.drawerLayout.closeDrawers();
         }
     };
+    private SearchView mainSearchView;
     private ProjectsFragment projectsFragment;
     private ProjectsStoreFragment projectsStoreFragment;
     private WebServiceFragment webServiceFragment;
@@ -201,6 +204,12 @@ public class MainActivity extends BasePermissionAppCompatActivity {
 
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
+        binding.searchHint.setOnClickListener(v -> {
+            MenuItem searchItem = binding.toolbar.getMenu().findItem(R.id.searchProjects);
+            if (searchItem != null) {
+                searchItem.expandActionView();
+            }
+        });
 
         binding.statusBarOverlapper.setMinimumHeight(UI.getStatusBarHeight(this));
         UI.addSystemWindowInsetToPadding(binding.appbar, true, false, true, false);
@@ -465,12 +474,11 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         }
         activeFragment = fragment;
         currentNavItemId = pageToNavId(page);
-        binding.searchHint.setText(switch (page) {
-            case PAGE_STORE -> R.string.store_search_hint;
-            case PAGE_WEB_SERVICE -> R.string.main_search_web_services_hint;
-            case PAGE_CHAT -> R.string.main_search_chat_hint;
-            default -> R.string.main_search_projects_hint;
-        });
+        int searchHint = searchHintForPage(page);
+        binding.searchHint.setText(searchHint);
+        if (mainSearchView != null) {
+            mainSearchView.setQueryHint(getString(searchHint));
+        }
         if (fragment instanceof MainSearchable searchable) {
             searchable.onMainSearch(mainSearchQuery);
         }
@@ -482,6 +490,45 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         } else {
             binding.createNewProject.hide();
         }
+    }
+
+    private static int searchHintForPage(int page) {
+        return switch (page) {
+            case PAGE_STORE -> R.string.store_search_hint;
+            case PAGE_WEB_SERVICE -> R.string.main_search_web_services_hint;
+            case PAGE_CHAT -> R.string.main_search_chat_hint;
+            default -> R.string.main_search_projects_hint;
+        };
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.projects_fragment_menu, menu);
+        MenuItem searchItem = menu.findItem(R.id.searchProjects);
+        mainSearchView = searchItem == null ? null : (SearchView) searchItem.getActionView();
+        if (mainSearchView != null) {
+            mainSearchView.setQueryHint(getString(searchHintForPage(navIdToPage(currentNavItemId))));
+            mainSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                @Override
+                public boolean onQueryTextChange(String query) {
+                    handleMainSearchQuery(query);
+                    return true;
+                }
+
+                @Override
+                public boolean onQueryTextSubmit(String query) {
+                    handleMainSearchQuery(query);
+                    if (mainSearchView != null) {
+                        mainSearchView.clearFocus();
+                    }
+                    return true;
+                }
+            });
+            if (!mainSearchQuery.isEmpty()) {
+                mainSearchView.setQuery(mainSearchQuery, false);
+            }
+        }
+        return true;
     }
 
     /** Filters the shown tab by the shared search bar's text. */

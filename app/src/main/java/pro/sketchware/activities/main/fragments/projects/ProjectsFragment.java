@@ -8,9 +8,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RadioButton;
@@ -19,8 +16,6 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.SearchView;
-import androidx.core.view.MenuProvider;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.DiffUtil;
@@ -93,8 +88,6 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         }
     });
     private PreferenceStore preference;
-    private SearchView projectsSearchView;
-    private MenuProvider menuProvider;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -219,41 +212,6 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         binding.iconSort.setOnClickListener(v -> showProjectSortingDialog());
         binding.specialAction.getRoot().setOnClickListener(v -> restoreProject());
 
-        menuProvider = new MenuProvider() {
-            @Override
-            public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
-                menuInflater.inflate(R.menu.projects_fragment_menu, menu);
-                projectsSearchView = (SearchView) menu.findItem(R.id.searchProjects).getActionView();
-                if (projectsSearchView != null) {
-                    projectsSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-                        @Override
-                        public boolean onQueryTextChange(String s) {
-                            // The search bar is shared by every tab; the activity passes it to the one shown
-
-                            if (getActivity() instanceof MainActivity mainActivity) {
-                                mainActivity.handleMainSearchQuery(s);
-                            } else {
-                                onMainSearch(s);
-                            }
-                            return true;
-                        }
-
-                        @Override
-                        public boolean onQueryTextSubmit(String s) {
-                            return false;
-                        }
-                    });
-                }
-            }
-
-            @Override
-            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
-                return false;
-            }
-        };
-
-        requireActivity().addMenuProvider(menuProvider, getViewLifecycleOwner(), androidx.lifecycle.Lifecycle.State.RESUMED);
-
         if (getActivity() != null) {
             AdManager.loadBanner(requireActivity(), binding.adContainer);
         }
@@ -290,17 +248,6 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
             newWebProjectLauncher.launch(new Intent(requireContext(), CreateAppFromWebCodeActivity.class));
         });
         dialog.show();
-    }
-
-    @Override
-    public void onHiddenChanged(boolean hidden) {
-        super.onHiddenChanged(hidden);
-        if (getActivity() == null) return;
-        if (hidden) {
-            requireActivity().removeMenuProvider(menuProvider);
-        } else {
-            requireActivity().addMenuProvider(menuProvider, getViewLifecycleOwner(), androidx.lifecycle.Lifecycle.State.RESUMED);
-        }
     }
 
     private String searchQuery = "";

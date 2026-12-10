@@ -27,6 +27,7 @@ import pro.sketchware.workspace.WorkspacePathManager;
  */
 public final class GameProjectRepository {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Object FILE_WRITE_LOCK = new Object();
 
     public enum AssetKind {
         IMAGE,
@@ -391,6 +392,12 @@ public final class GameProjectRepository {
     }
 
     public static boolean writeUtf8FileAtomic(File file, String content, boolean keepBackup) {
+        synchronized (FILE_WRITE_LOCK) {
+            return writeUtf8FileAtomicLocked(file, content, keepBackup);
+        }
+    }
+
+    private static boolean writeUtf8FileAtomicLocked(File file, String content, boolean keepBackup) {
         if (file == null) {
             return false;
         }

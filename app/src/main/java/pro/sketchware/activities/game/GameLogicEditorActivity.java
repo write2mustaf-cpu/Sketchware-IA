@@ -170,6 +170,8 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
 
     // Touch / drag state
     private final Handler touchHandler = new Handler(Looper.getMainLooper());
+    private final Handler saveHandler = new Handler(Looper.getMainLooper());
+    private final Runnable pendingSave = this::saveProjectSafely;
     private Vibrator vibrator;
     private int touchSlop;
     private int longPressDelayMs;
@@ -1855,7 +1857,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                     ? valueBinding.edInput.getText().toString().trim() : "";
             gameProject.globalVariables.put(name, TextUtils.isEmpty(initVal) ? "0" : initVal);
             hasUnsavedChanges = true;
-            saveProjectSafely();
+            scheduleProjectSave();
             showCategory(selectedCategoryIndex);
             dialog.dismiss();
         }));
@@ -1895,7 +1897,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             if (gameProject != null && gameProject.globalVariables != null) {
                 gameProject.globalVariables.remove(targetName);
                 hasUnsavedChanges = true;
-                saveProjectSafely();
+                scheduleProjectSave();
                 showCategory(selectedCategoryIndex);
             }
             dialog.dismiss();
@@ -2197,7 +2199,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
         syncCurrentScriptFromPane();
         hasUnsavedChanges = true;
-        saveProjectSafely();
+        scheduleProjectSave();
         invalidateOptionsMenu();
     }
 
@@ -2210,7 +2212,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         restoreSnapshot(target);
         syncCurrentScriptFromPane();
         hasUnsavedChanges = true;
-        saveProjectSafely();
+        scheduleProjectSave();
         invalidateOptionsMenu();
     }
 
@@ -2223,7 +2225,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         restoreSnapshot(target);
         syncCurrentScriptFromPane();
         hasUnsavedChanges = true;
-        saveProjectSafely();
+        scheduleProjectSave();
         invalidateOptionsMenu();
     }
 
@@ -2539,7 +2541,16 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
     }
 
+    private void scheduleProjectSave() {
+        if (gameProject == null || TextUtils.isEmpty(scId)) {
+            return;
+        }
+        saveHandler.removeCallbacks(pendingSave);
+        saveHandler.postDelayed(pendingSave, 350L);
+    }
+
     private void saveProjectSafely() {
+        saveHandler.removeCallbacks(pendingSave);
         if (gameProject == null || TextUtils.isEmpty(scId)) {
             return;
         }
@@ -2557,6 +2568,12 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         syncCurrentScriptFromPane();
         saveProjectSafely();
         super.onPause();
+    }
+
+    @Override
+    public void onDestroy() {
+        saveHandler.removeCallbacks(pendingSave);
+        super.onDestroy();
     }
 
     @Override

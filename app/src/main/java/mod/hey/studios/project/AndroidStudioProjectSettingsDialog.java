@@ -37,7 +37,7 @@ public class AndroidStudioProjectSettingsDialog {
     }
 
     public void show() {
-        BottomSheetDialog dialog = new BottomSheetDialog(activity);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(activity);
         DialogProjectSettingsBinding binding = DialogProjectSettingsBinding.inflate(activity.getLayoutInflater());
         File projectRoot = new File(WorkspacePathManager.getAndroidStudioProjectPath(scId));
         File buildFile = findAppBuildFile(projectRoot);

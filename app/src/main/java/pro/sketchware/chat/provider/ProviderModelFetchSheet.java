@@ -50,7 +50,7 @@ final class ProviderModelFetchSheet {
     static void show(Context context, String providerId, String providerName,
                      List<String> fetchedModels, List<String> selectedModels,
                      Listener listener) {
-        BottomSheetDialog dialog = new BottomSheetDialog(context);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(context);
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackground(roundedTopBackground(

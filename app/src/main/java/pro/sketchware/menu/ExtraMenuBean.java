@@ -247,7 +247,7 @@ public class ExtraMenuBean {
         }
 
         private void multiSelectMenu(@NonNull BlockMenuItem menu) {
-                MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
+                MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(logicEditor);
 
                 String currentVal = menu.getArgValue().toString();
                 String[] selectedItems = currentVal.split(Pattern.quote("|"));
@@ -282,7 +282,7 @@ public class ExtraMenuBean {
         @SuppressLint("SetTextI18n")
         private void defaultMenus(BlockMenuItem menu) {
                 String menuName = menu.getMenuName();
-                MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
+                MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(logicEditor);
                 View rootView = ViewInflationUtils.a(logicEditor, R.layout.property_popup_selector_single);
                 ViewGroup viewGroup = rootView.findViewById(R.id.rg_content);
                 ArrayList<String> menus = new ArrayList<>();
@@ -888,7 +888,7 @@ public class ExtraMenuBean {
         }
 
         private void asdDialog(BlockMenuItem ss, String message) {
-                MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
+                MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(logicEditor);
                 dialog.setTitle(Helper.getResString(R.string.logic_editor_title_enter_string_value));
 
                 if (!isEmpty(message)) dialog.setMessage(message);

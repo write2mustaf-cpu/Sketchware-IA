@@ -94,7 +94,7 @@ public class SystemSettingActivity extends BaseAppCompatActivity {
             Preference reset = findPreference("reset-system-settings");
             if (reset != null) {
                 reset.setOnPreferenceClickListener(preference -> {
-                    new MaterialAlertDialogBuilder(requireContext())
+                    new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                             .setTitle(R.string.settings_reset_system_settings)
                             .setMessage(R.string.settings_reset_system_settings_description)
                             .setNegativeButton(R.string.common_word_cancel, null)

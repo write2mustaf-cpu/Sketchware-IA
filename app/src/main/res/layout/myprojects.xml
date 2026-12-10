@@ -62,15 +62,16 @@
                             android:textSize="22sp"
                             android:textStyle="bold" />
 
-                        <ImageView
+                        <ImageButton
                             android:id="@+id/icon_sort"
-                            android:layout_width="@dimen/mtrl_min_touch_target_size"
-                            android:layout_height="@dimen/mtrl_min_touch_target_size"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:padding="12dp"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_btn_icon"
+                            android:contentDescription="@string/ui_sort_options"
+                            android:padding="14dp"
                             android:scaleType="centerInside"
                             app:srcCompat="@drawable/ic_mtrl_sort"
-                            app:tint="@color/chat_text_secondary" />
+                            app:tint="@color/chat_accent" />
                     </LinearLayout>
 
                     <FrameLayout
@@ -79,6 +80,7 @@
                         android:layout_height="match_parent">
 
                         <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/loading_progress"
                             style="@style/Widget.Material3Expressive.CircularProgressIndicator.Wavy"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -88,6 +90,110 @@
                             app:indicatorSize="64dp"
                             app:waveAmplitude="2dp"
                             app:wavelength="20dp" />
+
+                        <LinearLayout
+                            android:id="@+id/empty_state"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="32dp"
+                            android:paddingBottom="72dp"
+                            android:visibility="gone">
+
+                            <FrameLayout
+                                android:layout_width="84dp"
+                                android:layout_height="84dp"
+                                android:background="@drawable/bg_chat_project_icon">
+
+                                <ImageView
+                                    android:layout_width="42dp"
+                                    android:layout_height="42dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/kelivo_lucide_package_2"
+                                    app:tint="@color/chat_accent" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="18dp"
+                                android:gravity="center"
+                                android:text="@string/myprojects_empty_title"
+                                android:textColor="@color/chat_text_primary"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:gravity="center"
+                                android:text="@string/myprojects_empty_description"
+                                android:textColor="@color/chat_text_secondary"
+                                android:textSize="14sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/empty_create"
+                                style="@style/Widget.SketchwarePro.Button"
+                                android:layout_width="wrap_content"
+                                android:layout_height="58dp"
+                                android:layout_marginTop="22dp"
+                                android:text="@string/myprojects_empty_action" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/error_state"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="32dp"
+                            android:paddingBottom="72dp"
+                            android:visibility="gone">
+
+                            <FrameLayout
+                                android:layout_width="84dp"
+                                android:layout_height="84dp"
+                                android:background="@drawable/bg_chat_project_icon">
+
+                                <ImageView
+                                    android:layout_width="42dp"
+                                    android:layout_height="42dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_mtrl_warning"
+                                    app:tint="@color/chat_accent" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="18dp"
+                                android:gravity="center"
+                                android:text="@string/myprojects_error_title"
+                                android:textColor="@color/chat_text_primary"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:gravity="center"
+                                android:text="@string/myprojects_error_description"
+                                android:textColor="@color/chat_text_secondary"
+                                android:textSize="14sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/error_retry"
+                                style="@style/Widget.SketchwarePro.Button.Secondary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="58dp"
+                                android:layout_marginTop="22dp"
+                                android:text="@string/myprojects_error_retry" />
+                        </LinearLayout>
                     </FrameLayout>
 
                     <androidx.recyclerview.widget.RecyclerView

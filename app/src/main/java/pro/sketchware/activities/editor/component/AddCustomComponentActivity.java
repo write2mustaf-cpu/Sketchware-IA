@@ -239,7 +239,7 @@ public class AddCustomComponentActivity extends BaseAppCompatActivity implements
                 .map(component -> (String) component.get("name"))
                 .collect(Collectors.toList());
         if (componentNames.size() > 1) {
-            MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+            MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
             dialog.setTitle(Helper.getResString(R.string.logic_editor_title_select_component));
             var choiceToImport = new AtomicInteger(-1);
             var listView = new ListView(this);

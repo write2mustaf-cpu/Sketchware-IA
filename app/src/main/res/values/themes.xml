@@ -21,10 +21,11 @@
             @style/Preference.SketchwarePro.SwitchPreferenceCompat
         </item>
         <item name="tabStyle">@style/Widget.SketchwarePro.TabLayout</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.SketchwarePro.BottomSheetDialog</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.SketchwarePro.AlertDialog</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.SketchwarePro.AlertDialog</item>
-        <item name="popupMenuStyle">@style/Widget.Material3.PopupMenu</item>
-        <item name="android:popupMenuStyle">@style/Widget.Material3.PopupMenu</item>
+        <item name="popupMenuStyle">@style/Widget.SketchwarePro.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.SketchwarePro.PopupMenu</item>
         <item name="materialCardViewStyle">?attr/materialCardViewFilledStyle</item>
         <item name="materialCardViewFilledStyle">@style/Widget.SketchwarePro.CardView</item>
         <!-- Type styles. -->

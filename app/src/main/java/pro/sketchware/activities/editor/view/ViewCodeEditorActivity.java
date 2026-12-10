@@ -56,7 +56,7 @@ public class ViewCodeEditorActivity extends BaseAppCompatActivity {
                 @Override
                 public void handleOnBackPressed() {
                     if (isContentModified()) {
-                        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(ViewCodeEditorActivity.this);
+                        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(ViewCodeEditorActivity.this);
                         dialog.setIcon(R.drawable.ic_warning_96dp);
                         dialog.setTitle(Helper.getResString(R.string.common_word_warning));
                         dialog.setMessage(Helper.getResString(

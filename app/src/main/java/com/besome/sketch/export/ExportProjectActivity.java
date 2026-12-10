@@ -439,7 +439,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
     private void initializeAppBundleExportViews() {
         export_aab_button.setOnClickListener(view -> {
-            MaterialAlertDialogBuilder confirmationDialog = new MaterialAlertDialogBuilder(this);
+            MaterialAlertDialogBuilder confirmationDialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
             confirmationDialog.setTitle(Helper.getResString(R.string.ui_important_note));
             confirmationDialog.setMessage(R.string.ui_aab_signing_note);
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
@@ -580,7 +580,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         sign_apk_output_stage.setVisibility(View.GONE);
 
         sign_apk_button.setOnClickListener(view -> {
-            MaterialAlertDialogBuilder confirmationDialog = new MaterialAlertDialogBuilder(this);
+            MaterialAlertDialogBuilder confirmationDialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
             confirmationDialog.setTitle(Helper.getResString(R.string.ui_important_note));
             confirmationDialog.setMessage(R.string.ui_apk_signing_note);
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
@@ -1025,7 +1025,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
             String aabFilename = getCorrectResultFilename(project_metadata.projectName + ".aab");
             if (buildingAppBundle && new File(Environment.getExternalStorageDirectory(), "sketchware" + File.separator + "signed_aab" + File.separator + aabFilename).exists()) {
-                MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity.get());
+                MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity.get());
                 dialog.setIcon(R.drawable.open_box_48);
                 dialog.setTitle(Helper.getResString(R.string.ui_finished_exporting_aab));
                 dialog.setMessage(Helper.getResString(R.string.ui_aab_saved_path) +

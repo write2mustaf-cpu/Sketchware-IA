@@ -796,7 +796,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     String.join(", ", componentNames)) + "\n" + resourcesText + "\n"
                     + getString(R.string.ai_layout_generator_capabilities_hint));
 
-            var dialog = new MaterialAlertDialogBuilder(this)
+            var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setTitle(Helper.getResString(R.string.ai_layout_generator_title))
                     .setIcon(R.drawable.ic_mtrl_auto_awesome)
                     .setView(dialogView)
@@ -860,7 +860,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             aiLayoutLoadingSubtitle.setText(subtitle);
         }
 
-        aiLayoutLoadingDialog = new MaterialAlertDialogBuilder(this)
+        aiLayoutLoadingDialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setView(loadingView)
                 .setCancelable(false)
                 .create();
@@ -1051,7 +1051,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             String safeMessage = message == null || message.trim().isEmpty()
                     ? getString(R.string.common_error_an_error_occurred)
                     : message;
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setTitle(Helper.getResString(R.string.ai_layout_generator_error_dialog_title))
                     .setMessage(safeMessage)
                     .setPositiveButton(R.string.common_word_copy, (dialog, which) -> {
@@ -1268,7 +1268,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
      * Show a dialog asking about saving the project before quitting.
      */
     private void showSaveBeforeQuittingDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.design_quit_title_exit_projet));
         dialog.setIcon(R.drawable.ic_mtrl_exit);
         dialog.setMessage(Helper.getResString(R.string.design_quit_message_confirm_save));
@@ -1304,7 +1304,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
      * Show a dialog warning the user about low free space.
      */
     private void warnAboutInsufficientStorageSpace() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.common_word_warning));
         dialog.setIcon(R.drawable.break_warning_96_red);
         dialog.setMessage(Helper.getResString(R.string.common_message_insufficient_storage_space));
@@ -1335,7 +1335,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
     private void askIfToRestoreOldUnsavedProjectData() {
         B = true;
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.ic_mtrl_history);
         dialog.setTitle(Helper.getResString(R.string.design_restore_data_title));
         dialog.setMessage(Helper.getResString(R.string.design_restore_data_message_confirm));
@@ -1405,7 +1405,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     }
 
     private void showAvailableJavaFiles() {
-        var dialog = new MaterialAlertDialogBuilder(this).create();
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this).create();
         dialog.setTitle(Helper.getResString(R.string.design_file_selector_title_java));
         dialog.setIcon(R.drawable.ic_mtrl_java);
         View customView = pro.sketchware.core.ViewInflationUtils.a(this, R.layout.file_selector_popup_select_java);
@@ -1808,7 +1808,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     }
                     boolean isMissingDirectory = e.isMissingDirectory();
 
-                    MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+                    MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
                     if (isMissingDirectory) {
                         dialog.setTitle(Helper.getResString(R.string.ui_missing_directory_detected));
                         dialog.setMessage(activity.getString(R.string.ui_missing_build_directory_message, e.getMissingFile().getAbsolutePath()));

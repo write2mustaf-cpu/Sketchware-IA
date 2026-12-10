@@ -212,7 +212,7 @@ public class WebAppSettingsActivity extends BaseAppCompatActivity {
     }
 
     private void pickFolder() {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(WebSettingsUi.t("APK output folder", "مجلد حفظ ملفات APK"))
                 .setMessage(WebSettingsUi.t(
                         "Built APKs are copied here. Leave empty to use the app's default output.",
@@ -221,7 +221,7 @@ public class WebAppSettingsActivity extends BaseAppCompatActivity {
                     EditText input = new EditText(this);
                     input.setText(s().identity.outputFolder);
                     input.setHint("/storage/emulated/0/Download");
-                    new MaterialAlertDialogBuilder(this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(this)
                             .setTitle(WebSettingsUi.t("Folder path", "مسار المجلد"))
                             .setView(input)
                             .setPositiveButton(WebSettingsUi.t("Save", "حفظ"), (d2, w2) ->
@@ -589,7 +589,7 @@ public class WebAppSettingsActivity extends BaseAppCompatActivity {
 
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.addView(list);
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(WebSettingsUi.t("Activation codes", "رموز التفعيل"))
                 .setView(scroll)
                 .setPositiveButton(WebSettingsUi.t("Add", "إضافة"), (d, w) -> editCode(-1, refresh[0]))
@@ -624,7 +624,7 @@ public class WebAppSettingsActivity extends BaseAppCompatActivity {
         enabled.setChecked(code.enabled);
         form.addView(enabled);
 
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(index >= 0 ? WebSettingsUi.t("Edit code", "تعديل الرمز")
                         : WebSettingsUi.t("New code", "رمز جديد"))
                 .setView(form)
@@ -838,7 +838,7 @@ public class WebAppSettingsActivity extends BaseAppCompatActivity {
             for (String error : errors) {
                 message.append("• ").append(error).append('\n');
             }
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setTitle(WebSettingsUi.t("Check these settings", "تحقق من هذه الإعدادات"))
                     .setMessage(message.toString().trim())
                     .setPositiveButton(WebSettingsUi.t("OK", "حسناً"), null)

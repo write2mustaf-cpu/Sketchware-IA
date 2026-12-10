@@ -23,7 +23,7 @@ public class ProjectSettingsDialog {
     }
 
     public void show() {
-        BottomSheetDialog dialog = new BottomSheetDialog(activity);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(activity);
         DialogProjectSettingsBinding binding = DialogProjectSettingsBinding.inflate(activity.getLayoutInflater());
 
         dialog.setOnShowListener(bsd -> {

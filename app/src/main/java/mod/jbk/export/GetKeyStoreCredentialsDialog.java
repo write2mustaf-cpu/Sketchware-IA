@@ -26,7 +26,7 @@ public class GetKeyStoreCredentialsDialog {
     private SigningMode mode;
 
     public GetKeyStoreCredentialsDialog(Activity activity, int iconResourceId, String title, String noticeText) {
-        dialog = new MaterialAlertDialogBuilder(activity);
+        dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         dialog.setIcon(iconResourceId);
         dialog.setTitle(title);
         dialog.setMessage(noticeText);

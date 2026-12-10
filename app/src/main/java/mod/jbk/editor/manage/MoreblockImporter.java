@@ -158,7 +158,7 @@ public class MoreblockImporter {
     }
 
     private void showAutoAddDialog(MoreBlockCollectionBean moreBlock) {
-        MaterialAlertDialogBuilder aBVar = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder aBVar = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         aBVar.setTitle(Helper.getResString(R.string.logic_more_block_title_add_variable_resource));
         aBVar.setIcon(R.drawable.break_warning_96_red);
         aBVar.setMessage(R.string.logic_more_block_desc_add_variable_resource);
@@ -188,7 +188,7 @@ public class MoreblockImporter {
     }
 
     private void showEditMoreBlockNameDialog(MoreBlockCollectionBean moreBlock) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         dialog.setTitle(Helper.getResString(R.string.logic_more_block_title_change_block_name));
         dialog.setIcon(R.drawable.more_block_96dp);
 

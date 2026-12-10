@@ -60,4 +60,22 @@
     <color name="kelivo_send_bg">#8B84FF</color>
     <color name="kelivo_send_disabled">#1FFFFFFF</color>
     <color name="kelivo_send_icon_disabled">#61FFFFFF</color>
+    <!-- Luxe UI design tokens -->
+    <color name="luxe_accent_start">#8B6DFF</color>
+    <color name="luxe_accent_end">#6C4DFF</color>
+    <color name="luxe_border_start">#D8CCFF</color>
+    <color name="luxe_border_end">#8B7BFF</color>
+    <color name="luxe_accent_soft">#2A2550</color>
+    <color name="luxe_glow">#668B6DFF</color>
+    <color name="luxe_gloss">#24FFFFFF</color>
+    <color name="luxe_ripple">#33FFFFFF</color>
+    <color name="luxe_ripple_dark">#26000000</color>
+    <color name="luxe_text_on_accent">#FFFFFF</color>
+    <color name="luxe_text_secondary">#C9D0E4</color>
+    <color name="luxe_danger_start">#FF7A7A</color>
+    <color name="luxe_danger_end">#E13B4A</color>
+    <color name="luxe_success_start">#4ADE80</color>
+    <color name="luxe_success_end">#10B981</color>
+    <color name="luxe_shadow">#668B6DFF</color>
+    <color name="luxe_field_stroke">#8B7BFF</color>
 </resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/luxe_ripple_dark">
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <gradient android:angle="0" android:startColor="@color/luxe_border_start" android:endColor="@color/luxe_border_end" />
+                </shape>
+            </item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/chat_surface" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

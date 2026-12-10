@@ -343,7 +343,7 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
     }
 
     private void showProjectOptionsBottomSheet(HashMap<String, Object> projectMap, int position) {
-        BottomSheetDialog projectOptionsBSD = new BottomSheetDialog(activity);
+        BottomSheetDialog projectOptionsBSD = new pro.sketchware.ui.LuxeBottomSheetDialog(activity);
         BottomSheetProjectOptionsBinding binding = BottomSheetProjectOptionsBinding.inflate(LayoutInflater.from(activity));
         projectOptionsBSD.setContentView(binding.getRoot());
 
@@ -383,7 +383,7 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
 
         binding.projectDelete.setOnClickListener(v -> {
             projectOptionsBSD.dismiss();
-            MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+            MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
             dialog.setIcon(R.drawable.icon_delete);
             dialog.setTitle(Helper.getResString(R.string.delete_project_dialog_title));
             dialog.setMessage(Helper.getResString(R.string.delete_project_dialog_message).replace("%1$s", MapValueUtils.c(projectMap, "my_app_name")));

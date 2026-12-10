@@ -165,7 +165,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
         var inputText = dialogBinding.inputText;
         var textInputLayout = dialogBinding.textInputLayout;
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
                 .setTitle(R.string.ui_create_a_new_folder)
                 .setMessage(R.string.ui_enter_the_name_of_the_new_folder)
@@ -257,7 +257,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
         DialogInputLayoutBinding dialogBinding = DialogInputLayoutBinding.inflate(getLayoutInflater());
         var inputText = dialogBinding.inputText;
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.studio_action_rename)
                 .setView(dialogBinding.getRoot())
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())

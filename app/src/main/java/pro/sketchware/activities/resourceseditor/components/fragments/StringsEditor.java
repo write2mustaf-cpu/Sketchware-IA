@@ -126,7 +126,7 @@ public class StringsEditor extends Fragment {
     }
 
     public void showAddStringDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         ViewStringEditorAddBinding binding = ViewStringEditorAddBinding.inflate(getLayoutInflater());
         dialog.setTitle(Helper.getResString(R.string.ui_create_new_string));
         binding.stringKeyInput.addTextChangedListener(new TextWatcher() {

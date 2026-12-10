@@ -110,7 +110,7 @@ public class TeamAdapter extends RecyclerView.Adapter<TeamAdapter.ViewHolder> {
     }
 
     private void showGoogleChromeNotice(Context context) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(context);
         dialog.setIcon(R.drawable.chrome_96);
         dialog.setTitle(Helper.getResString(R.string.title_compatible_chrome_browser));
         dialog.setMessage(Helper.getResString(R.string.message_compatible_chrome_brower));

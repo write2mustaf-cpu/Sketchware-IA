@@ -63,7 +63,7 @@ public class LibrarySettingsImporter {
 
     public void showDialog(Activity activity) {
         this.activity = activity;
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         dialog.setTitle(Helper.getResString(R.string.design_library_title_select_project));
         dialog.setIcon(R.drawable.widget_firebase);
         LinearLayout root = (LinearLayout) ViewInflationUtils.a(activity, R.layout.manage_library_popup_project_selector);

@@ -46,7 +46,7 @@ public class PresetSettingActivity extends BaseDialogActivity implements View.On
     }
 
     private void confirmBeforeClose() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.preset_setting_title));
         dialog.setIcon(R.drawable.ic_detail_setting_48dp);
         dialog.setCancelable(false);

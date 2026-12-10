@@ -127,7 +127,7 @@ public class LogReaderActivity extends BaseAppCompatActivity {
 
         dialogBinding.imgDelete.setVisibility(View.GONE);
 
-        var builder = new MaterialAlertDialogBuilder(this)
+        var builder = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_filter_by_package_name))
                 .setMessage(R.string.ui_for_multiple_package_names_separate_them_with_a_)
                 .setIcon(R.drawable.ic_mtrl_filter)

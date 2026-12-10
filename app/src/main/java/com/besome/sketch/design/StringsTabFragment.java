@@ -234,7 +234,7 @@ public class StringsTabFragment extends Fragment {
     }
 
     private void showAddStringDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         ViewStringEditorAddBinding dialogBinding = ViewStringEditorAddBinding.inflate(getLayoutInflater());
         dialog.setTitle(Helper.getResString(R.string.ui_create_new_string));
         dialog.setPositiveButton(R.string.common_word_create, (d, which) -> {
@@ -282,7 +282,7 @@ public class StringsTabFragment extends Fragment {
         HashMap<String, Object> currentItem = stringsList.get(position);
         String oldKey = Objects.toString(currentItem.get("key"), "");
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         ViewStringEditorAddBinding dialogBinding = ViewStringEditorAddBinding.inflate(getLayoutInflater());
 
         dialogBinding.stringKeyInput.setText(oldKey);

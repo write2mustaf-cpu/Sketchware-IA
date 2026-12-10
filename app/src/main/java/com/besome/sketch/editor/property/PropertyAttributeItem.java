@@ -189,7 +189,7 @@ public class PropertyAttributeItem extends RelativeLayout implements View.OnClic
     }
 
     private MaterialAlertDialogBuilder dialog() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getContext())
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                 .setTitle(spec.label)
                 .setIcon(spec.icon);
         return builder;

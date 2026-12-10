@@ -364,7 +364,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                     break;
 
                 case 2:
-                    new MaterialAlertDialogBuilder(this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(this)
                             .setTitle(Helper.getResString(R.string.ui_delete_block_title))
                             .setMessage(R.string.ui_delete_block_confirm)
                             .setPositiveButton(R.string.ui_recycle_bin, (dialog, which) -> _moveToRecycleBin(position))
@@ -422,7 +422,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
             }
         }
 
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setNegativeButton(R.string.common_word_cancel, null);
         if (palette == -1) {
             AtomicInteger restoreToChoice = new AtomicInteger(-1);
@@ -463,7 +463,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                     SketchwareUtil.toastError(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_invalid_name_entry_custom_block_import), (i + 1)));
                 }
             }
-            MaterialAlertDialogBuilder import_dialog = new MaterialAlertDialogBuilder(this);
+            MaterialAlertDialogBuilder import_dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
             import_dialog.setTitle(Helper.getResString(R.string.ui_import_blocks))
                     .setMultiChoiceItems(names.toArray(new CharSequence[0]), null, (dialog, which, isChecked) -> {
                         if (isChecked) {

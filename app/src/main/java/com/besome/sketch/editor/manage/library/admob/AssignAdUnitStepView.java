@@ -53,7 +53,7 @@ public class AssignAdUnitStepView extends LinearLayout implements ProjectLibrary
     }
 
     private void setAdUnit(int position) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         View rootView = ViewInflationUtils.a(getContext(), R.layout.property_popup_selector_single);
         ViewGroup viewGroup = rootView.findViewById(R.id.rg_content);
         dialog.setTitle(Helper.getResString(R.string.design_library_admob_dialog_select_unit_title));

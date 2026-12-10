@@ -70,7 +70,7 @@ public class BackupRestoreManager {
         backupDialogStates.put(0, false);
         backupDialogStates.put(1, false);
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(act);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(act);
         dialog.setIcon(R.drawable.ic_backup);
         dialog.setTitle(Helper.getResString(R.string.ui_backup_options));
 
@@ -171,7 +171,7 @@ public class BackupRestoreManager {
     public void backupAndroidStudioProject(String sc_id, String project_name) {
         final boolean[] includeLibs = {false};
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(act);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(act);
         dialog.setIcon(R.drawable.ic_backup);
         dialog.setTitle(Helper.getResString(R.string.ui_backup_options));
 
@@ -217,7 +217,7 @@ public class BackupRestoreManager {
                     if (BackupFactory.zipContainsFile(backupFilePath, "local_libs")) {
                         boolean restoringMultipleBackups = files.size() > 1;
 
-                        new MaterialAlertDialogBuilder(act)
+                        new pro.sketchware.ui.LuxeDialogBuilder(act)
                                 .setTitle(R.string.common_word_warning)
                                 .setMessage(getRestoreIntegratedLocalLibrariesMessage(restoringMultipleBackups, i, files.size(),
                                         FileUtil.getFileNameNoExtension(backupFilePath)))
@@ -314,7 +314,7 @@ public class BackupRestoreManager {
             }
             ProgressMsgBoxBinding loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
             loadingDialogBinding.tvProgress.setText(R.string.ui_creating_backup);
-            dlg = new MaterialAlertDialogBuilder(activity)
+            dlg = new pro.sketchware.ui.LuxeDialogBuilder(activity)
                     .setTitle(Helper.getResString(R.string.ui_please_wait))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
@@ -369,7 +369,7 @@ public class BackupRestoreManager {
             }
             ProgressMsgBoxBinding loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
             loadingDialogBinding.tvProgress.setText(R.string.ui_creating_backup);
-            dlg = new MaterialAlertDialogBuilder(activity)
+            dlg = new pro.sketchware.ui.LuxeDialogBuilder(activity)
                     .setTitle(Helper.getResString(R.string.ui_please_wait))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
@@ -422,7 +422,7 @@ public class BackupRestoreManager {
             }
             ProgressMsgBoxBinding loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
             loadingDialogBinding.tvProgress.setText(R.string.ui_restoring);
-            dlg = new MaterialAlertDialogBuilder(activity)
+            dlg = new pro.sketchware.ui.LuxeDialogBuilder(activity)
                     .setTitle(Helper.getResString(R.string.ui_please_wait))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
@@ -482,7 +482,7 @@ public class BackupRestoreManager {
             }
             ProgressMsgBoxBinding loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
             loadingDialogBinding.tvProgress.setText(R.string.ui_restoring);
-            dlg = new MaterialAlertDialogBuilder(activity)
+            dlg = new pro.sketchware.ui.LuxeDialogBuilder(activity)
                     .setTitle(Helper.getResString(R.string.ui_please_wait))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())

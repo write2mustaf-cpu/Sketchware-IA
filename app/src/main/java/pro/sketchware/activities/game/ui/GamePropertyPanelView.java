@@ -934,7 +934,7 @@ public class GamePropertyPanelView extends LinearLayout {
         EditText et = createStyledEditText(context, initial, hint, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         box.addView(et);
 
-        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(context)
+        androidx.appcompat.app.AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(title)
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> onConfirm.accept(et.getText().toString()))
@@ -981,7 +981,7 @@ public class GamePropertyPanelView extends LinearLayout {
         hsv.addView(chips);
         box.addView(hsv);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_collision_tag_group))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
@@ -1012,7 +1012,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, Helper.getResString(R.string.game_width), etW));
         box.addView(labeledField(context, Helper.getResString(R.string.game_height), etH));
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_position_size))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1083,7 +1083,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, Helper.getResString(R.string.game_scale_y), etScaleY));
         box.addView(labeledField(context, Helper.getResString(R.string.game_opacity), etAlpha));
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_rotation_scale_opacity))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1113,7 +1113,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
         box.addView(etZ);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_layer_order_z_index))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1145,7 +1145,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, isDialogBox ? Helper.getResString(R.string.game_dialogue_text) : Helper.getResString(R.string.game_text), etText));
         box.addView(labeledField(context, isDialogBox ? Helper.getResString(R.string.game_speaker_name) : Helper.getResString(R.string.game_action_key), etAction));
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(isDialogBox ? Helper.getResString(R.string.game_dialog_text_speaker) : Helper.getResString(R.string.game_text_action_title))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
@@ -1169,7 +1169,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, Helper.getResString(R.string.game_initial_velocity_x), etVx));
         box.addView(labeledField(context, Helper.getResString(R.string.game_initial_velocity_y), etVy));
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_initial_velocity))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1209,7 +1209,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, Helper.getResString(R.string.game_current_value), etCur));
         box.addView(labeledField(context, Helper.getResString(R.string.game_max_value), etMax));
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_hud_bar_value))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1275,7 +1275,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, Helper.getResString(R.string.game_bounce), etBounce));
         box.addView(labeledField(context, Helper.getResString(R.string.game_friction), etFriction));
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_object_2d_physics))
                 .setView(sv)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1425,7 +1425,7 @@ public class GamePropertyPanelView extends LinearLayout {
         hsv.addView(presets);
         box.addView(hsv);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_scene_world_size))
                 .setView(sv)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1467,7 +1467,7 @@ public class GamePropertyPanelView extends LinearLayout {
         hsv.addView(presets);
         box.addView(hsv);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_ambient_darkness_2d_lights))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1501,7 +1501,7 @@ public class GamePropertyPanelView extends LinearLayout {
             }
         }
         final int[] chosen = new int[]{checked};
-        new MaterialAlertDialogBuilder(getContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.ui_world_bounds_fall_behavior))
                 .setSingleChoiceItems(labels, checked, (d, which) -> chosen[0] = which)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1536,7 +1536,7 @@ public class GamePropertyPanelView extends LinearLayout {
             }
         }
         final int[] chosen = new int[]{currentIdx};
-        new MaterialAlertDialogBuilder(getContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.ui_goal_portal_destination))
                 .setSingleChoiceItems(labels.toArray(new String[0]), currentIdx, (d, which) -> chosen[0] = which)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1595,7 +1595,7 @@ public class GamePropertyPanelView extends LinearLayout {
         box.addView(labeledField(context, Helper.getResString(R.string.game_velocity_x), etMoveX));
         box.addView(labeledField(context, Helper.getResString(R.string.game_velocity_y), etMoveY));
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_spawner_emitter_config))
                 .setView(sv)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1640,7 +1640,7 @@ public class GamePropertyPanelView extends LinearLayout {
             box.addView(labeledField(context, Helper.getResString(R.string.game_move_y), etMoveY));
         }
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(isParallax ? Helper.getResString(R.string.game_parallax_title) : Helper.getResString(R.string.game_motion_title))
                 .setView(sv)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1685,7 +1685,7 @@ public class GamePropertyPanelView extends LinearLayout {
         addFrameLp.topMargin = dp(4);
         box.addView(btnAddFrame, addFrameLp);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_sprite_animation))
                 .setView(sv)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1705,7 +1705,7 @@ public class GamePropertyPanelView extends LinearLayout {
         EditText etPower = createStyledEditText(context, formatFloat(selected.speed), "680",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         box.addView(labeledField(context, Helper.getResString(R.string.game_jump_impulse), etPower));
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_bounce_pad_power))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1724,7 +1724,7 @@ public class GamePropertyPanelView extends LinearLayout {
         EditText etVal = createStyledEditText(context, formatFloat(selected.damage), "1",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         box.addView(labeledField(context, Helper.getResString(R.string.game_value_suffix, label), etVal));
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(label)
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
@@ -1768,7 +1768,7 @@ public class GamePropertyPanelView extends LinearLayout {
         hsv.addView(presets);
         box.addView(hsv);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_scene_gravity_y))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
@@ -1858,7 +1858,7 @@ public class GamePropertyPanelView extends LinearLayout {
             box.addView(rowLayout);
         }
 
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context)
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(title)
                 .setView(sv)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> onPicked.accept(chosen[0]))
@@ -1905,7 +1905,7 @@ public class GamePropertyPanelView extends LinearLayout {
             list.addView(empty);
         }
 
-        dialogRef[0] = new MaterialAlertDialogBuilder(context)
+        dialogRef[0] = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(title)
                 .setView(sv)
                 .setNeutralButton(R.string.ui_manage_images, (d, w) -> {
@@ -1950,7 +1950,7 @@ public class GamePropertyPanelView extends LinearLayout {
             list.addView(empty);
         }
 
-        dialogRef[0] = new MaterialAlertDialogBuilder(context)
+        dialogRef[0] = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(title)
                 .setView(sv)
                 .setNeutralButton(R.string.ui_manage_sounds, (d, w) -> {
@@ -1995,7 +1995,7 @@ public class GamePropertyPanelView extends LinearLayout {
             list.addView(empty);
         }
 
-        dialogRef[0] = new MaterialAlertDialogBuilder(context)
+        dialogRef[0] = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(title)
                 .setView(sv)
                 .setNeutralButton(R.string.ui_manage_fonts, (d, w) -> {
@@ -2166,7 +2166,7 @@ public class GamePropertyPanelView extends LinearLayout {
             return;
         }
         String name = nonEmpty(selected.name, selected.id);
-        new MaterialAlertDialogBuilder(getContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.ui_delete_object))
                 .setMessage(Helper.getResString(R.string.game_delete_object_message, name))
                 .setPositiveButton(R.string.common_word_delete, (d, w) -> {
@@ -2222,7 +2222,7 @@ public class GamePropertyPanelView extends LinearLayout {
             box.addView(hsv);
         }
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_event_on_collision))
                 .setView(box)
                 .setPositiveButton(R.string.ui_open_blocks, (d, w) ->
@@ -2237,7 +2237,7 @@ public class GamePropertyPanelView extends LinearLayout {
         EditText etMsg = createStyledEditText(context, "", "Message key (e.g., game_over)", InputType.TYPE_CLASS_TEXT);
         box.addView(etMsg);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_event_on_message))
                 .setView(box)
                 .setPositiveButton(R.string.ui_open_blocks, (d, w) ->

@@ -168,7 +168,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
     }
 
     private void confirmDeleteProvider(String providerId, String providerName) {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.ia_provider_delete_title)
                 .setMessage(getString(R.string.ia_provider_delete_message) + "\n" + providerName)
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -192,7 +192,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
             if (!existing.contains(definition.id)) available.add(definition);
         }
         if (available.isEmpty()) {
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setMessage(R.string.ia_provider_all_added)
                     .setPositiveButton(R.string.common_word_ok, null)
                     .show();
@@ -202,7 +202,7 @@ public final class IaSettingsActivity extends BaseAppCompatActivity {
         for (int i = 0; i < available.size(); i++) {
             names[i] = available.get(i).name;
         }
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.ia_provider_add_title)
                 .setItems(names, (dialog, which) -> {
                     AiProviderCatalog.Definition definition = available.get(which);

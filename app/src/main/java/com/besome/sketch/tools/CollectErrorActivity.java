@@ -37,7 +37,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
         if (intent != null) {
             String error = intent.getStringExtra("error");
 
-            var dialog = new MaterialAlertDialogBuilder(this)
+            var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setTitle(Helper.getResString(R.string.common_error_an_error_occurred))
                     .setMessage(R.string.ui_error_report_message)
                     .setPositiveButton(R.string.common_word_copy, null)

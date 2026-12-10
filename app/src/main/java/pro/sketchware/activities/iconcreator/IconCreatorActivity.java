@@ -518,7 +518,7 @@ public class IconCreatorActivity extends BaseAppCompatActivity {
     }
 
     private void showCustomIconOptions() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(this);
         builder.setTitle(Helper.getResString(R.string.myprojects_settings_context_menu_title_choose));
         builder.setItems(new String[]{
                 Helper.getResString(R.string.myprojects_settings_context_menu_title_choose_gallery),

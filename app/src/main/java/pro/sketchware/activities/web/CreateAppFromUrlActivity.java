@@ -25,6 +25,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import pro.sketchware.R;
+import pro.sketchware.ui.LuxeUi;
 import pro.sketchware.utility.SketchwareUtil;
 
 /** Section 4 of the "new project" dialog: wraps a website into an installable app. */
@@ -241,6 +242,11 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
         btnDetect.setEnabled(!creating && !metadataBusy);
         createProgress.setVisibility(creating ? View.VISIBLE : View.GONE);
         btnCreate.setText(creating ? R.string.web_editor_creating : R.string.web_create_and_build);
+        if (creating) {
+            LuxeUi.showLoading(btnCreate);
+        } else {
+            LuxeUi.hideLoading(btnCreate);
+        }
     }
 
     private void setMetadataBusy(boolean busy) {

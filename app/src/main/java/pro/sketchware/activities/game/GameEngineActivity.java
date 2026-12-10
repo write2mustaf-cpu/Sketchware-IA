@@ -1540,7 +1540,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     }
                     updateBuildUiState(false, null);
                     String path = e.getMissingFile() != null ? e.getMissingFile().getAbsolutePath() : "";
-                    new MaterialAlertDialogBuilder(GameEngineActivity.this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(GameEngineActivity.this)
                             .setTitle(Helper.getResString(R.string.ui_missing_file_detected))
                             .setMessage(Helper.getResString(R.string.ui_missing_required_file_dir) + path)
                             .setPositiveButton(R.string.common_word_ok, null)

@@ -254,7 +254,7 @@ public class AdmobActivity extends BaseAppCompatActivity implements View.OnClick
     }
 
     private void showGoogleChromeNotice() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.chrome_96);
         dialog.setTitle(Helper.getResString(R.string.title_compatible_chrome_browser));
         dialog.setMessage(Helper.getResString(R.string.message_compatible_chrome_brower));

@@ -166,7 +166,7 @@ public class WidgetsCreatorManager {
 
     public void showWidgetsCreatorDialog(int position) {
         boolean isEditing = position != -1;
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(context);
         builder.setTitle(isEditing ? Helper.getResString(R.string.widget_editor) : Helper.getResString(R.string.create_new_widget));
         WidgetsCreatorDialogBinding binding = WidgetsCreatorDialogBinding.inflate(LayoutInflater.from(context));
         View inflate = binding.getRoot();
@@ -340,7 +340,7 @@ public class WidgetsCreatorManager {
 
     private void showTypeViewSelectorDialog(List<String> choices, List<String> types, TextInputEditText type) {
         AtomicInteger choice = new AtomicInteger();
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.widget_type_title))
                 .setSingleChoiceItems(choices.toArray(new String[0]),
                         types.indexOf(Objects.requireNonNull(type.getText()).toString()), (dialog2, which) -> choice.set(which))
@@ -354,7 +354,7 @@ public class WidgetsCreatorManager {
     private void showCategorySelectorDialog(List<String> choices, TextInputEditText type) {
         AtomicInteger choice = new AtomicInteger(choices.indexOf(Objects.requireNonNull(type.getText()).toString()));
 
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(context);
         LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setLayoutParams(new LinearLayout.LayoutParams(
@@ -473,7 +473,7 @@ public class WidgetsCreatorManager {
     public void showActionsDialog(int tag) {
         Activity activity = viewEditorFragment.requireActivity();
         DialogSelectorActionsBinding dialogBinding = DialogSelectorActionsBinding.inflate(LayoutInflater.from(activity));
-        MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialogBuilder = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         dialogBuilder.setTitle(R.string.settings_actions_title);
         dialogBuilder.setView(dialogBinding.getRoot());
 
@@ -503,7 +503,7 @@ public class WidgetsCreatorManager {
     }
 
     private void deleteWidgetMap(int position) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(context);
         dialog.setTitle(Helper.getResString(R.string.view_widget_favorites_delete_title));
         dialog.setIcon(R.drawable.ic_mtrl_delete);
         dialog.setMessage(R.string.view_widget_favorites_delete_message);

@@ -118,7 +118,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
         DialogCreateNewFileLayoutBinding dialogBinding = DialogCreateNewFileLayoutBinding.inflate(getLayoutInflater());
         var inputText = dialogBinding.inputText;
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
                 .setTitle(R.string.assets_manager_add_new)
                 .setMessage(R.string.ui_if_you_re_creating_a_file_make_sure_to_add_an_ex)
@@ -190,7 +190,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
 
         var inputText = dialogBinding.inputText;
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_rename_title) + assetsAdapter.getFileName(position))
                 .setView(dialogBinding.getRoot())
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
@@ -213,7 +213,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
     }
 
     private void showDeleteDialog(int position) {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_delete_title) + assetsAdapter.getFileName(position) + "?")
                 .setMessage(Helper.getResString(R.string.ui_confirm_delete_item) + (assetsAdapter.isFolder(position) ? "folder" : "file") + "? "
                         + "This action cannot be undone.")

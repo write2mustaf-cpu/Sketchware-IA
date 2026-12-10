@@ -21,7 +21,7 @@ public class ManageCompatActivity extends BaseAppCompatActivity implements View.
     private ManageLibraryManageCompatBinding binding;
 
     private void showWarningDialog(String value) {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_warning)
                 .setTitle(Helper.getResString(R.string.common_word_warning))
                 .setMessage(value)
@@ -30,7 +30,7 @@ public class ManageCompatActivity extends BaseAppCompatActivity implements View.
     }
 
     private void configureLibraryDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.common_word_warning));
         dialog.setIcon(R.drawable.delete_96);
         dialog.setMessage(Helper.getResString(R.string.design_library_message_confirm_uncheck_appcompat_and_design));

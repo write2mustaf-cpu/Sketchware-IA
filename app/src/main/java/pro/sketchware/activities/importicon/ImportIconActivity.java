@@ -503,7 +503,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
     private void showFilterDialog() {
         DialogFilterIconsLayoutBinding dialogBinding = DialogFilterIconsLayoutBinding.inflate(getLayoutInflater());
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
                 .setTitle(Helper.getResString(R.string.ui_filter_icons))
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
@@ -631,7 +631,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
     private void showSaveDialog(Pair<String, String> icon) {
         DialogSaveIconBinding dialogBinding = DialogSaveIconBinding.inflate(getLayoutInflater());
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
                 .setTitle(Helper.getResString(R.string.common_word_save))
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())

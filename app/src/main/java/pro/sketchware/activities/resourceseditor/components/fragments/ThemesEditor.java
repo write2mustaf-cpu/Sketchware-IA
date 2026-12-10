@@ -121,7 +121,7 @@ public class ThemesEditor extends Fragment {
     }
 
     public void showAddThemeDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         StyleEditorAddBinding binding = StyleEditorAddBinding.inflate(getLayoutInflater());
         dialog.setTitle(Helper.getResString(R.string.ui_create_new_theme));
         dialog.setPositiveButton(R.string.common_word_create, (d, which) -> {
@@ -151,7 +151,7 @@ public class ThemesEditor extends Fragment {
 
     public void showEditThemeDialog(int position) {
         StyleModel theme = themesList.get(position);
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         StyleEditorAddBinding binding = StyleEditorAddBinding.inflate(getLayoutInflater());
 
         binding.styleName.setText(theme.getStyleName());
@@ -182,7 +182,7 @@ public class ThemesEditor extends Fragment {
             adapter.notifyItemChanged(position);
             hasUnsavedChanges = true;
         });
-        dialog.setNeutralButton(Helper.getResString(R.string.common_word_delete), (d, which) -> new MaterialAlertDialogBuilder(requireContext())
+        dialog.setNeutralButton(Helper.getResString(R.string.common_word_delete), (d, which) -> new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                 .setTitle(R.string.common_word_warning)
                 .setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + theme.getStyleName() + "?")
                 .setPositiveButton(R.string.common_word_yes, (d2, w) -> {
@@ -202,7 +202,7 @@ public class ThemesEditor extends Fragment {
 
     public void showThemeAttributesDialog(int position) {
         StyleModel theme = themesList.get(position);
-        BottomSheetDialog dialog = new BottomSheetDialog(requireContext());
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(requireContext());
         var binding = PropertyPopupParentAttrBinding.inflate(getLayoutInflater());
         dialog.setContentView(binding.getRoot());
         dialog.show();
@@ -219,7 +219,7 @@ public class ThemesEditor extends Fragment {
 
                     @Override
                     public void onItemLongClick(LinkedHashMap<String, String> attributes, String attr) {
-                        new MaterialAlertDialogBuilder(requireContext())
+                        new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                                 .setTitle(R.string.common_word_warning)
                                 .setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + attr + "?")
                                 .setPositiveButton(R.string.common_word_yes, (d, w) -> {
@@ -250,7 +250,7 @@ public class ThemesEditor extends Fragment {
     private void showAttributeDialog(StyleModel theme, String attr) {
         boolean isEditing = !attr.isEmpty();
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         StyleEditorAddAttrBinding binding = StyleEditorAddAttrBinding.inflate(getLayoutInflater());
 
         if (isEditing) {

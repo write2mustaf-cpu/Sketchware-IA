@@ -1844,6 +1844,12 @@
     <string name="main_drawer_title_system_settings">Системные настройки</string>
     <string name="main_tab_title_competitions">Соревнования</string>
     <string name="main_tab_title_myproject">Мои проекты</string>
+    <string name="myprojects_empty_title">Здесь появятся ваши проекты</string>
+    <string name="myprojects_empty_description">Создайте нативный, веб- или игровой проект, чтобы начать.</string>
+    <string name="myprojects_empty_action">Создать проект</string>
+    <string name="myprojects_error_title">Не удалось загрузить проекты</string>
+    <string name="myprojects_error_description">Проверьте разрешение на хранилище и повторите попытку.</string>
+    <string name="myprojects_error_retry">Повторить</string>
     <string name="main_tab_title_projects_store">Магазин проектов</string>
     <string name="main_tab_title_tutorials">Учебники</string>
     <string name="manage_export_url_actionbar_title">Управление экспортированными URL-адресами</string>

@@ -439,7 +439,7 @@ public class GameEventsView extends FrameLayout {
                     Helper.getResString(R.string.game_on_create_scene),
                     Helper.getResString(R.string.game_on_update_loop)
             };
-            new MaterialAlertDialogBuilder(context)
+            new pro.sketchware.ui.LuxeDialogBuilder(context)
                     .setTitle(Helper.getResString(R.string.ui_scene_events))
                     .setItems(items, (d, which) -> {
                         String evType = which == 0 ? GameScriptNode.EVENT_SCENE_START : GameScriptNode.EVENT_UPDATE;
@@ -459,7 +459,7 @@ public class GameEventsView extends FrameLayout {
             etKey.setSingleLine(true);
             box.addView(etKey);
 
-            new MaterialAlertDialogBuilder(context)
+            new pro.sketchware.ui.LuxeDialogBuilder(context)
                     .setTitle(Helper.getResString(R.string.ui_new_message_event))
                     .setView(box)
                     .setPositiveButton(R.string.ui_create_open, (d, w) -> {
@@ -535,7 +535,7 @@ public class GameEventsView extends FrameLayout {
             rg.check(rbTouch.getId());
             box.addView(rg);
 
-            new MaterialAlertDialogBuilder(context)
+            new pro.sketchware.ui.LuxeDialogBuilder(context)
                     .setTitle(currentCategoryId == R.id.drawer ? Helper.getResString(R.string.game_events_hud_title) : Helper.getResString(R.string.game_events_object_title))
                     .setView(box)
                     .setPositiveButton(R.string.ui_create_open, (d, w) -> {
@@ -578,7 +578,7 @@ public class GameEventsView extends FrameLayout {
                 box.addView(lblChips);
             }
 
-            new MaterialAlertDialogBuilder(context)
+            new pro.sketchware.ui.LuxeDialogBuilder(context)
                     .setTitle(Helper.getResString(R.string.ui_new_collision_event))
                     .setView(box)
                     .setPositiveButton(R.string.ui_create_open, (d, w) -> {

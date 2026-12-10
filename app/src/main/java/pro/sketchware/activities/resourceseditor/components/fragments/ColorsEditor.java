@@ -144,7 +144,7 @@ public class ColorsEditor extends Fragment {
     }
 
     public void showColorEditDialog(ColorModel colorModel, int position) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         ColorEditorAddBinding dialogBinding = ColorEditorAddBinding.inflate(getLayoutInflater());
 
         if (colorModel != null) {

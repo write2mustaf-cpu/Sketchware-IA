@@ -24,7 +24,7 @@ public class VersionDialog {
     }
 
     public void show() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         dialog.setIcon(R.drawable.numbers_48);
         dialog.setTitle(Helper.getResString(R.string.ui_advanced_version_control));
 

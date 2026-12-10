@@ -50,7 +50,7 @@ public final class KelivoModelBottomSheet {
     public static void show(@NonNull ChatActivity activity, @NonNull Callback callback) {
         SharedPreferences prefs = AiChatSettingsHelper.prefs(activity);
 
-        BottomSheetDialog dialog = new BottomSheetDialog(activity);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(activity);
         View content = LayoutInflater.from(activity).inflate(R.layout.bottom_sheet_kelivo_model, null);
         dialog.setContentView(content);
 

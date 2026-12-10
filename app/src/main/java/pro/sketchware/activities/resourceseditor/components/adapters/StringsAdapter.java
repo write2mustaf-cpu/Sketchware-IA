@@ -75,7 +75,7 @@ public class StringsAdapter extends RecyclerView.Adapter<StringsAdapter.ViewHold
             int adapterPosition = holder.getAbsoluteAdapterPosition();
             HashMap<String, Object> currentItem = filteredData.get(adapterPosition);
 
-            MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+            MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
             ViewStringEditorAddBinding dialogBinding = ViewStringEditorAddBinding.inflate(activity.getLayoutInflater());
 
             dialogBinding.stringKeyInput.addTextChangedListener(new TextWatcher() {

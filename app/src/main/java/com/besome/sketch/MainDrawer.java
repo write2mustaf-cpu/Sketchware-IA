@@ -118,7 +118,7 @@ public class MainDrawer extends NavigationView {
 
     private void showShamCashDialog() {
         Activity activity = unwrap(getContext());
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity)
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(R.string.sham_cash_dialog_title)
                 .setMessage(activity.getString(R.string.sham_cash_dialog_message, SHAM_CASH_ID))
                 .setNegativeButton(R.string.common_word_close, null)

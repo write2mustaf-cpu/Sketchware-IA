@@ -424,7 +424,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
                 onLocalLibrarySelectedStateChangedListener.invoke(library);
             }
             if (library.isSelected() && isUsedLibrary(library.getName())) {
-                new MaterialAlertDialogBuilder(ManageLocalLibraryActivity.this)
+                new pro.sketchware.ui.LuxeDialogBuilder(ManageLocalLibraryActivity.this)
                         .setTitle(R.string.common_word_warning)
                         .setMessage(Helper.getResString(R.string.ui_local_library_used_warning, library.getName()))
                         .setPositiveButton(Helper.getResString(R.string.common_word_yes), (dialog, which) -> dialog.dismiss())

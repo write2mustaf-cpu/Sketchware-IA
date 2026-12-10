@@ -191,7 +191,7 @@ public class PropertyResourceItem extends RelativeLayout implements View.OnClick
             }
         });
 
-        new MaterialAlertDialogBuilder(getContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                 .setTitle(Helper.getText(e))
                 .setIcon(m)
                 .setView(binding.getRoot())

@@ -435,7 +435,7 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
     }
 
     private void showFirebaseNeedCompatDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.ic_mtrl_firebase);
         dialog.setTitle(Helper.getResString(R.string.common_word_warning));
         dialog.setMessage(Helper.getResString(R.string.design_library_firebase_message_need_compat));

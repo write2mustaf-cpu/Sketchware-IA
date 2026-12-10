@@ -145,7 +145,7 @@ public class PropertyIndentItem extends RelativeLayout implements View.OnClickLi
     private void showDialog() {
         String propertyType = Helper.getText(tvName);
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(propertyType);
         dialog.setIcon(icon);
 

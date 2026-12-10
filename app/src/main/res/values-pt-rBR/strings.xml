@@ -1837,6 +1837,12 @@ Porém, os componentes devem ser adicionados manualmente para funcionar corretam
     <string name="main_drawer_title_system_settings">Configurações do sistema</string>
     <string name="main_tab_title_competitions">Competições</string>
     <string name="main_tab_title_myproject">Meus projetos</string>
+    <string name="myprojects_empty_title">Seus projetos aparecerão aqui</string>
+    <string name="myprojects_empty_description">Crie um projeto nativo, web ou de jogo para começar.</string>
+    <string name="myprojects_empty_action">Criar projeto</string>
+    <string name="myprojects_error_title">Não foi possível carregar os projetos</string>
+    <string name="myprojects_error_description">Verifique a permissão de armazenamento e tente novamente.</string>
+    <string name="myprojects_error_retry">Tentar novamente</string>
     <string name="main_tab_title_projects_store">Loja de projetos</string>
     <string name="main_tab_title_tutorials">Tutoriais</string>
     <string name="manage_export_url_actionbar_title">Gerenciar URLs exportados</string>

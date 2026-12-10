@@ -207,7 +207,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
     }
 
     private void showParentAttributes() {
-        BottomSheetDialog dialog = new BottomSheetDialog(getContext());
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(getContext());
         var binding = PropertyPopupParentAttrBinding.inflate(LayoutInflater.from(getContext()));
         dialog.setContentView(binding.getRoot());
         dialog.show();
@@ -227,14 +227,14 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                     list.add(attr);
                 }
             }
-            new MaterialAlertDialogBuilder(getContext())
+            new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                     .setTitle(Helper.getResString(R.string.ui_choose_an_attributes))
                     .setAdapter(
                             new ArrayAdapter<>(getContext(), android.R.layout.simple_list_item_1, list), (d, w) -> {
                                 var attr = list.get(w);
                                 if (isReference(attr)) {
                                     List<String> targets = referenceTargets();
-                                    new MaterialAlertDialogBuilder(getContext())
+                                    new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                                             .setTitle(R.string.ui_choose_an_id)
                                             .setAdapter(new ArrayAdapter<>(getContext(), android.R.layout.simple_list_item_1, targets), (d2, w2) -> {
                                                 var id = targets.get(w2);
@@ -326,7 +326,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                 itemView.setOnClickListener(v -> {
                     var filteredIds = new ArrayList<>(referenceTargets());
                     filteredIds.remove(value.get(attr));
-                    new MaterialAlertDialogBuilder(getContext())
+                    new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                             .setTitle(R.string.ui_choose_an_id)
                             .setAdapter(new ArrayAdapter<>(getContext(), android.R.layout.simple_list_item_1, filteredIds), (d, w) -> {
                                 var id = filteredIds.get(w);
@@ -339,7 +339,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                             .show();
                 });
                 itemView.setOnLongClickListener(v -> {
-                    MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+                    MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
                     dialog.setTitle(Helper.getResString(R.string.common_word_delete));
                     dialog.setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + attr + "?");
                     dialog.setPositiveButton(R.string.common_word_yes, (view, which) -> {
@@ -375,7 +375,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                     if (valueChangeListener != null) valueChangeListener.a(key, value);
                 });
                 itemView.setOnLongClickListener(v -> {
-                    MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+                    MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
                     dialog.setTitle(Helper.getResString(R.string.common_word_delete));
                     dialog.setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + attr + "?");
                     dialog.setPositiveButton(R.string.common_word_yes, (view, which) -> {

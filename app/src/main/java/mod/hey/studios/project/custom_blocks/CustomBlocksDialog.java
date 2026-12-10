@@ -50,7 +50,7 @@ public class CustomBlocksDialog {
 
         dialogBinding = ViewUsedCustomBlocksBinding.inflate(context.getLayoutInflater());
 
-        var dialog = new MaterialAlertDialogBuilder(context)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.used_custom_blocks))
                 .setPositiveButton(Helper.getResString(R.string.common_word_import), null)
                 .setNegativeButton(Helper.getResString(R.string.common_word_dismiss), (dialogInterface, which) -> dialogInterface.dismiss())
@@ -137,7 +137,7 @@ public class CustomBlocksDialog {
 
         AtomicInteger selectedPalette = new AtomicInteger(paletteList.size() - 1);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(R.string.ui_import_custom_blocks_to)
                 .setSingleChoiceItems(paletteNames.toArray(new String[0]), selectedPalette.get(), (dialog, which) -> selectedPalette.set(which))
                 .setNegativeButton(R.string.ui_create_new_palette, (dialog, which) -> {
@@ -182,7 +182,7 @@ public class CustomBlocksDialog {
                                          ArrayList<HashMap<String, Object>> allBlocksList,
                                          String blocksDir) {
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(context);
         dialog.setIcon(R.drawable.icon_style_white_96);
         dialog.setTitle(Helper.getResString(R.string.ui_create_a_new_palette));
 

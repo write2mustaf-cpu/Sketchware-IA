@@ -133,7 +133,7 @@ public class ViewEvents extends LinearLayout {
 
                 if (event.isSelected) {
                     binding.container.setOnLongClickListener(v -> {
-                        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(itemView.getContext());
+                        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(itemView.getContext());
                         dialog.setIcon(R.drawable.delete_96);
                         dialog.setTitle(Helper.getResString(R.string.ui_confirm_delete));
                         dialog.setMessage(R.string.ui_click_on_confirm_to_delete_the_selected_event);

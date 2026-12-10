@@ -233,7 +233,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private void showHybridSliderDialog(String propertyName, float currentValue, float minValue, float maxValue, float stepSize, boolean isInteger) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(propertyName);
         dialog.setIcon(icon);
 
@@ -480,7 +480,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private void showViewIdDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getText(tvName));
         dialog.setIcon(icon);
 
@@ -510,7 +510,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
     /** A Unity Ads placement (ad unit) ID: letters, numbers, _, - and . only. */
     private void showPlacementDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getText(tvName));
         dialog.setIcon(icon);
         PropertyPopupInputTextBinding binding = PropertyPopupInputTextBinding.inflate(LayoutInflater.from(getContext()));
@@ -537,7 +537,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private void showTextInputDialog(int maxValue, boolean isInject) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getText(tvName));
         dialog.setIcon(icon);
 
@@ -702,7 +702,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private void showNumberDecimalInputDialog(int minValue, int maxValue) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getText(tvName));
         dialog.setIcon(icon);
 
@@ -730,7 +730,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private void showAutoCompleteDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getText(tvName));
         dialog.setIcon(icon);
 
@@ -959,7 +959,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private void showInjectDialog() {
-        BottomSheetDialog dialog = new BottomSheetDialog(getContext());
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(getContext());
         var binding = PropertyPopupParentAttrBinding.inflate(LayoutInflater.from(getContext()));
         dialog.setContentView(binding.getRoot());
         dialog.show();
@@ -979,7 +979,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                     public void onItemLongClick(LinkedHashMap<String, String> attributes, String attr) {
                         dialog.dismiss();
                         var builder =
-                                new MaterialAlertDialogBuilder(getContext())
+                                new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                                         .setTitle(Helper.getResString(R.string.common_word_delete))
                                         .setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + attr + "?")
                                         .setPositiveButton(
@@ -1018,7 +1018,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private void addNewAttribute(Map<String, String> attributes) {
-        var builder = new MaterialAlertDialogBuilder(getContext());
+        var builder = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         builder.setTitle(Helper.getResString(R.string.ui_add_new_attribute));
 
         PropertyPopupInputTextBinding binding =
@@ -1072,7 +1072,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private void setAttributeValue(String attr, Map<String, String> attributes) {
-        var builder = new MaterialAlertDialogBuilder(getContext());
+        var builder = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         builder.setTitle(attr);
 
         PropertyPopupInputTextBinding binding =

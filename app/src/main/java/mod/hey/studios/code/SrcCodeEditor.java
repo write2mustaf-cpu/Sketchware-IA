@@ -257,7 +257,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
         String[] themeItems = KNOWN_COLOR_SCHEMES.stream()
                 .map(pair -> pair.first)
                 .toArray(String[]::new);
-        new MaterialAlertDialogBuilder(activity)
+        new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(Helper.getResString(R.string.ui_select_theme))
                 .setSingleChoiceItems(themeItems, selectedThemeIndex, listener)
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -271,7 +271,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                 "XML"
         };
 
-        new MaterialAlertDialogBuilder(activity)
+        new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(Helper.getResString(R.string.ui_select_language))
                 .setSingleChoiceItems(languagesList, languageId, listener)
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -379,7 +379,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
         if (beforeContent.equals(binding.editor.getText().toString())) {
             super.onBackPressed();
         } else {
-            MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+            MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
             dialog.setIcon(R.drawable.ic_warning_96dp);
             dialog.setTitle(Helper.getResString(R.string.common_word_warning));
             dialog.setMessage(Helper.getResString(R.string.src_code_editor_unsaved_changes_dialog_warning_message));

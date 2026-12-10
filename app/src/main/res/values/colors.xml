@@ -162,4 +162,22 @@
     <color name="chat_diff_removed_text">#DC2626</color>
     <color name="kelivo_send_disabled">#1F1C1C1E</color>
     <color name="kelivo_send_icon_disabled">#611C1C1E</color>
+    <!-- Luxe UI design tokens -->
+    <color name="luxe_accent_start">#7C5CFA</color>
+    <color name="luxe_accent_end">#5B3FE0</color>
+    <color name="luxe_border_start">#C4B5FD</color>
+    <color name="luxe_border_end">#6D5DF6</color>
+    <color name="luxe_accent_soft">#EDE9FE</color>
+    <color name="luxe_glow">#557C5CFA</color>
+    <color name="luxe_gloss">#2EFFFFFF</color>
+    <color name="luxe_ripple">#33FFFFFF</color>
+    <color name="luxe_ripple_dark">#26000000</color>
+    <color name="luxe_text_on_accent">#FFFFFF</color>
+    <color name="luxe_text_secondary">#4B5563</color>
+    <color name="luxe_danger_start">#FF6B6B</color>
+    <color name="luxe_danger_end">#D92D3C</color>
+    <color name="luxe_success_start">#34D399</color>
+    <color name="luxe_success_end">#059669</color>
+    <color name="luxe_shadow">#337C5CFA</color>
+    <color name="luxe_field_stroke">#6D5DF6</color>
 </resources>

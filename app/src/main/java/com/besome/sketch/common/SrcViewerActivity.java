@@ -144,7 +144,7 @@ public class SrcViewerActivity extends BaseAppCompatActivity {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 Gravity.CENTER));
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.compile_log_font_size_title))
                 .setIcon(R.drawable.ic_mtrl_formattext)
                 .setView(layout)

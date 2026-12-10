@@ -47,7 +47,7 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
     private LengthRangeValidator passwordValidator, passwordConfirmValidator;
 
     private void showDoneDialog(boolean success, String password) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.myprojects_sign_apk_new_certificate_title_certificate));
         if (success) {
             dialog.setIcon(R.drawable.certificate_96_blue);

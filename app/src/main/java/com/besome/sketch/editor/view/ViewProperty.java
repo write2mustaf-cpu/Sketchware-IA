@@ -175,7 +175,7 @@ public class ViewProperty extends LinearLayout implements ObjectChangeListener {
     }
 
     private void showSaveToCollectionDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getResString(R.string.view_widget_favorites_save_title));
         dialog.setIcon(R.drawable.ic_bookmark_red_48dp);
         View view = ViewInflationUtils.a(getContext(), R.layout.property_popup_save_to_favorite);
@@ -224,7 +224,7 @@ public class ViewProperty extends LinearLayout implements ObjectChangeListener {
     }
 
     private void showDeleteViewBeanWidget() {
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.view_widget_delete_title))
                 .setMessage(Helper.getResString(R.string.view_widget_delete_description))
                 .setPositiveButton(Helper.getResString(R.string.common_word_delete), (d, w) -> {

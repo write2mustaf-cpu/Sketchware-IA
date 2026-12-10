@@ -1015,7 +1015,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
     }
 
     private void deleteWidgetFromCollection(String str) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(getString(R.string.view_widget_favorites_delete_title));
         dialog.setIcon(R.drawable.ic_mtrl_delete);
         dialog.setMessage(getString(R.string.view_widget_favorites_delete_message));
@@ -1252,7 +1252,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
             return;
         }
         String[] items = layouts.toArray(new String[0]);
-        new MaterialAlertDialogBuilder(getContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.design_include_choose_layout))
                 .setItems(items, (dialog, which) -> {
                     ViewBean before = bean.clone();

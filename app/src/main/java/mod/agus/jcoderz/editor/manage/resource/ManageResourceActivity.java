@@ -191,7 +191,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
         DialogCreateNewFileLayoutBinding dialogBinding = DialogCreateNewFileLayoutBinding.inflate(getLayoutInflater());
         var inputText = dialogBinding.inputText;
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
                 .setTitle(isFolder ? Helper.getResString(R.string.ui_create_new_folder) : Helper.getResString(R.string.ui_create_new_file))
                 .setMessage(isFolder ? Helper.getResString(R.string.ui_enter_folder_name) : Helper.getResString(R.string.ui_enter_file_name))
@@ -281,7 +281,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
 
         var inputText = dialogBinding.inputText;
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.common_word_rename))
                 .setView(dialogBinding.getRoot())
                 .setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss())
@@ -314,7 +314,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
     }
 
     private void showDeleteDialog(int position) {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_delete_title) + Uri.fromFile(new File(adapter.getItem(position))).getLastPathSegment() + "?")
                 .setMessage(Helper.getResString(R.string.ui_confirm_delete_item) + (FileUtil.isDirectory(adapter.getItem(position)) ? "folder" : "file") + "? "
                         + "This action cannot be undone.")

@@ -334,7 +334,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void G() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_add_new_list));
         View a2 = ViewInflationUtils.a(this, R.layout.logic_popup_add_list);
         RadioGroup radioGroup = a2.findViewById(R.id.rg_type);
@@ -362,7 +362,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     private void showAddNewVariableDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_add_new_variable));
 
         View customView = ViewInflationUtils.a(this, R.layout.logic_popup_add_variable);
@@ -404,7 +404,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void J() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_remove_list));
         View a2 = ViewInflationUtils.a(this, R.layout.property_popup_selector_single);
         ViewGroup viewGroup = a2.findViewById(R.id.rg_content);
@@ -435,7 +435,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void K() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_remove_variable));
         View a2 = ViewInflationUtils.a(this, R.layout.property_popup_selector_single);
         ViewGroup viewGroup = a2.findViewById(R.id.rg_content);
@@ -745,7 +745,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
         SearchWithRecyclerViewBinding binding = SearchWithRecyclerViewBinding.inflate(getLayoutInflater());
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         if (selectingImage) {
             dialog.setTitle(Helper.getResString(R.string.logic_editor_title_select_image));
         } else if (selectingBackgroundImage) {
@@ -795,7 +795,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void a(BlockMenuItem ss, boolean z) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(z ? R.string.logic_editor_title_enter_number_value : R.string.logic_editor_title_enter_string_value);
         View a2 = ViewInflationUtils.a(this, R.layout.property_popup_input_text);
         EditText editText = a2.findViewById(R.id.ed_input);
@@ -1367,7 +1367,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void c(BlockView LogicEventEditorFragment) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_block_favorites_save_title));
         View a2 = ViewInflationUtils.a(this, R.layout.property_popup_save_to_favorite);
         ((TextView) a2.findViewById(R.id.tv_favorites_guide)).setText(R.string.logic_block_favorites_save_guide);
@@ -1389,7 +1389,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void c(BlockMenuItem ss) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_enter_string_value));
         View a2 = ViewInflationUtils.a(this, R.layout.property_popup_input_text);
         ((TextInputLayout) a2.findViewById(R.id.ti_input)).setHint(getString(R.string.property_hint_enter_value));
@@ -1468,7 +1468,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void d(BlockMenuItem ss) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_select_font));
 
         View customView = ViewInflationUtils.a(this, R.layout.property_popup_selector_color);
@@ -1533,7 +1533,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void e(BlockMenuItem ss) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_enter_data_value));
         View a2 = ViewInflationUtils.a(this, R.layout.property_popup_input_intent_data);
         ((TextView) a2.findViewById(R.id.tv_desc_intent_usage)).setText(getString(R.string.property_description_component_intent_usage));
@@ -1595,7 +1595,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void f(BlockMenuItem ss) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         View customView = ViewInflationUtils.a(this, R.layout.property_popup_selector_single);
         ViewGroup viewGroup = customView.findViewById(R.id.rg_content);
         String xmlName = M.getXmlName();
@@ -1767,7 +1767,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void h(BlockMenuItem ss) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_select_sound));
 
         View customView = ViewInflationUtils.a(this, R.layout.property_popup_selector_single);
@@ -1820,7 +1820,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void i(BlockMenuItem ss) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_select_typeface));
         View a3 = ViewInflationUtils.a(this, R.layout.property_popup_selector_single);
         RadioGroup radioGroup = a3.findViewById(R.id.rg_content);
@@ -1886,7 +1886,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void n(String str) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_block_favorites_delete_title));
         dialog.setMessage(R.string.logic_block_favorites_delete_message);
         dialog.setPositiveButton(R.string.common_word_delete, (v, which) -> {
@@ -2045,7 +2045,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         syntaxCheckContainer.setOnClickListener(v -> {
             LogicSyntaxChecker.SyntaxResult result = (LogicSyntaxChecker.SyntaxResult) v.getTag();
             if (result != null && !result.isValid) {
-                new MaterialAlertDialogBuilder(this)
+                new pro.sketchware.ui.LuxeDialogBuilder(this)
                         .setTitle(R.string.ui_syntax_error_details)
                         .setMessage(result.errorMessage)
                         .setPositiveButton(R.string.common_word_ok, null)

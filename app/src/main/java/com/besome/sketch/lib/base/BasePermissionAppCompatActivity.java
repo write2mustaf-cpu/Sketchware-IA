@@ -38,7 +38,7 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
 
     public void i(int i) {
         if (!BlockTypeUtils.a) {
-            MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+            MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
             dialog.setTitle(Helper.getResString(R.string.common_message_permission_title_storage));
             dialog.setIcon(R.drawable.break_warning_96_red);
             dialog.setMessage(Helper.getResString(R.string.common_message_permission_storage));
@@ -110,7 +110,7 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
 
     public void j(int i) {
         if (!BlockTypeUtils.a) {
-            MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+            MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
             dialog.setTitle(Helper.getResString(R.string.common_message_permission_title_storage));
             dialog.setIcon(R.drawable.break_warning_96_red);
             dialog.setMessage(Helper.getResString(R.string.common_message_permission_storage1));

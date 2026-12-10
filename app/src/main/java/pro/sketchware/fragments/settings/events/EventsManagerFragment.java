@@ -148,7 +148,7 @@ public class EventsManagerFragment extends BaseEditorFragment {
             }
         }
 
-        var dialog = new MaterialAlertDialogBuilder(requireContext())
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                 .setTitle(existingListener == null ? R.string.settings_new_listener_title : R.string.settings_edit_listener_title)
                 .setView(listenerBinding.getRoot())
                 .setPositiveButton(Helper.getResString(R.string.common_word_save), (di, i) -> {
@@ -316,7 +316,7 @@ public class EventsManagerFragment extends BaseEditorFragment {
             holder.itemView.setOnClickListener(v -> openFragment(EventsManagerDetailsFragment.newInstance(name)));
 
             holder.itemView.setOnLongClickListener(v -> {
-                new MaterialAlertDialogBuilder(context)
+                new pro.sketchware.ui.LuxeDialogBuilder(context)
                         .setTitle(name)
                         .setItems(new String[]{Helper.getResString(R.string.common_word_edit), Helper.getResString(R.string.common_word_export), Helper.getResString(R.string.common_word_delete)}, (dialog, which) -> {
                             switch (which) {
@@ -327,7 +327,7 @@ public class EventsManagerFragment extends BaseEditorFragment {
                                     exportListener(position);
                                     break;
                                 case 2:
-                                    new MaterialAlertDialogBuilder(context)
+                                    new pro.sketchware.ui.LuxeDialogBuilder(context)
                                             .setTitle(Helper.getResString(R.string.settings_delete_listener_title))
                                             .setMessage(R.string.settings_delete_item_message)
                                             .setPositiveButton(Helper.getResString(R.string.common_word_yes), (di, i) -> {

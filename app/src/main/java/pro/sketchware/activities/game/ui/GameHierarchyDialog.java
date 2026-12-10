@@ -210,7 +210,7 @@ public class GameHierarchyDialog {
                                 Toast.makeText(context, R.string.ui_the_project_must_have_at_least_1_scene, Toast.LENGTH_SHORT).show();
                                 return;
                             }
-                            new MaterialAlertDialogBuilder(context)
+                            new pro.sketchware.ui.LuxeDialogBuilder(context)
                                     .setTitle(Helper.getResString(R.string.ui_delete_scene))
                                     .setMessage(Helper.getResString(R.string.game_delete_scene_message, nonEmpty(scene.name, scene.id)))
                                     .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
@@ -248,7 +248,7 @@ public class GameHierarchyDialog {
 
         rebuild[0].run();
 
-        dialogRef[0] = new MaterialAlertDialogBuilder(context)
+        dialogRef[0] = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_scene_manager))
                 .setView(scrollView)
                 .setPositiveButton(R.string.ui_new_scene, null)
@@ -407,7 +407,7 @@ public class GameHierarchyDialog {
 
                     // Delete (with confirmation & cascade script cleanup)
                     row.addView(createIconAction(context, R.drawable.ic_game_trash,
-                            colorError, Helper.getResString(R.string.common_word_delete), v -> new MaterialAlertDialogBuilder(context)
+                            colorError, Helper.getResString(R.string.common_word_delete), v -> new pro.sketchware.ui.LuxeDialogBuilder(context)
                                     .setTitle(Helper.getResString(R.string.ui_delete_object))
                                     .setMessage(Helper.getResString(R.string.game_delete_object_message, nonEmpty(obj.name, obj.id)))
                                     .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
@@ -526,7 +526,7 @@ public class GameHierarchyDialog {
 
         rebuild[0].run();
 
-        dialogRef[0] = new MaterialAlertDialogBuilder(context)
+        dialogRef[0] = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_hierarchy_prefabs))
                 .setView(scrollView)
                 .setNegativeButton(R.string.common_word_close, null)
@@ -664,7 +664,7 @@ public class GameHierarchyDialog {
         hbLp.topMargin = dp(10);
         form.addView(swHitboxes, hbLp);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_2d_engine_settings))
                 .setView(scrollView)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
@@ -723,7 +723,7 @@ public class GameHierarchyDialog {
         spPreset.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, presets));
         box.addView(spPreset);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_new_scene))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_create, (d, w) -> {
@@ -794,7 +794,7 @@ public class GameHierarchyDialog {
         et.setSelection(et.getText().length());
         box.addView(et);
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
+        AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(title)
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> onConfirm.accept(et.getText().toString()))

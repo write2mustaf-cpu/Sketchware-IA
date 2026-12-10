@@ -30,6 +30,7 @@ import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
 
 import pro.sketchware.R;
+import pro.sketchware.ui.LuxeUi;
 
 /** Creates a web code project from the user's own files and opens the code editor or the build. */
 public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
@@ -191,7 +192,7 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
             }
             WebPreviewActivity.startUrl(this, Uri.fromFile(target).toString(), name);
         } catch (Exception e) {
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setMessage(e.getMessage() == null ? e.toString() : e.getMessage())
                     .setPositiveButton(R.string.web_done, null)
                     .show();
@@ -337,7 +338,7 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
                     }
                     setCreating(false);
                     String message = e.getMessage() == null ? e.toString() : e.getMessage();
-                    new MaterialAlertDialogBuilder(this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(this)
                             .setTitle(R.string.web_build_failed_title)
                             .setMessage(getString(R.string.web_error_create_failed, message))
                             .setPositiveButton(R.string.web_done, null)
@@ -357,6 +358,13 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
         tvZipName.setEnabled(!creating);
         createProgress.setVisibility(creating ? android.view.View.VISIBLE : android.view.View.GONE);
         btnCreate.setText(creating ? R.string.web_editor_creating : R.string.web_editor_create_open_short);
+        if (creating) {
+            LuxeUi.showLoading(btnCreate);
+            LuxeUi.showLoading(btnBuild);
+        } else {
+            LuxeUi.hideLoading(btnCreate);
+            LuxeUi.hideLoading(btnBuild);
+        }
     }
 
     private void onIconPicked(Uri uri) {
@@ -381,7 +389,7 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
             preview.setPadding(0, 0, 0, 0);
             preview.setImageBitmap(decodeSampled(iconPath, 192));
         } catch (Exception e) {
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setMessage(e.getMessage() == null ? e.toString() : e.getMessage())
                     .setPositiveButton(R.string.web_done, null)
                     .show();

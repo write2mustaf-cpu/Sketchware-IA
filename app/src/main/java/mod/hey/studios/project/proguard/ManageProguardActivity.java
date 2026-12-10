@@ -58,7 +58,7 @@ public class ManageProguardActivity extends BaseAppCompatActivity
             }
         }
 
-        MaterialAlertDialogBuilder bld = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder bld = new pro.sketchware.ui.LuxeDialogBuilder(this);
         bld.setTitle(Helper.getResString(R.string.ui_select_local_libraries));
         bld.setMultiChoiceItems(
                 libraries,

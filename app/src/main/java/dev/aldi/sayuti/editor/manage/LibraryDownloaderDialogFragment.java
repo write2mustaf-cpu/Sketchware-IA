@@ -227,7 +227,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
             }
         }
 
-        new MaterialAlertDialogBuilder(requireContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                 .setTitle(Helper.getResString(R.string.studio_dependencies_confirm_batch_title))
                 .setMessage(buildBatchConfirmationMessage())
                 .setPositiveButton(R.string.studio_dependencies_download_all, (dialog, which) -> startQueuedDownloadProcess())
@@ -288,7 +288,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
             message = "Are you sure you want to download " + dependencyName + " and its sub-dependencies?";
         }
 
-        new MaterialAlertDialogBuilder(requireContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                 .setTitle(Helper.getResString(R.string.ui_confirm_download))
                 .setMessage(message)
                 .setPositiveButton(R.string.common_word_download, (dialog, which) -> startDownloadProcess(group, artifact, version))

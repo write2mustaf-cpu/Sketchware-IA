@@ -207,7 +207,7 @@ public class ManageCustomComponentActivity extends BaseAppCompatActivity {
                 .map(component -> (String) component.get("name"))
                 .collect(Collectors.toList());
         if (componentNames.size() > 1) {
-            MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+            MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
             dialog.setTitle(Helper.getResString(R.string.logic_editor_title_select_component));
             ArrayList<Integer> selectedPositions = new ArrayList<>();
             var listView = new ListView(this);
@@ -260,7 +260,7 @@ public class ManageCustomComponentActivity extends BaseAppCompatActivity {
 
     private void export(int position) {
         String componentName = componentsList.get(position).get("name").toString();
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.common_word_export));
         dialog.setMessage(Helper.getResString(R.string.developer_tools_component_message_export, componentName));
         dialog.setIcon(R.drawable.export_96);

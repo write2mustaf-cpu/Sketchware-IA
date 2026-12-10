@@ -128,7 +128,7 @@ public class BlockSelectorDetailsFragment extends BaseEditorFragment {
             dialogBinding.activityNameInput.setText(selectors.get(index).getData().get(indexA));
         }
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         dialog.setTitle(Helper.getResString(R.string.settings_new_selector_item_title));
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_create), (v, which) -> {
             String newItem = Helper.getText(dialogBinding.activityNameInput);
@@ -151,7 +151,7 @@ public class BlockSelectorDetailsFragment extends BaseEditorFragment {
     private void showActionsDialog(int indexA) {
         DialogSelectorActionsBinding dialogBinding = DialogSelectorActionsBinding.inflate(LayoutInflater.from(requireContext()));
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(requireActivity()).create();
+        AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity()).create();
         dialog.setTitle(Helper.getResString(R.string.settings_actions_title));
         dialog.setView(dialogBinding.getRoot());
 
@@ -180,7 +180,7 @@ public class BlockSelectorDetailsFragment extends BaseEditorFragment {
     }
 
     private void showConfirmationDialog(String message, OnDialogClickListener onConfirm, OnDialogClickListener onCancel) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         dialog.setTitle(Helper.getResString(R.string.settings_attention_title));
         dialog.setMessage(message);
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_yes), (v, which) -> onConfirm.onClick(v));

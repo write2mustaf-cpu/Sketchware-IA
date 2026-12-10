@@ -1830,6 +1830,12 @@
     <string name="main_drawer_title_system_settings">सिस्टम सेटिंग्स</string>
     <string name="main_tab_title_competitions">प्रतियोगिताएं</string>
     <string name="main_tab_title_myproject">मेरे प्रोजेक्ट</string>
+    <string name="myprojects_empty_title">आपके प्रोजेक्ट यहाँ दिखाई देंगे</string>
+    <string name="myprojects_empty_description">शुरू करने के लिए नेटिव, वेब या गेम प्रोजेक्ट बनाएँ।</string>
+    <string name="myprojects_empty_action">प्रोजेक्ट बनाएँ</string>
+    <string name="myprojects_error_title">प्रोजेक्ट लोड नहीं हो सके</string>
+    <string name="myprojects_error_description">स्टोरेज अनुमति जाँचें और फिर कोशिश करें।</string>
+    <string name="myprojects_error_retry">फिर कोशिश करें</string>
     <string name="main_tab_title_projects_store">प्रोजेक्ट स्टोर</string>
     <string name="main_tab_title_tutorials">ट्यूटोरियल</string>
     <string name="manage_export_url_actionbar_title">निर्यातित यूआरएल प्रबंधित करें</string>

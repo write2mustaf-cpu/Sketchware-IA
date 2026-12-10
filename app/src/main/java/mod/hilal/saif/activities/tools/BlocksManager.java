@@ -207,7 +207,7 @@ public class BlocksManager extends BaseAppCompatActivity {
     }
 
     private void showBlockConfigurationDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.ic_folder_48dp);
         dialog.setTitle(Helper.getResString(R.string.ui_block_configuration));
 
@@ -242,7 +242,7 @@ public class BlocksManager extends BaseAppCompatActivity {
     }
 
     private void showMoveToBinDialog(int position) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         dialog.setIcon(R.drawable.ic_mtrl_delete);
         dialog.setTitle(Helper.getResString(R.string.block_move_to_bin));
         dialog.setMessage(R.string.common_message_confirm);
@@ -348,7 +348,7 @@ public class BlocksManager extends BaseAppCompatActivity {
             startActivity(intent);
         });
         view.setOnLongClickListener(v -> {
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setTitle(Helper.getResString(R.string.ui_recycle_bin))
                     .setMessage(R.string.ui_empty_recycle_bin_message)
                     .setPositiveButton(R.string.ui_empty, (dialog, which) -> emptyRecyclebin())
@@ -435,7 +435,7 @@ public class BlocksManager extends BaseAppCompatActivity {
     }
 
     private void showPaletteDialog(boolean isEditing, Integer oldPosition, String oldName, String oldColor, Integer insertAtPosition) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.icon_style_white_96);
         dialog.setTitle(!isEditing ? Helper.getResString(R.string.ui_create_new_palette) : Helper.getResString(R.string.ui_edit_palette));
 
@@ -595,7 +595,7 @@ public class BlocksManager extends BaseAppCompatActivity {
                             break;
 
                         case delete:
-                            new MaterialAlertDialogBuilder(BlocksManager.this)
+                            new pro.sketchware.ui.LuxeDialogBuilder(BlocksManager.this)
                                     .setTitle(Objects.requireNonNull(pallet_listmap.get(pos).get("name")).toString())
                                     .setMessage(R.string.ui_remove_all_blocks_related_to_this_palette)
                                     .setPositiveButton(R.string.ui_remove_permanently, (dialog, which) -> {

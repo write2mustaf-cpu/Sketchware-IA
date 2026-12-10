@@ -140,7 +140,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
             }
         });
         binding.actionEditCustom.setOnClickListener(v -> openCustomEditor());
-        binding.actionLoadGenerated.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
+        binding.actionLoadGenerated.setOnClickListener(v -> new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.manifest_manager_action_load_generated))
                 .setMessage(R.string.manifest_manager_load_generated_message)
                 .setPositiveButton(R.string.common_word_continue, (d, w) -> generateIntoCustom(false))
@@ -151,7 +151,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
             if (error == null) {
                 SketchwareUtil.toast(getString(R.string.manifest_manager_valid));
             } else {
-                new MaterialAlertDialogBuilder(this)
+                new pro.sketchware.ui.LuxeDialogBuilder(this)
                         .setTitle(Helper.getResString(R.string.manifest_manager_invalid_title))
                         .setMessage(error)
                         .setPositiveButton(R.string.common_word_close, null)
@@ -159,7 +159,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
             }
             refreshMode();
         });
-        binding.actionDiscardCustom.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
+        binding.actionDiscardCustom.setOnClickListener(v -> new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.manifest_manager_action_discard))
                 .setMessage(R.string.manifest_manager_discard_message)
                 .setPositiveButton(R.string.common_word_delete, (d, w) -> {
@@ -350,7 +350,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         TextInputLayout inputLayout = view.findViewById(R.id.activity_name_input_layout);
         TextInputEditText input = view.findViewById(R.id.activity_name_input);
         input.setText(AndroidManifestInjector.getLauncherActivity(sc_id));
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_lifecycle)
                 .setTitle(Helper.getResString(R.string.change_launcher_activity_dialog_title))
                 .setView(view)
@@ -440,7 +440,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         TextInputLayout inputLayout = view.findViewById(R.id.activity_name_input_layout);
         TextInputEditText input = view.findViewById(R.id.activity_name_input);
         input.setText(currentActivityName);
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_add)
                 .setTitle(Helper.getResString(R.string.common_word_add_activtiy))
                 .setView(view)
@@ -483,7 +483,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
     }
 
     private void confirmDeleteActivity(String name) {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.icon_delete)
                 .setTitle(Helper.getResString(R.string.delete_custom_activity_dialog_title))
                 .setMessage(Helper.getResString(R.string.delete_custom_activity_dialog_message).replace("%1$s", name))

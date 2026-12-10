@@ -129,7 +129,7 @@ public class AndroidManifestInjectionDetails extends BaseAppCompatActivity {
     }
 
     private void showDial(int pos) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.ui_edit_value));
         DialogCreateNewFileLayoutBinding attributeBinding = DialogCreateNewFileLayoutBinding.inflate(getLayoutInflater());
         attributeBinding.chipGroupTypes.setVisibility(View.GONE);
@@ -146,7 +146,7 @@ public class AndroidManifestInjectionDetails extends BaseAppCompatActivity {
     }
 
     private void showAddDial() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(type.equals("permission") ? "Add new permission" : "Add new attribute");
         CustomDialogAttributeBinding attributeBinding = CustomDialogAttributeBinding.inflate(getLayoutInflater());
         dialog.setView(attributeBinding.getRoot());
@@ -239,7 +239,7 @@ public class AndroidManifestInjectionDetails extends BaseAppCompatActivity {
             attributeView.getImageView().setVisibility(View.GONE);
             attributeView.setOnClickListener(v -> showDial(position));
             attributeView.setOnLongClickListener(v -> {
-                new MaterialAlertDialogBuilder(AndroidManifestInjectionDetails.this)
+                new pro.sketchware.ui.LuxeDialogBuilder(AndroidManifestInjectionDetails.this)
                         .setTitle(Helper.getResString(R.string.ui_delete_this_attribute))
                         .setMessage(R.string.ui_this_action_cannot_be_undone)
                         .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {

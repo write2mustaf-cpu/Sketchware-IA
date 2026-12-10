@@ -36,7 +36,7 @@ public class ProgressDialog {
 
     public void show() {
         if (dialog == null) {
-            var dialogBuilder = new MaterialAlertDialogBuilder(context);
+            var dialogBuilder = new pro.sketchware.ui.LuxeDialogBuilder(context);
             dialogBuilder.setTitle(getStr(R.string.common_message_loading));
             dialogBuilder.setView(binding.getRoot());
             dialog = dialogBuilder.create();

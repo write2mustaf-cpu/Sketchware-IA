@@ -113,7 +113,7 @@ public class PropertyGravityItem extends RelativeLayout implements View.OnClickL
     }
 
     private void showDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getText(tvName));
         dialog.setIcon(icon);
 

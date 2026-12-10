@@ -103,7 +103,7 @@ public class TestDevicesStepView extends LinearLayout implements ProjectLibraryD
     }
 
     private void showAddTestDeviceDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getResString(R.string.design_library_admob_dialog_set_test_device_title));
         dialog.setIcon(R.drawable.ic_mtrl_add);
         View content = ViewInflationUtils.a(getContext(), R.layout.manage_library_setting_admob_test_device_add);
@@ -130,7 +130,7 @@ public class TestDevicesStepView extends LinearLayout implements ProjectLibraryD
     }
 
     private void showDeleteTestDeviceDialog(int index) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getResString(R.string.design_library_admob_dialog_delete_test_device_title));
         dialog.setIcon(R.drawable.delete_96);
         dialog.setMessage(R.string.design_library_admob_dialog_confirm_delete_test_device);

@@ -276,7 +276,7 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
     }
 
     private void showResetDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.rollback_96);
         dialog.setTitle(Helper.getResString(R.string.common_word_reset));
         dialog.setMessage(R.string.ui_reset_excluded_built_in_libraries_this_action_ca);
@@ -294,7 +294,7 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
     private void showSelectBuiltInLibrariesDialog() {
         DialogSelectLibrariesBinding binding = DialogSelectLibrariesBinding.inflate(getLayoutInflater());
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.ui_select_built_in_libraries));
 
         // magic to initialize scrollbars even without android:scrollbars defined in XML

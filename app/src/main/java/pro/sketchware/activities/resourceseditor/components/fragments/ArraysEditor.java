@@ -127,13 +127,13 @@ public class ArraysEditor extends Fragment {
     }
 
     public void showAddArrayDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         ArraysEditorAddBinding binding = ArraysEditorAddBinding.inflate(getLayoutInflater());
         dialog.setTitle(Helper.getResString(R.string.ui_create_new_array));
 
         binding.arrayType.setOnClickListener(view -> {
             String[] arrayTypes = {"STRING", "INTEGER", "OBJECT"};
-            new MaterialAlertDialogBuilder(requireContext())
+            new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                     .setTitle(Helper.getResString(R.string.ui_select_array_type))
                     .setSingleChoiceItems(arrayTypes, -1, (dialogInterface, which) -> {
                         binding.arrayType.setText(arrayTypes[which]);
@@ -177,7 +177,7 @@ public class ArraysEditor extends Fragment {
 
     public void showEditArrayDialog(int position) {
         ArrayModel array = arraysList.get(position);
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         ArraysEditorAddBinding binding = ArraysEditorAddBinding.inflate(getLayoutInflater());
 
         binding.arrayName.setText(array.getArrayName());
@@ -187,7 +187,7 @@ public class ArraysEditor extends Fragment {
         }
         binding.arrayType.setOnClickListener(view -> {
             String[] arrayTypes = {"STRING", "INTEGER", "OBJECT"};
-            new MaterialAlertDialogBuilder(requireContext())
+            new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                     .setTitle(Helper.getResString(R.string.ui_select_array_type))
                     .setSingleChoiceItems(arrayTypes, -1, (dialogInterface, which) -> {
                         binding.arrayType.setText(arrayTypes[which]);
@@ -217,7 +217,7 @@ public class ArraysEditor extends Fragment {
             adapter.notifyItemChanged(position);
             hasUnsavedChanges = true;
         });
-        dialog.setNeutralButton(Helper.getResString(R.string.common_word_delete), (d, which) -> new MaterialAlertDialogBuilder(requireContext())
+        dialog.setNeutralButton(Helper.getResString(R.string.common_word_delete), (d, which) -> new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                 .setTitle(R.string.common_word_warning)
                 .setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + array.getArrayName() + "?")
                 .setPositiveButton(R.string.common_word_yes, (d2, w) -> {
@@ -237,7 +237,7 @@ public class ArraysEditor extends Fragment {
 
     public void showArrayAttributesDialog(int position) {
         ArrayModel array = arraysList.get(position);
-        BottomSheetDialog dialog = new BottomSheetDialog(requireContext());
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(requireContext());
         var binding = PropertyPopupParentAttrBinding.inflate(getLayoutInflater());
         dialog.setContentView(binding.getRoot());
         dialog.show();
@@ -254,7 +254,7 @@ public class ArraysEditor extends Fragment {
 
                     @Override
                     public void onItemLongClick(LinkedHashMap<String, String> attributes, String attr) {
-                        new MaterialAlertDialogBuilder(requireContext())
+                        new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                                 .setTitle(R.string.common_word_warning)
                                 .setMessage(Helper.getResString(R.string.ui_confirm_delete_named) + attr + "?")
                                 .setPositiveButton(R.string.common_word_yes, (d, w) -> {
@@ -285,7 +285,7 @@ public class ArraysEditor extends Fragment {
     private void showAttributeDialog(ArrayModel array, String attr) {
         boolean isEditing = !attr.isEmpty();
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         ArraysEditorAddAttrBinding binding = ArraysEditorAddAttrBinding.inflate(getLayoutInflater());
 
         if (array.getArrayType() == ARRAYS_TYPES.INTEGER) {

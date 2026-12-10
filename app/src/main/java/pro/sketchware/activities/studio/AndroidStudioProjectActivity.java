@@ -511,7 +511,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
                         return;
                     }
                     h();
-                    new MaterialAlertDialogBuilder(this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(this)
                             .setIcon(R.drawable.open_box_48)
                             .setTitle(Helper.getResString(R.string.editable_studio_project_title))
                             .setMessage(archive.getAbsolutePath())
@@ -856,7 +856,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
                 getString(R.string.studio_syntax_kotlin),
                 getString(R.string.studio_syntax_xml)
         };
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.studio_action_syntax))
                 .setSingleChoiceItems(syntaxItems, syntaxIndexForCurrentFile(), (dialog, which) -> {
                     applySyntaxSelection(which);
@@ -928,7 +928,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setHint(Helper.getResString(R.string.studio_line_number_hint));
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.studio_action_jump_to_line))
                 .setView(input)
                 .setPositiveButton(R.string.common_word_ok, (dialog, which) -> jumpToLine(input.getText().toString()))
@@ -996,7 +996,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
                 getString(R.string.studio_action_read_only_mode),
                 getString(R.string.studio_action_smooth_mode)
         };
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.studio_action_preferences))
                 .setMultiChoiceItems(items, checked, (dialog, which, isChecked) -> {
                     if (which == 0) {
@@ -1716,7 +1716,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
     }
 
     private void showInstallBuiltApkDialog(File apk) {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_apk_install)
                 .setTitle(Helper.getResString(R.string.studio_install_apk_title))
                 .setMessage(getString(R.string.studio_install_apk_message) + "\n" + apk.getAbsolutePath())
@@ -2201,7 +2201,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
             source = output.toString();
         }
         String guide = buildErrorGuide(source);
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_warning)
                 .setTitle(Helper.getResString(R.string.studio_action_errors))
                 .setMessage(guide)
@@ -2240,7 +2240,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
             return;
         }
 
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         LinearLayout sheet = new LinearLayout(this);
         sheet.setOrientation(LinearLayout.VERTICAL);
         sheet.setPadding(dp(20), dp(10), dp(20), dp(14));
@@ -2292,7 +2292,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
             return;
         }
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_package)
                 .setTitle(getResources().getQuantityString(R.plurals.studio_dependencies_detected_title, dependencies.size(), dependencies.size()))
                 .setMessage(formatDetectedDependencies(dependencies))
@@ -2563,7 +2563,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
     private void showCreateFileDialog() {
         File directory = getTargetDirectory();
         EditText input = createDialogInput(getString(R.string.studio_new_file_hint));
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_add)
                 .setTitle(getString(R.string.studio_action_new_file) + "\n" + relativePath(directory))
                 .setView(input)
@@ -2587,7 +2587,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         EditText input = createDialogInput(target.getName());
         input.setText(target.getName());
         input.setSelectAllOnFocus(true);
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_edit)
                 .setTitle(Helper.getResString(R.string.studio_action_rename))
                 .setView(input)
@@ -2602,7 +2602,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
             SketchwareUtil.toast(getString(R.string.studio_select_file));
             return;
         }
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_delete)
                 .setTitle(Helper.getResString(R.string.studio_action_delete))
                 .setMessage(getString(R.string.studio_delete_confirm) + "\n" + relativePath(target))
@@ -2618,7 +2618,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
                 getString(R.string.studio_resource_values),
                 getString(R.string.studio_resource_raw)
         };
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_file_present)
                 .setTitle(Helper.getResString(R.string.studio_action_add_resource))
                 .setItems(labels, (dialog, which) -> showResourceNameDialog(which))
@@ -2627,7 +2627,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
 
     private void showResourceNameDialog(int type) {
         EditText input = createDialogInput(type == 0 ? "activity_example.xml" : "resource_name.xml");
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setIcon(R.drawable.ic_mtrl_file_present)
                 .setTitle(Helper.getResString(R.string.studio_action_add_resource))
                 .setView(input)
@@ -3380,7 +3380,7 @@ public class AndroidStudioProjectActivity extends BaseAppCompatActivity {
         }
         selectedNodeFile = target;
 
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         LinearLayout sheet = new LinearLayout(this);
         sheet.setOrientation(LinearLayout.VERTICAL);
         sheet.setPadding(dp(20), dp(10), dp(20), dp(14));

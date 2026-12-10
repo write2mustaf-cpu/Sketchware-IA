@@ -197,6 +197,8 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         projectsAdapter = new ProjectsAdapter(this, projectsList);
         binding.myprojects.setAdapter(projectsAdapter);
         binding.myprojects.setHasFixedSize(true);
+        binding.emptyCreate.setOnClickListener(v -> showNewProjectTypeDialog());
+        binding.errorRetry.setOnClickListener(v -> refreshProjectsList());
 
         binding.myprojects.post(this::refreshProjectsList); // wait for RecyclerView to be ready
 
@@ -258,7 +260,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
 
     private void showNewProjectTypeDialog() {
         View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_new_project_type, null);
-        var dialog = new MaterialAlertDialogBuilder(requireActivity())
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity())
                 .setTitle(Helper.getResString(R.string.myprojects_list_menu_title_create_a_new_project))
                 .setView(dialogView)
                 .create();
@@ -307,6 +309,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         searchQuery = query == null ? "" : query;
         if (projectsAdapter != null) {
             projectsAdapter.filterData(searchQuery);
+            updateContentState();
         }
     }
 
@@ -320,6 +323,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         // Don't load project list without having permissions
         if (!c()) {
             if (currentBinding.swipeRefresh.isRefreshing()) currentBinding.swipeRefresh.setRefreshing(false);
+            showErrorState();
             Activity activity = getActivity();
             if (activity instanceof MainActivity) {
                 ((MainActivity) activity).s(); // ask for permissions
@@ -334,8 +338,21 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
 
         List<HashMap<String, Object>> previousProjects = new ArrayList<>(projectsList);
         executorService.execute(() -> {
-            List<HashMap<String, Object>> loadedProjects = RecentProjectsRegistry.a();
-            loadedProjects.sort(new ProjectComparator(preference.d("sortBy"), preference.a("pinnedProject", "-1")));
+            List<HashMap<String, Object>> loadedProjects;
+            try {
+                loadedProjects = RecentProjectsRegistry.a();
+                loadedProjects.sort(new ProjectComparator(preference.d("sortBy"), preference.a("pinnedProject", "-1")));
+            } catch (Throwable error) {
+                activity.runOnUiThread(() -> {
+                    MyprojectsBinding uiBinding = binding;
+                    if (uiBinding == null || !isAdded()) {
+                        return;
+                    }
+                    if (uiBinding.swipeRefresh.isRefreshing()) uiBinding.swipeRefresh.setRefreshing(false);
+                    showErrorState();
+                });
+                return;
+            }
 
             DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(previousProjects, loadedProjects));
 
@@ -346,16 +363,39 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
                     return;
                 }
                 if (uiBinding.swipeRefresh.isRefreshing()) uiBinding.swipeRefresh.setRefreshing(false);
-                if (uiBinding.loadingContainer.getVisibility() == View.VISIBLE) {
-                    uiBinding.loadingContainer.setVisibility(View.GONE);
-                    uiBinding.myprojects.setVisibility(View.VISIBLE);
-                }
                 projectsList.clear();
                 projectsList.addAll(loadedProjects);
                 diffResult.dispatchUpdatesTo(adapter);
                 adapter.filterData(searchQuery);
+                updateContentState();
             });
         });
+    }
+
+    private void updateContentState() {
+        MyprojectsBinding uiBinding = binding;
+        ProjectsAdapter adapter = projectsAdapter;
+        if (uiBinding == null || adapter == null) {
+            return;
+        }
+        boolean empty = adapter.getItemCount() == 0;
+        uiBinding.loadingProgress.setVisibility(View.GONE);
+        uiBinding.loadingContainer.setVisibility(empty ? View.VISIBLE : View.GONE);
+        uiBinding.emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
+        uiBinding.errorState.setVisibility(View.GONE);
+        uiBinding.myprojects.setVisibility(empty ? View.GONE : View.VISIBLE);
+    }
+
+    private void showErrorState() {
+        MyprojectsBinding uiBinding = binding;
+        if (uiBinding == null) {
+            return;
+        }
+        uiBinding.loadingProgress.setVisibility(View.GONE);
+        uiBinding.loadingContainer.setVisibility(View.VISIBLE);
+        uiBinding.emptyState.setVisibility(View.GONE);
+        uiBinding.errorState.setVisibility(View.VISIBLE);
+        uiBinding.myprojects.setVisibility(View.GONE);
     }
 
     private void addProject(String sc_id) {
@@ -406,7 +446,7 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
     }
 
     private void showProjectSortingDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         dialog.setTitle(Helper.getResString(R.string.ui_sort_options));
 
         SortProjectDialogBinding dialogBinding = SortProjectDialogBinding.inflate(LayoutInflater.from(requireActivity()));

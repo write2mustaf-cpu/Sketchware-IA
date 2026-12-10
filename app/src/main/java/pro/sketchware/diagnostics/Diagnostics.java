@@ -377,7 +377,7 @@ public final class Diagnostics {
                 return;
             }
             pendingPromptShown = true;
-            new MaterialAlertDialogBuilder(activity)
+            new pro.sketchware.ui.LuxeDialogBuilder(activity)
                     .setTitle(R.string.diagnostics_crash_prompt_title)
                     .setMessage(R.string.diagnostics_crash_prompt_message)
                     .setPositiveButton(R.string.diagnostics_view_report,

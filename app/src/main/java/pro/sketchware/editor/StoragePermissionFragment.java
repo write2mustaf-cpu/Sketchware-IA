@@ -61,7 +61,7 @@ public abstract class StoragePermissionFragment extends BaseEditorFragment {
 
     public void d(int var1) {
         if (!BlockTypeUtils.a) {
-            MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(super.a);
+            MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(super.a);
             dialog.setTitle(Helper.getResString(R.string.common_message_permission_title_storage));
             dialog.setIcon(R.drawable.break_warning_96_red);
             dialog.setMessage(R.string.common_message_permission_storage);
@@ -87,7 +87,7 @@ public abstract class StoragePermissionFragment extends BaseEditorFragment {
 
     public void e(int var1) {
         if (!BlockTypeUtils.a) {
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(super.a);
+            MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(super.a);
             builder.setTitle(Helper.getResString(R.string.common_message_permission_title_storage));
             builder.setIcon(R.drawable.break_warning_96_red);
             builder.setMessage(R.string.common_message_permission_storage1);

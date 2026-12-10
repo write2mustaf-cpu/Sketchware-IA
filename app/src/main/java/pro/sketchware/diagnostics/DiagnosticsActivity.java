@@ -320,7 +320,7 @@ public class DiagnosticsActivity extends com.besome.sketch.lib.base.BaseAppCompa
     }
 
     private void confirmClear() {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.diagnostics_clear)
                 .setMessage(R.string.diagnostics_clear_confirm)
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
@@ -379,7 +379,7 @@ public class DiagnosticsActivity extends com.besome.sketch.lib.base.BaseAppCompa
         content.addView(detail, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.diagnostics_settings_title)
                 .setView(content)
                 .setPositiveButton(R.string.common_word_save, (dialog, which) -> {
@@ -419,7 +419,7 @@ public class DiagnosticsActivity extends com.besome.sketch.lib.base.BaseAppCompa
                 getString(R.string.diagnostics_test_duplicate),
                 getString(R.string.diagnostics_test_bulk)
         };
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.diagnostics_test)
                 .setItems(items, (dialog, which) -> {
                     switch (which) {

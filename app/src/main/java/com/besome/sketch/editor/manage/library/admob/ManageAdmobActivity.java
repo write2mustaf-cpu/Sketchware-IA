@@ -250,7 +250,7 @@ public class ManageAdmobActivity extends BaseAppCompatActivity implements View.O
     }
 
     private void configureLibrary() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.delete_96);
         dialog.setTitle(Helper.getResString(R.string.common_word_warning));
         dialog.setMessage(Helper.getResString(R.string.design_library_admob_dialog_description_confirm_uncheck));
@@ -267,7 +267,7 @@ public class ManageAdmobActivity extends BaseAppCompatActivity implements View.O
     }
 
     private void downloadChromeDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.chrome_96);
         dialog.setTitle(Helper.getResString(R.string.title_compatible_chrome_browser));
         dialog.setMessage(Helper.getResString(R.string.message_compatible_chrome_brower));

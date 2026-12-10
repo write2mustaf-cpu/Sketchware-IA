@@ -79,7 +79,7 @@ public class ProgramInfoActivity extends BaseAppCompatActivity {
     }
 
     private void resetDialog(View view) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.program_information_reset_system_title));
         dialog.setIcon(R.drawable.rollback_96);
         View rootView = ViewInflationUtils.a(this, R.layout.all_init_popup);

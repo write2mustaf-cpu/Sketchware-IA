@@ -266,7 +266,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
                             BackupRestoreManager manager = new BackupRestoreManager(MainActivity.this, projectsFragment);
 
                             if (BackupFactory.zipContainsFile(path, "local_libs")) {
-                                new MaterialAlertDialogBuilder(MainActivity.this)
+                                new pro.sketchware.ui.LuxeDialogBuilder(MainActivity.this)
                                         .setTitle(R.string.common_word_warning)
                                         .setMessage(BackupRestoreManager.getRestoreIntegratedLocalLibrariesMessage(false, -1, -1, null))
                                         .setPositiveButton(R.string.common_word_copy, (dialog, which) -> manager.doRestore(path, true))
@@ -589,7 +589,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
 
 
     private void showNoticeNeedStorageAccess() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(TranslationFunction.getString(this, R.string.common_message_permission_title_storage));
         dialog.setIcon(R.drawable.color_about_96);
         dialog.setMessage(TranslationFunction.getString(this, R.string.common_message_permission_need_load_project));
@@ -601,7 +601,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
     }
 
     private void showNoticeNotEnoughFreeStorageSpace() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(TranslationFunction.getString(this, R.string.common_message_insufficient_storage_space_title));
         dialog.setIcon(R.drawable.high_priority_96_red);
         dialog.setMessage(TranslationFunction.getString(this, R.string.common_message_insufficient_storage_space));

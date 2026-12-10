@@ -231,7 +231,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
                 getString(R.string.component_file_picker_title_select_mime_type_text_files)
         );
 
-        new MaterialAlertDialogBuilder(getContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.component_file_picker_title_select_mime_type))
                 .setSingleChoiceItems(mimeTypeLabels.toArray(new String[0]), selectedMime.get(), (dialog, which) -> selectedChoice.set(which))
                 .setPositiveButton(R.string.common_word_select, (dialog, which) -> {
@@ -359,7 +359,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
      * Show dialog about installing Google Chrome.
      */
     public void showInstallBrowserDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setIcon(R.drawable.chrome_96);
         dialog.setTitle(Helper.getResString(R.string.title_compatible_chrome_browser));
         dialog.setMessage(Helper.getResString(R.string.message_compatible_chrome_brower));

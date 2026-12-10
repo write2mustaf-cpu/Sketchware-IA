@@ -54,7 +54,7 @@ public class IconSelectorDialog {
             gridView.smoothScrollToPosition(data.indexOf(Integer.parseInt(iconIdInput)));
         }
 
-        builder = new MaterialAlertDialogBuilder(activity)
+        builder = new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(Helper.getResString(R.string.ui_select_an_icon))
                 .setView(dialogBinding.getRoot())
                 .setNegativeButton(R.string.common_word_cancel, (dialog, which) -> dialog.dismiss())

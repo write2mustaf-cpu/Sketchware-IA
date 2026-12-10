@@ -14,6 +14,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
@@ -37,6 +38,7 @@ import pro.sketchware.utility.StoragePermission;
 import pro.sketchware.utility.SystemBarInsets;
 import pro.sketchware.utility.TranslationFunction;
 import pro.sketchware.utility.theme.ThemeManager;
+import pro.sketchware.ui.LuxeUi;
 
 public abstract class BaseAppCompatActivity extends AppCompatActivity {
     /**
@@ -131,6 +133,24 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
         RecentProjectsRegistry.a(getApplicationContext(), false);
         progressDialog = new ProgressDialog(this);
         mAnalytics = FirebaseAnalytics.getInstance(this);
+    }
+
+    @Override
+    public void setContentView(int layoutResID) {
+        super.setContentView(layoutResID);
+        LuxeUi.install(this);
+    }
+
+    @Override
+    public void setContentView(View view) {
+        super.setContentView(view);
+        LuxeUi.install(this);
+    }
+
+    @Override
+    public void setContentView(View view, ViewGroup.LayoutParams params) {
+        super.setContentView(view, params);
+        LuxeUi.install(this);
     }
 
     @Override

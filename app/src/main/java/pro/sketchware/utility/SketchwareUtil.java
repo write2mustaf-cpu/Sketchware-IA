@@ -153,7 +153,7 @@ public class SketchwareUtil {
      * @param componentLabel Label of component that failed to be parsed, e.g. Block selector menus
      */
     public static void showFailedToParseJsonDialog(Activity context, File json, String componentLabel, Consumer<Void> afterRenameLogic) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(context);
         dialog.setIcon(R.drawable.break_warning_96_red);
         dialog.setTitle(Helper.getResString(R.string.ui_couldn_t_get) + componentLabel);
         dialog.setMessage(Helper.getResString(R.string.ui_failed_to_parse_json_message, componentLabel, json, json.getName(), componentLabel));
@@ -167,7 +167,7 @@ public class SketchwareUtil {
     }
 
     public static void showAnErrorOccurredDialog(Activity activity, String errorMessage) {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         builder.setTitle(Helper.getResString(R.string.common_error_an_error_occurred));
         builder.setIcon(R.drawable.ic_mtrl_warning);
         builder.setMessage(errorMessage);

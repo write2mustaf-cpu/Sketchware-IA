@@ -146,7 +146,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                                     }
                                 } else {
                                     MaterialAlertDialogBuilder dialog =
-                                            new MaterialAlertDialogBuilder(this);
+                                            new pro.sketchware.ui.LuxeDialogBuilder(this);
                                     dialog.setTitle(Helper.getResString(R.string.common_word_delete));
                                     dialog.setMessage(R.string.settings_delete_item_message);
                                     dialog.setPositiveButton(
@@ -185,7 +185,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         switch (item.getItemId()) {
             case 0 -> {
-                new MaterialAlertDialogBuilder(this)
+                new pro.sketchware.ui.LuxeDialogBuilder(this)
                         .setTitle(Helper.getResString(R.string.ui_select_an_xml))
                         .setAdapter(
                                 new ArrayAdapter<>(
@@ -207,7 +207,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
     }
 
     private void dialog(boolean edit, int position) {
-        var dialog = new BottomSheetDialog(this);
+        var dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         ManageXmlCommandAddBinding binding =
                 ManageXmlCommandAddBinding.inflate(getLayoutInflater());
         dialog.setContentView(binding.getRoot());
@@ -297,7 +297,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
     }
 
     private void showConfirmationDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.ui_confirmation));
         dialog.setMessage(
                 "Would you like to enable the new XML Command? It will speed up XML generation and compilation, but this change cannot be undone. Don’t worry, your previous changes with the XML Command Block will transfered here so it will remain unaffected.");
@@ -328,7 +328,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                                                     ProjectDataManagerRegistry.c(sc_id));
 
                             var dialogBuilder =
-                                    new MaterialAlertDialogBuilder(this)
+                                    new pro.sketchware.ui.LuxeDialogBuilder(this)
                                             .setTitle(filename)
                                             .setCancelable(false)
                                             .setPositiveButton(R.string.common_word_dismiss, null);

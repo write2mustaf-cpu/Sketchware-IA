@@ -151,7 +151,7 @@ public class PropertySelectorItem extends RelativeLayout implements View.OnClick
     }
 
     private void showDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(getContext());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(getContext());
         dialog.setTitle(Helper.getText(tvName));
         dialog.setIcon(icon);
         View view = ViewInflationUtils.a(getContext(), R.layout.property_popup_selector_single);

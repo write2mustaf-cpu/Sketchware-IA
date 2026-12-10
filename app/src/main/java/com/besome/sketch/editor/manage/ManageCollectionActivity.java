@@ -905,7 +905,7 @@ public class ManageCollectionActivity extends BaseAppCompatActivity implements V
                     }
 
                     MoreBlockCollectionBean bean = (MoreBlockCollectionBean) currentCollectionTypeItems.get(lastSelectedItemPosition);
-                    new MaterialAlertDialogBuilder(ManageCollectionActivity.this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(ManageCollectionActivity.this)
                             .setTitle(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.ui_delete_named_title), bean.name))
                             .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                                 MoreBlockCollectionManager.h().a(bean.name, false);

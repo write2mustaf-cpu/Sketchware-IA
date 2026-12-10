@@ -178,7 +178,7 @@ import pro.sketchware.utility.TranslationFunction;
         DialogCreateNewFileLayoutBinding dialogBinding = DialogCreateNewFileLayoutBinding.inflate(getLayoutInflater());
         var inputText = dialogBinding.inputText;
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
                 .setTitle(R.string.assets_manager_add_new)
                 .setMessage(R.string.ui_file_extension_will_be_added_automatically_based)
@@ -278,7 +278,7 @@ import pro.sketchware.utility.TranslationFunction;
         var inputText = dialogBinding.inputText;
         var renameOccurrencesCheckBox = dialogBinding.renameOccurrencesCheckBox;
 
-        var dialog = new MaterialAlertDialogBuilder(this).setTitle(Helper.getResString(R.string.ui_rename_title) + filesAdapter.getFileName(position)).setView(dialogBinding.getRoot()).setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss()).setPositiveButton(R.string.studio_action_rename, (dialogInterface, i) -> {
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this).setTitle(Helper.getResString(R.string.ui_rename_title) + filesAdapter.getFileName(position)).setView(dialogBinding.getRoot()).setNegativeButton(R.string.common_word_cancel, (dialogInterface, i) -> dialogInterface.dismiss()).setPositiveButton(R.string.studio_action_rename, (dialogInterface, i) -> {
             if (!Helper.getText(inputText).isEmpty()) {
                 if (!filesAdapter.isFolder(position)) {
                     if (frc.getJavaManifestList().contains(filesAdapter.getFullName(position))) {
@@ -318,7 +318,7 @@ import pro.sketchware.utility.TranslationFunction;
     private void showDeleteDialog(int position) {
         boolean isInManifest = frc.getJavaManifestList().contains(filesAdapter.getFullName(position));
 
-        new MaterialAlertDialogBuilder(this).setTitle(Helper.getResString(R.string.ui_delete_title) + filesAdapter.getFileName(position) + "?").setMessage(Helper.getResString(R.string.ui_confirm_delete_item) + (filesAdapter.isFolder(position) ? "folder" : "file") + "? " + (isInManifest ? "This will also remove it from AndroidManifest. " : "") + "This action cannot be undone.").setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
+        new pro.sketchware.ui.LuxeDialogBuilder(this).setTitle(Helper.getResString(R.string.ui_delete_title) + filesAdapter.getFileName(position) + "?").setMessage(Helper.getResString(R.string.ui_confirm_delete_item) + (filesAdapter.isFolder(position) ? "folder" : "file") + "? " + (isInManifest ? "This will also remove it from AndroidManifest. " : "") + "This action cannot be undone.").setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
             if (!filesAdapter.isFolder(position) && isInManifest) {
                 frc.getJavaManifestList().remove(filesAdapter.getFullName(position));
                 FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));

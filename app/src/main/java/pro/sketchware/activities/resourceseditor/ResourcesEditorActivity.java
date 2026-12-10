@@ -202,7 +202,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
 
     private void showLoadFailedDialog(String title, String contentPath) {
         if (builder != null) return;
-        builder = new MaterialAlertDialogBuilder(this);
+        builder = new pro.sketchware.ui.LuxeDialogBuilder(this);
         builder.setTitle(Helper.getResString(R.string.resources_manager_xml_load_failed_title))
                 .setMessage(String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resources_manager_xml_load_failed_message), title))
                 .setPositiveButton(R.string.ui_open_code_editor, (dialog, which) -> goToCodeEditor(title, contentPath))
@@ -222,7 +222,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
                     String files = formatUnsavedFilesList(unsavedFiles);
                     String message = String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resources_editor_unsaved_changes_message), files);
 
-                    new MaterialAlertDialogBuilder(ResourcesEditorActivity.this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(ResourcesEditorActivity.this)
                             .setTitle(Helper.getResString(R.string.common_word_warning))
                             .setMessage(message)
                             .setPositiveButton(Helper.getResString(R.string.design_quit_button_save_and_exit), (dialog, which) -> {
@@ -457,7 +457,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
             String files = formatUnsavedFilesList(unsavedFiles);
             String message = String.format(java.util.Locale.ROOT, Helper.getResString(R.string.resources_editor_unsaved_changes_message_variant_change), files);
 
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setTitle(Helper.getResString(R.string.common_word_warning))
                     .setMessage(message)
                     .setPositiveButton(Helper.getResString(R.string.common_word_save), (dialog, which) -> {
@@ -477,7 +477,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
         AtomicInteger selectedChoice = new AtomicInteger(variants.indexOf("values" + variant));
 
         ResourcesVariantSelectorDialogBinding binding = ResourcesVariantSelectorDialogBinding.inflate(getLayoutInflater());
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.common_word_select_variant));
 
         setupDialog(binding, dialog, variants, selectedChoice);
@@ -573,7 +573,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
 
     private void importFromDefaultVariant() {
         ResourcesEditorImportDialogBinding binding = ResourcesEditorImportDialogBinding.inflate(getLayoutInflater());
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setView(binding.getRoot());
         dialog.setTitle(Helper.getResString(R.string.common_word_import_variant));
 

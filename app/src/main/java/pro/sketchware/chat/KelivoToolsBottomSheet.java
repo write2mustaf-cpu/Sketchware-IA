@@ -26,7 +26,7 @@ public final class KelivoToolsBottomSheet {
 
     @SuppressLint("InflateParams") // BottomSheet content is attached with setContentView, so it has no parent yet.
     public static void show(@NonNull ChatActivity activity, @NonNull Callback callback) {
-        BottomSheetDialog dialog = new BottomSheetDialog(activity);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(activity);
         View content = LayoutInflater.from(activity).inflate(R.layout.bottom_sheet_kelivo_tools, null);
         dialog.setContentView(content);
 

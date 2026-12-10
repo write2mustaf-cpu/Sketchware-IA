@@ -220,7 +220,7 @@ public class GameObjectsTabView extends FrameLayout {
         etName.setSingleLine(true);
         box.addView(etName);
 
-        new MaterialAlertDialogBuilder(context)
+        new pro.sketchware.ui.LuxeDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_add_2d_object_component))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_add, (d, w) -> {

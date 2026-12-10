@@ -206,7 +206,7 @@ public class EventsManagerDetailsFragment extends BaseEditorFragment {
                 openFragment(fragment);
             });
             holder.itemView.setOnLongClickListener(v -> {
-                new MaterialAlertDialogBuilder(requireContext())
+                new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                         .setTitle((String) dataArray.get(position).get("name"))
                         .setMessage(R.string.settings_delete_event_title)
                         .setPositiveButton(R.string.common_word_delete, (dialog, i) -> deleteItem(position))

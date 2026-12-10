@@ -139,7 +139,7 @@ public class PaletteSelector extends RecyclerView {
     }
 
     public void showSearchDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(context);
         PalettesSearchDialogBinding binding = PalettesSearchDialogBinding.inflate(((Activity) context).getLayoutInflater());
 
         dialog.setTitle(Helper.getResString(R.string.search_in_palettes_dialog_title));

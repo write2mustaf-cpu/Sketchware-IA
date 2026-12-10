@@ -33,10 +33,10 @@
                 android:layout_marginHorizontal="12dp"
                 android:layout_marginTop="8dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="22dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/chat_border"
-                app:strokeWidth="1dp"
+                app:strokeColor="@color/luxe_border_end"
+                app:strokeWidth="2dp"
                 app:layout_scrollFlags="scroll|enterAlways|snap">
 
                 <com.google.android.material.appbar.MaterialToolbar
@@ -74,9 +74,9 @@
             android:layout_gravity="end|bottom"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="96dp"
+            style="@style/Widget.SketchwarePro.ExtendedFloatingActionButton"
             android:text="@string/myprojects_list_menu_title_create_a_new_project"
             android:textColor="@android:color/white"
-            app:backgroundTint="@color/chat_accent"
             app:icon="@drawable/ic_mtrl_add"
             app:iconTint="@android:color/white"
             app:layout_behavior="com.google.android.material.behavior.HideViewOnScrollBehavior"

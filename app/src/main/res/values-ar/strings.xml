@@ -1406,6 +1406,12 @@
     <string name="main_drawer_title_system_settings">إعدادات النظام</string>
     <string name="main_tab_title_competitions">المسابقات</string>
     <string name="main_tab_title_myproject">مشاريعي</string>
+    <string name="myprojects_empty_title">ستظهر مشاريعك هنا</string>
+    <string name="myprojects_empty_description">أنشئ مشروعًا أصليًا أو ويب أو لعبة للبدء.</string>
+    <string name="myprojects_empty_action">إنشاء مشروع</string>
+    <string name="myprojects_error_title">تعذّر تحميل المشاريع</string>
+    <string name="myprojects_error_description">تحقق من إذن التخزين ثم حاول مجددًا.</string>
+    <string name="myprojects_error_retry">إعادة المحاولة</string>
     <string name="main_tab_title_projects_store">متجر المشاريع</string>
     <string name="main_tab_title_tutorials">دروس</string>
     <string name="manage_export_url_actionbar_title">إدارة عناوين URL المصدرة</string>

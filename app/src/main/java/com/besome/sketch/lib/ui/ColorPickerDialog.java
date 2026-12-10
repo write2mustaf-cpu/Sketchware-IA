@@ -92,7 +92,7 @@ public class ColorPickerDialog extends PopupWindow {
     }
 
     private void deleteAllSavedColors() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         dialog.setIcon(R.drawable.delete_96);
         dialog.setTitle(Helper.getResString(R.string.picker_color_title_delete_all_custom_color));
         dialog.setMessage(R.string.picker_color_message_delete_all_custom_color);
@@ -262,7 +262,7 @@ public class ColorPickerDialog extends PopupWindow {
         colorValidator = new ColorInputValidator(activity, dialogBinding.tiCustomColor, dialogBinding.colorPreview);
         dialogBinding.etCustomColor.setPrivateImeOptions("defaultInputmode=english;");
 
-        new MaterialAlertDialogBuilder(activity)
+        new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(Helper.getResString(R.string.save_to_collection))
                 .setView(dialogBinding.getRoot())
                 .setPositiveButton(Helper.getResString(R.string.common_word_save), (dialog, which) -> {
@@ -327,7 +327,7 @@ public class ColorPickerDialog extends PopupWindow {
             }
         });
 
-        var dialog = new MaterialAlertDialogBuilder(activity)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(Helper.getResString(R.string.save_to_collection))
                 .setView(dialogBinding.getRoot())
                 .setPositiveButton(Helper.getResString(R.string.common_word_save), null)
@@ -367,7 +367,7 @@ public class ColorPickerDialog extends PopupWindow {
     }
 
     private void showColorRemoveDialog(String color) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         dialog.setIcon(R.drawable.delete_96);
         dialog.setTitle(Helper.getResString(R.string.picker_color_title_delete_custom_color));
         dialog.setMessage(R.string.picker_color_message_delete_custom_color);

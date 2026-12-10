@@ -148,7 +148,7 @@ public class VariableItemView extends LinearLayout {
 
     private void showVarTypeSelectorDialog(Activity activity) {
 
-        var builder = new MaterialAlertDialogBuilder(activity);
+        var builder = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         VarTypeSelectorDialogBinding binding =
                 VarTypeSelectorDialogBinding.inflate(LayoutInflater.from(activity));
 

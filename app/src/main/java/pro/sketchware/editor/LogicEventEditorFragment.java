@@ -287,7 +287,7 @@ public class LogicEventEditorFragment extends BaseEditorFragment implements View
     }
 
     private void showSaveMoreBlockToCollectionsDialog(int moreBlockPosition) {
-        MaterialAlertDialogBuilder aBVar = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder aBVar = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         aBVar.setTitle(Helper.getResString(R.string.logic_more_block_favorites_save_title));
         aBVar.setIcon(R.drawable.ic_bookmark_red_48dp);
         View a2 = ViewInflationUtils.a(requireContext(), R.layout.property_popup_save_to_favorite);

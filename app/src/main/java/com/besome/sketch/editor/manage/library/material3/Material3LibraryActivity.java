@@ -36,7 +36,7 @@ public class Material3LibraryActivity extends BaseAppCompatActivity {
 
         material3LibraryManager = new Material3LibraryManager((ProjectLibraryBean) Objects.requireNonNull(getIntent().getParcelableExtra("compat")));
         if (!material3LibraryManager.isAppCompatEnabled()) {
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setIcon(R.drawable.ic_mtrl_warning)
                     .setTitle(Helper.getResString(R.string.ui_appcompat_is_disabled))
                     .setMessage(R.string.ui_please_enable_appcompat_first_to_use_this_featur)

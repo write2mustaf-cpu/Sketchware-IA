@@ -224,7 +224,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
                 DialogCreateNewFileLayoutBinding binding = DialogCreateNewFileLayoutBinding.inflate(getLayoutInflater());
                 binding.inputText.setText(getBackupPath());
                 binding.chipGroupTypes.setVisibility(View.GONE);
-                AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+                AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                         .setView(binding.getRoot())
                         .setTitle(Helper.getResString(R.string.ui_backup_directory))
                         .setMessage(Helper.getResString(R.string.ui_backup_directory_hint))
@@ -270,7 +270,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
                 binding.chipGroupTypes.setVisibility(View.GONE);
                 binding.inputText.setText(getBackupFileName());
 
-                AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+                AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                         .setView(binding.getRoot())
                         .setTitle(Helper.getResString(R.string.ui_backup_filename_format))
                         .setMessage(Helper.getResString(R.string.ui_backup_naming_help))
@@ -317,7 +317,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
             Preference reset = findPreference("reset-app-settings");
             if (reset != null) {
                 reset.setOnPreferenceClickListener(preference -> {
-                    new MaterialAlertDialogBuilder(requireContext())
+                    new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                             .setTitle(R.string.settings_reset_confirm_title)
                             .setMessage(R.string.settings_reset_confirm_message)
                             .setNegativeButton(R.string.common_word_cancel, null)

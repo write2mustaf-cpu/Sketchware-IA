@@ -198,7 +198,7 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         switch (item.getItemId()) {
             case 0 -> {
-                MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+                MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
                 dialog.setTitle(Helper.getResString(R.string.common_word_reset));
                 dialog.setMessage(
                         "Are you sure you want to reset appcompat attributes for " + filename + "?");
@@ -252,7 +252,7 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
     }
 
     private void dialog(String type, int position) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(type.equals("create") ? "Add new attribute" : "Edit attribute");
         CustomDialogAttributeBinding attributeBinding =
                 CustomDialogAttributeBinding.inflate(getLayoutInflater());

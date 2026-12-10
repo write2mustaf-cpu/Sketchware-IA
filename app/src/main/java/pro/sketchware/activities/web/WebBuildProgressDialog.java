@@ -41,7 +41,7 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
         this.activity = activity;
         this.onSuccess = onSuccess;
         this.runner = new WebAppBuildRunner(activity, scId, this);
-        this.builder = new MaterialAlertDialogBuilder(activity)
+        this.builder = new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(R.string.web_building_title)
                 .setCancelable(false)
                 .setNegativeButton(R.string.web_cancel, null);
@@ -124,7 +124,7 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
         String size = apk.isFile()
                 ? String.format(java.util.Locale.US, "%.1f MB", apk.length() / (1024f * 1024f))
                 : "";
-        new MaterialAlertDialogBuilder(activity)
+        new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(R.string.web_build_success_title)
                 .setMessage(activity.getString(R.string.web_build_success_message, apkPath)
                         + (size.isEmpty() ? "" : "\n\n" + size))
@@ -160,7 +160,7 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
     }
 
     private void showFailure(String result) {
-        new MaterialAlertDialogBuilder(activity)
+        new pro.sketchware.ui.LuxeDialogBuilder(activity)
                 .setTitle(R.string.web_build_failed_title)
                 .setMessage(shorten(result))
                 .setPositiveButton(R.string.web_copy_log, (d, which) -> copyLog())

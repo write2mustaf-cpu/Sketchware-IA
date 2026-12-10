@@ -37,7 +37,7 @@ public class ApkSignatures {
 
     public void showSignaturesDialog() {
         DialogAppSignaturesBinding signaturesBinding = DialogAppSignaturesBinding.inflate(LayoutInflater.from(context));
-        MaterialAlertDialogBuilder signaturesDialog = new MaterialAlertDialogBuilder(context);
+        MaterialAlertDialogBuilder signaturesDialog = new pro.sketchware.ui.LuxeDialogBuilder(context);
         signaturesDialog.setTitle(Helper.getResString(R.string.signatures_title));
 
         signaturesBinding.tvMsg.setText(abMsg);

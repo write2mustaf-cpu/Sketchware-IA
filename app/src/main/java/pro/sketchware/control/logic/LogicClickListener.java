@@ -92,7 +92,7 @@ public class LogicClickListener implements View.OnClickListener {
     }
 
     private void addCustomVariable() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(logicEditor);
         dialog.setTitle(Helper.getResString(R.string.ui_add_a_new_custom_variable));
 
         AddCustomVariableBinding binding = AddCustomVariableBinding.inflate(logicEditor.getLayoutInflater());
@@ -164,7 +164,7 @@ public class LogicClickListener implements View.OnClickListener {
     }
 
     private void removeVariable() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(logicEditor);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_remove_variable));
 
         int horizontalPadding = SketchwareUtil.dpToPx(20f);
@@ -221,7 +221,7 @@ public class LogicClickListener implements View.OnClickListener {
     }
 
     private void addCustomList() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(logicEditor);
         dialog.setTitle(Helper.getResString(R.string.ui_add_a_new_custom_list));
 
         AddCustomListBinding listBinding = AddCustomListBinding.inflate(logicEditor.getLayoutInflater());
@@ -271,7 +271,7 @@ public class LogicClickListener implements View.OnClickListener {
     }
 
     private void removeList() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(logicEditor);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_title_remove_list));
 
         int horizontalPadding = SketchwareUtil.dpToPx(20f);

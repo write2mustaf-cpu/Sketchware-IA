@@ -417,7 +417,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
         EditText input = dialogInput(getString(R.string.web_editor_font_size));
         input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         input.setText(String.valueOf(prefs.getInt("font_size", 13)));
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.web_editor_font_size)
                 .setView(dialogInputContainer(input))
                 .setPositiveButton(R.string.web_editor_save, (d, w) -> {
@@ -456,7 +456,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     private void goToLine() {
         EditText input = dialogInput(getString(R.string.web_editor_goto));
         input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.web_editor_goto)
                 .setView(dialogInputContainer(input))
                 .setPositiveButton(R.string.web_editor_go, (d, w) -> {
@@ -499,7 +499,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
         for (int i = 0; i < snippets.length; i++) {
             labels[i] = snippets[i][0];
         }
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.web_editor_insert_snippet)
                 .setItems(labels, (d, which) -> editor.commitText(snippets[which][1]))
                 .show();
@@ -507,7 +507,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
 
     private void searchProject() {
         EditText input = dialogInput(getString(R.string.web_editor_find_hint));
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.web_editor_search_project)
                 .setView(dialogInputContainer(input))
                 .setPositiveButton(R.string.search, (d, w) -> {
@@ -521,7 +521,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    new MaterialAlertDialogBuilder(this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(this)
                             .setTitle(getString(R.string.web_editor_results, results.size()))
                             .setItems(results.toArray(new String[0]), (d2, which) -> {
                                 String[] parts = results.get(which).split(":", 2);
@@ -606,7 +606,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
         for (String warning : warnings) {
             message.append("• ").append(warning).append('\n');
         }
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.web_validate_issues)
                 .setMessage(message.toString().trim())
                 .setPositiveButton(R.string.web_done, null)
@@ -618,7 +618,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     // ------------------------------------------------------------------
 
     private void showEditorMenu() {
-        BottomSheetDialog sheet = new BottomSheetDialog(this);
+        BottomSheetDialog sheet = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         NestedScrollView scroll = new NestedScrollView(this);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -885,7 +885,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
                 : new String[]{getString(R.string.web_editor_open), getString(R.string.web_editor_rename),
                 getString(R.string.web_editor_delete), getString(R.string.web_editor_duplicate),
                 getString(R.string.web_editor_copy_path)};
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(relativePath)
                 .setItems(actions, (d, which) -> {
                     if (directory) {
@@ -948,7 +948,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     private void promptRename(String path) {
         EditText input = dialogInput(new File(path).getName());
         input.setText(new File(path).getName());
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.web_editor_rename)
                 .setView(dialogInputContainer(input))
                 .setPositiveButton(R.string.web_editor_save, (d, w) -> {
@@ -981,7 +981,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     }
 
     private void confirmDelete(String path) {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.web_editor_delete)
                 .setMessage(path)
                 .setPositiveButton(R.string.web_editor_delete, (d, w) -> {
@@ -1008,7 +1008,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
 
     private void promptCreateIn(String dir, boolean directory) {
         EditText input = dialogInput(directory ? "folder-name" : "page.html");
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(directory ? R.string.web_editor_new_folder : R.string.web_editor_new_file)
                 .setView(dialogInputContainer(input))
                 .setPositiveButton(R.string.web_editor_create, (d, w) -> {
@@ -1035,7 +1035,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     private void showImportOptions() {
         String[] options = {getString(R.string.web_editor_import_files),
                 getString(R.string.web_editor_import_zip)};
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.web_editor_import)
                 .setItems(options, (d, which) -> {
                     if (which == 0) {
@@ -1268,7 +1268,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
     private void closeTab(String path) {
         boolean wasDirty = Boolean.TRUE.equals(dirty.get(path));
         if (wasDirty) {
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setTitle(R.string.web_editor_dirty)
                     .setMessage(R.string.web_editor_save_before_close)
                     .setPositiveButton(R.string.web_editor_save, (d, w) -> {
@@ -1468,7 +1468,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity implements WebFi
         }
         boolean hasDirty = dirty.containsValue(true);
         if (hasDirty) {
-            new MaterialAlertDialogBuilder(this)
+            new pro.sketchware.ui.LuxeDialogBuilder(this)
                     .setTitle(R.string.web_editor_dirty)
                     .setMessage(R.string.web_editor_save_before_leave)
                     .setPositiveButton(R.string.web_editor_save, (d, w) -> {

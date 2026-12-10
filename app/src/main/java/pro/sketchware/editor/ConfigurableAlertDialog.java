@@ -103,7 +103,7 @@ public class ConfigurableAlertDialog extends AlertDialog {
 
     @Override
     public void show() {
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(activity);
         builder.setCancelable(cancelable);
 
         if (!dialogTitleText.isEmpty()) {

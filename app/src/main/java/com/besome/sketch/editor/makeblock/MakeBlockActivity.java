@@ -28,7 +28,7 @@ public class MakeBlockActivity extends BaseAppCompatActivity {
     private MoreBlockBuilderView makeBlock;
 
     private void goBackDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.logic_editor_more_block_dialog_message_confirm_goback));
         dialog.setIcon(R.drawable.exit_96);
         dialog.setMessage(Helper.getResString(R.string.logic_editor_more_block_dialog_description_goback));

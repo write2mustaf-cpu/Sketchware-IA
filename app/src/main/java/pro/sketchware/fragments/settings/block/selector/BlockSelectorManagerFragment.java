@@ -144,7 +144,7 @@ public class BlockSelectorManagerFragment extends BaseEditorFragment {
             dialogBinding.tilPalettesPath.setOnClickListener(v -> SketchwareUtil.toast(Helper.getResString(R.string.settings_selector_name_locked)));
         }
 
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         dialog.setTitle(!isEdit ? R.string.settings_new_selector_title : R.string.settings_edit_selector_title);
         dialog.setView(dialogBinding.getRoot());
         dialog.setPositiveButton(Helper.getResString(!isEdit ? R.string.common_word_create : R.string.common_word_save), (v, which) -> {
@@ -178,7 +178,7 @@ public class BlockSelectorManagerFragment extends BaseEditorFragment {
 
     private void showActionsDialog(int index) {
         DialogSelectorActionsBinding dialogBinding = DialogSelectorActionsBinding.inflate(LayoutInflater.from(requireContext()));
-        AlertDialog dialog = new MaterialAlertDialogBuilder(requireActivity()).create();
+        AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity()).create();
         dialog.setTitle(Helper.getResString(R.string.settings_actions_title));
         dialog.setView(dialogBinding.getRoot());
 
@@ -206,7 +206,7 @@ public class BlockSelectorManagerFragment extends BaseEditorFragment {
     }
 
     private void showConfirmationDialog(String message, ConfirmListener onConfirm, CancelListener onCancel) {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(requireActivity());
         dialog.setTitle(Helper.getResString(R.string.settings_attention_title));
         dialog.setMessage(message);
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_yes), (v, which) -> onConfirm.onConfirm(v));

@@ -56,7 +56,7 @@ public class ButtonSettingsFragment extends PreferenceFragmentCompat {
         Preference reset = findPreference("buttons_reset");
         if (reset != null) {
             reset.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(requireContext())
+                new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                         .setTitle(R.string.settings_buttons_reset_confirm_title)
                         .setMessage(R.string.settings_buttons_reset_confirm_message)
                         .setNegativeButton(R.string.common_word_cancel, null)
@@ -88,7 +88,7 @@ public class ButtonSettingsFragment extends PreferenceFragmentCompat {
 
     private void showPreview() {
         View content = getLayoutInflater().inflate(R.layout.dialog_button_preview, null);
-        new MaterialAlertDialogBuilder(requireContext())
+        new pro.sketchware.ui.LuxeDialogBuilder(requireContext())
                 .setTitle(R.string.settings_buttons_preview_title)
                 .setView(content)
                 .setPositiveButton(R.string.common_word_close, null)

@@ -731,7 +731,7 @@ public class ChatActivity extends BaseAppCompatActivity {
     }
 
     private void showUserAvatarSheet() {
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         LinearLayout root = createSheetRoot();
         TextView title = createSheetTitle(R.string.kelivo_profile_avatar_title);
         root.addView(title);
@@ -1025,7 +1025,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         boolean supported = isGeminiSelection(prefs);
         boolean checked = supported && VoidPortSettings.isChatWebSearchEnabled(prefs);
 
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         LinearLayout root = createSheetRoot();
         root.addView(createSheetTitle(R.string.chat_online_search));
         root.addView(createSheetDescription(
@@ -1061,7 +1061,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         JSONObject servers = config.optJSONObject("mcpServers");
         JSONArray names = servers == null ? null : servers.names();
 
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         LinearLayout root = createSheetRoot();
         root.addView(createSheetTitle(R.string.chat_mcp_servers));
         root.addView(createSheetDescription(R.string.chat_mcp_servers_description));
@@ -1705,7 +1705,7 @@ public class ChatActivity extends BaseAppCompatActivity {
     }
 
     private void showMessageEditSheet(int position, String text) {
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         LinearLayout root = createSheetRoot();
 
         LinearLayout header = new LinearLayout(this);
@@ -2801,7 +2801,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         if (thread == null) {
             return;
         }
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        BottomSheetDialog dialog = new pro.sketchware.ui.LuxeBottomSheetDialog(this);
         LinearLayout root = createSheetRoot();
         TextView title = createSheetTitle(R.string.kelivo_thread_actions_title);
         root.addView(title);

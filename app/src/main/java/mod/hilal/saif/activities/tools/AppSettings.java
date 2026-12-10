@@ -477,7 +477,7 @@ public class AppSettings extends BaseAppCompatActivity {
                 break;
             }
         }
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.settings_ai_response_language)
                 .setSingleChoiceItems(labels, checked, (dialog, which) -> {
                     VoidPortSettings.setAiResponseLanguage(this, values[which]);
@@ -507,7 +507,7 @@ public class AppSettings extends BaseAppCompatActivity {
                 break;
             }
         }
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.settings_voice_language)
                 .setMessage(R.string.settings_voice_language_description)
                 .setSingleChoiceItems(labels, checked, (dialog, which) -> {
@@ -535,7 +535,7 @@ public class AppSettings extends BaseAppCompatActivity {
                 break;
             }
         }
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.settings_chat_mode)
                 .setMessage(R.string.settings_chat_mode_description)
                 .setSingleChoiceItems(labels, checked, (dialog, which) -> {
@@ -567,7 +567,7 @@ public class AppSettings extends BaseAppCompatActivity {
                 break;
             }
         }
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.settings_permission_mode)
                 .setSingleChoiceItems(labels, checked, (dialog, which) -> {
                     dialog.dismiss();
@@ -582,7 +582,7 @@ public class AppSettings extends BaseAppCompatActivity {
     }
 
     private void confirmFullAccess(LibraryItemView preference) {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.settings_permission_full)
                 .setMessage(R.string.settings_permission_full_warning)
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -603,7 +603,7 @@ public class AppSettings extends BaseAppCompatActivity {
                 getString(R.string.common_word_on),
                 getString(R.string.common_word_off)
         };
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.settings_web_search)
                 .setMessage(R.string.settings_web_search_description)
                 .setSingleChoiceItems(labels, enabled ? 0 : 1, (dialog, which) -> {
@@ -658,7 +658,7 @@ public class AppSettings extends BaseAppCompatActivity {
     }
 
     private void confirmResetAppearance() {
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(R.string.settings_reset_appearance)
                 .setMessage(R.string.settings_reset_appearance_confirm_message)
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -704,10 +704,10 @@ public class AppSettings extends BaseAppCompatActivity {
             public void onFilesSelected(@NotNull List<? extends File> files) {
                 boolean isDirectory = files.get(0).isDirectory();
                 if (files.size() > 1 || isDirectory) {
-                    new MaterialAlertDialogBuilder(AppSettings.this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(AppSettings.this)
                             .setTitle(Helper.getResString(R.string.settings_select_action))
                             .setSingleChoiceItems(new String[]{Helper.getResString(R.string.common_word_delete)}, -1, (actionDialog, which) -> {
-                                new MaterialAlertDialogBuilder(AppSettings.this)
+                                new pro.sketchware.ui.LuxeDialogBuilder(AppSettings.this)
                                         .setTitle(isDirectory ? R.string.settings_delete_folder_title : R.string.settings_delete_file_title)
                                         .setMessage(isDirectory ? R.string.settings_delete_folder_message : R.string.settings_delete_file_message)
                                         .setPositiveButton(R.string.common_word_delete, (deleteConfirmationDialog, pressedButton) -> {
@@ -722,7 +722,7 @@ public class AppSettings extends BaseAppCompatActivity {
                             })
                             .show();
                 } else {
-                    new MaterialAlertDialogBuilder(AppSettings.this)
+                    new pro.sketchware.ui.LuxeDialogBuilder(AppSettings.this)
                             .setTitle(Helper.getResString(R.string.settings_select_action))
                             .setSingleChoiceItems(new String[]{Helper.getResString(R.string.settings_edit), Helper.getResString(R.string.common_word_delete)}, -1, (actionDialog, which) -> {
                                 switch (which) {
@@ -733,7 +733,7 @@ public class AppSettings extends BaseAppCompatActivity {
                                         intent.putExtra("xml", "");
                                         startActivity(intent);
                                     }
-                                    case 1 -> new MaterialAlertDialogBuilder(AppSettings.this)
+                                    case 1 -> new pro.sketchware.ui.LuxeDialogBuilder(AppSettings.this)
                                             .setTitle(Helper.getResString(R.string.settings_delete_file_title))
                                             .setMessage(R.string.settings_delete_file_message)
                                             .setPositiveButton(R.string.common_word_delete, (deleteDialog, pressedButton) ->
@@ -753,7 +753,7 @@ public class AppSettings extends BaseAppCompatActivity {
 
     private void signApkFileDialog() {
         boolean[] isAPKSelected = {false};
-        MaterialAlertDialogBuilder apkPathDialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder apkPathDialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         apkPathDialog.setTitle(Helper.getResString(R.string.settings_sign_apk_title));
 
         DialogSelectApkToSignBinding binding = DialogSelectApkToSignBinding.inflate(getLayoutInflater());
@@ -786,7 +786,7 @@ public class AppSettings extends BaseAppCompatActivity {
                     "sketchware/signed_apk/" + output_apk_file_name).getAbsolutePath();
 
             if (new File(output_apk_path).exists()) {
-                MaterialAlertDialogBuilder confirmOverwrite = new MaterialAlertDialogBuilder(this);
+                MaterialAlertDialogBuilder confirmOverwrite = new pro.sketchware.ui.LuxeDialogBuilder(this);
                 confirmOverwrite.setIcon(R.drawable.color_save_as_new_96);
                 confirmOverwrite.setTitle(Helper.getResString(R.string.settings_file_exists));
                 confirmOverwrite.setMessage(getString(R.string.settings_file_exists_message, output_apk_file_name));
@@ -823,7 +823,7 @@ public class AppSettings extends BaseAppCompatActivity {
 
         tv_progress.setText(R.string.settings_signing_apk);
 
-        AlertDialog building_dialog = new MaterialAlertDialogBuilder(this)
+        AlertDialog building_dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setView(building_root)
                 .create();
 

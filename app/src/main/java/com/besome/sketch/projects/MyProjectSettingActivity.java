@@ -312,7 +312,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
     }
 
     private void showOldVersionControlDialog() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setIcon(R.drawable.numbers_48);
         dialog.setTitle(Helper.getResString(R.string.myprojects_settings_version_control_title));
         View view = ViewInflationUtils.a(getApplicationContext(), R.layout.property_popup_version_control);
@@ -422,7 +422,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
     }
 
     private void showResetIconConfirmation() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.common_word_settings));
         dialog.setIcon(R.drawable.default_icon);
         dialog.setMessage(Helper.getResString(R.string.myprojects_settings_confirm_reset_icon));
@@ -436,7 +436,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
     }
 
     private void showAppIconOptions() {
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.myprojects_settings_context_menu_title_choose));
         dialog.setItems(new String[]{
                 Helper.getResString(R.string.myprojects_settings_context_menu_title_choose_gallery),
@@ -562,7 +562,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
 
     private void showPackageNameChangeWarning() {
         shownPackageNameChangeWarning = true;
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
+        MaterialAlertDialogBuilder dialog = new pro.sketchware.ui.LuxeDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.common_word_warning));
         dialog.setIcon(R.drawable.break_warning_96_red);
         dialog.setMessage(Helper.getResString(R.string.myprojects_settings_message_package_rename));
@@ -950,7 +950,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
         public void a() {
             h();
             if (saveError != null) {
-                new MaterialAlertDialogBuilder(MyProjectSettingActivity.this)
+                new pro.sketchware.ui.LuxeDialogBuilder(MyProjectSettingActivity.this)
                         .setIcon(R.drawable.break_warning_96_red)
                         .setTitle(Helper.getResString(R.string.common_error_an_error_occurred))
                         .setMessage(saveError)

@@ -124,7 +124,7 @@ public class SkillsActivity extends BaseAppCompatActivity {
                             ? R.id.radio_scope_project : R.id.radio_scope_user);
         }
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+        AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(isEdit ? R.string.skill_dialog_title_edit : R.string.skill_dialog_title_new)
                 .setView(content)
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -206,7 +206,7 @@ public class SkillsActivity extends BaseAppCompatActivity {
 
     private void confirmDelete(Skill skill) {
         String name = skill.name.trim().isEmpty() ? "-" : skill.name.trim();
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.skill_delete_title))
                 .setMessage(getString(R.string.skill_delete_message, name))
                 .setNegativeButton(R.string.common_word_cancel, null)

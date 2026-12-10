@@ -2,6 +2,11 @@
 <resources>
     <item name="img_back" type="id" />
     <item name="tag_button_original_visibility" type="id" />
+    <item name="luxe_decorated" type="id" />
+    <item name="luxe_installed" type="id" />
+    <item name="luxe_button_kind" type="id" />
+    <item name="luxe_last_down" type="id" />
+    <item name="luxe_loading" type="id" />
 
     <!-- Ids for design right drawer -->
     <item name="item_library_manager" type="id" />

@@ -273,7 +273,7 @@ public final class WebSettingsUi {
 
         row.setOnClickListener(v -> {
             int checked = selected;
-            new MaterialAlertDialogBuilder(context)
+            new pro.sketchware.ui.LuxeDialogBuilder(context)
                     .setTitle(label)
                     .setSingleChoiceItems(options, checked, (dialog, which) -> {
                         value.setText(options[which]);
@@ -317,7 +317,7 @@ public final class WebSettingsUi {
             EditText input = new EditText(context);
             input.setText(value);
             input.setSingleLine(true);
-            new MaterialAlertDialogBuilder(context)
+            new pro.sketchware.ui.LuxeDialogBuilder(context)
                     .setTitle(label)
                     .setView(input)
                     .setPositiveButton(t("Apply", "تطبيق"), (dialog, which) -> {

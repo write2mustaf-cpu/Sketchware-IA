@@ -1110,7 +1110,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(numericMode ? Helper.getResString(R.string.game_enter_number) : Helper.getResString(R.string.game_enter_text))
                 .setView(container)
                 .setNeutralButton(R.string.ui_use_block, (d, w) ->
@@ -1190,7 +1190,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_or), "opOr");
         addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_not), "opNot");
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_choose_condition_block))
                 .setItems(labels.toArray(new String[0]), (d, which) -> {
                     GameBlockItem chosen = blocks.get(which);
@@ -1248,7 +1248,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             addBlockChoice(labels, blocks, Helper.getResString(R.string.game_block_scene_name), "getSceneName");
         }
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_insert_block))
                 .setItems(labels.toArray(new String[0]), (d, which) ->
                         snapGameBlockIntoMenuSlot(hostBlock, menuItem, blocks.get(which)))
@@ -1382,7 +1382,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
         ExtraMenuBean.setupSearchView(binding.getRoot(), binding.rgContent);
 
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder builder = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(getMenuDialogTitle(menuName))
                 .setView(binding.getRoot())
                 .setPositiveButton(R.string.ui_select, (dialog, which) -> {
@@ -1446,7 +1446,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             }
         });
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(getMenuDialogTitle(menuName))
                 .setView(binding.getRoot())
                 .setPositiveButton(R.string.ui_select, (d, w) -> {
@@ -1497,7 +1497,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
         ExtraMenuBean.setupSearchView(binding.getRoot(), binding.rgContent);
 
-        AlertDialog alertDialog = new MaterialAlertDialogBuilder(this)
+        AlertDialog alertDialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(getMenuDialogTitle(menuName))
                 .setView(binding.getRoot())
                 .setPositiveButton(R.string.ui_select, (dialog, which) -> {
@@ -1528,7 +1528,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
                 true);
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(getMenuDialogTitle(menuName))
                 .setView(binding.getRoot())
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
@@ -1827,7 +1827,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             }
         });
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+        AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_add_variable))
                 .setView(container)
                 .setPositiveButton(R.string.common_word_add, null)
@@ -1876,7 +1876,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
         ExtraMenuBean.setupSearchView(binding.getRoot(), binding.rgContent);
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+        AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_remove_variable))
                 .setView(binding.getRoot())
                 .setPositiveButton(R.string.common_word_remove, null)
@@ -2095,7 +2095,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             }
         });
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+        AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(title)
                 .setView(binding.getRoot())
                 .setPositiveButton(R.string.common_word_save, null)
@@ -2336,7 +2336,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             }
         });
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+        AlertDialog dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_search_blocks) + defs.size() + ")")
                 .setView(container)
                 .setNegativeButton(R.string.common_word_close, null)
@@ -2504,7 +2504,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         tv.setText(text);
         scroll.addView(tv);
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.ui_event_script_summary))
                 .setView(scroll)
                 .setNeutralButton(R.string.common_word_copy, (d, w) -> {

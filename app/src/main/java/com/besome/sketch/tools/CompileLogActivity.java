@@ -246,7 +246,7 @@ public class CompileLogActivity extends BaseAppCompatActivity {
             LinearLayout.LayoutParams.WRAP_CONTENT,
             Gravity.CENTER));
 
-        new MaterialAlertDialogBuilder(this)
+        new pro.sketchware.ui.LuxeDialogBuilder(this)
             .setTitle(Helper.getResString(R.string.compile_log_font_size_title))
             .setView(layout)
             .setPositiveButton(R.string.common_word_save, (dialog, which) -> {
@@ -278,7 +278,7 @@ public class CompileLogActivity extends BaseAppCompatActivity {
         if (titleView != null) titleView.setText(R.string.ai_explain_loading_title);
         if (subtitleView != null) subtitleView.setText(R.string.ai_explain_loading_subtitle);
 
-        var progressDialog = new MaterialAlertDialogBuilder(this)
+        var progressDialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
             .setView(loadingView)
             .setCancelable(false)
             .create();
@@ -337,7 +337,7 @@ public class CompileLogActivity extends BaseAppCompatActivity {
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        var dialog = new MaterialAlertDialogBuilder(this)
+        var dialog = new pro.sketchware.ui.LuxeDialogBuilder(this)
             .setTitle(title)
             .setView(scrollView)
             .setPositiveButton(R.string.common_word_close, null)

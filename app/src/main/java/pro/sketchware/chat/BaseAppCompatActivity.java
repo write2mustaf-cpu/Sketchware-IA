@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import pro.sketchware.utility.theme.ButtonStyleManager;
 import pro.sketchware.utility.theme.ThemeManager;
+import pro.sketchware.ui.LuxeUi;
 
 /**
  * Base activity that keeps the app usable under targetSdk 35 (Android 15),
@@ -45,18 +46,28 @@ public class BaseAppCompatActivity extends AppCompatActivity {
         if (ButtonStyleManager.recreateIfStyleChanged(this)) {
             return;
         }
+        LuxeUi.install(this);
     }
 
     @Override
     public void setContentView(int layoutResID) {
         super.setContentView(layoutResID);
         applyEdgeToEdgePadding();
+        LuxeUi.install(this);
     }
 
     @Override
     public void setContentView(View view) {
         super.setContentView(view);
         applyEdgeToEdgePadding();
+        LuxeUi.install(this);
+    }
+
+    @Override
+    public void setContentView(View view, android.view.ViewGroup.LayoutParams params) {
+        super.setContentView(view, params);
+        applyEdgeToEdgePadding();
+        LuxeUi.install(this);
     }
 
     /**

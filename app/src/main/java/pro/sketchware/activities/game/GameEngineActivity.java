@@ -177,8 +177,11 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                     reloadResourcesAfterManagerReturn());
 
     private final ActivityResultLauncher<Intent> logicEditorLauncher =
-            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result ->
-                    reloadGameProjectAfterLogicReturn());
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == Activity.RESULT_OK) {
+                    reloadGameProjectAfterLogicReturn();
+                }
+            });
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -860,8 +863,8 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         }
 
         invalidateOptionsMenu();
-        gamePropertyPanel.bind(scId, gameProject, currentScene, gameStage, createPropertyActionListener());
-        gamePropertyPanel.updateSelection(gameStage.getSelectedObject());
+        gamePropertyPanel.bind(scId, gameProject, currentScene, gameStage,
+                createPropertyActionListener(), gameStage.getSelectedObject());
 
         gameEventsView.bind(scId, gameProject, currentScene, new GameEventsView.EventActionListener() {
             @Override

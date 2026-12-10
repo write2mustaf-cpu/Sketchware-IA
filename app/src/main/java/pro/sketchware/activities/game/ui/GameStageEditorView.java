@@ -247,7 +247,7 @@ public class GameStageEditorView extends View {
     }
 
     public void bind(String scId, GameProject project, GameScene scene, StageListener listener) {
-        boolean projectChanged = this.project != project || (this.scId != null && !this.scId.equals(scId));
+        boolean projectChanged = this.scId == null || !this.scId.equals(scId);
         this.scId = scId;
         this.project = project;
         this.listener = listener;

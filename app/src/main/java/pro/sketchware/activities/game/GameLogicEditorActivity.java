@@ -2420,7 +2420,9 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
                 }
                 syncCurrentScriptFromPane();
                 saveProjectSafely();
-                setResult(RESULT_OK);
+                if (hasUnsavedChanges) {
+                    setResult(RESULT_OK);
+                }
                 finish();
             }
         });

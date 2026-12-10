@@ -266,11 +266,17 @@ public class GamePropertyPanelView extends LinearLayout {
     }
 
     public void bind(String scId, GameProject project, GameScene scene, GameStageEditorView stageView, PropertyActionListener listener) {
+        bind(scId, project, scene, stageView, listener, selected);
+    }
+
+    public void bind(String scId, GameProject project, GameScene scene, GameStageEditorView stageView,
+                     PropertyActionListener listener, @Nullable GameObjectBean selected) {
         this.scId = scId;
         this.project = project;
         this.scene = scene;
         this.stageView = stageView;
         this.listener = listener;
+        this.selected = selected;
         rebuildContent();
     }
 

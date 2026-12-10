@@ -312,13 +312,14 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
 
     public void refreshProjectsList() {
         // Async work can outlive the view, so never touch binding without checking it.
-        if (!isAdded() || binding == null) {
+        MyprojectsBinding currentBinding = binding;
+        if (!isAdded() || currentBinding == null) {
             return;
         }
 
         // Don't load project list without having permissions
         if (!c()) {
-            if (binding.swipeRefresh.isRefreshing()) binding.swipeRefresh.setRefreshing(false);
+            if (currentBinding.swipeRefresh.isRefreshing()) currentBinding.swipeRefresh.setRefreshing(false);
             Activity activity = getActivity();
             if (activity instanceof MainActivity) {
                 ((MainActivity) activity).s(); // ask for permissions
@@ -339,18 +340,20 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
             DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(previousProjects, loadedProjects));
 
             activity.runOnUiThread(() -> {
-                if (binding == null || projectsAdapter == null || !isAdded()) {
+                MyprojectsBinding uiBinding = binding;
+                ProjectsAdapter adapter = projectsAdapter;
+                if (uiBinding == null || adapter == null || !isAdded()) {
                     return;
                 }
-                if (binding.swipeRefresh.isRefreshing()) binding.swipeRefresh.setRefreshing(false);
-                if (binding.loadingContainer.getVisibility() == View.VISIBLE) {
-                    binding.loadingContainer.setVisibility(View.GONE);
-                    binding.myprojects.setVisibility(View.VISIBLE);
+                if (uiBinding.swipeRefresh.isRefreshing()) uiBinding.swipeRefresh.setRefreshing(false);
+                if (uiBinding.loadingContainer.getVisibility() == View.VISIBLE) {
+                    uiBinding.loadingContainer.setVisibility(View.GONE);
+                    uiBinding.myprojects.setVisibility(View.VISIBLE);
                 }
                 projectsList.clear();
                 projectsList.addAll(loadedProjects);
-                diffResult.dispatchUpdatesTo(projectsAdapter);
-                projectsAdapter.filterData(searchQuery);
+                diffResult.dispatchUpdatesTo(adapter);
+                adapter.filterData(searchQuery);
             });
         });
     }
@@ -364,12 +367,14 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
             HashMap<String, Object> newProject = RecentProjectsRegistry.b(sc_id);
             if (newProject != null) {
                 activity.runOnUiThread(() -> {
-                    if (binding == null || projectsAdapter == null || !isAdded()) {
+                    MyprojectsBinding uiBinding = binding;
+                    ProjectsAdapter adapter = projectsAdapter;
+                    if (uiBinding == null || adapter == null || !isAdded()) {
                         return;
                     }
                     projectsList.add(0, newProject);
-                    projectsAdapter.notifyDataSetChanged();
-                    binding.myprojects.scrollToPosition(0);
+                    adapter.notifyDataSetChanged();
+                    uiBinding.myprojects.scrollToPosition(0);
                 });
             }
         });
@@ -387,12 +392,13 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
                     if (binding == null || projectsAdapter == null || !isAdded()) {
                         return;
                     }
+                    ProjectsAdapter adapter = projectsAdapter;
                     int index = IntStream.range(0, projectsList.size())
                             .filter(i -> projectsList.get(i).get("sc_id").equals(sc_id))
                             .findFirst().orElse(-1);
                     if (index != -1) {
                         projectsList.set(index, updatedProject);
-                        projectsAdapter.notifyDataSetChanged();
+                        adapter.notifyDataSetChanged();
                     }
                 });
             }

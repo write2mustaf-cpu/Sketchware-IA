@@ -195,8 +195,9 @@ public class FileUtil {
             while ((length = fr.read(buff)) > 0) {
                 sb.append(new String(buff, 0, length));
             }
-        } catch (FileNotFoundException ignored) {
-            // The file can disappear between the isFile() check and opening it.
+        } catch (FileNotFoundException e) {
+            // A missing file is expected here, but keep reporting real open failures.
+            if (file.exists()) Diagnostics.storage("read", path, e);
         } catch (IOException e) {
             Diagnostics.storage("read", path, e);
         }

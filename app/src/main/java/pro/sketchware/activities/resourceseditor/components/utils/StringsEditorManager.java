@@ -34,6 +34,11 @@ public class StringsEditorManager {
     public void convertXmlStringsToListMap(final String xmlString, final ArrayList<HashMap<String, Object>> listMap) {
         isDataLoadingFailed = false;
         hasAppNameKey = false;
+        if (xmlString == null || xmlString.trim().isEmpty()) {
+            listMap.clear();
+            notesMap.clear();
+            return;
+        }
         try {
             listMap.clear();
             notesMap.clear(); // Clear notes map at the beginning

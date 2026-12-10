@@ -178,6 +178,11 @@ public class ColorsEditorManager {
 
     public void parseColorsXML(ArrayList<ColorModel> colorList, String colorXml) {
         isDataLoadingFailed = false;
+        if (colorXml == null || colorXml.trim().isEmpty()) {
+            colorList.clear();
+            notesMap.clear();
+            return;
+        }
         ArrayList<String> foundPrimaryColors = new ArrayList<>();
         ArrayList<ColorModel> colorOrderList = new ArrayList<>();
         ArrayList<ColorModel> otherColors = new ArrayList<>();

@@ -68,6 +68,7 @@ public class ArraysEditorManager {
         isDataLoadingFailed = false;
         ArrayList<ArrayModel> arrays = new ArrayList<>();
         notesMap.clear();
+        if (content == null || content.trim().isEmpty()) return arrays;
 
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();

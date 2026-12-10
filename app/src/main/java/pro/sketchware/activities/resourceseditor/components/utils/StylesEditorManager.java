@@ -61,6 +61,7 @@ public class StylesEditorManager {
         isDataLoadingFailed = false;
         ArrayList<StyleModel> styles = new ArrayList<>();
         notesMap.clear();
+        if (content == null || content.trim().isEmpty()) return styles;
 
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();

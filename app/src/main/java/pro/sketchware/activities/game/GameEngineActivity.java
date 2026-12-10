@@ -58,6 +58,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import dev.chrisbanes.insetter.Insetter;
 import mod.agus.jcoderz.editor.manage.permission.ManagePermissionActivity;
@@ -166,6 +167,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     private boolean inspectorVisible = false;
     private boolean undoMenuEnabled = false;
     private boolean redoMenuEnabled = false;
+    private final AtomicBoolean projectDirty = new AtomicBoolean(false);
     private String lastSceneLabel;
     private int currentTab = TAB_DESIGN;
     private View bottomBar;
@@ -1074,13 +1076,14 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             invalidateOptionsMenu();
         }
         refreshSceneLabel();
+        projectDirty.set(true);
         saveHandler.removeCallbacks(pendingSave);
         saveHandler.postDelayed(pendingSave, 350L);
     }
 
     private void saveNow() {
         saveHandler.removeCallbacks(pendingSave);
-        if (projectLoaded && gameProject != null) {
+        if (projectLoaded && gameProject != null && projectDirty.getAndSet(false)) {
             GameProjectRepository.save(scId, gameProject);
         }
     }

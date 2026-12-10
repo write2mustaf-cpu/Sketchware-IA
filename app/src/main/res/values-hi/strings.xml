@@ -5065,7 +5065,7 @@ ACTION_VIEW
     <string name="web_code_import_zip_title">ZIP प्रोजेक्ट से शुरू करें</string>
     <string name="web_code_import_zip_hint">मौजूदा साइट आयात करें। संग्रह HTML, CSS और JS फ़ील्ड को बदल देगा।</string>
     <string name="web_code_import_zip_button">ZIP चुनें</string>
-    <string name="web_code_import_zip_selected">चयनित: %1$s</string>
+    <string name="web_code_import_zip_selected">चयनित: %1$s (हटाने के लिए टैप करें)</string>
     <string name="web_code_import_zip_empty">संग्रह में कोई HTML पृष्ठ नहीं है</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>

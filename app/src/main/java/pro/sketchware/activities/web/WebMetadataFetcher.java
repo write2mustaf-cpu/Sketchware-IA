@@ -32,6 +32,9 @@ public final class WebMetadataFetcher {
             Pattern.compile("(?is)\\bhref\\s*=\\s*([\"'])(.*?)\\1");
     private static final Pattern REL_ATTRIBUTE =
             Pattern.compile("(?is)\\brel\\s*=\\s*([\"'])(.*?)\\1");
+    private static final Pattern SIZE_ATTRIBUTE =
+            Pattern.compile("(?is)\\bsizes\\s*=\\s*([\"'])(.*?)\\1");
+    private static final Pattern SIZE_VALUE = Pattern.compile("(\\d+)");
     private static final Pattern NUMERIC_ENTITY = Pattern.compile("&#(x?[0-9a-fA-F]+);");
 
     private WebMetadataFetcher() {
@@ -129,6 +132,8 @@ public final class WebMetadataFetcher {
         if (html == null || html.isEmpty()) {
             return "";
         }
+        String best = "";
+        int bestScore = -1;
         Matcher tags = LINK_TAG.matcher(html);
         while (tags.find()) {
             String tag = tags.group();
@@ -137,14 +142,36 @@ public final class WebMetadataFetcher {
                 continue;
             }
             Matcher href = HREF_ATTRIBUTE.matcher(tag);
-            if (href.find()) {
-                String resolved = resolve(baseUrl, decodeEntities(href.group(2)).trim());
-                if (!resolved.isEmpty()) {
-                    return resolved;
+            if (!href.find()) {
+                continue;
+            }
+            String resolved = resolve(baseUrl, decodeEntities(href.group(2)).trim());
+            if (resolved.isEmpty()) {
+                continue;
+            }
+            int score = 1;
+            String relation = rel.group(2).toLowerCase(Locale.ROOT);
+            if (relation.contains("apple-touch-icon")) {
+                score += 1000;
+            }
+            Matcher sizes = SIZE_ATTRIBUTE.matcher(tag);
+            if (sizes.find()) {
+                Matcher value = SIZE_VALUE.matcher(sizes.group(2));
+                int largest = 0;
+                while (value.find()) {
+                    try {
+                        largest = Math.max(largest, Integer.parseInt(value.group(1)));
+                    } catch (NumberFormatException ignored) {
+                    }
                 }
+                score += Math.min(largest, 1024);
+            }
+            if (score > bestScore) {
+                best = resolved;
+                bestScore = score;
             }
         }
-        return resolve(baseUrl, "/favicon.ico");
+        return best.isEmpty() ? resolve(baseUrl, "/favicon.ico") : best;
     }
 
     private static String resolve(String baseUrl, String href) {

@@ -27,6 +27,20 @@ public class WebMetadataFetcherTest {
     }
 
     @Test
+    public void extractIconPrefersAppleTouchAndLargerSizes() {
+        String html = "<link rel=\"icon\" href=\"/small.png\" sizes=\"32x32\">"
+                + "<link rel=\"apple-touch-icon\" href=\"/touch.png\">"
+                + "<link rel=\"icon\" href=\"/large.png\" sizes=\"192x192\">";
+        assertEquals("https://example.com/touch.png",
+                WebMetadataFetcher.extractIcon(html, "https://example.com/page"));
+        assertEquals("https://example.com/large.png",
+                WebMetadataFetcher.extractIcon(
+                        "<link rel=\"icon\" href=\"/small.png\" sizes=\"32x32\">"
+                                + "<link rel=\"icon\" href=\"/large.png\" sizes=\"192x192\">",
+                        "https://example.com/page"));
+    }
+
+    @Test
     public void extractIconFallsBackToFavicon() {
         assertEquals("https://example.com/favicon.ico",
                 WebMetadataFetcher.extractIcon("<html></html>", "https://example.com/page"));

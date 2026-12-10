@@ -54,10 +54,12 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
     private MaterialButton btnCreate;
     private MaterialButton btnBuild;
     private MaterialButton btnImportZip;
+    private MaterialButton btnPreviewCode;
     private com.google.android.material.progressindicator.CircularProgressIndicator createProgress;
     private TextView tvZipName;
     private Uri zipUri;
     private volatile String iconPath;
+    private boolean creating;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -79,12 +81,15 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
         btnCreate = findViewById(R.id.btn_create);
         btnBuild = findViewById(R.id.btn_build);
         btnImportZip = findViewById(R.id.btn_import_zip);
+        btnPreviewCode = findViewById(R.id.btn_preview_code);
         createProgress = findViewById(R.id.create_progress);
         tvZipName = findViewById(R.id.tv_zip_name);
 
         findViewById(R.id.btn_pick_icon).setOnClickListener(v -> iconPicker.launch("image/*"));
         btnImportZip.setOnClickListener(v -> zipPicker.launch(
                 new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"}));
+        btnPreviewCode.setOnClickListener(v -> previewCode());
+        tvZipName.setOnClickListener(v -> clearZip());
         btnCreate.setOnClickListener(v -> create(false));
         btnBuild.setOnClickListener(v -> create(true));
     }
@@ -98,6 +103,18 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
         tvZipName.setText(getString(R.string.web_code_import_zip_selected, name));
         tvZipName.setVisibility(android.view.View.VISIBLE);
         setCodeFieldsEnabled(false);
+        btnPreviewCode.setEnabled(false);
+    }
+
+    private void clearZip() {
+        if (creating) {
+            return;
+        }
+        zipUri = null;
+        tvZipName.setText("");
+        tvZipName.setVisibility(android.view.View.GONE);
+        setCodeFieldsEnabled(true);
+        btnPreviewCode.setEnabled(true);
     }
 
     private void setCodeFieldsEnabled(boolean enabled) {
@@ -121,6 +138,59 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
         }
         String last = uri.getLastPathSegment();
         return last == null || last.trim().isEmpty() ? "project.zip" : last;
+    }
+
+    private void previewCode() {
+        if (zipUri != null) {
+            return;
+        }
+        String name = text(etName);
+        String html = raw(etHtml);
+        if (html.trim().isEmpty()) {
+            html = previewStarterHtml(name.isEmpty()
+                    ? getString(R.string.web_preview_title) : name);
+        }
+        String preview = injectPreviewAssets(html, raw(etCss), raw(etJs));
+        try {
+            File target = new File(getCacheDir(), "web_code_preview.html");
+            try (java.io.FileWriter writer = new java.io.FileWriter(target, false)) {
+                writer.write(preview);
+            }
+            WebPreviewActivity.startUrl(this, Uri.fromFile(target).toString(), name);
+        } catch (Exception e) {
+            new MaterialAlertDialogBuilder(this)
+                    .setMessage(e.getMessage() == null ? e.toString() : e.getMessage())
+                    .setPositiveButton(R.string.web_done, null)
+                    .show();
+        }
+    }
+
+    private static String previewStarterHtml(String title) {
+        String safe = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        return "<!DOCTYPE html>\n<html lang=\"ar\">\n<head>\n"
+                + "  <meta charset=\"utf-8\">\n"
+                + "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+                + "  <title>" + safe + "</title>\n"
+                + "</head>\n<body>\n  <h1>" + safe + "</h1>\n</body>\n</html>\n";
+    }
+
+    private static String injectPreviewAssets(String html, String css, String js) {
+        String result = html;
+        if (!css.trim().isEmpty()) {
+            String style = "<style>" + css + "</style>";
+            int head = result.toLowerCase(java.util.Locale.ROOT).indexOf("</head>");
+            result = head >= 0
+                    ? result.substring(0, head) + style + result.substring(head)
+                    : style + result;
+        }
+        if (!js.trim().isEmpty()) {
+            String script = "<script>" + js + "</script>";
+            int body = result.toLowerCase(java.util.Locale.ROOT).lastIndexOf("</body>");
+            result = body >= 0
+                    ? result.substring(0, body) + script + result.substring(body)
+                    : result + script;
+        }
+        return result;
     }
 
     private void create(boolean build) {
@@ -234,9 +304,12 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
     }
 
     private void setCreating(boolean creating) {
+        this.creating = creating;
         btnCreate.setEnabled(!creating);
         btnBuild.setEnabled(!creating);
         btnImportZip.setEnabled(!creating);
+        btnPreviewCode.setEnabled(!creating && zipUri == null);
+        tvZipName.setEnabled(!creating);
         createProgress.setVisibility(creating ? android.view.View.VISIBLE : android.view.View.GONE);
         btnCreate.setText(creating ? R.string.web_editor_creating : R.string.web_editor_create_open_short);
     }

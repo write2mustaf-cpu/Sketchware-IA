@@ -5210,7 +5210,7 @@ ACTION_VIEW
     <string name="web_code_import_zip_title">البدء من مشروع ZIP</string>
     <string name="web_code_import_zip_hint">استورد موقعًا جاهزًا. يستبدل الأرشيف حقول HTML وCSS وJS.</string>
     <string name="web_code_import_zip_button">اختيار ZIP</string>
-    <string name="web_code_import_zip_selected">المحدد: %1$s</string>
+    <string name="web_code_import_zip_selected">المحدد: %1$s (اضغط للإزالة)</string>
     <string name="web_code_import_zip_empty">الأرشيف لا يحتوي على صفحة HTML</string>
 
     <string name="diagnostics_title">سجل التشخيص</string>

@@ -5032,7 +5032,7 @@ ACTION_VIEW
     <string name="web_code_import_zip_title">从 ZIP 项目开始</string>
     <string name="web_code_import_zip_hint">导入现有网站。压缩包将替换 HTML、CSS 和 JS 字段。</string>
     <string name="web_code_import_zip_button">选择 ZIP</string>
-    <string name="web_code_import_zip_selected">已选择：%1$s</string>
+    <string name="web_code_import_zip_selected">已选择：%1$s（点按移除）</string>
     <string name="web_code_import_zip_empty">压缩包中没有 HTML 页面</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>

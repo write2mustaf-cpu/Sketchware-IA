@@ -9,6 +9,8 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -425,9 +427,12 @@ public final class GameProjectRepository {
         if (tmp.renameTo(file)) {
             return true;
         }
-        // Fallback for Windows / filesystems where renameTo fails over an existing target
-        if (file.exists() && file.delete() && tmp.renameTo(file)) {
+        // Fallback for filesystems where renameTo fails over an existing target. Never delete
+        // the original before the replacement is in place; the .bak copy is the last resort.
+        try {
+            Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
             return true;
+        } catch (IOException | UnsupportedOperationException ignored) {
         }
         try (FileOutputStream fos = new FileOutputStream(file, false)) {
             fos.write(bytes);

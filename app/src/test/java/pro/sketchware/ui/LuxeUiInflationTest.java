@@ -26,6 +26,7 @@ public class LuxeUiInflationTest {
         AppCompatActivity activity = Robolectric.buildActivity(AppCompatActivity.class).setup().get();
         activity.setTheme(R.style.Theme_SketchwarePro);
         int[] layouts = {
+                R.layout.activity_splash,
                 R.layout.main,
                 R.layout.myprojects,
                 R.layout.myprojects_item,

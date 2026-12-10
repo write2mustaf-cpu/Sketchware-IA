@@ -177,6 +177,9 @@ public class GameStageEditorView extends View {
     private final RectF trashRect = new RectF();
     private final RectF eventChipRect = new RectF();
     private final Path tempPath = new Path();
+    private final HashMap<Long, DashPathEffect> zoomDashEffects = new HashMap<>();
+    private final HashMap<Long, DashPathEffect> screenDashEffects = new HashMap<>();
+    private float zoomDashScale = Float.NaN;
     private boolean eventChipVisible = false;
 
     private int colorPrimary;
@@ -214,7 +217,7 @@ public class GameStageEditorView extends View {
         strokePaint.setStyle(Paint.Style.STROKE);
 
         dashedPaint.setStyle(Paint.Style.STROKE);
-        dashedPaint.setPathEffect(new DashPathEffect(new float[]{10f, 8f}, 0f));
+        dashedPaint.setPathEffect(screenDash(10f, 8f));
 
         textPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         textPaint.setTextSize(12f * density);
@@ -568,7 +571,6 @@ public class GameStageEditorView extends View {
     }
 
     @Override
-    @SuppressLint("DrawAllocation") // dash intervals scale with zoom, so effects are regenerated when needed
     protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
 
@@ -634,7 +636,7 @@ public class GameStageEditorView extends View {
         if (worldW > virtualW || worldH > virtualH) {
             dashedPaint.setColor(0xBB38BDF8);
             dashedPaint.setStrokeWidth(Math.max(1.2f, 2f / zoom));
-            dashedPaint.setPathEffect(new DashPathEffect(new float[]{14f / zoom, 8f / zoom}, 0f));
+            dashedPaint.setPathEffect(zoomDash(14f, 8f));
             tempRect.set(0f, 0f, virtualW, virtualH);
             canvas.drawRect(tempRect, dashedPaint);
             drawBadgeLabel(canvas, 8f, 8f, "CAMERA " + virtualW + "x" + virtualH, 0xCC0284C7);
@@ -650,7 +652,7 @@ public class GameStageEditorView extends View {
         if (layerFilter == LAYER_HUD_ONLY) {
             dashedPaint.setColor(0x9938BDF8);
             dashedPaint.setStrokeWidth(Math.max(1f, 1.5f / zoom));
-            dashedPaint.setPathEffect(new DashPathEffect(new float[]{12f / zoom, 8f / zoom}, 0f));
+            dashedPaint.setPathEffect(zoomDash(12f, 8f));
             tempRect.set(16f, 16f, Math.max(16f, virtualW - 16f), Math.max(16f, virtualH - 16f));
             canvas.drawRect(tempRect, dashedPaint);
         }
@@ -677,6 +679,35 @@ public class GameStageEditorView extends View {
         drawStatusOverlay(canvas, virtualW, virtualH);
     }
 
+    private DashPathEffect zoomDash(float on, float off) {
+        if (zoom != zoomDashScale) {
+            zoomDashScale = zoom;
+            zoomDashEffects.clear();
+        }
+        long key = dashKey(on, off);
+        DashPathEffect effect = zoomDashEffects.get(key);
+        if (effect == null) {
+            effect = new DashPathEffect(new float[]{on / zoom, off / zoom}, 0f);
+            zoomDashEffects.put(key, effect);
+        }
+        return effect;
+    }
+
+    private DashPathEffect screenDash(float on, float off) {
+        long key = dashKey(on, off);
+        DashPathEffect effect = screenDashEffects.get(key);
+        if (effect == null) {
+            effect = new DashPathEffect(new float[]{on, off}, 0f);
+            screenDashEffects.put(key, effect);
+        }
+        return effect;
+    }
+
+    private static long dashKey(float on, float off) {
+        return ((long) Float.floatToIntBits(on) << 32)
+                | (Float.floatToIntBits(off) & 0xffffffffL);
+    }
+
     private void drawStageGrid(Canvas canvas, int virtualW, int virtualH, int bgColor) {
         float step = snapToGrid ? VISUAL_GRID_PX : 64f;
         strokePaint.setStrokeWidth(Math.max(0.5f, 1f / zoom));
@@ -695,7 +726,6 @@ public class GameStageEditorView extends View {
         }
     }
 
-    @SuppressLint("DrawAllocation") // dash intervals scale with zoom, so effects are regenerated when needed
     private void drawGameObject(Canvas canvas, GameObjectBean obj) {
         float w = Math.max(MIN_OBJECT_SIZE, obj.width);
         float h = Math.max(MIN_OBJECT_SIZE, obj.height);
@@ -733,7 +763,7 @@ public class GameStageEditorView extends View {
         if (!obj.visible) {
             dashedPaint.setColor(0xCC94A3B8);
             dashedPaint.setStrokeWidth(Math.max(1f, 1.5f / zoom));
-            dashedPaint.setPathEffect(new DashPathEffect(new float[]{8f / zoom, 6f / zoom}, 0f));
+            dashedPaint.setPathEffect(zoomDash(8f, 6f));
             canvas.drawRect(local, dashedPaint);
             drawBadgeLabel(canvas, local.left + 4f, local.bottom - 18f, "HIDDEN", 0xCC334155);
         }
@@ -742,7 +772,7 @@ public class GameStageEditorView extends View {
         if (isHudObject(obj)) {
             dashedPaint.setColor(0xDD38BDF8);
             dashedPaint.setStrokeWidth(Math.max(1f, 1.5f / zoom));
-            dashedPaint.setPathEffect(new DashPathEffect(new float[]{8f / zoom, 5f / zoom}, 0f));
+            dashedPaint.setPathEffect(zoomDash(8f, 5f));
             canvas.drawRoundRect(local, 6f, 6f, dashedPaint);
             drawBadgeLabel(canvas, local.left + 4f, local.top + 4f, "HUD", 0xCC0284C7);
         }
@@ -765,7 +795,7 @@ public class GameStageEditorView extends View {
         if (GameObjectBean.TYPE_MOVING_PLATFORM.equals(type) && (obj.moveX != 0f || obj.moveY != 0f)) {
             dashedPaint.setColor(applyAlpha(0xFF38BDF8, 220));
             dashedPaint.setStrokeWidth(Math.max(1.5f, 2f / zoom));
-            dashedPaint.setPathEffect(new DashPathEffect(new float[]{8f / zoom, 6f / zoom}, 0f));
+            dashedPaint.setPathEffect(zoomDash(8f, 6f));
             canvas.drawLine(cx, cy, cx + obj.moveX, cy + obj.moveY, dashedPaint);
             fillPaint.setColor(applyAlpha(0xFF38BDF8, 220));
             canvas.drawCircle(cx + obj.moveX, cy + obj.moveY, Math.max(5f, 6f / zoom), fillPaint);
@@ -783,14 +813,14 @@ public class GameStageEditorView extends View {
                 canvas.drawRect(local, fillPaint);
                 dashedPaint.setColor(applyAlpha(0xFF94A3B8, Math.min(200, alpha255)));
                 dashedPaint.setStrokeWidth(Math.max(1f, 1.5f / zoom));
-                dashedPaint.setPathEffect(new DashPathEffect(new float[]{12f, 8f}, 0f));
+                dashedPaint.setPathEffect(screenDash(12f, 8f));
                 canvas.drawRect(local, dashedPaint);
                 drawCenteredLabel(canvas, "TILED / PARALLAX BG", 0f, 0f, applyAlpha(0xFFE2E8F0, alpha255), 14f);
             }
             case GameObjectBean.TYPE_WORLD_TEXT -> {
                 dashedPaint.setColor(applyAlpha(0xFF38BDF8, Math.min(170, alpha255)));
                 dashedPaint.setStrokeWidth(Math.max(1f, 1.2f / zoom));
-                dashedPaint.setPathEffect(new DashPathEffect(new float[]{6f, 6f}, 0f));
+                dashedPaint.setPathEffect(screenDash(6f, 6f));
                 canvas.drawRect(local, dashedPaint);
                 String label = (obj.text != null && !obj.text.isEmpty()) ? obj.text : (obj.name != null ? obj.name : "Text");
                 int txtCol = obj.color != 0 ? applyAlpha(obj.color, alpha255) : applyAlpha(0xFFFFFFFF, alpha255);
@@ -833,7 +863,7 @@ public class GameStageEditorView extends View {
                 canvas.drawRoundRect(tempRect, 4f, 4f, fillPaint);
                 dashedPaint.setColor(applyAlpha(0xFFFFFFFF, Math.min(180, alpha255)));
                 dashedPaint.setStrokeWidth(Math.max(1f, 1.4f / zoom));
-                dashedPaint.setPathEffect(new DashPathEffect(new float[]{6f, 5f}, 0f));
+                dashedPaint.setPathEffect(screenDash(6f, 5f));
                 canvas.drawLine(local.left, local.bottom, local.right, local.bottom, dashedPaint);
             }
             case GameObjectBean.TYPE_PHYSICS_BOX -> {
@@ -860,7 +890,7 @@ public class GameStageEditorView extends View {
                 canvas.drawRect(local, fillPaint);
                 dashedPaint.setColor(applyAlpha(baseColor, alpha255));
                 dashedPaint.setStrokeWidth(Math.max(1f, 2f / zoom));
-                dashedPaint.setPathEffect(new DashPathEffect(new float[]{10f, 6f}, 0f));
+                dashedPaint.setPathEffect(screenDash(10f, 6f));
                 canvas.drawRect(local, dashedPaint);
                 drawCenteredLabel(canvas, "TRIGGER", 0f, 0f, applyAlpha(0xFFFFFFFF, alpha255), 11f);
             }
@@ -885,7 +915,7 @@ public class GameStageEditorView extends View {
                 canvas.drawRect(local, fillPaint);
                 dashedPaint.setColor(applyAlpha(0xFFEF4444, alpha255));
                 dashedPaint.setStrokeWidth(Math.max(1.5f, 2f / zoom));
-                dashedPaint.setPathEffect(new DashPathEffect(new float[]{12f, 6f}, 0f));
+                dashedPaint.setPathEffect(screenDash(12f, 6f));
                 canvas.drawRect(local, dashedPaint);
                 drawCenteredLabel(canvas, "DEATH ZONE / VOID", 0f, 0f, applyAlpha(0xFFFCA5A5, alpha255), 12f);
             }
@@ -922,7 +952,7 @@ public class GameStageEditorView extends View {
                 canvas.drawRoundRect(local, 10f, 10f, fillPaint);
                 dashedPaint.setColor(applyAlpha(baseColor, alpha255));
                 dashedPaint.setStrokeWidth(Math.max(1.5f, 2f / zoom));
-                dashedPaint.setPathEffect(new DashPathEffect(new float[]{10f, 6f}, 0f));
+                dashedPaint.setPathEffect(screenDash(10f, 6f));
                 canvas.drawRoundRect(local, 10f, 10f, dashedPaint);
                 String lbl = (obj.prefabName != null && !obj.prefabName.isEmpty())
                         ? "SPAWN: " + obj.prefabName : "SPAWNER";
@@ -973,7 +1003,7 @@ public class GameStageEditorView extends View {
             case GameObjectBean.TYPE_HUD_TEXT -> {
                 dashedPaint.setColor(applyAlpha(0xFF94A3B8, Math.min(160, alpha255)));
                 dashedPaint.setStrokeWidth(Math.max(1f, 1.2f / zoom));
-                dashedPaint.setPathEffect(new DashPathEffect(new float[]{6f, 6f}, 0f));
+                dashedPaint.setPathEffect(screenDash(6f, 6f));
                 canvas.drawRect(local, dashedPaint);
                 String label = (obj.text != null && !obj.text.isEmpty()) ? obj.text : (obj.name != null ? obj.name : "Text");
                 int txtCol = obj.color != 0 ? applyAlpha(obj.color, alpha255) : applyAlpha(0xFFFFFFFF, alpha255);
@@ -1023,7 +1053,7 @@ public class GameStageEditorView extends View {
                 canvas.drawRect(local, fillPaint);
                 dashedPaint.setColor(applyAlpha(baseColor, alpha255));
                 dashedPaint.setStrokeWidth(Math.max(1.2f, 1.8f / zoom));
-                dashedPaint.setPathEffect(new DashPathEffect(new float[]{12f, 8f}, 0f));
+                dashedPaint.setPathEffect(screenDash(12f, 8f));
                 canvas.drawRect(local, dashedPaint);
                 String tLabel = (obj.actionKey != null && !obj.actionKey.isEmpty()) ? "TOUCH: " + obj.actionKey : "TOUCH AREA";
                 drawCenteredLabel(canvas, tLabel, 0f, 0f, applyAlpha(0xFFBAE6FD, alpha255), 13f);
@@ -1095,7 +1125,7 @@ public class GameStageEditorView extends View {
         canvas.drawRoundRect(tempRect, 8f, 8f, fillPaint);
         dashedPaint.setColor(colorPrimary);
         dashedPaint.setStrokeWidth(Math.max(1.5f, 2.5f / zoom));
-        dashedPaint.setPathEffect(new DashPathEffect(new float[]{10f / zoom, 6f / zoom}, 0f));
+        dashedPaint.setPathEffect(zoomDash(10f, 6f));
         canvas.drawRoundRect(tempRect, 8f, 8f, dashedPaint);
 
         // Crosshair

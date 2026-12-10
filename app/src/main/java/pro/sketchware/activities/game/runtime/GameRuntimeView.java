@@ -145,6 +145,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     private final RectF tempRect = new RectF();
     private final ArrayList<RuntimeObject> drawWorldScratch = new ArrayList<>();
     private final ArrayList<RuntimeObject> drawHudScratch = new ArrayList<>();
+    private final ArrayList<RuntimeObject> lightScratch = new ArrayList<>();
     private float worldCullLeft;
     private float worldCullTop;
     private float worldCullRight;
@@ -3872,18 +3873,28 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             return;
         }
         float darkAlpha = clamp(currentScene.ambientDarkness, 0f, 0.96f);
-        int saveId = canvas.saveLayer(left, top, right, bottom, null);
+        lightScratch.clear();
+        for (RuntimeObject obj : world) {
+            if (!obj.destroyed && obj.bean.visible && obj.bean.alpha > 0f
+                    && GameObjectBean.TYPE_LIGHT_2D.equals(obj.bean.type)
+                    && isWorldObjectVisible(obj)) {
+                lightScratch.add(obj);
+            }
+        }
+
         fillPaint.setStyle(Paint.Style.FILL);
         fillPaint.setColor(Color.argb(Math.round(darkAlpha * 255f), 0, 0, 0));
+        if (lightScratch.isEmpty()) {
+            canvas.drawRect(left, top, right, bottom, fillPaint);
+            fillPaint.setAlpha(255);
+            return;
+        }
+
+        int saveId = canvas.saveLayer(left, top, right, bottom, null);
         canvas.drawRect(left, top, right, bottom, fillPaint);
 
         lightCutPaint.setXfermode(dstOutXfermode);
-        for (RuntimeObject obj : world) {
-            if (obj.destroyed || !obj.bean.visible || obj.bean.alpha <= 0f
-                    || !GameObjectBean.TYPE_LIGHT_2D.equals(obj.bean.type)
-                    || !isWorldObjectVisible(obj)) {
-                continue;
-            }
+        for (RuntimeObject obj : lightScratch) {
             float cx = obj.bean.x + obj.bean.width * 0.5f;
             float cy = obj.bean.y + obj.bean.height * 0.5f;
             float radius = Math.max(24f, Math.max(obj.bean.width, obj.bean.height) * 0.5f);
@@ -3909,18 +3920,12 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         canvas.restoreToCount(saveId);
 
         // Subtle warm/colored glow halo for lights
-        for (RuntimeObject obj : world) {
-            if (obj.destroyed || !obj.bean.visible || obj.bean.alpha <= 0f
-                    || !GameObjectBean.TYPE_LIGHT_2D.equals(obj.bean.type)
-                    || !isWorldObjectVisible(obj)) {
-                continue;
-            }
+        for (RuntimeObject obj : lightScratch) {
             float cx = obj.bean.x + obj.bean.width * 0.5f;
             float cy = obj.bean.y + obj.bean.height * 0.5f;
             float radius = Math.max(24f, Math.max(obj.bean.width, obj.bean.height) * 0.5f);
             int c = obj.bean.color;
             int tintAlpha = Math.round(clamp(obj.bean.alpha, 0f, 1f) * 52f);
-            fillPaint.setStyle(Paint.Style.FILL);
             if (obj.lightGlowShader == null || obj.lightGlowCx != cx || obj.lightGlowCy != cy
                     || obj.lightGlowRadius != radius || obj.lightGlowAlpha != tintAlpha
                     || obj.lightGlowColor != c) {

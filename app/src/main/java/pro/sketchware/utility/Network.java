@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -22,15 +23,22 @@ import pro.sketchware.diagnostics.Diagnostics;
 
 public class Network {
 
+    private static final OkHttpClient SHARED_CLIENT = new OkHttpClient.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(20, TimeUnit.SECONDS)
+            .callTimeout(30, TimeUnit.SECONDS)
+            .build();
+
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+
     private final OkHttpClient client;
 
     public Network() {
-        client = new OkHttpClient();
+        client = SHARED_CLIENT;
     }
 
     public static void runOnUiThread(Runnable runnable) {
-        Handler mainHandler = new Handler(Looper.getMainLooper());
-        mainHandler.post(runnable);
+        MAIN.post(runnable);
     }
 
     public void request(String method, String url, Map<String, String> headers, String body, Map<String, String> formData, ResponseHandler handler) {

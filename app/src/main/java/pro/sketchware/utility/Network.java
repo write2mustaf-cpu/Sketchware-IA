@@ -18,6 +18,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import okhttp3.ResponseBody;
 
 import pro.sketchware.diagnostics.Diagnostics;
 
@@ -75,14 +76,15 @@ public class Network {
 
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) {
-                try {
+                try (Response resp = response) {
                     long duration = SystemClock.elapsedRealtime() - startedAt;
-                    if (!response.isSuccessful()) {
-                        Diagnostics.network(method, url, response.code(), duration, null);
+                    if (!resp.isSuccessful()) {
+                        Diagnostics.network(method, url, resp.code(), duration, null);
                     } else if (duration > 3000L) {
-                        Diagnostics.network(method, url, response.code(), duration, null);
+                        Diagnostics.network(method, url, resp.code(), duration, null);
                     }
-                    String responseBody = response.body() != null ? response.body().string() : null;
+                    ResponseBody body = resp.body();
+                    String responseBody = body != null ? body.string() : null;
                     runOnUiThread(() -> handler.handleResponse(responseBody));
                 } catch (IOException e) {
                     Diagnostics.network(method, url, response.code(),

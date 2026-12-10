@@ -85,6 +85,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     private final HashMap<String, String> variables = new HashMap<>();
     private final ArrayList<ScriptFiber> activeFibers = new ArrayList<>();
     private final ArrayList<Particle> particles = new ArrayList<>();
+    private final ArrayList<Particle> particlePool = new ArrayList<>();
     private final ArrayList<PendingEvent> pendingEvents = new ArrayList<>();
     private String pendingSceneLoadId = null;
     private boolean pendingSceneRestart = false;
@@ -449,6 +450,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
         activeFibers.clear();
         particles.clear();
+        particlePool.clear();
         pendingEvents.clear();
         pendingSceneLoadId = null;
         pendingSceneRestart = false;
@@ -1615,20 +1617,40 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 p.x += p.vx * dt;
                 p.y += p.vy * dt;
                 p.vy += 260f * dt;
+            } else {
+                int last = particles.size() - 1;
+                if (i != last) {
+                    particles.set(i, particles.get(last));
+                }
+                particles.remove(last);
+                if (particlePool.size() < MAX_PARTICLES) {
+                    particlePool.add(p);
+                }
             }
         }
-        particles.removeIf(p -> p.life <= 0f);
+    }
+
+    private Particle obtainParticle() {
+        int poolSize = particlePool.size();
+        if (poolSize > 0) {
+            return particlePool.remove(poolSize - 1);
+        }
+        if (particles.size() >= MAX_PARTICLES) {
+            int last = particles.size() - 1;
+            Particle p = particles.get(0);
+            particles.set(0, particles.get(last));
+            particles.remove(last);
+            return p;
+        }
+        return new Particle();
     }
 
     private void emitParticleBurst(float cx, float cy, int color, int count) {
         int clampedCount = Math.max(1, Math.min(80, count));
         for (int i = 0; i < clampedCount; i++) {
-            if (particles.size() >= MAX_PARTICLES) {
-                particles.remove(0);
-            }
             float angle = random.nextFloat() * (float) (Math.PI * 2.0);
             float speed = 60f + random.nextFloat() * 200f;
-            Particle p = new Particle();
+            Particle p = obtainParticle();
             p.x = cx;
             p.y = cy;
             p.vx = (float) Math.cos(angle) * speed;

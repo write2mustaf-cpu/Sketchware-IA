@@ -331,11 +331,12 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
             return;
         }
 
+        List<HashMap<String, Object>> previousProjects = new ArrayList<>(projectsList);
         executorService.execute(() -> {
             List<HashMap<String, Object>> loadedProjects = RecentProjectsRegistry.a();
             loadedProjects.sort(new ProjectComparator(preference.d("sortBy"), preference.a("pinnedProject", "-1")));
 
-            DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(projectsList, loadedProjects));
+            DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(previousProjects, loadedProjects));
 
             activity.runOnUiThread(() -> {
                 if (binding == null || projectsAdapter == null || !isAdded()) {
@@ -382,15 +383,18 @@ public class ProjectsFragment extends StoragePermissionFragment implements pro.s
         executorService.execute(() -> {
             HashMap<String, Object> updatedProject = RecentProjectsRegistry.b(sc_id);
             if (updatedProject != null) {
-                int index = IntStream.range(0, projectsList.size()).filter(i -> projectsList.get(i).get("sc_id").equals(sc_id)).findFirst().orElse(-1);
-                if (index != -1) {
-                    projectsList.set(index, updatedProject);
-                    activity.runOnUiThread(() -> {
-                        if (projectsAdapter != null && isAdded()) {
-                            projectsAdapter.notifyDataSetChanged();
-                        }
-                    });
-                }
+                activity.runOnUiThread(() -> {
+                    if (binding == null || projectsAdapter == null || !isAdded()) {
+                        return;
+                    }
+                    int index = IntStream.range(0, projectsList.size())
+                            .filter(i -> projectsList.get(i).get("sc_id").equals(sc_id))
+                            .findFirst().orElse(-1);
+                    if (index != -1) {
+                        projectsList.set(index, updatedProject);
+                        projectsAdapter.notifyDataSetChanged();
+                    }
+                });
             }
         });
     }

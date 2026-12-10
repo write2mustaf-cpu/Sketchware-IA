@@ -3,6 +3,8 @@ package pro.sketchware.activities.web;
 import android.content.Context;
 import android.net.Uri;
 
+import androidx.documentfile.provider.DocumentFile;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -371,6 +373,121 @@ public class WebProjectStore {
             }
         }
         return false;
+    }
+
+    /** Checks a selected folder before creating a project. */
+    public static boolean folderContainsHtml(Context context, Uri uri) throws IOException {
+        DocumentFile root = treeRoot(context, uri);
+        return folderContainsHtml(root, 0);
+    }
+
+    private static boolean folderContainsHtml(DocumentFile directory, int depth) {
+        if (depth > 32) {
+            return false;
+        }
+        DocumentFile[] children;
+        try {
+            children = directory.listFiles();
+        } catch (RuntimeException e) {
+            return false;
+        }
+        for (DocumentFile child : children) {
+            String name = child.getName();
+            if (!isSafeDocumentName(name)) {
+                continue;
+            }
+            if (child.isDirectory()) {
+                if (folderContainsHtml(child, depth + 1)) {
+                    return true;
+                }
+            } else if (child.isFile()
+                    && (name.toLowerCase(Locale.ROOT).endsWith(".html")
+                    || name.toLowerCase(Locale.ROOT).endsWith(".htm"))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Copies a selected folder tree into the project's {@code www} directory. */
+    public static int importFolder(Context context, String scId, Uri uri) throws IOException {
+        DocumentFile root = treeRoot(context, uri);
+        File targetRoot = new File(WebProjectConfig.wwwDir(scId));
+        if (!targetRoot.exists() && !targetRoot.mkdirs()) {
+            throw new IOException("Could not create " + targetRoot.getAbsolutePath());
+        }
+        return copyFolder(context, root, targetRoot, 0);
+    }
+
+    private static int copyFolder(Context context, DocumentFile directory, File target,
+                                  int depth) throws IOException {
+        if (depth > 32) {
+            throw new IOException("Folder nesting is too deep");
+        }
+        DocumentFile[] children;
+        try {
+            children = directory.listFiles();
+        } catch (RuntimeException e) {
+            throw new IOException("Cannot read " + directory.getUri(), e);
+        }
+        int copied = 0;
+        String parentPath = target.getCanonicalPath();
+        for (DocumentFile child : children) {
+            String name = child.getName();
+            if (!isSafeDocumentName(name)) {
+                continue;
+            }
+            File destination = new File(target, name);
+            String destinationPath = destination.getCanonicalPath();
+            if (!destinationPath.startsWith(parentPath + File.separator)) {
+                continue;
+            }
+            if (child.isDirectory()) {
+                FileUtil.makeDir(destinationPath);
+                copied += copyFolder(context, child, destination, depth + 1);
+            } else if (child.isFile()) {
+                File parent = destination.getParentFile();
+                if (parent != null) {
+                    FileUtil.makeDir(parent.getAbsolutePath());
+                }
+                copyDocument(context, child, destination);
+                copied++;
+            }
+        }
+        return copied;
+    }
+
+    private static DocumentFile treeRoot(Context context, Uri uri) throws IOException {
+        DocumentFile root;
+        try {
+            root = DocumentFile.fromTreeUri(context, uri);
+        } catch (RuntimeException e) {
+            throw new IOException("Cannot read " + uri, e);
+        }
+        if (root == null || !root.isDirectory()) {
+            throw new IOException("Cannot read " + uri);
+        }
+        return root;
+    }
+
+    private static void copyDocument(Context context, DocumentFile file, File target)
+            throws IOException {
+        try (InputStream input = context.getContentResolver().openInputStream(file.getUri());
+             FileOutputStream output = new FileOutputStream(target)) {
+            if (input == null) {
+                throw new IOException("Cannot read " + file.getUri());
+            }
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
+        }
+    }
+
+    static boolean isSafeDocumentName(String name) {
+        return name != null && !name.isEmpty() && !name.equals(".") && !name.equals("..")
+                && !name.startsWith(".") && !name.contains("/") && !name.contains("\\");
     }
 
     private static String sanitizeFileName(String name) {

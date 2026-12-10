@@ -5029,11 +5029,13 @@ ACTION_VIEW
     <string name="web_metadata_found">已填入网站标题和图标</string>
     <string name="web_metadata_not_found">未在此页找到标题或图标</string>
     <string name="web_metadata_failed">无法访问网站：%1$s</string>
-    <string name="web_code_import_zip_title">从 ZIP 项目开始</string>
-    <string name="web_code_import_zip_hint">导入现有网站。压缩包将替换 HTML、CSS 和 JS 字段。</string>
+    <string name="web_code_import_zip_title">从现有项目开始</string>
+    <string name="web_code_import_zip_hint">导入 ZIP 压缩包或文件夹。导入的文件将替换 HTML、CSS 和 JS 字段。</string>
     <string name="web_code_import_zip_button">选择 ZIP</string>
     <string name="web_code_import_zip_selected">已选择：%1$s（点按移除）</string>
     <string name="web_code_import_zip_empty">压缩包中没有 HTML 页面</string>
+    <string name="web_code_import_folder_button">选择文件夹</string>
+    <string name="web_code_import_folder_empty">文件夹中没有 HTML 页面</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>
     <string name="diagnostics_open">Open diagnostic log</string>

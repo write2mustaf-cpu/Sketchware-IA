@@ -295,6 +295,20 @@ public class WebAppGenerationTest {
         }
     }
 
+    @Test
+    public void folderImportRejectsUnsafeDocumentNames() {
+        assertTrue(WebProjectStore.isSafeDocumentName("index.html"));
+        assertTrue(WebProjectStore.isSafeDocumentName("app.css"));
+        assertFalse(WebProjectStore.isSafeDocumentName(null));
+        assertFalse(WebProjectStore.isSafeDocumentName(""));
+        assertFalse(WebProjectStore.isSafeDocumentName("."));
+        assertFalse(WebProjectStore.isSafeDocumentName(".."));
+        assertFalse(WebProjectStore.isSafeDocumentName(".git"));
+        assertFalse(WebProjectStore.isSafeDocumentName("../secret.html"));
+        assertFalse(WebProjectStore.isSafeDocumentName("assets/app.css"));
+        assertFalse(WebProjectStore.isSafeDocumentName("assets\\app.css"));
+    }
+
     private static int countOccurrences(String text, String needle) {
         int count = 0;
         int index = 0;

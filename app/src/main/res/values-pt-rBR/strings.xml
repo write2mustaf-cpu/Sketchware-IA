@@ -5106,11 +5106,13 @@ Toque em + para criar um canal.</string>
     <string name="web_metadata_found">Título e ícone do site preenchidos</string>
     <string name="web_metadata_not_found">Não foi possível encontrar título ou ícone nesta página</string>
     <string name="web_metadata_failed">Não foi possível acessar o site: %1$s</string>
-    <string name="web_code_import_zip_title">Começar de um projeto ZIP</string>
-    <string name="web_code_import_zip_hint">Importe um site existente. O arquivo substitui os campos HTML, CSS e JS.</string>
+    <string name="web_code_import_zip_title">Começar de um projeto existente</string>
+    <string name="web_code_import_zip_hint">Importe um arquivo ZIP ou uma pasta. Os arquivos importados substituem os campos HTML, CSS e JS.</string>
     <string name="web_code_import_zip_button">Escolher ZIP</string>
     <string name="web_code_import_zip_selected">Selecionado: %1$s (toque para remover)</string>
     <string name="web_code_import_zip_empty">O arquivo não contém uma página HTML</string>
+    <string name="web_code_import_folder_button">Escolher pasta</string>
+    <string name="web_code_import_folder_empty">A pasta não contém uma página HTML</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>
     <string name="diagnostics_open">Open diagnostic log</string>

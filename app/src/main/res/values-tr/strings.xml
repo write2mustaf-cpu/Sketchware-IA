@@ -5065,11 +5065,13 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     <string name="web_metadata_found">Site başlığı ve simgesi dolduruldu</string>
     <string name="web_metadata_not_found">Sayfada başlık veya simge bulunamadı</string>
     <string name="web_metadata_failed">Siteye ulaşılamadı: %1$s</string>
-    <string name="web_code_import_zip_title">ZIP projesinden başla</string>
-    <string name="web_code_import_zip_hint">Mevcut bir siteyi içe aktarın. Arşiv HTML, CSS ve JS alanlarının yerine geçer.</string>
+    <string name="web_code_import_zip_title">Mevcut bir projeden başla</string>
+    <string name="web_code_import_zip_hint">Bir ZIP arşivi veya klasör içe aktarın. İçe aktarılan dosyalar HTML, CSS ve JS alanlarının yerine geçer.</string>
     <string name="web_code_import_zip_button">ZIP seç</string>
     <string name="web_code_import_zip_selected">Seçilen: %1$s (kaldırmak için dokunun)</string>
     <string name="web_code_import_zip_empty">Arşivde HTML sayfası yok</string>
+    <string name="web_code_import_folder_button">Klasör seç</string>
+    <string name="web_code_import_folder_empty">Klasörde HTML sayfası yok</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>
     <string name="diagnostics_open">Open diagnostic log</string>

@@ -201,6 +201,16 @@
                             android:text="@string/web_code_import_zip_button" />
                     </LinearLayout>
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_import_folder"
+                        style="@style/Widget.WebEditor.SecondaryButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/web_code_import_folder_button"
+                        app:icon="@drawable/ic_mtrl_folder"
+                        app:iconTint="?attr/colorOnSecondaryContainer" />
+
                     <TextView
                         android:id="@+id/tv_zip_name"
                         android:layout_width="match_parent"

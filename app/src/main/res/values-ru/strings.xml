@@ -5144,11 +5144,13 @@ ACTION_VIEW
     <string name="web_metadata_found">Название и значок сайта заполнены</string>
     <string name="web_metadata_not_found">Не удалось найти название или значок на странице</string>
     <string name="web_metadata_failed">Не удалось открыть сайт: %1$s</string>
-    <string name="web_code_import_zip_title">Начать из ZIP-проекта</string>
-    <string name="web_code_import_zip_hint">Импортируйте готовый сайт. Архив заменит поля HTML, CSS и JS.</string>
+    <string name="web_code_import_zip_title">Начать из существующего проекта</string>
+    <string name="web_code_import_zip_hint">Импортируйте ZIP-архив или папку. Импортированные файлы заменят поля HTML, CSS и JS.</string>
     <string name="web_code_import_zip_button">Выбрать ZIP</string>
     <string name="web_code_import_zip_selected">Выбрано: %1$s (нажмите, чтобы удалить)</string>
     <string name="web_code_import_zip_empty">В архиве нет HTML-страницы</string>
+    <string name="web_code_import_folder_button">Выбрать папку</string>
+    <string name="web_code_import_folder_empty">В папке нет HTML-страницы</string>
     <string name="diagnostics_title">Diagnostic log</string>
     <string name="diagnostics_summary">Captured crashes, errors and warnings</string>
     <string name="diagnostics_open">Open diagnostic log</string>

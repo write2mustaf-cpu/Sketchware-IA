@@ -245,11 +245,10 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/add_variable"
-                    style="@style/Widget.Material3Expressive.Button.IconButton.Filled"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Filled"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text=""
-                    app:cornerRadius="14dp"
                     app:icon="@drawable/ic_add_white_24dp"
                     app:iconGravity="textEnd" />
             </LinearLayout>
@@ -283,10 +282,9 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/add_label"
-                    style="@style/Widget.Material3Expressive.Button.IconButton.Filled"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Filled"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cornerRadius="14dp"
                     app:icon="@drawable/ic_add_white_24dp"
                     app:iconGravity="textEnd" />
             </LinearLayout>
@@ -362,11 +360,10 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/add"
-                    style="@style/Widget.Material3Expressive.Button.IconButton.Filled"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Filled"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    app:cornerRadius="14dp"
                     app:icon="@drawable/ic_add_white_24dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ti_variable"

@@ -12,6 +12,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import pro.sketchware.utility.theme.ButtonStyleManager;
 import pro.sketchware.utility.theme.ThemeManager;
 
 /**
@@ -39,6 +40,9 @@ public class BaseAppCompatActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (ThemeManager.recreateIfThemeChanged(this)) {
+            return;
+        }
+        if (ButtonStyleManager.recreateIfStyleChanged(this)) {
             return;
         }
     }

@@ -104,13 +104,13 @@
         <item name="alertDialogStyle">@style/MaterialAlertDialog.SketchwarePro</item>
 
         <!-- Expressive button styles have increased horizontal padding, which we don't need at all. -->
-        <item name="buttonBarButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog</item>
-        <item name="buttonBarNegativeButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog
+        <item name="buttonBarButtonStyle">@style/Widget.SketchwarePro.Button.Text.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.SketchwarePro.Button.Text.Dialog
         </item>
         <item name="buttonBarNeutralButtonStyle">
-            @style/Widget.Material3.Button.TextButton.Dialog.Flush
+            @style/Widget.SketchwarePro.Button.Text.Dialog.Flush
         </item>
-        <item name="buttonBarPositiveButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.SketchwarePro.Button.Text.Dialog
         </item>
     </style>
 

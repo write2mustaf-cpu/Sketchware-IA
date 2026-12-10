@@ -14,35 +14,44 @@ public final class AppIconManager {
     public static final int ICON_TERMINAL = 2;
     public static final int ICON_BOLT = 3;
     public static final int ICON_CROWN = 4;
+    public static final int ICON_ROCKET = 5;
+    public static final int ICON_SHIELD = 6;
+    public static final int ICON_PALETTE = 7;
 
     public static final int[] ICONS = {
-            ICON_CLASSIC, ICON_CODE, ICON_TERMINAL, ICON_BOLT, ICON_CROWN
+            ICON_CLASSIC, ICON_CODE, ICON_TERMINAL, ICON_BOLT, ICON_CROWN,
+            ICON_ROCKET, ICON_SHIELD, ICON_PALETTE
     };
 
     private static final String PREF = "themedata";
     private static final String KEY = "app_icon";
     private static final String[] ALIASES = {
             "LauncherIconClassic", "LauncherIconCode", "LauncherIconTerminal",
-            "LauncherIconBolt", "LauncherIconCrown"
+            "LauncherIconBolt", "LauncherIconCrown", "LauncherIconRocket",
+            "LauncherIconShield", "LauncherIconPalette"
     };
     private static final int[] ICON_RES = {
             R.mipmap.ic_launcher, R.mipmap.ic_launcher_code,
             R.mipmap.ic_launcher_terminal, R.mipmap.ic_launcher_bolt,
-            R.mipmap.ic_launcher_crown
+            R.mipmap.ic_launcher_crown, R.mipmap.ic_launcher_rocket,
+            R.mipmap.ic_launcher_shield, R.mipmap.ic_launcher_palette
     };
     private static final int[] ROUND_ICON_RES = {
             R.mipmap.ic_launcher_round, R.mipmap.ic_launcher_code,
             R.mipmap.ic_launcher_terminal, R.mipmap.ic_launcher_bolt,
-            R.mipmap.ic_launcher_crown
+            R.mipmap.ic_launcher_crown, R.mipmap.ic_launcher_rocket,
+            R.mipmap.ic_launcher_shield, R.mipmap.ic_launcher_palette
     };
     private static final int[] NAME_RES = {
             R.string.icon_classic, R.string.icon_code, R.string.icon_terminal,
-            R.string.icon_bolt, R.string.icon_crown
+            R.string.icon_bolt, R.string.icon_crown, R.string.icon_rocket,
+            R.string.icon_shield, R.string.icon_palette
     };
     private static final int[] DESCRIPTION_RES = {
             R.string.icon_classic_description, R.string.icon_code_description,
             R.string.icon_terminal_description, R.string.icon_bolt_description,
-            R.string.icon_crown_description
+            R.string.icon_crown_description, R.string.icon_rocket_description,
+            R.string.icon_shield_description, R.string.icon_palette_description
     };
 
     private AppIconManager() {

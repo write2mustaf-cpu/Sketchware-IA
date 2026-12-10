@@ -69,4 +69,17 @@
         <item>com.google.android.material.progressindicator.CircularProgressIndicator</item>
         <item>com.google.android.material.progressindicator.LinearProgressIndicator</item>
     </string-array>
+    <string-array name="button_shape_entries">
+        <item>@string/button_shape_pill</item>
+        <item>@string/button_shape_rounded</item>
+        <item>@string/button_shape_soft</item>
+        <item>@string/button_shape_square</item>
+    </string-array>
+
+    <string-array name="button_shape_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

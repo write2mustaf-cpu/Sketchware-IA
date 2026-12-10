@@ -200,7 +200,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/canc"
-                            style="@style/Widget.MaterialComponents.Button"
+                            style="@style/Widget.SketchwarePro.Button"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="#ff008dcd"
@@ -213,7 +213,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/save"
-                            style="@style/Widget.MaterialComponents.Button"
+                            style="@style/Widget.SketchwarePro.Button"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"

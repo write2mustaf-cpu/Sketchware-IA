@@ -36,7 +36,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_detail_copy"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.SketchwarePro.Button.Text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -44,7 +44,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_detail_share"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.SketchwarePro.Button.Text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

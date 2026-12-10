@@ -13,6 +13,7 @@ import pro.sketchware.utility.AdManager;
 import pro.sketchware.utility.LanguageManager;
 import pro.sketchware.utility.TranslationFunction;
 import pro.sketchware.utility.theme.AppIconManager;
+import pro.sketchware.utility.theme.ButtonStyleManager;
 import pro.sketchware.utility.theme.ThemeManager;
 
 import java.util.Locale;
@@ -73,6 +74,7 @@ public class SketchApplication extends Application {
         LanguageManager.applySavedLanguage(this);
         ThemeManager.applyTheme(this, ThemeManager.getCurrentTheme(this));
         AppIconManager.ensureApplied(this);
+        ButtonStyleManager.install(this);
         AdManager.initialize(this);
     }
 }

@@ -62,7 +62,7 @@
 
                     <Button
                         android:id="@+id/export_swb_project"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/myprojects_export_project_actionbar_title"
@@ -80,7 +80,7 @@
                         android:visibility="gone" />
                     <Button
                         android:id="@+id/export_swb_share"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="end"
@@ -135,7 +135,7 @@
 
                     <Button
                         android:id="@+id/sign_apk_button"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/myprojects_export_project_button_sign_apk"
@@ -243,7 +243,7 @@
 
                     <Button
                         android:id="@+id/export_ide_button"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/myprojects_export_project_button_export_ide"
@@ -351,7 +351,7 @@
 
                     <Button
                         android:id="@+id/export_source_button"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/myprojects_export_project_button_export_src"
@@ -405,7 +405,7 @@
 
                             <Button
                                 android:id="@+id/export_source_send_button"
-                                style="@style/Widget.Material3Expressive.Button"
+                                style="@style/Widget.SketchwarePro.Button"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="end"
@@ -469,7 +469,7 @@
 
                     <Button
                         android:id="@+id/export_aab_button"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/export_project_button_export_aab"

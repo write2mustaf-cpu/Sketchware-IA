@@ -107,7 +107,7 @@
 
                 <Button
                     android:id="@+id/cancel_button"
-                    style="@style/Widget.Material3Expressive.Button.TonalButton"
+                    style="@style/Widget.SketchwarePro.Button.Tonal"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
@@ -116,7 +116,7 @@
 
                 <Button
                     android:id="@+id/add_button"
-                    style="@style/Widget.Material3Expressive.Button"
+                    style="@style/Widget.SketchwarePro.Button"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"

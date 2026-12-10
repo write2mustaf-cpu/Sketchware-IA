@@ -118,6 +118,9 @@ public class ManageImageWebSearchActivity extends AppCompatActivity {
         if (pro.sketchware.utility.theme.ThemeManager.recreateIfThemeChanged(this)) {
             return;
         }
+        if (pro.sketchware.utility.theme.ButtonStyleManager.recreateIfStyleChanged(this)) {
+            return;
+        }
     }
 
     @Override

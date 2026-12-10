@@ -84,7 +84,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_test"
-                    style="@style/Widget.Material3.Button.IconButton.Filled"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Filled"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:contentDescription="@string/supabase_library_test"
@@ -93,7 +93,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_docs"
-                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -103,7 +103,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_clear"
-                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"

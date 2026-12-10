@@ -520,7 +520,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_fetch_models"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.SketchwarePro.Button.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
@@ -530,7 +530,6 @@
             android:textAllCaps="false"
             android:textColor="@color/chat_accent"
             android:textSize="12sp"
-            app:cornerRadius="20dp"
             app:icon="@drawable/ic_mtrl_package"
             app:iconGravity="textStart"
             app:iconTint="@color/chat_accent"
@@ -538,7 +537,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_add_model"
-            style="@style/Widget.Material3.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:insetTop="0dp"
@@ -547,7 +546,6 @@
             android:textAllCaps="false"
             android:textSize="12sp"
             app:backgroundTint="@color/chat_surface_soft"
-            app:cornerRadius="20dp"
             app:icon="@drawable/ic_mtrl_add"
             app:iconGravity="textStart"
             app:iconTint="@color/chat_text_primary"

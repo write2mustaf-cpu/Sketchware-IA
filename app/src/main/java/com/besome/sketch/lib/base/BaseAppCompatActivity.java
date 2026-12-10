@@ -156,6 +156,9 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
         if (ThemeManager.recreateIfThemeChanged(this)) {
             return;
         }
+        if (pro.sketchware.utility.theme.ButtonStyleManager.recreateIfStyleChanged(this)) {
+            return;
+        }
         if (lottieDialog != null && lottieDialog.isShowing()) {
             lottieDialog.resumeAnimation();
         }

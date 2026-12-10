@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/settings_category_buttons_shape">
+        <ListPreference
+            app:defaultValue="0"
+            app:entries="@array/button_shape_entries"
+            app:entryValues="@array/button_shape_values"
+            app:iconSpaceReserved="false"
+            app:key="button_shape"
+            app:summary="@string/settings_button_shape_description"
+            app:title="@string/settings_button_shape"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/settings_category_buttons_visibility">
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="buttons_enabled"
+            app:summary="@string/settings_buttons_enabled_description"
+            app:title="@string/settings_buttons_enabled" />
+
+        <SwitchPreferenceCompat
+            android:dependency="buttons_enabled"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="show_text_buttons"
+            app:summary="@string/settings_show_text_buttons_description"
+            app:title="@string/settings_show_text_buttons" />
+
+        <SwitchPreferenceCompat
+            android:dependency="buttons_enabled"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="show_icon_buttons"
+            app:summary="@string/settings_show_icon_buttons_description"
+            app:title="@string/settings_show_icon_buttons" />
+
+        <SwitchPreferenceCompat
+            android:dependency="buttons_enabled"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="show_fab_buttons"
+            app:summary="@string/settings_show_fab_buttons_description"
+            app:title="@string/settings_show_fab_buttons" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/settings_category_buttons_actions">
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="buttons_preview"
+            app:summary="@string/settings_buttons_preview_description"
+            app:title="@string/settings_buttons_preview" />
+
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="buttons_reset"
+            app:summary="@string/settings_buttons_reset_description"
+            app:title="@string/settings_buttons_reset" />
+    </PreferenceCategory>
+</PreferenceScreen>

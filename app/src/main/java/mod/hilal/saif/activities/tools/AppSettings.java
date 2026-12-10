@@ -48,6 +48,7 @@ import mod.hey.studios.util.Helper;
 import mod.khaled.logcat.LogReaderActivity;
 import pro.sketchware.R;
 import pro.sketchware.activities.editor.component.ManageCustomComponentActivity;
+import pro.sketchware.activities.settings.ButtonSettingsActivity;
 import pro.sketchware.activities.settings.SettingsActivity;
 import pro.sketchware.chat.port.VoidPortSettings;
 import pro.sketchware.chat.provider.IaSettingsActivity;
@@ -59,6 +60,7 @@ import pro.sketchware.utility.LanguageManager;
 import pro.sketchware.utility.SketchwareUtil;
 import pro.sketchware.utility.TranslationFunction;
 import pro.sketchware.utility.theme.AppIconManager;
+import pro.sketchware.utility.theme.ButtonStyleManager;
 import pro.sketchware.utility.theme.ThemeManager;
 
 public class AppSettings extends BaseAppCompatActivity {
@@ -68,6 +70,7 @@ public class AppSettings extends BaseAppCompatActivity {
     private LibraryItemView languagePreference;
     private LibraryItemView appearancePreference;
     private LibraryItemView appIconPreference;
+    private LibraryItemView buttonsPreference;
     private LibraryItemView aiLanguagePreference;
     private LibraryItemView voiceLanguagePreference;
     private LibraryItemView chatModePreference;
@@ -127,6 +130,10 @@ public class AppSettings extends BaseAppCompatActivity {
                 Helper.getResString(R.string.settings_app_icon), appIconSummary(),
                 openSettingsActivity(SettingsActivity.SETTINGS_ICONS_FRAGMENT));
         customizeCategory.addLibraryItem(appIconPreference, true);
+        buttonsPreference = createPreference(R.drawable.ic_mtrl_smart_button,
+                Helper.getResString(R.string.settings_buttons), buttonsSummary(),
+                new ActivityLauncher(new Intent(getApplicationContext(), ButtonSettingsActivity.class)));
+        customizeCategory.addLibraryItem(buttonsPreference, true);
         languagePreference = createPreference(R.drawable.ic_mtrl_language,
                 Helper.getResString(R.string.settings_language), languageSummary(),
                 openSettingsActivity(SettingsActivity.SETTINGS_LANGUAGE_FRAGMENT));
@@ -218,6 +225,9 @@ public class AppSettings extends BaseAppCompatActivity {
         if (appIconPreference != null) {
             appIconPreference.description.setText(appIconSummary());
         }
+        if (buttonsPreference != null) {
+            buttonsPreference.description.setText(buttonsSummary());
+        }
         if (languagePreference != null) {
             languagePreference.description.setText(languageSummary());
         }
@@ -261,6 +271,10 @@ public class AppSettings extends BaseAppCompatActivity {
     private String appIconSummary() {
         int icon = AppIconManager.getSelected(this);
         return getString(R.string.settings_current_value, getString(AppIconManager.nameRes(icon)));
+    }
+
+    private String buttonsSummary() {
+        return ButtonStyleManager.summary(this);
     }
 
     private String chatModeSummary() {

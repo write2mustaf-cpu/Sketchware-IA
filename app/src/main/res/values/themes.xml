@@ -2,11 +2,18 @@
     <style name="Base.Theme.SketchwarePro" parent="Scheme.SketchwarePro.DayNight" />
     <style name="Theme.SketchwarePro" parent="Platform.Theme.SketchwarePro">
         <item name="bottomNavigationStyle">@style/Widget.SketchwarePro.BottomNavigationView</item>
+        <item name="buttonShapeAppearance">@style/ShapeAppearance.SketchwarePro.Button.Pill</item>
         <item name="chipStyle">@style/Widget.SketchwarePro.Chip</item>
         <item name="collapsingToolbarLayoutStyle">?attr/collapsingToolbarLayoutLargeStyle</item>
         <item name="collapsingToolbarLayoutLargeSize">@dimen/collapsing_toolbar_large_size</item>
         <item name="collapsingToolbarLayoutLargeStyle">@style/Widget.SketchwarePro.CollapsingToolbar</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.SketchwarePro.ExtendedFloatingActionButton</item>
+        <item name="floatingActionButtonStyle">@style/Widget.SketchwarePro.FloatingActionButton</item>
         <item name="homeAsUpIndicator">@drawable/abc_ic_ab_back_material</item>
+        <item name="iconButtonShapeAppearance">@style/ShapeAppearance.SketchwarePro.Icon.Circle</item>
+        <item name="imageButtonStyle">@style/Widget.SketchwarePro.ImageButton</item>
+        <item name="materialButtonStyle">@style/Widget.SketchwarePro.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.SketchwarePro.Button.Outlined</item>
         <item name="materialSwitchStyle">@style/Widget.SketchwarePro.CompoundButton.MaterialSwitch</item>
         <item name="textInputStyle">@style/Widget.SketchwarePro.TextInputLayout</item>
         <item name="switchStyle">@style/Widget.SketchwarePro.CompoundButton.Switch</item>

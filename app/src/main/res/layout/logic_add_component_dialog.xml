@@ -186,7 +186,7 @@
 
     <Button
         android:id="@+id/btn_read_docs"
-        style="@style/Widget.Material3Expressive.Button.ElevatedButton"
+        style="@style/Widget.SketchwarePro.Button.Elevated"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"
@@ -203,7 +203,7 @@
 
         <Button
             android:id="@+id/btn_cancel"
-            style="@style/Widget.Material3Expressive.Button.TonalButton"
+            style="@style/Widget.SketchwarePro.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
@@ -212,7 +212,7 @@
 
         <Button
             android:id="@+id/btn_save"
-            style="@style/Widget.Material3Expressive.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

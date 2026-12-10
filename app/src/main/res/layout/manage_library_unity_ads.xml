@@ -80,7 +80,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_docs"
-                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:contentDescription="@string/unity_ads_library_docs"
@@ -89,7 +89,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_clear"
-                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"

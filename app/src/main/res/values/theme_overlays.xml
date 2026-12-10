@@ -171,4 +171,139 @@
         <item name="colorTertiaryContainer">#FF5D3D00</item>
         <item name="colorOnTertiaryContainer">#FFFFDDB3</item>
     </style>
+    <style name="ThemeOverlay.SketchwarePro.Ocean" parent="">
+        <item name="android:colorBackground">#FF041417</item>
+        <item name="android:windowBackground">#FF041417</item>
+        <item name="colorOnBackground">#FFE6FFFC</item>
+        <item name="colorSurface">#FF041417</item>
+        <item name="colorSurfaceDim">#FF020D0F</item>
+        <item name="colorSurfaceBright">#FF163034</item>
+        <item name="colorSurfaceContainerLowest">#FF01090B</item>
+        <item name="colorSurfaceContainerLow">#FF061A1D</item>
+        <item name="colorSurfaceContainer">#FF082226</item>
+        <item name="colorSurfaceContainerHigh">#FF0E2F34</item>
+        <item name="colorSurfaceContainerHighest">#FF143D43</item>
+        <item name="colorSurfaceVariant">#FF143D43</item>
+        <item name="colorOnSurface">#FFE6FFFC</item>
+        <item name="colorOnSurfaceVariant">#FFA8CDC9</item>
+        <item name="colorOutline">#FF6F9995</item>
+        <item name="colorOutlineVariant">#FF1F4A4D</item>
+        <item name="colorSurfaceInverse">#FFE6FFFC</item>
+        <item name="colorOnSurfaceInverse">#FF061A1D</item>
+        <item name="colorPrimary">#FF4FD1C5</item>
+        <item name="colorOnPrimary">#FF003733</item>
+        <item name="colorPrimaryContainer">#FF00504A</item>
+        <item name="colorOnPrimaryContainer">#FFB8FFF7</item>
+        <item name="colorPrimaryInverse">#FF006A63</item>
+        <item name="colorSecondary">#FFB2CCC8</item>
+        <item name="colorOnSecondary">#FF1D3532</item>
+        <item name="colorSecondaryContainer">#FF334B48</item>
+        <item name="colorOnSecondaryContainer">#FFCEE8E4</item>
+        <item name="colorTertiary">#FFA5D0E8</item>
+        <item name="colorOnTertiary">#FF0B3446</item>
+        <item name="colorTertiaryContainer">#FF284B5E</item>
+        <item name="colorOnTertiaryContainer">#FFC1E8FF</item>
+    </style>
+
+    <style name="ThemeOverlay.SketchwarePro.Sunset" parent="">
+        <item name="android:colorBackground">#FF1A0A05</item>
+        <item name="android:windowBackground">#FF1A0A05</item>
+        <item name="colorOnBackground">#FFFFF1E8</item>
+        <item name="colorSurface">#FF1A0A05</item>
+        <item name="colorSurfaceDim">#FF120603</item>
+        <item name="colorSurfaceBright">#FF3A1E12</item>
+        <item name="colorSurfaceContainerLowest">#FF0D0402</item>
+        <item name="colorSurfaceContainerLow">#FF241008</item>
+        <item name="colorSurfaceContainer">#FF2A140B</item>
+        <item name="colorSurfaceContainerHigh">#FF3D2012</item>
+        <item name="colorSurfaceContainerHighest">#FF512B18</item>
+        <item name="colorSurfaceVariant">#FF512B18</item>
+        <item name="colorOnSurface">#FFFFF1E8</item>
+        <item name="colorOnSurfaceVariant">#FFD8B9A8</item>
+        <item name="colorOutline">#FFA9836F</item>
+        <item name="colorOutlineVariant">#FF512B18</item>
+        <item name="colorSurfaceInverse">#FFFFF1E8</item>
+        <item name="colorOnSurfaceInverse">#FF241008</item>
+        <item name="colorPrimary">#FFFFB07C</item>
+        <item name="colorOnPrimary">#FF4A2200</item>
+        <item name="colorPrimaryContainer">#FF6B3300</item>
+        <item name="colorOnPrimaryContainer">#FFFFDCC2</item>
+        <item name="colorPrimaryInverse">#FF8A4A14</item>
+        <item name="colorSecondary">#FFE0C2B2</item>
+        <item name="colorOnSecondary">#FF3E2A20</item>
+        <item name="colorSecondaryContainer">#FF574034</item>
+        <item name="colorOnSecondaryContainer">#FFFDDBCB</item>
+        <item name="colorTertiary">#FFFFD59E</item>
+        <item name="colorOnTertiary">#FF452B00</item>
+        <item name="colorTertiaryContainer">#FF644000</item>
+        <item name="colorOnTertiaryContainer">#FFFFE7C7</item>
+    </style>
+
+    <style name="ThemeOverlay.SketchwarePro.Rose" parent="">
+        <item name="android:colorBackground">#FF1A0710</item>
+        <item name="android:windowBackground">#FF1A0710</item>
+        <item name="colorOnBackground">#FFFFEDF4</item>
+        <item name="colorSurface">#FF1A0710</item>
+        <item name="colorSurfaceDim">#FF12030A</item>
+        <item name="colorSurfaceBright">#FF3A1828</item>
+        <item name="colorSurfaceContainerLowest">#FF0D0207</item>
+        <item name="colorSurfaceContainerLow">#FF240C18</item>
+        <item name="colorSurfaceContainer">#FF2A0F1C</item>
+        <item name="colorSurfaceContainerHigh">#FF3D1A2B</item>
+        <item name="colorSurfaceContainerHighest">#FF51253A</item>
+        <item name="colorSurfaceVariant">#FF51253A</item>
+        <item name="colorOnSurface">#FFFFEDF4</item>
+        <item name="colorOnSurfaceVariant">#FFD8B0C0</item>
+        <item name="colorOutline">#FFA97E90</item>
+        <item name="colorOutlineVariant">#FF51253A</item>
+        <item name="colorSurfaceInverse">#FFFFEDF4</item>
+        <item name="colorOnSurfaceInverse">#FF240C18</item>
+        <item name="colorPrimary">#FFFF9EC4</item>
+        <item name="colorOnPrimary">#FF4A0026</item>
+        <item name="colorPrimaryContainer">#FF6B0D3E</item>
+        <item name="colorOnPrimaryContainer">#FFFFD9E7</item>
+        <item name="colorPrimaryInverse">#FF8A3D60</item>
+        <item name="colorSecondary">#FFE0BAC8</item>
+        <item name="colorOnSecondary">#FF3E222D</item>
+        <item name="colorSecondaryContainer">#FF573842</item>
+        <item name="colorOnSecondaryContainer">#FFFDD9E3</item>
+        <item name="colorTertiary">#FFE8B4D0</item>
+        <item name="colorOnTertiary">#FF48133A</item>
+        <item name="colorTertiaryContainer">#FF622A52</item>
+        <item name="colorOnTertiaryContainer">#FFFFD8F0</item>
+    </style>
+
+    <style name="ThemeOverlay.SketchwarePro.Cyber" parent="">
+        <item name="android:colorBackground">#FF07120A</item>
+        <item name="android:windowBackground">#FF07120A</item>
+        <item name="colorOnBackground">#FFF0FFE6</item>
+        <item name="colorSurface">#FF07120A</item>
+        <item name="colorSurfaceDim">#FF040C06</item>
+        <item name="colorSurfaceBright">#FF1B3320</item>
+        <item name="colorSurfaceContainerLowest">#FF020704</item>
+        <item name="colorSurfaceContainerLow">#FF0A1A0F</item>
+        <item name="colorSurfaceContainer">#FF0D2414</item>
+        <item name="colorSurfaceContainerHigh">#FF14331D</item>
+        <item name="colorSurfaceContainerHighest">#FF1B4527</item>
+        <item name="colorSurfaceVariant">#FF1B4527</item>
+        <item name="colorOnSurface">#FFF0FFE6</item>
+        <item name="colorOnSurfaceVariant">#FFB2CDA1</item>
+        <item name="colorOutline">#FF7A9B68</item>
+        <item name="colorOutlineVariant">#FF2A4A32</item>
+        <item name="colorSurfaceInverse">#FFF0FFE6</item>
+        <item name="colorOnSurfaceInverse">#FF0A1A0F</item>
+        <item name="colorPrimary">#FF9CFF57</item>
+        <item name="colorOnPrimary">#FF1A3A00</item>
+        <item name="colorPrimaryContainer">#FF2E5C00</item>
+        <item name="colorOnPrimaryContainer">#FFD6FFB0</item>
+        <item name="colorPrimaryInverse">#FF4A7A00</item>
+        <item name="colorSecondary">#FFBFD6B0</item>
+        <item name="colorOnSecondary">#FF26351F</item>
+        <item name="colorSecondaryContainer">#FF3C4C34</item>
+        <item name="colorOnSecondaryContainer">#FFDBF2CC</item>
+        <item name="colorTertiary">#FFA8E6A0</item>
+        <item name="colorOnTertiary">#FF0B3A10</item>
+        <item name="colorTertiaryContainer">#FF26521F</item>
+        <item name="colorOnTertiaryContainer">#FFC4F0BA</item>
+    </style>
 </resources>

@@ -44,6 +44,8 @@
     </attr>
     <attr name="semanticallySearchable" format="boolean" />
     <attr name="settingsDescription" format="string" />
+    <attr name="buttonShapeAppearance" format="reference" />
+    <attr name="iconButtonShapeAppearance" format="reference" />
     <attr name="sourceClass">
         <enum name="contact" value="1" />
         <enum name="email" value="0" />

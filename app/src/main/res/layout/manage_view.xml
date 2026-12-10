@@ -90,8 +90,7 @@
                 android:layout_marginHorizontal="4dp"
                 android:layout_weight="1"
                 android:text="@string/cancel"
-                android:textSize="@dimen/text_size_button_material"
-                app:cornerRadius="15dp" />
+                android:textSize="@dimen/text_size_button_material" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_delete"
@@ -100,8 +99,7 @@
                 android:layout_marginHorizontal="4dp"
                 android:layout_weight="1"
                 android:text="@string/common_word_delete"
-                android:textSize="@dimen/text_size_button_material"
-                app:cornerRadius="15dp" />
+                android:textSize="@dimen/text_size_button_material" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

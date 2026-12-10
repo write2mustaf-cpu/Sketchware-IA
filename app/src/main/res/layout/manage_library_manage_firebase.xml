@@ -242,14 +242,14 @@
 
         <Button
             android:id="@+id/btn_console"
-            style="@style/Widget.Material3Expressive.Button.TonalButton"
+            style="@style/Widget.SketchwarePro.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             tools:text="@string/design_library_firebase_button_goto_firebase_console" />
 
         <Button
             android:id="@+id/btn_import"
-            style="@style/Widget.Material3Expressive.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_import_from_google_services_json" />

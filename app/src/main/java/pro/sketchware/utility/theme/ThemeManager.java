@@ -21,10 +21,15 @@ public final class ThemeManager {
     public static final int THEME_GREEN = 5;
     public static final int THEME_PURPLE = 6;
     public static final int THEME_GOLD = 7;
+    public static final int THEME_OCEAN = 8;
+    public static final int THEME_SUNSET = 9;
+    public static final int THEME_ROSE = 10;
+    public static final int THEME_CYBER = 11;
 
     public static final int[] THEMES = {
             THEME_SYSTEM, THEME_LIGHT, THEME_DARK, THEME_AMOLED,
-            THEME_BLUE, THEME_GREEN, THEME_PURPLE, THEME_GOLD
+            THEME_BLUE, THEME_GREEN, THEME_PURPLE, THEME_GOLD,
+            THEME_OCEAN, THEME_SUNSET, THEME_ROSE, THEME_CYBER
     };
 
     private static final String THEME_PREF = "themedata";
@@ -49,6 +54,7 @@ public final class ThemeManager {
         if (overlay != 0) {
             activity.getTheme().applyStyle(overlay, true);
         }
+        ButtonStyleManager.applyOverlay(activity);
         appliedThemes.put(activity, theme);
     }
 
@@ -105,6 +111,10 @@ public final class ThemeManager {
             case THEME_GREEN -> R.style.ThemeOverlay_SketchwarePro_Green;
             case THEME_PURPLE -> R.style.ThemeOverlay_SketchwarePro_Purple;
             case THEME_GOLD -> R.style.ThemeOverlay_SketchwarePro_Gold;
+            case THEME_OCEAN -> R.style.ThemeOverlay_SketchwarePro_Ocean;
+            case THEME_SUNSET -> R.style.ThemeOverlay_SketchwarePro_Sunset;
+            case THEME_ROSE -> R.style.ThemeOverlay_SketchwarePro_Rose;
+            case THEME_CYBER -> R.style.ThemeOverlay_SketchwarePro_Cyber;
             default -> 0;
         };
     }
@@ -126,6 +136,10 @@ public final class ThemeManager {
             case THEME_GREEN -> R.string.theme_green;
             case THEME_PURPLE -> R.string.theme_purple;
             case THEME_GOLD -> R.string.theme_gold;
+            case THEME_OCEAN -> R.string.theme_ocean;
+            case THEME_SUNSET -> R.string.theme_sunset;
+            case THEME_ROSE -> R.string.theme_rose;
+            case THEME_CYBER -> R.string.theme_cyber;
             default -> R.string.theme_system;
         };
     }
@@ -139,6 +153,10 @@ public final class ThemeManager {
             case THEME_GREEN -> R.string.theme_green_description;
             case THEME_PURPLE -> R.string.theme_purple_description;
             case THEME_GOLD -> R.string.theme_gold_description;
+            case THEME_OCEAN -> R.string.theme_ocean_description;
+            case THEME_SUNSET -> R.string.theme_sunset_description;
+            case THEME_ROSE -> R.string.theme_rose_description;
+            case THEME_CYBER -> R.string.theme_cyber_description;
             default -> R.string.theme_system_description;
         };
     }
@@ -152,6 +170,10 @@ public final class ThemeManager {
             case THEME_GREEN -> R.drawable.ic_mtrl_eco;
             case THEME_PURPLE -> R.drawable.ic_mtrl_auto_awesome;
             case THEME_GOLD -> R.drawable.ic_mtrl_workspace_premium;
+            case THEME_OCEAN -> R.drawable.ic_mtrl_water_drop;
+            case THEME_SUNSET -> R.drawable.ic_mtrl_light_mode;
+            case THEME_ROSE -> R.drawable.ic_mtrl_auto_awesome;
+            case THEME_CYBER -> R.drawable.ic_mtrl_bolt;
             default -> R.drawable.ic_mtrl_palette;
         };
     }
@@ -172,6 +194,14 @@ public final class ThemeManager {
                     0xFFD9A8FF, 0xFF520096, 0xFFC8B2DC);
             case THEME_GOLD -> new PreviewPalette(0xFF171203, 0xFF2A2108, 0xFFFFF7E0,
                     0xFFF2C94C, 0xFF5A4700, 0xFFD8C690);
+            case THEME_OCEAN -> new PreviewPalette(0xFF041417, 0xFF082226, 0xFFE6FFFC,
+                    0xFF4FD1C5, 0xFF00504A, 0xFFA8CDC9);
+            case THEME_SUNSET -> new PreviewPalette(0xFF1A0A05, 0xFF2A140B, 0xFFFFF1E8,
+                    0xFFFFB07C, 0xFF6B3300, 0xFFD8B9A8);
+            case THEME_ROSE -> new PreviewPalette(0xFF1A0710, 0xFF2A0F1C, 0xFFFFEDF4,
+                    0xFFFF9EC4, 0xFF6B0D3E, 0xFFD8B0C0);
+            case THEME_CYBER -> new PreviewPalette(0xFF07120A, 0xFF0D2414, 0xFFF0FFE6,
+                    0xFF9CFF57, 0xFF2E5C00, 0xFFB2CDA1);
             default -> {
                 boolean dark = getSystemAppliedTheme(context) == THEME_DARK;
                 yield dark

@@ -237,6 +237,48 @@
             </intent-filter>
         </activity-alias>
 
+        <activity-alias
+            android:name="pro.sketchware.LauncherIconRocket"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_rocket"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_rocket"
+            android:targetActivity="pro.sketchware.activities.splash.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="pro.sketchware.LauncherIconShield"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_shield"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_shield"
+            android:targetActivity="pro.sketchware.activities.splash.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="pro.sketchware.LauncherIconPalette"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_palette"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_palette"
+            android:targetActivity="pro.sketchware.activities.splash.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <activity
             android:name="pro.sketchware.activities.main.activities.MainActivity"
             android:configChanges="orientation|screenSize"
@@ -451,6 +493,11 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
 
         <activity android:name="pro.sketchware.activities.settings.SettingsActivity" />
+        <activity
+            android:name="pro.sketchware.activities.settings.ButtonSettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_buttons"
+            android:theme="@style/Theme.SketchwarePro" />
         <activity android:name="pro.sketchware.chat.provider.IaSettingsActivity" />
         <activity android:name="pro.sketchware.chat.provider.ProviderDetailActivity" />
 

@@ -52,7 +52,7 @@
             android:layout_height="wrap_content"
             android:text="@string/donation_button_cancel"
             android:layout_marginStart="12dp"
-            style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+            style="@style/Widget.SketchwarePro.Button.Outlined.Icon"
             app:icon="@drawable/ic_mtrl_arrow_left"
             app:iconGravity="textStart"/>
     </LinearLayout>

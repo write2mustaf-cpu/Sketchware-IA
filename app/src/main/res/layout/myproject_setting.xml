@@ -254,7 +254,7 @@
 
                         <Button
                             android:id="@+id/btn_generate_random_theme"
-                            style="@style/Widget.Material3Expressive.Button.ElevatedButton"
+                            style="@style/Widget.SketchwarePro.Button.Elevated"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/theme_generate_random"
@@ -262,7 +262,7 @@
 
                         <Button
                             android:id="@+id/btnReset"
-                            style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
+                            style="@style/Widget.SketchwarePro.Button.Icon.Tonal"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:padding="8dp"
@@ -397,7 +397,7 @@
 
             <Button
                 android:id="@+id/cancel"
-                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                style="@style/Widget.SketchwarePro.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
@@ -406,7 +406,7 @@
 
             <Button
                 android:id="@+id/ok_button"
-                style="@style/Widget.Material3Expressive.Button"
+                style="@style/Widget.SketchwarePro.Button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

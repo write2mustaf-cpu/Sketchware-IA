@@ -373,18 +373,27 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
      */
     private void indicateCompileErrorOccurred(String error) {
         new CompileErrorSaver(sc_id).writeLogsToFile(error);
-        Snackbar snackbar = Snackbar.make(coordinatorLayout, R.string.ui_show_compile_log, Snackbar.LENGTH_INDEFINITE);
-        snackbar.setAction(Helper.getResString(R.string.common_word_show), v -> {
-            if (!EditorViewUtils.a()) {
-                snackbar.dismiss();
-                Intent intent = new Intent(getApplicationContext(), CompileLogActivity.class);
-                intent.putExtra("sc_id", sc_id);
-                intent.putExtra("showingLastError", true);
-                intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                startActivity(intent);
+        runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
             }
+            View root = coordinatorLayout != null ? coordinatorLayout : findViewById(android.R.id.content);
+            if (root == null) {
+                return;
+            }
+            Snackbar snackbar = Snackbar.make(root, R.string.ui_show_compile_log, Snackbar.LENGTH_INDEFINITE);
+            snackbar.setAction(Helper.getResString(R.string.common_word_show), v -> {
+                if (!EditorViewUtils.a()) {
+                    snackbar.dismiss();
+                    Intent intent = new Intent(getApplicationContext(), CompileLogActivity.class);
+                    intent.putExtra("sc_id", sc_id);
+                    intent.putExtra("showingLastError", true);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
+                }
+            });
+            snackbar.show();
         });
-        snackbar.show();
     }
 
     @Override
@@ -550,8 +559,13 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         bottomMenu.add(Menu.NONE, 2, Menu.NONE, "Clean temporary files").setVisible(false).setOnMenuItemClickListener(item -> {
             new Thread(() -> {
                 FileUtil.deleteFile(q.projectMyscPath);
-                updateBottomMenu();
-                runOnUiThread(() -> SketchwareUtil.toast(Helper.getResString(R.string.ui_done_cleaning_temporary_files)));
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    updateBottomMenu();
+                    SketchwareUtil.toast(Helper.getResString(R.string.ui_done_cleaning_temporary_files));
+                });
             }).start();
             return true;
         });
@@ -1655,6 +1669,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             if (activity == null) return;
 
             activity.runOnUiThread(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) {
+                    return;
+                }
                 updateRunButton(true);
                 activity.r.a("P1I10", true);
                 activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -1786,6 +1803,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             } catch (MissingFileException e) {
                 isBuildFinished = true;
                 activity.runOnUiThread(() -> {
+                    if (activity.isFinishing() || activity.isDestroyed()) {
+                        return;
+                    }
                     boolean isMissingDirectory = e.isMissingDirectory();
 
                     MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
@@ -1825,6 +1845,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             if (activity == null) return;
 
             activity.runOnUiThread(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) {
+                    return;
+                }
                 progressBar.setIndeterminate(step == -1);
                 if (!canceled) {
                     updateNotification(progress + " (" + step + " / " + totalSteps + ")");
@@ -1925,6 +1948,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
         private void updateRunButton(boolean isRunning) {
             var context = getActivity();
+            if (context == null || context.isFinishing() || context.isDestroyed()) {
+                return;
+            }
             btnRun.setBackgroundTintList(ColorStateList.valueOf(ThemeUtils.getColor(context, isRunning ? R.attr.colorErrorContainer : R.attr.colorPrimary)));
             btnRun.setIcon(ContextCompat.getDrawable(context, isRunning ? R.drawable.ic_mtrl_stop : R.drawable.ic_mtrl_run));
             btnRun.setIconTint(ColorStateList.valueOf(ThemeUtils.getColor(context, isRunning ? R.attr.colorOnErrorContainer : R.attr.colorSurfaceContainerLowest)));
@@ -1945,7 +1971,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         public void execute() {
-            getActivity().k();
+            DesignActivity activity = getActivity();
+            if (activity == null) {
+                return;
+            }
+            activity.k();
             executorService.execute(this::doInBackground);
         }
 
@@ -1954,6 +1984,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             if (activity != null) {
                 activity.loadProject(savedInstanceState != null);
                 activity.runOnUiThread(() -> {
+                    if (activity.isFinishing() || activity.isDestroyed()) {
+                        return;
+                    }
                     activity.updateBottomMenu();
                     activity.refresh();
                     activity.h();
@@ -1973,7 +2006,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         public void execute() {
-            getActivity().k();
+            DesignActivity activity = getActivity();
+            if (activity == null) {
+                return;
+            }
+            activity.k();
             executorService.execute(this::doInBackground);
         }
 
@@ -1985,6 +2022,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 ProjectDataManagerRegistry.d(sc_id).w();
                 ProjectDataManagerRegistry.d(sc_id).u();
                 activity.runOnUiThread(() -> {
+                    if (activity.isFinishing() || activity.isDestroyed()) {
+                        return;
+                    }
                     activity.h();
                     activity.finish();
                 });
@@ -2000,7 +2040,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         public void execute() {
-            getActivity().k();
+            DesignActivity activity = getActivity();
+            if (activity == null) {
+                return;
+            }
+            activity.k();
             executorService.execute(this::doInBackground);
         }
 
@@ -2014,6 +2058,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 ProjectDataManagerRegistry.d(sc_id).x();
                 ProjectDataManagerRegistry.c(sc_id).l();
                 activity.runOnUiThread(() -> {
+                    if (activity.isFinishing() || activity.isDestroyed()) {
+                        return;
+                    }
                     ToastFactory.a(activity.getApplicationContext(), Helper.getResString(R.string.common_message_complete_save), ToastFactory.TOAST_NORMAL).show();
                     activity.saveVersionCodeInformationToProject();
                     activity.h();
@@ -2033,7 +2080,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         public void execute() {
-            getActivity().k();
+            DesignActivity activity = getActivity();
+            if (activity == null) {
+                return;
+            }
+            activity.k();
             executorService.execute(this::doInBackground);
         }
 
@@ -2048,6 +2099,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 ProjectDataManagerRegistry.c(sc_id).l();
                 ProjectDataManagerRegistry.d(sc_id).h();
                 activity.runOnUiThread(() -> {
+                    if (activity.isFinishing() || activity.isDestroyed()) {
+                        return;
+                    }
                     ToastFactory.a(activity.getApplicationContext(), Helper.getResString(R.string.common_message_complete_save), ToastFactory.TOAST_NORMAL).show();
                     activity.saveVersionCodeInformationToProject();
                     activity.h();

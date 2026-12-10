@@ -1216,7 +1216,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     pushUndo();
                     float c = Math.max(0f, parseFloatOr(etCur.getText().toString(), 100f));
                     float m = Math.max(1f, parseFloatOr(etMax.getText().toString(), 100f));
-                    selected.text = formatFloat(c) + "/" + formatFloat(m);
+                    selected.text = formatFloat(Math.min(c, m)) + "/" + formatFloat(m);
                     notifySceneChanged(false);
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -1529,8 +1529,17 @@ public class GamePropertyPanelView extends LinearLayout {
             }
         }
         int currentIdx = 0;
+        String currentTarget = selected.targetScene == null ? "" : selected.targetScene.trim();
+        if (project != null && project.scenes != null && !currentTarget.isEmpty()) {
+            for (GameScene s : project.scenes) {
+                if (s != null && s.name != null && currentTarget.equalsIgnoreCase(s.name.trim())) {
+                    currentTarget = s.id;
+                    break;
+                }
+            }
+        }
         for (int i = 0; i < keys.size(); i++) {
-            if (keys.get(i).equals(selected.targetScene)) {
+            if (keys.get(i).equals(currentTarget)) {
                 currentIdx = i;
                 break;
             }

@@ -158,6 +158,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     private final ArrayList<ArrayList<RuntimeObject>> spatialBucketPool = new ArrayList<>();
     private final HashMap<String, RuntimeObject> objectsByIdScratch = new HashMap<>();
     private int ambientParticleCounter = 0;
+    private boolean hasDestroyedObjects;
 
     public GameRuntimeView(Context context, String scId, GameProject project, String initialSceneId) {
         super(context);
@@ -412,6 +413,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         currentScene = target;
 
         objects.clear();
+        hasDestroyedObjects = false;
         for (GameObjectBean bean : target.objects) {
             if (bean != null) {
                 RuntimeObject ro = new RuntimeObject(bean);
@@ -485,7 +487,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         }
 
         for (RuntimeObject obj : objects) {
-            if (!obj.isHud() && isInCameraViewport(obj, 0f)) {
+            if (!obj.isHud() && !obj.enteredScreen && isInCameraViewport(obj, 0f)) {
                 obj.enteredScreen = true;
             }
         }
@@ -898,7 +900,10 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         stepCamera(dt);
 
         // 9. Purge destroyed objects
-        objects.removeIf(obj -> obj.destroyed);
+        if (hasDestroyedObjects) {
+            objects.removeIf(obj -> obj.destroyed);
+            hasDestroyedObjects = false;
+        }
 
         // 10. Handle deferred scene switch / restart
         if (pendingSceneRestart) {
@@ -940,7 +945,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 continue;
             }
             GameObjectBean b = obj.bean;
-            if (!obj.isHud() && isInCameraViewport(obj, 0f)) {
+            if (!obj.isHud() && !obj.enteredScreen && isInCameraViewport(obj, 0f)) {
                 obj.enteredScreen = true;
             }
             if (GameObjectBean.TYPE_MOVING_PLATFORM.equals(b.type)) {
@@ -1027,6 +1032,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             if (!obj.isHud() && b.destroyOffscreen) {
                 if ((obj.enteredScreen && !isInCameraViewport(obj, 96f)) || isFarOutsideWorldAndCamera(obj, 900f)) {
                     obj.destroyed = true;
+                    hasDestroyedObjects = true;
                 }
             }
         }
@@ -1430,6 +1436,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                         }
                         emitParticleBurst(other.bean.x + other.bean.width * 0.5f, other.bean.y + other.bean.height * 0.5f, other.bean.color, 10);
                         other.destroyed = true;
+                        hasDestroyedObjects = true;
                     }
                 } else if (GameObjectBean.TYPE_DEATH_ZONE.equals(oType)) {
                     if (actor.hitCooldown <= 0f && !hasCollisionScriptBetween(actor, other)) {
@@ -1917,6 +1924,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             case "deleteClone": {
                 if (self != null && self.isClone) {
                     self.destroyed = true;
+                    hasDestroyedObjects = true;
                     fiber.finished = true;
                     return true;
                 }
@@ -2553,6 +2561,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             case "destroySelf": {
                 if (self != null) {
                     self.destroyed = true;
+                    hasDestroyedObjects = true;
                 }
                 fiber.finished = true;
                 return true;
@@ -2564,14 +2573,17 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                             || filter.equalsIgnoreCase(fiber.other.bean.name)
                             || filter.equals(fiber.other.bean.id))) {
                         fiber.other.destroyed = true;
+                        hasDestroyedObjects = true;
                     } else {
                         RuntimeObject t = findRuntimeObjectByIdOrName(filter);
                         if (t != null) {
                             t.destroyed = true;
+                            hasDestroyedObjects = true;
                         }
                     }
                 } else if (fiber.other != null) {
                     fiber.other.destroyed = true;
+                    hasDestroyedObjects = true;
                 }
                 return false;
             }

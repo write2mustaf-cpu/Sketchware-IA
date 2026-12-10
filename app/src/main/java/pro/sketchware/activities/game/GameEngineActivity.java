@@ -697,7 +697,14 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return;
         }
         gamePropertyPanel.animate().cancel();
-        float targetY = visible ? 0f : (float) dp(PROPERTY_PANEL_HEIGHT_DP);
+        View bottomBar = findViewById(R.id.bottom_bar);
+        int bottomBarHeight = bottomBar != null ? bottomBar.getHeight() : 0;
+        if (visible && bottomBar != null && !bottomBar.isLaidOut()) {
+            bottomBar.post(() -> setPropertyPanelVisible(true, false, false));
+            return;
+        }
+        float targetY = GameEnginePanelLayout.targetTranslationY(
+                visible, bottomBarHeight, dp(PROPERTY_PANEL_HEIGHT_DP));
         if (animate) {
             gamePropertyPanel.animate()
                     .translationY(targetY)

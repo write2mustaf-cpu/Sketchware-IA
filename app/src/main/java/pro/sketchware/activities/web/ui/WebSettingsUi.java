@@ -16,10 +16,14 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import java.util.Locale;
 import java.util.function.Consumer;
+
+import pro.sketchware.R;
 
 /**
  * Small builder used by the web app settings screen: collapsible cards with rows that stay
@@ -42,13 +46,14 @@ public final class WebSettingsUi {
 
     public static MaterialCardView card(Context context) {
         MaterialCardView card = new MaterialCardView(context);
-        card.setRadius(dp(context, 16));
-        card.setCardElevation(dp(context, 1));
+        card.setRadius(dp(context, 12));
+        card.setCardElevation(0);
+        card.setCardBackgroundColor(color(context, R.attr.colorSurfaceContainerLow));
         card.setStrokeWidth(dp(context, 1));
-        card.setStrokeColor(0x1A000000);
+        card.setStrokeColor(color(context, R.attr.colorOutlineVariant));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.bottomMargin = dp(context, 10);
+        params.bottomMargin = dp(context, 12);
         card.setLayoutParams(params);
         return card;
     }
@@ -62,7 +67,7 @@ public final class WebSettingsUi {
         LinearLayout header = new LinearLayout(context);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(dp(context, 16), dp(context, 14), dp(context, 16), dp(context, 14));
+        header.setPadding(dp(context, 16), dp(context, 16), dp(context, 16), dp(context, 16));
         header.setBackgroundColor(Color.TRANSPARENT);
 
         LinearLayout titles = new LinearLayout(context);
@@ -75,15 +80,15 @@ public final class WebSettingsUi {
         titleView.setText(title);
         titleView.setTextSize(16f);
         titleView.setTypeface(Typeface.DEFAULT_BOLD);
-        titleView.setTextColor(0xFF111827);
+        titleView.setTextColor(color(context, R.attr.colorOnSurface));
         titles.addView(titleView);
 
         if (subtitle != null && !subtitle.isEmpty()) {
             TextView subtitleView = new TextView(context);
             subtitleView.setText(subtitle);
             subtitleView.setTextSize(12f);
-            subtitleView.setTextColor(0xFF6B7280);
-            subtitleView.setPadding(0, dp(context, 2), 0, 0);
+            subtitleView.setTextColor(color(context, R.attr.colorOnSurfaceVariant));
+            subtitleView.setPadding(0, dp(context, 4), 0, 0);
             titles.addView(subtitleView);
         }
         header.addView(titles);
@@ -91,7 +96,7 @@ public final class WebSettingsUi {
         TextView chevron = new TextView(context);
         chevron.setText(expanded ? "▾" : "▸");
         chevron.setTextSize(16f);
-        chevron.setTextColor(0xFF6B7280);
+        chevron.setTextColor(color(context, R.attr.colorOnSurfaceVariant));
         chevron.setPadding(dp(context, 8), 0, 0, 0);
         header.addView(chevron);
 
@@ -126,11 +131,11 @@ public final class WebSettingsUi {
 
     public static void divider(Context context, Group group) {
         View line = new View(context);
-        line.setBackgroundColor(0x14000000);
+        line.setBackgroundColor(color(context, R.attr.colorOutlineVariant));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(context, 0.6f)));
-        params.topMargin = dp(context, 6);
-        params.bottomMargin = dp(context, 2);
+        params.topMargin = dp(context, 8);
+        params.bottomMargin = dp(context, 4);
         line.setLayoutParams(params);
         group.add(line);
     }
@@ -145,15 +150,15 @@ public final class WebSettingsUi {
         TextView title = new TextView(context);
         title.setText(label);
         title.setTextSize(14f);
-        title.setTextColor(0xFF111827);
+        title.setTextColor(color(context, R.attr.colorOnSurface));
         texts.addView(title);
 
         if (hint != null && !hint.isEmpty()) {
             TextView subtitle = new TextView(context);
             subtitle.setText(hint);
             subtitle.setTextSize(11.5f);
-            subtitle.setTextColor(0xFF6B7280);
-            subtitle.setPadding(0, dp(context, 2), dp(context, 8), 0);
+            subtitle.setTextColor(color(context, R.attr.colorOnSurfaceVariant));
+            subtitle.setPadding(0, dp(context, 4), dp(context, 8), 0);
             texts.addView(subtitle);
         }
         row.addView(texts);
@@ -169,24 +174,26 @@ public final class WebSettingsUi {
                                    String value, Consumer<String> onChanged) {
         LinearLayout column = new LinearLayout(context);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(0, dp(context, 8), 0, dp(context, 6));
+        column.setPadding(0, dp(context, 8), 0, dp(context, 4));
 
         TextView title = new TextView(context);
         title.setText(label);
         title.setTextSize(13f);
-        title.setTextColor(0xFF374151);
+        title.setTextColor(color(context, R.attr.colorOnSurfaceVariant));
         column.addView(title);
 
         EditText input = new EditText(context);
         input.setHint(hint);
         input.setText(value == null ? "" : value);
         input.setTextSize(14f);
+        input.setTextColor(color(context, R.attr.colorOnSurface));
+        input.setHintTextColor(color(context, R.attr.colorOnSurfaceVariant));
         input.setSingleLine(true);
-        input.setPadding(dp(context, 12), dp(context, 10), dp(context, 12), dp(context, 10));
+        input.setPadding(dp(context, 12), dp(context, 12), dp(context, 12), dp(context, 12));
         GradientDrawable background = new GradientDrawable();
-        background.setColor(0xFFF9FAFB);
-        background.setCornerRadius(dp(context, 10));
-        background.setStroke(dp(context, 1), 0xFFD1D5DB);
+        background.setColor(color(context, R.attr.colorSurfaceContainerHighest));
+        background.setCornerRadius(dp(context, 12));
+        background.setStroke(dp(context, 1), color(context, R.attr.colorOutlineVariant));
         input.setBackground(background);
         LinearLayout.LayoutParams inputParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -202,27 +209,29 @@ public final class WebSettingsUi {
                                         String value, Consumer<String> onChanged) {
         LinearLayout column = new LinearLayout(context);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(0, dp(context, 8), 0, dp(context, 6));
+        column.setPadding(0, dp(context, 8), 0, dp(context, 4));
 
         TextView title = new TextView(context);
         title.setText(label);
         title.setTextSize(13f);
-        title.setTextColor(0xFF374151);
+        title.setTextColor(color(context, R.attr.colorOnSurfaceVariant));
         column.addView(title);
 
         EditText input = new EditText(context);
         input.setHint(hint);
         input.setText(value == null ? "" : value);
         input.setTextSize(13f);
+        input.setTextColor(color(context, R.attr.colorOnSurface));
+        input.setHintTextColor(color(context, R.attr.colorOnSurfaceVariant));
         input.setMinLines(3);
         input.setMaxLines(8);
         input.setGravity(Gravity.TOP | Gravity.START);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        input.setPadding(dp(context, 12), dp(context, 10), dp(context, 12), dp(context, 10));
+        input.setPadding(dp(context, 12), dp(context, 12), dp(context, 12), dp(context, 12));
         GradientDrawable background = new GradientDrawable();
-        background.setColor(0xFFF9FAFB);
-        background.setCornerRadius(dp(context, 10));
-        background.setStroke(dp(context, 1), 0xFFD1D5DB);
+        background.setColor(color(context, R.attr.colorSurfaceContainerHighest));
+        background.setCornerRadius(dp(context, 12));
+        background.setStroke(dp(context, 1), color(context, R.attr.colorOutlineVariant));
         input.setBackground(background);
         LinearLayout.LayoutParams inputParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -251,20 +260,20 @@ public final class WebSettingsUi {
         TextView title = new TextView(context);
         title.setText(label);
         title.setTextSize(14f);
-        title.setTextColor(0xFF111827);
+        title.setTextColor(color(context, R.attr.colorOnSurface));
         title.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(title);
 
         TextView value = new TextView(context);
         value.setText(selected >= 0 && selected < options.length ? options[selected] : "");
         value.setTextSize(13f);
-        value.setTextColor(0xFF1F6FEB);
+        value.setTextColor(color(context, R.attr.colorPrimary));
         row.addView(value);
         group.add(row);
 
         row.setOnClickListener(v -> {
             int checked = selected;
-            new android.app.AlertDialog.Builder(context)
+            new MaterialAlertDialogBuilder(context)
                     .setTitle(label)
                     .setSingleChoiceItems(options, checked, (dialog, which) -> {
                         value.setText(options[which]);
@@ -282,7 +291,7 @@ public final class WebSettingsUi {
         TextView title = new TextView(context);
         title.setText(label);
         title.setTextSize(14f);
-        title.setTextColor(0xFF111827);
+        title.setTextColor(color(context, R.attr.colorOnSurface));
         title.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(title);
 
@@ -291,16 +300,16 @@ public final class WebSettingsUi {
         swatchParams.rightMargin = dp(context, 8);
         swatch.setLayoutParams(swatchParams);
         GradientDrawable swatchBg = new GradientDrawable();
-        swatchBg.setCornerRadius(dp(context, 6));
+        swatchBg.setCornerRadius(dp(context, 8));
         swatchBg.setColor(safeColor(value, 0xFF1F6FEB));
-        swatchBg.setStroke(dp(context, 1), 0x33000000);
+        swatchBg.setStroke(dp(context, 1), color(context, R.attr.colorOutline));
         swatch.setBackground(swatchBg);
         row.addView(swatch);
 
         TextView current = new TextView(context);
         current.setText(value);
         current.setTextSize(12f);
-        current.setTextColor(0xFF6B7280);
+        current.setTextColor(color(context, R.attr.colorOnSurfaceVariant));
         row.addView(current);
         group.add(row);
 
@@ -308,7 +317,7 @@ public final class WebSettingsUi {
             EditText input = new EditText(context);
             input.setText(value);
             input.setSingleLine(true);
-            new android.app.AlertDialog.Builder(context)
+            new MaterialAlertDialogBuilder(context)
                     .setTitle(label)
                     .setView(input)
                     .setPositiveButton(t("Apply", "تطبيق"), (dialog, which) -> {
@@ -336,14 +345,14 @@ public final class WebSettingsUi {
         TextView title = new TextView(context);
         title.setText(label);
         title.setTextSize(14f);
-        title.setTextColor(0xFF111827);
+        title.setTextColor(color(context, R.attr.colorOnSurface));
         texts.addView(title);
 
         if (valueLabel != null && !valueLabel.isEmpty()) {
             TextView value = new TextView(context);
             value.setText(valueLabel);
             value.setTextSize(11.5f);
-            value.setTextColor(0xFF6B7280);
+            value.setTextColor(color(context, R.attr.colorOnSurfaceVariant));
             value.setSingleLine(true);
             value.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
             texts.addView(value);
@@ -353,7 +362,7 @@ public final class WebSettingsUi {
         TextView arrow = new TextView(context);
         arrow.setText("›");
         arrow.setTextSize(20f);
-        arrow.setTextColor(0xFF9CA3AF);
+        arrow.setTextColor(color(context, R.attr.colorOutline));
         row.addView(arrow);
         group.add(row);
         row.setOnClickListener(v -> action.run());
@@ -363,8 +372,8 @@ public final class WebSettingsUi {
         TextView view = new TextView(context);
         view.setText(text);
         view.setTextSize(11.5f);
-        view.setTextColor(0xFF6B7280);
-        view.setPadding(0, dp(context, 6), 0, dp(context, 8));
+        view.setTextColor(color(context, R.attr.colorOnSurfaceVariant));
+        view.setPadding(0, dp(context, 8), 0, dp(context, 8));
         group.add(view);
     }
 
@@ -373,7 +382,7 @@ public final class WebSettingsUi {
         view.setText(title);
         view.setTextSize(12f);
         view.setTypeface(Typeface.DEFAULT_BOLD);
-        view.setTextColor(0xFF1F6FEB);
+        view.setTextColor(color(context, R.attr.colorPrimary));
         view.setPadding(0, dp(context, 12), 0, dp(context, 4));
         group.add(view);
     }
@@ -382,10 +391,15 @@ public final class WebSettingsUi {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(context, 10), 0, dp(context, 10));
+        row.setMinimumHeight(dp(context, 48));
+        row.setPadding(0, dp(context, 8), 0, dp(context, 8));
         row.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return row;
+    }
+
+    public static int color(Context context, int attr) {
+        return MaterialColors.getColor(context, attr, 0);
     }
 
     public static int dp(Context context, float value) {

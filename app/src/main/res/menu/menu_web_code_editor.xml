@@ -15,4 +15,5 @@
     <item android:id="@+id/action_preview" android:title="@string/web_preview_title" app:showAsAction="never" />
     <item android:id="@+id/action_validate" android:title="@string/web_editor_validate" app:showAsAction="never" />
     <item android:id="@+id/action_build" android:title="Build APK" app:showAsAction="never" />
+    <item android:id="@+id/action_files" android:title="Files" app:showAsAction="never" />
 </menu>

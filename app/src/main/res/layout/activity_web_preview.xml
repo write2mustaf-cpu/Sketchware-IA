@@ -11,19 +11,37 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         app:navigationIcon="?attr/homeAsUpIndicator"
+        app:subtitle="@string/web_editor_preview"
+        app:subtitleTextColor="?attr/colorOnSurfaceVariant"
         app:title="@string/web_preview_title"
         app:titleTextColor="?attr/colorOnSurface" />
 
-    <ProgressBar
+    <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/preview_progress"
-        style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:max="100" />
+        android:layout_height="wrap_content"
+        android:max="100"
+        android:visibility="gone"
+        app:indicatorColor="?attr/colorPrimary"
+        app:trackColor="?attr/colorSurfaceContainerHighest"
+        app:trackCornerRadius="2dp"
+        app:trackThickness="3dp" />
+
+    <TextView
+        android:id="@+id/preview_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorErrorContainer"
+        android:padding="12dp"
+        android:text="@string/web_preview_error"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnErrorContainer"
+        android:visibility="gone" />
 
     <WebView
         android:id="@+id/preview_web"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:background="?attr/colorSurface" />
 </LinearLayout>

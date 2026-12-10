@@ -3,43 +3,185 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/drawer"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="?attr/colorSurface">
+        android:background="?attr/colorSurface"
+        android:orientation="vertical">
 
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:navigationIcon="?attr/homeAsUpIndicator"
-            app:titleTextColor="?attr/colorOnSurface" />
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_back"
+                style="@style/Widget.WebEditor.IconButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/web_editor_back"
+                app:icon="@drawable/ic_mtrl_back"
+                app:iconTint="?attr/colorOnSurface" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/toolbar_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="?attr/colorOnSurface" />
+
+                    <View
+                        android:id="@+id/toolbar_dirty"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_web_dirty_dot"
+                        android:contentDescription="@string/web_editor_dirty"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/toolbar_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="@string/web_editor_title"
+                    android:textAppearance="?attr/textAppearanceLabelSmall"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_more"
+                style="@style/Widget.WebEditor.IconButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/web_editor_menu"
+                app:icon="@drawable/ic_mtrl_more_vertical"
+                app:iconTint="?attr/colorOnSurface" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/actions_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="?attr/colorSurfaceContainerLow"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_undo"
+                    style="@style/Widget.WebEditor.IconButton"
+                    android:layout_width="48dp"
+                    android:alpha="0.38"
+                    android:enabled="false"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/web_editor_undo"
+                    app:icon="@drawable/ic_mtrl_undo"
+                    app:iconTint="?attr/colorOnSurfaceVariant" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_redo"
+                    style="@style/Widget.WebEditor.IconButton"
+                    android:layout_width="48dp"
+                    android:alpha="0.38"
+                    android:enabled="false"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/web_editor_redo"
+                    app:icon="@drawable/ic_mtrl_redo"
+                    app:iconTint="?attr/colorOnSurfaceVariant" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_save"
+                    style="@style/Widget.WebEditor.IconButton"
+                    android:layout_width="48dp"
+                    android:alpha="0.38"
+                    android:enabled="false"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/web_editor_save"
+                    app:icon="@drawable/ic_mtrl_save"
+                    app:iconTint="?attr/colorOnSurfaceVariant" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_preview"
+                    style="@style/Widget.WebEditor.SecondaryButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/web_editor_preview"
+                    android:textColor="?attr/colorOnSecondaryContainer"
+                    app:icon="@drawable/ic_mtrl_preview"
+                    app:iconTint="?attr/colorOnSecondaryContainer" />
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/build_spinner"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="8dp"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    app:indicatorSize="20dp"
+                    app:trackThickness="2dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_build"
+                    style="@style/Widget.WebEditor.PrimaryButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/web_editor_build"
+                    app:icon="@drawable/ic_mtrl_apk_document"
+                    app:iconTint="?attr/colorOnPrimary" />
+            </LinearLayout>
+        </HorizontalScrollView>
 
         <HorizontalScrollView
             android:id="@+id/tabs_scroll"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/colorSurfaceContainer"
+            android:layout_height="56dp"
+            android:background="?attr/colorSurfaceContainerLow"
+            android:clipToPadding="false"
             android:scrollbars="none">
 
             <LinearLayout
                 android:id="@+id/tabs"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="48dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp" />
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
         </HorizontalScrollView>
-
-        <io.github.rosemoe.sora.widget.CodeEditor
-            android:id="@+id/editor"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
 
         <LinearLayout
             android:id="@+id/find_bar"
@@ -59,76 +201,119 @@
                 <EditText
                     android:id="@+id/find_input"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:hint="Find"
+                    android:background="@drawable/bg_web_input"
+                    android:hint="@string/web_editor_find_hint"
                     android:imeOptions="actionSearch"
                     android:inputType="text"
                     android:maxLines="1"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
                     android:textSize="13sp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/find_prev"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:minWidth="40dp"
-                    android:text="‹"
-                    android:textSize="16sp" />
+                    style="@style/Widget.WebEditor.IconButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/web_editor_find_prev"
+                    app:icon="@drawable/ic_mtrl_arrow_up"
+                    app:iconTint="?attr/colorOnSurfaceVariant" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/find_next"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:minWidth="40dp"
-                    android:text="›"
-                    android:textSize="16sp" />
+                    style="@style/Widget.WebEditor.IconButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/web_editor_find_next"
+                    app:icon="@drawable/ic_mtrl_arrow_down"
+                    app:iconTint="?attr/colorOnSurfaceVariant" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/find_close"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:minWidth="40dp"
-                    android:text="✕"
-                    android:textSize="14sp" />
+                    style="@style/Widget.WebEditor.IconButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/web_editor_close_find"
+                    app:icon="@drawable/ic_mtrl_close"
+                    app:iconTint="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <EditText
                     android:id="@+id/replace_input"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:hint="Replace with"
+                    android:background="@drawable/bg_web_input"
+                    android:hint="@string/web_editor_replace_hint"
                     android:inputType="text"
                     android:maxLines="1"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
                     android:textSize="13sp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/replace_one"
+                    style="@style/Widget.WebEditor.SecondaryButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:minWidth="40dp"
-                    android:text="1×"
-                    android:textSize="12sp" />
+                    android:layout_height="48dp"
+                    android:layout_marginStart="4dp"
+                    android:minWidth="0dp"
+                    android:text="@string/web_editor_replace_one"
+                    android:textSize="11sp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/replace_all"
+                    style="@style/Widget.WebEditor.SecondaryButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:minWidth="40dp"
-                    android:text="All"
-                    android:textSize="12sp" />
+                    android:layout_height="48dp"
+                    android:layout_marginStart="4dp"
+                    android:minWidth="0dp"
+                    android:text="@string/web_editor_replace_all"
+                    android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
 
+        <io.github.rosemoe.sora.widget.CodeEditor
+            android:id="@+id/editor"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:textDirection="ltr" />
+
+        <HorizontalScrollView
+            android:id="@+id/symbol_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="?attr/colorSurfaceContainerLow"
+            android:contentDescription="@string/web_editor_symbol_bar"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/symbol_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+        </HorizontalScrollView>
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="26dp"
+            android:layout_height="40dp"
             android:background="?attr/colorSurfaceContainer"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -136,25 +321,53 @@
             android:paddingEnd="12dp">
 
             <TextView
-                android:id="@+id/status_path"
+                android:id="@+id/status_name"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="middle"
                 android:singleLine="true"
-                android:textSize="10.5sp" />
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="11sp" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="?attr/colorOutlineVariant" />
+
+            <TextView
+                android:id="@+id/status_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_web_status_type"
+                android:paddingStart="8dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="2dp"
+                android:textColor="?attr/colorOnSecondaryContainer"
+                android:textSize="10sp" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="?attr/colorOutlineVariant" />
 
             <TextView
                 android:id="@+id/status_position"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="10.5sp" />
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/drawer_panel"
-        android:layout_width="300dp"
+        android:layout_width="320dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="?attr/colorSurface"
@@ -163,39 +376,71 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="14dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="4dp">
 
-            <TextView
-                android:id="@+id/drawer_title"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:singleLine="true"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/drawer_subtitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="2dp"
-                android:singleLine="true"
-                android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/drawer_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurface" />
 
-            <EditText
-                android:id="@+id/file_search"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:hint="Search files"
-                android:inputType="text"
-                android:maxLines="1"
-                android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/drawer_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="2dp"
+                    android:singleLine="true"
+                    android:textAppearance="?attr/textAppearanceLabelSmall"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_close_drawer"
+                style="@style/Widget.WebEditor.IconButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/web_editor_drawer_close"
+                app:icon="@drawable/ic_mtrl_close"
+                app:iconTint="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
+
+        <EditText
+            android:id="@+id/file_search"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_web_input"
+            android:drawableStart="@drawable/ic_mtrl_search"
+            android:drawablePadding="8dp"
+            android:drawableTint="?attr/colorOnSurfaceVariant"
+            android:hint="@string/web_editor_search_files"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textColor="?attr/colorOnSurface"
+            android:textColorHint="?attr/colorOnSurfaceVariant"
+            android:textSize="13sp" />
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginTop="8dp"
             android:layout_weight="1"
             android:fillViewport="true">
 
@@ -213,33 +458,40 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_new_file"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.WebEditor.DrawerAction"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="64dp"
+                android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:minWidth="0dp"
-                android:text="File"
-                android:textSize="11sp" />
+                android:maxLines="1"
+                android:text="@string/web_editor_new_file"
+                app:icon="@drawable/ic_mtrl_add"
+                app:iconTint="?attr/colorOnSecondaryContainer" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_new_folder"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.WebEditor.DrawerAction"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="64dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:minWidth="0dp"
-                android:text="Folder"
-                android:textSize="11sp" />
+                android:maxLines="1"
+                android:text="@string/web_editor_new_folder"
+                app:icon="@drawable/ic_mtrl_folder"
+                app:iconTint="?attr/colorOnSecondaryContainer" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_import"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.WebEditor.DrawerAction"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="64dp"
+                android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:minWidth="0dp"
-                android:text="Import"
-                android:textSize="11sp" />
+                android:maxLines="1"
+                android:text="@string/web_editor_import"
+                app:icon="@drawable/ic_mtrl_upload"
+                app:iconTint="?attr/colorOnSecondaryContainer" />
         </LinearLayout>
     </LinearLayout>
 </androidx.drawerlayout.widget.DrawerLayout>

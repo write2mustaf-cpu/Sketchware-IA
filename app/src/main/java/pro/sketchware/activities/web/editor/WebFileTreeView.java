@@ -1,20 +1,26 @@
 package pro.sketchware.activities.web.editor;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import com.google.android.material.color.MaterialColors;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/** Hierarchical file explorer with expandable folders. */
+import pro.sketchware.R;
+
+/** Hierarchical file explorer with expandable folders and Material 3 file-type icons. */
 public class WebFileTreeView extends LinearLayout {
 
     public interface Listener {
@@ -86,6 +92,15 @@ public class WebFileTreeView extends LinearLayout {
         }
         removeAllViews();
         render("", 0);
+        if (getChildCount() == 0) {
+            TextView empty = new TextView(context);
+            empty.setText(R.string.web_editor_no_files);
+            empty.setTextSize(13f);
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(dp(24), dp(32), dp(24), dp(32));
+            empty.setTextColor(MaterialColors.getColor(context, R.attr.colorOnSurfaceVariant, 0));
+            addView(empty);
+        }
     }
 
     private void render(String dir, int depth) {
@@ -104,37 +119,65 @@ public class WebFileTreeView extends LinearLayout {
     }
 
     private void addRow(WebFileOps.Node node, int depth) {
+        boolean active = node.path.equals(activePath);
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(12 + depth * 16), dp(9), dp(12), dp(9));
-        row.setBackgroundColor(node.path.equals(activePath) ? 0x1A1F6FEB : 0x00000000);
-
-        TextView icon = new TextView(context);
-        if (node.directory) {
-            icon.setText(expanded.contains(node.path) ? "▾" : "▸");
-            icon.setTextSize(13f);
+        row.setMinimumHeight(dp(48));
+        row.setPadding(dp(8 + depth * 16), 0, dp(12), 0);
+        LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+                LayoutParams.MATCH_PARENT, dp(48));
+        rowParams.leftMargin = dp(8);
+        rowParams.rightMargin = dp(8);
+        row.setLayoutParams(rowParams);
+        if (active) {
+            row.setBackground(WebEditorUi.ripple(context,
+                    WebEditorUi.rounded(context,
+                            MaterialColors.getColor(context, R.attr.colorSecondaryContainer, 0), 12)));
         } else {
-            icon.setText("•");
-            icon.setTextSize(14f);
+            row.setBackground(WebEditorUi.ripple(context,
+                    WebEditorUi.rounded(context, android.graphics.Color.TRANSPARENT, 12)));
         }
-        icon.setTextColor(0xFF6B7280);
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(dp(16), dp(16));
-        icon.setLayoutParams(iconParams);
-        icon.setGravity(Gravity.CENTER);
-        row.addView(icon);
+
+        if (node.directory) {
+            ImageView chevron = new ImageView(context);
+            LinearLayout.LayoutParams chevronParams = new LinearLayout.LayoutParams(dp(16), dp(16));
+            chevron.setLayoutParams(chevronParams);
+            chevron.setImageResource(R.drawable.ic_mtrl_chevron_right_24);
+            chevron.setImageTintList(ColorStateList.valueOf(
+                    MaterialColors.getColor(context, R.attr.colorOnSurfaceVariant, 0)));
+            chevron.setRotation(expanded.contains(node.path) ? 90 : 0);
+            row.addView(chevron);
+
+            ImageView folder = new ImageView(context);
+            LinearLayout.LayoutParams folderParams = new LinearLayout.LayoutParams(dp(20), dp(20));
+            folderParams.leftMargin = dp(8);
+            folder.setLayoutParams(folderParams);
+            folder.setImageResource(R.drawable.ic_mtrl_folder);
+            folder.setImageTintList(ColorStateList.valueOf(
+                    MaterialColors.getColor(context, R.attr.colorPrimary, 0)));
+            row.addView(folder);
+        } else {
+            ImageView file = new ImageView(context);
+            LinearLayout.LayoutParams fileParams = new LinearLayout.LayoutParams(dp(20), dp(20));
+            fileParams.leftMargin = dp(24);
+            file.setLayoutParams(fileParams);
+            file.setImageResource(WebEditorUi.fileIcon(node.path));
+            file.setImageTintList(ColorStateList.valueOf(
+                    MaterialColors.getColor(context, R.attr.colorOnSurfaceVariant, 0)));
+            row.addView(file);
+        }
 
         TextView name = new TextView(context);
         name.setText(node.name);
         name.setTextSize(13.5f);
         name.setSingleLine(true);
         name.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        name.setTextColor(node.directory ? 0xFF111827 : 0xFF374151);
+        name.setTextDirection(View.TEXT_DIRECTION_LTR);
+        name.setTextColor(MaterialColors.getColor(context,
+                active ? R.attr.colorOnSecondaryContainer : R.attr.colorOnSurface, 0));
         if (node.directory) {
-            name.setTypeface(Typeface.DEFAULT_BOLD);
-        }
-        if (node.path.equals(activePath)) {
-            name.setTextColor(0xFF1F6FEB);
+            name.setTypeface(name.getTypeface(), Typeface.BOLD);
         }
         LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(
                 0, LayoutParams.WRAP_CONTENT, 1f);
@@ -146,7 +189,7 @@ public class WebFileTreeView extends LinearLayout {
             TextView size = new TextView(context);
             size.setText(humanSize(node.size));
             size.setTextSize(10.5f);
-            size.setTextColor(0xFF9CA3AF);
+            size.setTextColor(MaterialColors.getColor(context, R.attr.colorOnSurfaceVariant, 0));
             row.addView(size);
         }
 
@@ -169,10 +212,15 @@ public class WebFileTreeView extends LinearLayout {
             return true;
         });
 
-        View line = new View(context);
-        line.setBackgroundColor(0x0D000000);
         addView(row);
-        addView(line, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, Math.max(1, dp(0.5f))));
+        View line = new View(context);
+        LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(
+                LayoutParams.MATCH_PARENT, Math.max(1, dp(0.5f)));
+        lineParams.leftMargin = dp(56 + depth * 16);
+        lineParams.rightMargin = dp(16);
+        line.setLayoutParams(lineParams);
+        line.setBackgroundColor(MaterialColors.getColor(context, R.attr.colorOutlineVariant, 0));
+        addView(line);
     }
 
     public static String humanSize(long bytes) {
@@ -186,6 +234,6 @@ public class WebFileTreeView extends LinearLayout {
     }
 
     private int dp(float value) {
-        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+        return WebEditorUi.dp(context, value);
     }
 }

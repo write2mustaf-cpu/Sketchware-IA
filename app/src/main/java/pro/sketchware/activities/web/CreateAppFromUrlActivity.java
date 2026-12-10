@@ -42,6 +42,7 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
     private TextInputEditText etPackage;
     private MaterialSwitch switchNavigation;
     private MaterialButton btnCreate;
+    private com.google.android.material.progressindicator.CircularProgressIndicator createProgress;
     private String iconPath;
 
     @Override
@@ -60,6 +61,7 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
         etPackage = findViewById(R.id.et_package);
         switchNavigation = findViewById(R.id.switch_allow_navigation);
         btnCreate = findViewById(R.id.btn_create);
+        createProgress = findViewById(R.id.create_progress);
 
         findViewById(R.id.btn_pick_icon).setOnClickListener(v -> iconPicker.launch("image/*"));
         btnCreate.setOnClickListener(v -> createProject());
@@ -105,7 +107,7 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
         config.packageName = packageName;
         config.allowNavigation = switchNavigation.isChecked();
 
-        btnCreate.setEnabled(false);
+        setCreating(true);
         executor.execute(() -> {
             try {
                 String scId = WebProjectStore.createProject(this, config, iconPath);
@@ -124,6 +126,11 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                             .setNegativeButton(R.string.web_create_and_build, (d, w) -> {
                                 WebBuildProgressDialog dialog =
                                         new WebBuildProgressDialog(this, scId, path -> finish());
+                                dialog.setOnFinished(success -> {
+                                    if (!success) {
+                                        setCreating(false);
+                                    }
+                                });
                                 dialog.start();
                             })
                             .setNeutralButton(R.string.web_done, (d, w) -> finish())
@@ -131,7 +138,7 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    btnCreate.setEnabled(true);
+                    setCreating(false);
                     String message = e.getMessage() == null ? e.toString() : e.getMessage();
                     new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                             .setTitle(R.string.web_build_failed_title)
@@ -141,6 +148,12 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                 });
             }
         });
+    }
+
+    private void setCreating(boolean creating) {
+        btnCreate.setEnabled(!creating);
+        createProgress.setVisibility(creating ? View.VISIBLE : View.GONE);
+        btnCreate.setText(creating ? R.string.web_editor_creating : R.string.web_create_and_build);
     }
 
     private void onIconPicked(Uri uri) {

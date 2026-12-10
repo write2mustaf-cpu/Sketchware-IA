@@ -48,6 +48,7 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
     private TextInputEditText etJs;
     private MaterialButton btnCreate;
     private MaterialButton btnBuild;
+    private com.google.android.material.progressindicator.CircularProgressIndicator createProgress;
     private String iconPath;
 
     @Override
@@ -69,6 +70,7 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
         etJs = findViewById(R.id.et_js);
         btnCreate = findViewById(R.id.btn_create);
         btnBuild = findViewById(R.id.btn_build);
+        createProgress = findViewById(R.id.create_progress);
 
         findViewById(R.id.btn_pick_icon).setOnClickListener(v -> iconPicker.launch("image/*"));
         btnCreate.setOnClickListener(v -> create(false));
@@ -116,8 +118,7 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
         String css = raw(etCss);
         String js = raw(etJs);
 
-        btnCreate.setEnabled(false);
-        btnBuild.setEnabled(false);
+        setCreating(true);
         String finalStartPage = startPage;
         executor.execute(() -> {
             try {
@@ -139,7 +140,14 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
                         return;
                     }
                     if (build) {
-                        new WebBuildProgressDialog(this, scId, path -> finish()).start();
+                        WebBuildProgressDialog dialog =
+                                new WebBuildProgressDialog(this, scId, path -> finish());
+                        dialog.setOnFinished(success -> {
+                            if (!success) {
+                                setCreating(false);
+                            }
+                        });
+                        dialog.start();
                     } else {
                         WebAppEditorActivity.start(this, scId);
                         finish();
@@ -150,8 +158,7 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
                     if (isFinishing() || isDestroyed()) {
                         return;
                     }
-                    btnCreate.setEnabled(true);
-                    btnBuild.setEnabled(true);
+                    setCreating(false);
                     String message = e.getMessage() == null ? e.toString() : e.getMessage();
                     new MaterialAlertDialogBuilder(this)
                             .setTitle(R.string.web_build_failed_title)
@@ -161,6 +168,13 @@ public class CreateAppFromWebCodeActivity extends BaseAppCompatActivity {
                 });
             }
         });
+    }
+
+    private void setCreating(boolean creating) {
+        btnCreate.setEnabled(!creating);
+        btnBuild.setEnabled(!creating);
+        createProgress.setVisibility(creating ? android.view.View.VISIBLE : android.view.View.GONE);
+        btnCreate.setText(creating ? R.string.web_editor_creating : R.string.web_editor_create_open_short);
     }
 
     private void onIconPicked(Uri uri) {

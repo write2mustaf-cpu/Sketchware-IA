@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -21,6 +23,7 @@ import androidx.annotation.Nullable;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
@@ -77,7 +80,7 @@ public class WebAppSettingsActivity extends BaseAppCompatActivity {
         toolbar.inflateMenu(R.menu.menu_web_app_settings);
         toolbar.setOnMenuItemClickListener(this::onMenuItem);
 
-        findViewById(R.id.btn_save).setOnClickListener(v -> save(false));
+        findViewById(R.id.btn_save).setOnClickListener(v -> showSaveFeedback(save(false)));
         findViewById(R.id.btn_build).setOnClickListener(v -> startBuild());
 
         filePicker = registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
@@ -886,11 +889,40 @@ public class WebAppSettingsActivity extends BaseAppCompatActivity {
         WebProjectMetadataApplier.apply(scId, s());
     }
 
+    private void showSaveFeedback(boolean saved) {
+        MaterialButton button = findViewById(R.id.btn_save);
+        button.setIconResource(saved ? R.drawable.ic_mtrl_check : R.drawable.ic_mtrl_warning);
+        button.setText(saved ? R.string.web_editor_saved : R.string.web_editor_save_failed);
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (!isFinishing() && !isDestroyed()) {
+                button.setIconResource(R.drawable.ic_mtrl_save);
+                button.setText(R.string.common_word_save);
+            }
+        }, 1500);
+    }
+
     private void startBuild() {
         if (!save(false)) {
             return;
         }
+        MaterialButton buildButton = findViewById(R.id.btn_build);
+        buildButton.setEnabled(false);
+        buildButton.setText(R.string.web_editor_building);
+        buildButton.setIconResource(R.drawable.ic_mtrl_sync);
         WebBuildProgressDialog dialog = new WebBuildProgressDialog(this, scId, apkPath -> {
+        });
+        dialog.setOnFinished(success -> {
+            if (!isFinishing() && !isDestroyed()) {
+                buildButton.setEnabled(true);
+                buildButton.setText(success ? R.string.web_editor_build_done : R.string.web_editor_build_failed);
+                buildButton.setIconResource(success ? R.drawable.ic_mtrl_check : R.drawable.ic_mtrl_warning);
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        buildButton.setText(R.string.web_editor_build);
+                        buildButton.setIconResource(R.drawable.ic_mtrl_apk_document);
+                    }
+                }, 3000);
+            }
         });
         dialog.start();
     }

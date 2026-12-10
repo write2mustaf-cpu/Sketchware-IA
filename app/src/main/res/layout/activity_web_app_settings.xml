@@ -35,23 +35,28 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="16dp"
         android:background="?attr/colorSurface">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_save"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.WebEditor.SecondaryButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:layout_height="48dp"
             android:layout_marginEnd="8dp"
-            android:text="@string/common_word_save" />
+            android:layout_weight="1"
+            android:text="@string/common_word_save"
+            app:icon="@drawable/ic_mtrl_save"
+            app:iconTint="?attr/colorOnSecondaryContainer" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_build"
+            style="@style/Widget.WebEditor.PrimaryButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_weight="1"
-            android:text="@string/web_create_and_build" />
+            android:text="@string/web_editor_build"
+            app:icon="@drawable/ic_mtrl_apk_document"
+            app:iconTint="?attr/colorOnPrimary" />
     </LinearLayout>
 </LinearLayout>

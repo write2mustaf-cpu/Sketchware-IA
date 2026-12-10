@@ -10,12 +10,13 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.io.File;
 
@@ -53,7 +54,8 @@ public class WebPreviewActivity extends BaseAppCompatActivity {
         toolbar.setTitle(settings.identity.appName.isEmpty()
                 ? getString(R.string.web_preview_title) : settings.identity.appName);
 
-        ProgressBar progress = findViewById(R.id.preview_progress);
+        LinearProgressIndicator progress = findViewById(R.id.preview_progress);
+        TextView previewError = findViewById(R.id.preview_error);
         webView = findViewById(R.id.preview_web);
         WebSettings web = webView.getSettings();
         web.setJavaScriptEnabled(settings.engine.javascript);
@@ -78,11 +80,21 @@ public class WebPreviewActivity extends BaseAppCompatActivity {
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 progress.setVisibility(View.VISIBLE);
+                previewError.setVisibility(View.GONE);
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 progress.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, android.webkit.WebResourceRequest request,
+                                        android.webkit.WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    previewError.setVisibility(View.VISIBLE);
+                    progress.setVisibility(View.GONE);
+                }
             }
         });
 

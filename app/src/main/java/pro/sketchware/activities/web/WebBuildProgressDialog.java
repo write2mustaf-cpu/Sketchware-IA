@@ -30,6 +30,12 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
     private TextView message;
     private TextView percent;
     private boolean finished;
+    private java.util.function.Consumer<Boolean> onFinished;
+
+    /** Receives the final build state before the success or failure dialog is shown. */
+    public void setOnFinished(java.util.function.Consumer<Boolean> onFinished) {
+        this.onFinished = onFinished;
+    }
 
     public WebBuildProgressDialog(Activity activity, String scId, Consumer<String> onSuccess) {
         this.activity = activity;
@@ -99,6 +105,9 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
             }
             finished = true;
             dismiss();
+            if (onFinished != null) {
+                onFinished.accept(success);
+            }
             if (activity.isFinishing() || activity.isDestroyed()) {
                 return;
             }

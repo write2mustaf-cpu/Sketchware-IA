@@ -146,7 +146,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     private final ArrayList<RuntimeObject> drawWorldScratch = new ArrayList<>();
     private final ArrayList<RuntimeObject> drawHudScratch = new ArrayList<>();
     private final ArrayList<ScriptFiber> fiberSnapshotScratch = new ArrayList<>();
-    private final HashSet<String> runningUpdateKeysScratch = new HashSet<>();
+    private final HashSet<String> sceneRunningUpdateScriptIds = new HashSet<>();
     private final HashMap<Long, ArrayList<RuntimeObject>> spatialGrid = new HashMap<>();
     private final ArrayList<ArrayList<RuntimeObject>> spatialBucketPool = new ArrayList<>();
     private final HashMap<String, RuntimeObject> objectsByIdScratch = new HashMap<>();
@@ -890,11 +890,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         stepCamera(dt);
 
         // 9. Purge destroyed objects
-        for (int i = objects.size() - 1; i >= 0; i--) {
-            if (objects.get(i).destroyed) {
-                objects.remove(i);
-            }
-        }
+        objects.removeIf(obj -> obj.destroyed);
 
         // 10. Handle deferred scene switch / restart
         if (pendingSceneRestart) {
@@ -1599,14 +1595,13 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         for (int i = particles.size() - 1; i >= 0; i--) {
             Particle p = particles.get(i);
             p.life -= dt;
-            if (p.life <= 0f) {
-                particles.remove(i);
-            } else {
+            if (p.life > 0f) {
                 p.x += p.vx * dt;
                 p.y += p.vy * dt;
                 p.vy += 260f * dt;
             }
         }
+        particles.removeIf(p -> p.life <= 0f);
     }
 
     private void emitParticleBurst(float cx, float cy, int color, int count) {
@@ -1632,7 +1627,10 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
     private void stepCamera(float dt) {
         if (camFollowTargetId != null && !camFollowTargetId.isEmpty()) {
-            RuntimeObject target = findRuntimeObjectByIdOrName(camFollowTargetId);
+            RuntimeObject target = findRuntimeObjectById(camFollowTargetId);
+            if (target == null) {
+                target = findRuntimeObjectByIdOrName(camFollowTargetId);
+            }
             if (target != null && !target.destroyed) {
                 float targetCamX = target.bean.x + target.bean.width * 0.5f - project.virtualWidth * 0.5f;
                 float targetCamY = target.bean.y + target.bean.height * 0.5f - project.virtualHeight * 0.5f;
@@ -1669,12 +1667,17 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     // ==================== Block VM / Fiber Interpreter ====================
 
     private void enqueueUpdateScripts() {
-        Set<String> runningUpdateKeys = runningUpdateKeysScratch;
-        runningUpdateKeys.clear();
+        sceneRunningUpdateScriptIds.clear();
+        for (RuntimeObject owner : objects) {
+            owner.runningUpdateScriptIds.clear();
+        }
         for (ScriptFiber f : activeFibers) {
             if (GameScriptNode.EVENT_UPDATE.equals(f.script.eventType)) {
-                String ownerKey = f.self != null ? f.self.bean.id : GameScriptNode.SCENE_TARGET_ID;
-                runningUpdateKeys.add(f.script.id + "@" + ownerKey);
+                if (f.self != null) {
+                    f.self.runningUpdateScriptIds.add(f.script.id);
+                } else {
+                    sceneRunningUpdateScriptIds.add(f.script.id);
+                }
             }
         }
         for (GameScriptNode script : sceneScripts) {
@@ -1682,8 +1685,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 continue;
             }
             if (GameScriptNode.SCENE_TARGET_ID.equals(script.targetObjectId)) {
-                String key = script.id + "@" + GameScriptNode.SCENE_TARGET_ID;
-                if (!runningUpdateKeys.contains(key)) {
+                if (!sceneRunningUpdateScriptIds.contains(script.id)) {
                     activeFibers.add(new ScriptFiber(script, null, null));
                 }
             } else {
@@ -1694,8 +1696,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     if (owner.bean.activeOnlyNearCamera && !isInCameraViewport(owner, 360f)) {
                         continue;
                     }
-                    String key = script.id + "@" + owner.bean.id;
-                    if (!runningUpdateKeys.contains(key)) {
+                    if (!owner.runningUpdateScriptIds.contains(script.id)) {
                         activeFibers.add(new ScriptFiber(script, owner, null));
                     }
                 }
@@ -1770,13 +1771,12 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         snapshot.addAll(activeFibers);
         for (ScriptFiber fiber : snapshot) {
             if (fiber.finished) {
-                activeFibers.remove(fiber);
                 continue;
             }
             if (fiber.waitingFibers != null && !fiber.waitingFibers.isEmpty()) {
                 for (int w = fiber.waitingFibers.size() - 1; w >= 0; w--) {
                     ScriptFiber child = fiber.waitingFibers.get(w);
-                    if (child == null || child.finished || !activeFibers.contains(child)) {
+                    if (child == null || child.finished) {
                         fiber.waitingFibers.remove(w);
                     }
                 }
@@ -1793,10 +1793,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 fiber.waitTimer = 0f;
             }
             runFiberUntilYieldOrEnd(fiber);
-            if (fiber.finished) {
-                activeFibers.remove(fiber);
-            }
         }
+        activeFibers.removeIf(fiber -> fiber.finished);
     }
 
     private void runFiberUntilYieldOrEnd(ScriptFiber fiber) {
@@ -4633,6 +4631,10 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
     private RuntimeObject findRuntimeObjectById(String id) {
         if (id == null || id.isEmpty()) return null;
+        RuntimeObject cached = objectsByIdScratch.get(id);
+        if (cached != null && !cached.destroyed) {
+            return cached;
+        }
         for (RuntimeObject o : objects) {
             if (!o.destroyed && id.equals(o.bean.id)) {
                 return o;
@@ -4876,6 +4878,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         float dialogVisibleChars = 0f;
         final Set<String> prevColliders = new HashSet<>();
         final Set<String> currentColliders = new HashSet<>();
+        final HashSet<String> runningUpdateScriptIds = new HashSet<>();
 
         RuntimeObject(GameObjectBean source) {
             this.bean = source.copy();

@@ -3116,10 +3116,6 @@ ACTION_VIEW
     <string name="axion_no_providers_available">لا يتوفر أي مقدمي خدمات لخطتك.</string>
     <string name="axion_search_models">نماذج البحث…</string>
     <string name="axion_search_providers">مزودي البحث…</string>
-    <string name="template_format_studio">Android Studio · Java وXML</string>
-    <string name="template_format_sketchware">Sketchware · كتل مرئية</string>
-    <string name="template_unlock_message">%1$s\n\nشاهد الفيديو حتى النهاية لفتح هذا النموذج. ستظهر نسختك القابلة للتحرير ضمن المشاريع.</string>
-    <string name="template_watch_video">مشاهدة الفيديو</string>
     <string name="store_title">النماذج</string>
     <string name="store_subtitle">اختر مشروعًا جاهزًا للتخصيص</string>
     <string name="store_tab_sketchware">أدوات الرسم</string>
@@ -3666,7 +3662,6 @@ ACTION_VIEW
     <string name="ui_main_activity_cannot_be_deleted">لا يمكن حذف النشاط الرئيسي</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">جهازك لا يدعم إجراء القص!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">تعذر استيراد النموذج.</string>
-    <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">لم يكتمل الفيديو. حاول مرة أخرى لاستخدام النموذج.</string>
     <string name="ui_exclu_do">محذوف</string>
     <string name="ui_missing_file_detected">تم اكتشاف ملف مفقود</string>
     <string name="ui_missing_directory_detected">تم اكتشاف مجلد مفقود</string>

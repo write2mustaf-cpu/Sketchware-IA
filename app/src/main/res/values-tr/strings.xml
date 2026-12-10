@@ -3538,10 +3538,6 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="axion_no_providers_available">Planınız için hiçbir sağlayıcı mevcut değil.</string>
     <string name="axion_search_models">Modelleri ara…</string>
     <string name="axion_search_providers">Sağlayıcıları arayın…</string>
-    <string name="template_format_studio">Android Studio · Java ve XML</string>
-    <string name="template_format_sketchware">Eskiz yazılımı · Görsel bloklar</string>
-    <string name="template_unlock_message">%1$s\n\nBu modelin kilidini açmak için videoyu sonuna kadar izleyin. Düzenlenebilir kopyanız Projeler altında görünecektir.</string>
-    <string name="template_watch_video">Videoyu izle</string>
     <string name="store_title">Modeller</string>
     <string name="store_subtitle">Özelleştirmek için hazır bir proje seçin</string>
     <string name="store_tab_sketchware">Eskiz yazılımı</string>
@@ -4082,7 +4078,6 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="ui_main_activity_cannot_be_deleted">Ana etkinlik silinemez</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">Cihazınız kırpma işlemini desteklemiyor!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">Model içe aktarılamıyor.</string>
-    <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">Video tamamlanmadı. Modeli kullanmak için tekrar deneyin.</string>
     <string name="ui_exclu_do">silindi</string>
     <string name="ui_missing_file_detected">Eksik dosya algılandı</string>
     <string name="ui_missing_directory_detected">Eksik dizin algılandı</string>

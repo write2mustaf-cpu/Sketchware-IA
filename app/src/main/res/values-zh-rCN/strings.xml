@@ -3513,10 +3513,6 @@ ACTION_VIEW
     <string name="axion_no_providers_available">没有适用于您的计划的提供商。</string>
     <string name="axion_search_models">搜索型号…</string>
     <string name="axion_search_providers">搜索提供商…</string>
-    <string name="template_format_studio">Android Studio · Java 和 XML</string>
-    <string name="template_format_sketchware">Sketchware · 视觉块</string>
-    <string name="template_unlock_message">%1$s\n\n观看视频直至结束即可解锁该模型。您的可编辑副本将显示在“项目”下。</string>
-    <string name="template_watch_video">观看视频</string>
     <string name="store_title">型号</string>
     <string name="store_subtitle">选择一个现成的项目进行定制</string>
     <string name="store_tab_sketchware">素描件</string>
@@ -4056,7 +4052,6 @@ ACTION_VIEW
     <string name="ui_main_activity_cannot_be_deleted">主要活动无法删除</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">您的设备不支持裁剪操作！</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">无法导入模型。</string>
-    <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">视频未完成。请重试以使用该模型。</string>
     <string name="ui_exclu_do">已删除</string>
     <string name="ui_missing_file_detected">检测到丢失文件</string>
     <string name="ui_missing_directory_detected">检测到缺少目录</string>

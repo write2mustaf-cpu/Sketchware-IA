@@ -151,7 +151,7 @@
                     android:layout_height="18dp"
                     android:layout_gravity="center"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_mtrl_circle_play"
+                    android:src="@drawable/ic_mtrl_download"
                     app:tint="@color/kelivo_avatar_text" />
             </FrameLayout>
         </LinearLayout>

@@ -3571,10 +3571,6 @@ Por favor, tente novamente mais tarde"</string>
     <string name="axion_no_providers_available">Nenhum provedor está disponível para o seu plano.</string>
     <string name="axion_search_models">Pesquisar modelos…</string>
     <string name="axion_search_providers">Provedores de pesquisa…</string>
-    <string name="template_format_studio">Android Studio · Java e XML</string>
-    <string name="template_format_sketchware">Sketchware · Blocos visuais</string>
-    <string name="template_unlock_message">%1$s\n\nAssista ao vídeo até o fim para liberar este modelo. Sua cópia editável aparecerá em Projetos.</string>
-    <string name="template_watch_video">Assistir ao vídeo</string>
     <string name="store_title">Modelos</string>
     <string name="store_subtitle">Escolha um projeto pronto para personalizar</string>
     <string name="store_tab_sketchware">Sketchware</string>
@@ -4116,7 +4112,6 @@ Por favor, tente novamente mais tarde"</string>
     <string name="ui_main_activity_cannot_be_deleted">A atividade principal não pode ser excluída</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">Seu dispositivo não suporta a ação de corte!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">Não foi possível importar o modelo.</string>
-    <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">O vídeo não foi concluído. Tente novamente para usar o modelo.</string>
     <string name="ui_exclu_do">excluído</string>
     <string name="ui_missing_file_detected">Arquivo ausente detectado</string>
     <string name="ui_missing_directory_detected">Diretório ausente detectado</string>

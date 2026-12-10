@@ -3673,10 +3673,6 @@ Please try again later"</string>
     <string name="axion_search_models">Search models…</string>
     <string name="axion_search_providers">Search providers…</string>
     <string name='template_author_credit' translatable='false'>Made by Fabio Silva</string>
-    <string name="template_format_studio">Android Studio · Java and XML</string>
-    <string name="template_format_sketchware">Sketchware · Visual blocks</string>
-    <string name="template_unlock_message">%1$s\n\nWatch the video to the end to unlock this template. Your editable copy will appear in Projects.</string>
-    <string name="template_watch_video">Watch video</string>
     <string name="store_title">Modelos</string>
     <string name="store_subtitle">Choose a ready-made project to customize</string>
     <string name="store_tab_sketchware">Sketchware</string>
@@ -4229,7 +4225,6 @@ Please try again later"</string>
     <string name="ui_main_activity_cannot_be_deleted">Main activity cannot be deleted</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">Your device doesn\'t support the crop action!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">Could not import the model.</string>
-    <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">The video was not completed. Try again to use the model.</string>
     <string name="ui_exclu_do">deleted</string>
     <string name="ui_missing_file_detected">Missing file detected</string>
     <string name="ui_missing_directory_detected">Missing directory detected</string>

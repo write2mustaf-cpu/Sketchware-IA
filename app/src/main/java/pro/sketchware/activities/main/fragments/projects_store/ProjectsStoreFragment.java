@@ -17,12 +17,9 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 
 import com.besome.sketch.design.DesignActivity;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.tabs.TabLayout;
 
 import java.io.File;
@@ -40,7 +37,6 @@ import pro.sketchware.activities.game.GameEngineActivity;
 import pro.sketchware.activities.main.MainSearchable;
 import pro.sketchware.activities.studio.AndroidStudioProjectActivity;
 import pro.sketchware.databinding.FragmentProjectsStoreBinding;
-import pro.sketchware.utility.AdManager;
 import pro.sketchware.workspace.RecentProjectsRegistry;
 
 public class ProjectsStoreFragment extends Fragment implements MainSearchable {
@@ -63,7 +59,6 @@ public class ProjectsStoreFragment extends Fragment implements MainSearchable {
     private boolean studioLoadFailed;
     private boolean studio;
     private boolean importing;
-    private boolean waitingForAd;
     private String query = "";
 
     @Override
@@ -232,49 +227,11 @@ public class ProjectsStoreFragment extends Fragment implements MainSearchable {
 
     private void onTemplateClicked(@Nullable Model model) {
         if (model == null) return;
-        showDetails(model.title(), model.asset(), model.androidStudio());
-    }
-
-    private void showDetails(String title, String asset, boolean androidStudio) {
-        if (importing || waitingForAd) return;
-        var context = requireContext();
-        var icon = AppCompatResources.getDrawable(context, R.drawable.ic_mtrl_circle_play).mutate();
-        icon.setTint(context.getColor(R.color.chat_accent));
-        var background = new MaterialShapeDrawable();
-        background.setCornerSize(dp(28));
-        background.setTint(context.getColor(R.color.chat_surface));
-        String format = getString(androidStudio
-                ? R.string.template_format_studio : R.string.template_format_sketchware);
-        new MaterialAlertDialogBuilder(context)
-                .setBackground(background)
-                .setIcon(icon)
-                .setTitle(title)
-                .setMessage(getString(R.string.template_unlock_message, format))
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.template_watch_video,
-                        (dialog, which) -> unlockModel(asset, androidStudio))
-                .show();
-    }
-
-    private void unlockModel(String asset, boolean androidStudio) {
-        if (importing || waitingForAd) return;
-        waitingForAd = true;
-        AdManager.showTemplateReward(requireActivity(), completed -> {
-            waitingForAd = false;
-            if (!isAdded() || getView() == null || requireActivity().isFinishing()) return;
-            if (completed) {
-                importModel(asset, androidStudio);
-            } else {
-                new AlertDialog.Builder(requireContext())
-                        .setMessage(R.string.ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show();
-            }
-        });
+        importModel(model.asset(), model.androidStudio());
     }
 
     private void importModel(String asset, boolean androidStudio) {
-        if (importing || waitingForAd) return;
+        if (importing) return;
         importing = true;
         var activity = requireActivity();
         var context = activity.getApplicationContext();
@@ -325,6 +282,10 @@ public class ProjectsStoreFragment extends Fragment implements MainSearchable {
                 if (archive != null) archive.delete();
             }
         }, "project-template-import").start();
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     @DrawableRes
@@ -378,10 +339,6 @@ public class ProjectsStoreFragment extends Fragment implements MainSearchable {
         return context.getString(isStudio
                 ? R.string.template_desc_studio_default
                 : R.string.template_desc_sketchware_default);
-    }
-
-    private int dp(int value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private static final class TemplateAdapter extends BaseAdapter {

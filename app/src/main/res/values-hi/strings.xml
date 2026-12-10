@@ -3542,10 +3542,6 @@ ACTION_VIEW
     <string name="axion_no_providers_available">आपकी योजना के लिए कोई प्रदाता उपलब्ध नहीं है.</string>
     <string name="axion_search_models">मॉडल खोजें…</string>
     <string name="axion_search_providers">प्रदाता खोजें…</string>
-    <string name="template_format_studio">एंड्रॉइड स्टूडियो · जावा और एक्सएमएल</string>
-    <string name="template_format_sketchware">स्केचवेयर · दृश्य ब्लॉक</string>
-    <string name="template_unlock_message">%1$s\n\nइस मॉडल को अनलॉक करने के लिए वीडियो को अंत तक देखें। आपकी संपादन योग्य प्रति प्रोजेक्ट्स के अंतर्गत दिखाई देगी।</string>
-    <string name="template_watch_video">वह वीडियो देखें</string>
     <string name="store_title">मॉडल</string>
     <string name="store_subtitle">अनुकूलित करने के लिए एक तैयार प्रोजेक्ट चुनें</string>
     <string name="store_tab_sketchware">स्केचवेयर</string>
@@ -4086,7 +4082,6 @@ ACTION_VIEW
     <string name="ui_main_activity_cannot_be_deleted">मुख्य गतिविधि को हटाया नहीं जा सकता</string>
     <string name="ui_your_device_doesn_t_support_the_crop_action">आपका उपकरण क्रॉप क्रिया का समर्थन नहीं करता है!</string>
     <string name="ui_n_o_foi_poss_vel_importar_o_modelo">मॉडल आयात करने में असमर्थ.</string>
-    <string name="ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u">वीडियो पूरा नहीं हुआ। मॉडल का उपयोग करने के लिए फिर से प्रयास करें।</string>
     <string name="ui_exclu_do">हटाए गए</string>
     <string name="ui_missing_file_detected">गुम फ़ाइल का पता चला</string>
     <string name="ui_missing_directory_detected">गुम निर्देशिका का पता चला</string>

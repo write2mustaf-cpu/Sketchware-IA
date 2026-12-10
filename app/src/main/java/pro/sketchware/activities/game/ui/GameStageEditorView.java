@@ -166,6 +166,7 @@ public class GameStageEditorView extends View {
     private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dashedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint.FontMetrics fontMetricsScratch = new Paint.FontMetrics();
     private final Paint badgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint handleFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint handleStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -1157,7 +1158,8 @@ public class GameStageEditorView extends View {
         textPaint.setColor(color);
         textPaint.setTextSize(size);
         textPaint.setTextAlign(Paint.Align.CENTER);
-        Paint.FontMetrics fm = textPaint.getFontMetrics();
+        textPaint.getFontMetrics(fontMetricsScratch);
+        Paint.FontMetrics fm = fontMetricsScratch;
         float baseline = cy - (fm.ascent + fm.descent) * 0.5f;
         canvas.drawText(text, cx, baseline, textPaint);
     }
@@ -1257,7 +1259,8 @@ public class GameStageEditorView extends View {
             badgePaint.setColor(0xD90F172A);
             canvas.drawRoundRect(tempRect, 12f * density, 12f * density, badgePaint);
             textPaint.setColor(Color.WHITE);
-            Paint.FontMetrics fm = textPaint.getFontMetrics();
+            textPaint.getFontMetrics(fontMetricsScratch);
+            Paint.FontMetrics fm = fontMetricsScratch;
             float textBase = tempRect.centerY() - (fm.ascent + fm.descent) * 0.5f;
             canvas.save();
             canvas.clipRect(tempRect.left + 6f * density, tempRect.top, tempRect.right - 6f * density, tempRect.bottom);
@@ -1291,7 +1294,8 @@ public class GameStageEditorView extends View {
         textPaint.setTextSize(12.5f * density);
         textPaint.setTextAlign(Paint.Align.CENTER);
         textPaint.setColor(isOverTrashZone ? colorOnErrorContainer : colorOnSurface);
-        Paint.FontMetrics fm = textPaint.getFontMetrics();
+        textPaint.getFontMetrics(fontMetricsScratch);
+        Paint.FontMetrics fm = fontMetricsScratch;
         float baseline = trashRect.centerY() - (fm.ascent + fm.descent) * 0.5f;
         canvas.drawText(isOverTrashZone ? getContext().getString(R.string.ui_drop_to_delete) : getContext().getString(R.string.ui_drag_here_to_delete), trashRect.centerX(), baseline, textPaint);
     }

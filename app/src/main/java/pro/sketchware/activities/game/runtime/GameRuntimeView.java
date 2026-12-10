@@ -138,6 +138,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint.FontMetrics fontMetricsScratch = new Paint.FontMetrics();
     private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint lightCutPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final PorterDuffXfermode dstOutXfermode = new PorterDuffXfermode(PorterDuff.Mode.DST_OUT);
@@ -641,7 +642,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 if (vx >= hud.bean.x - pad && vx <= hud.bean.x + hud.bean.width + pad
                         && vy >= hud.bean.y - pad && vy <= hud.bean.y + hud.bean.height + pad) {
                     hud.bean.toggled = !hud.bean.toggled;
-                    String key = normalizeActionKey(hud.bean.actionKey);
+                    String key = normalizeActionKey(hud);
                     if (!key.isEmpty()) {
                         if (hud.bean.toggled) {
                             justPressedButtons.add(key);
@@ -658,7 +659,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 float pad = GameObjectBean.TYPE_HUD_BUTTON.equals(hud.bean.type) ? 12f : 0f;
                 if (vx >= hud.bean.x - pad && vx <= hud.bean.x + hud.bean.width + pad
                         && vy >= hud.bean.y - pad && vy <= hud.bean.y + hud.bean.height + pad) {
-                    String key = normalizeActionKey(hud.bean.actionKey);
+                    String key = normalizeActionKey(hud);
                     pointerButtons.put(pointerId, key);
                     rebuildPressedButtons();
                     if (!key.isEmpty()) {
@@ -744,7 +745,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         }
         for (RuntimeObject obj : objects) {
             if (!obj.destroyed && GameObjectBean.TYPE_HUD_TOGGLE.equals(obj.bean.type) && obj.bean.toggled) {
-                String k = normalizeActionKey(obj.bean.actionKey);
+                String k = normalizeActionKey(obj);
                 if (!k.isEmpty()) {
                     pressedButtons.add(k);
                 }
@@ -4005,7 +4006,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             textPaint.setTypeface(tf != null ? tf : Typeface.DEFAULT_BOLD);
             textPaint.setTextSize(Math.max(18f, h * 0.6f));
             textPaint.setTextAlign(Paint.Align.CENTER);
-            Paint.FontMetrics fm = textPaint.getFontMetrics();
+            textPaint.getFontMetrics(fontMetricsScratch);
+            Paint.FontMetrics fm = fontMetricsScratch;
             float base = -(fm.ascent + fm.descent) * 0.5f;
             String txt = b.text == null ? "" : b.text;
             textPaint.setColor(0xAA000000);
@@ -4164,7 +4166,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
 
         textPaint.setColor(0xFF0F172A);
         textPaint.setAlpha(255);
-        Paint.FontMetrics fm = textPaint.getFontMetrics();
+        textPaint.getFontMetrics(fontMetricsScratch);
+        Paint.FontMetrics fm = fontMetricsScratch;
         float textY = by + boxH * 0.5f - (fm.ascent + fm.descent) * 0.5f;
         canvas.drawText(text, bx + boxW * 0.5f, textY, textPaint);
     }
@@ -4208,7 +4211,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 textPaint.setTextAlign(Paint.Align.LEFT);
 
                 String txt = b.text == null ? "" : b.text;
-                Paint.FontMetrics fm = textPaint.getFontMetrics();
+                textPaint.getFontMetrics(fontMetricsScratch);
+                Paint.FontMetrics fm = fontMetricsScratch;
                 float baseline = b.y + b.height * 0.5f - (fm.ascent + fm.descent) * 0.5f;
 
                 textPaint.setColor(0xAA000000);
@@ -4220,7 +4224,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 break;
             }
             case GameObjectBean.TYPE_HUD_BUTTON: {
-                String key = normalizeActionKey(b.actionKey);
+                String key = normalizeActionKey(obj);
                 boolean isPressed = pressedButtons.contains(key);
                 float scale = isPressed ? 0.93f : 1f;
                 float cx = b.x + b.width * 0.5f;
@@ -4262,7 +4266,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     textPaint.setTextAlign(Paint.Align.CENTER);
                     textPaint.setColor(0xFFFFFFFF);
                     textPaint.setAlpha(alphaInt);
-                    Paint.FontMetrics fm = textPaint.getFontMetrics();
+                    textPaint.getFontMetrics(fontMetricsScratch);
+                    Paint.FontMetrics fm = fontMetricsScratch;
                     float base = -(fm.ascent + fm.descent) * 0.5f;
                     canvas.drawText(label, 0f, base, textPaint);
                 }
@@ -4506,7 +4511,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     textPaint.setTextAlign(Paint.Align.LEFT);
                     textPaint.setColor(0xFFFFFFFF);
                     textPaint.setAlpha(alphaInt);
-                    Paint.FontMetrics fm = textPaint.getFontMetrics();
+                    textPaint.getFontMetrics(fontMetricsScratch);
+                    Paint.FontMetrics fm = fontMetricsScratch;
                     float base = b.y + b.height * 0.5f - (fm.ascent + fm.descent) * 0.5f;
                     canvas.drawText(b.text.trim(), tx + trackW + 12f, base, textPaint);
                 }
@@ -4709,6 +4715,20 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             return fallback;
         }
         return findRuntimeObjectByIdOrName(targetExpr.trim());
+    }
+
+    private static String normalizeActionKey(RuntimeObject obj) {
+        String raw = obj.bean.actionKey;
+        if (raw == null) {
+            return "";
+        }
+        if (raw.equals(obj.cachedActionKeyRaw)) {
+            return obj.cachedActionKeyNormalized;
+        }
+        String normalized = raw.trim().toUpperCase(Locale.ROOT);
+        obj.cachedActionKeyRaw = raw;
+        obj.cachedActionKeyNormalized = normalized;
+        return normalized;
     }
 
     private static String normalizeActionKey(String key) {
@@ -4929,6 +4949,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         final Set<String> prevColliders = new HashSet<>();
         final Set<String> currentColliders = new HashSet<>();
         final HashSet<String> runningUpdateScriptIds = new HashSet<>();
+        String cachedActionKeyRaw;
+        String cachedActionKeyNormalized = "";
         RadialGradient lightCutShader;
         float lightCutCx;
         float lightCutCy;

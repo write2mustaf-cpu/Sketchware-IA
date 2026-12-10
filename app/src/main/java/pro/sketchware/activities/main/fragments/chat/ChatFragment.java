@@ -89,6 +89,7 @@ public class ChatFragment extends StoragePermissionFragment implements pro.sketc
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+        projectsAdapter = null;
     }
 
     @Override
@@ -172,7 +173,7 @@ public class ChatFragment extends StoragePermissionFragment implements pro.sketc
             var activity = getActivity();
             if (activity == null || activity.isFinishing()) return;
             activity.runOnUiThread(() -> {
-                if (binding == null || !isAdded()) return;
+                if (binding == null || projectsAdapter == null || !isAdded()) return;
                 if (binding.swipeRefresh.isRefreshing()) binding.swipeRefresh.setRefreshing(false);
                 binding.loadingContainer.setVisibility(View.GONE);
                 binding.myprojects.setVisibility(View.VISIBLE);

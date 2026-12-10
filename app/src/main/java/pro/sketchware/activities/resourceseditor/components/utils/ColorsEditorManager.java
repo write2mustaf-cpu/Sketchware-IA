@@ -18,6 +18,7 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 
+import java.io.File;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -75,6 +76,10 @@ public class ColorsEditorManager {
         String filePath = WorkspacePathManager.b(activeScId) + "/files/resource/values/colors.xml";
         String filePathNight = WorkspacePathManager.b(activeScId) + "/files/resource/values-night/colors.xml";
         parseColorsXML(resColorsList, FileUtil.readFileIfExist(filePath));
+        if (!new File(filePathNight).isFile()) {
+            resColorsNightList.clear();
+            return;
+        }
         boolean prevIsDefaultVariant = isDefaultVariant;
         isDefaultVariant = false;
         parseColorsXML(resColorsNightList, FileUtil.readFileIfExist(filePathNight));

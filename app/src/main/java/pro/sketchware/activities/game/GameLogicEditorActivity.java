@@ -88,6 +88,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
 
 import pro.sketchware.R;
@@ -143,6 +144,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
     @Nullable
     private GameScriptNode currentScript;
     private boolean hasUnsavedChanges = false;
+    private final AtomicBoolean projectDirty = new AtomicBoolean(false);
 
     // Native LogicEditorActivity views
     private View rootLayout;
@@ -1856,8 +1858,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             String initVal = valueBinding.edInput.getText() != null
                     ? valueBinding.edInput.getText().toString().trim() : "";
             gameProject.globalVariables.put(name, TextUtils.isEmpty(initVal) ? "0" : initVal);
-            hasUnsavedChanges = true;
-            scheduleProjectSave();
+            markProjectDirty();
             showCategory(selectedCategoryIndex);
             dialog.dismiss();
         }));
@@ -1896,8 +1897,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             }
             if (gameProject != null && gameProject.globalVariables != null) {
                 gameProject.globalVariables.remove(targetName);
-                hasUnsavedChanges = true;
-                scheduleProjectSave();
+                markProjectDirty();
                 showCategory(selectedCategoryIndex);
             }
             dialog.dismiss();
@@ -2198,8 +2198,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
             preDragSnapshot = null;
         }
         syncCurrentScriptFromPane();
-        hasUnsavedChanges = true;
-        scheduleProjectSave();
+        markProjectDirty();
         invalidateOptionsMenu();
     }
 
@@ -2211,8 +2210,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         PaneSnapshot target = undoStack.pop();
         restoreSnapshot(target);
         syncCurrentScriptFromPane();
-        hasUnsavedChanges = true;
-        scheduleProjectSave();
+        markProjectDirty();
         invalidateOptionsMenu();
     }
 
@@ -2224,8 +2222,7 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         PaneSnapshot target = redoStack.pop();
         restoreSnapshot(target);
         syncCurrentScriptFromPane();
-        hasUnsavedChanges = true;
-        scheduleProjectSave();
+        markProjectDirty();
         invalidateOptionsMenu();
     }
 
@@ -2541,6 +2538,12 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
         }
     }
 
+    private void markProjectDirty() {
+        hasUnsavedChanges = true;
+        projectDirty.set(true);
+        scheduleProjectSave();
+    }
+
     private void scheduleProjectSave() {
         if (gameProject == null || TextUtils.isEmpty(scId)) {
             return;
@@ -2552,6 +2555,9 @@ public class GameLogicEditorActivity extends BaseAppCompatActivity implements Vi
     private void saveProjectSafely() {
         saveHandler.removeCallbacks(pendingSave);
         if (gameProject == null || TextUtils.isEmpty(scId)) {
+            return;
+        }
+        if (!projectDirty.getAndSet(false)) {
             return;
         }
         if (currentScene != null && currentScene.scripts == null) {

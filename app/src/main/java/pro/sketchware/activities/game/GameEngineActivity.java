@@ -165,6 +165,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     private boolean paletteVisible = true;
     private boolean inspectorVisible = false;
     private int currentTab = TAB_DESIGN;
+    private View bottomBar;
 
     private final ActivityResultLauncher<Intent> resourceManagerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result ->
@@ -354,6 +355,15 @@ public class GameEngineActivity extends BaseAppCompatActivity {
 
         gamePropertyPanel = findViewById(R.id.game_property_panel);
         gameDrawer = findViewById(R.id.game_drawer);
+        bottomBar = findViewById(R.id.bottom_bar);
+        if (bottomBar != null) {
+            bottomBar.addOnLayoutChangeListener((v, left, top, right, bottom,
+                                                 oldLeft, oldTop, oldRight, oldBottom) -> {
+                if (inspectorVisible && (bottom - top) != (oldBottom - oldTop)) {
+                    setPropertyPanelVisible(true, false, false);
+                }
+            });
+        }
     }
 
     private void initToolbarAndDrawer() {
@@ -702,7 +712,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return;
         }
         gamePropertyPanel.animate().cancel();
-        View bottomBar = findViewById(R.id.bottom_bar);
         int bottomBarHeight = bottomBar != null ? bottomBar.getHeight() : 0;
         if (visible && bottomBar != null && !bottomBar.isLaidOut()) {
             bottomBar.post(() -> setPropertyPanelVisible(true, false, false));

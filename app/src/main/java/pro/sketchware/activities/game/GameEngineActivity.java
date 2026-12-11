@@ -10,6 +10,8 @@ import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.Pair;
@@ -148,6 +150,8 @@ public class GameEngineActivity extends BaseAppCompatActivity {
 
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService buildExecutor = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private Runnable pendingGameSave;
 
     private String scId = "";
     private String pendingSceneId;
@@ -233,6 +237,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     public void onPause() {
         super.onPause();
         if (projectLoaded && gameProject != null) {
+            flushPendingGameSave();
             GameProjectRepository.save(scId, gameProject);
             saveSketchwareRegistriesAsync(false);
         }
@@ -281,6 +286,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return true;
         } else if (itemId == R.id.design_option_menu_title_save_project) {
             if (projectLoaded && gameProject != null) {
+                flushPendingGameSave();
                 GameProjectRepository.save(scId, gameProject);
                 saveSketchwareRegistriesAsync(true);
             }
@@ -307,6 +313,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return;
         }
         if (projectLoaded && gameProject != null) {
+            flushPendingGameSave();
             GameProjectRepository.save(scId, gameProject);
             saveAndCloseProject();
             return;
@@ -325,7 +332,9 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         if (currentBuildTask != null && !currentBuildTask.isBuildFinished) {
             currentBuildTask.canceled = true;
         }
-        ioExecutor.shutdownNow();
+        mainHandler.removeCallbacksAndMessages(null);
+        // Let queued project/registry writes finish instead of interrupting them mid-save.
+        ioExecutor.shutdown();
         buildExecutor.shutdownNow();
         super.onDestroy();
     }
@@ -931,6 +940,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         }
         currentScene = scene;
         bindAllViewsToCurrentScene(null);
+        flushPendingGameSave();
         GameProjectRepository.save(scId, gameProject);
     }
 
@@ -944,6 +954,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         if (!projectLoaded || gameProject == null) {
             return;
         }
+        flushPendingGameSave();
         GameProjectRepository.save(scId, gameProject);
         String sceneId = currentScene != null ? currentScene.id : gameProject.startSceneId;
         Intent intent = GameLogicEditorActivity.createIntent(
@@ -1039,8 +1050,25 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return;
         }
         invalidateOptionsMenu();
-        GameProjectRepository.save(scId, gameProject);
         refreshSceneLabel();
+        if (pendingGameSave != null) {
+            mainHandler.removeCallbacks(pendingGameSave);
+        }
+        pendingGameSave = () -> {
+            pendingGameSave = null;
+            if (projectLoaded && gameProject != null) {
+                GameProjectRepository.save(scId, gameProject);
+            }
+        };
+        mainHandler.postDelayed(pendingGameSave, 300L);
+    }
+
+    /** Cancels a debounced save so the caller can persist the latest state immediately. */
+    private void flushPendingGameSave() {
+        if (pendingGameSave != null) {
+            mainHandler.removeCallbacks(pendingGameSave);
+            pendingGameSave = null;
+        }
     }
 
     private String formatTargetTitle(@Nullable GameObjectBean target) {
@@ -1138,6 +1166,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         if (!projectLoaded || gameProject == null) {
             return;
         }
+        flushPendingGameSave();
         GameProjectRepository.save(scId, gameProject);
         Intent intent = new Intent(getApplicationContext(), GamePreviewActivity.class);
         intent.putExtra(GamePreviewActivity.EXTRA_SC_ID, scId);
@@ -1373,6 +1402,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         volatile boolean isBuildFinished = false;
 
         void execute() {
+            flushPendingGameSave();
             updateBuildUiState(true, Helper.getResString(R.string.game_build_preparing));
             buildExecutor.execute(this::runBuild);
         }

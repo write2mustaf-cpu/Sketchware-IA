@@ -83,6 +83,15 @@ public class GameStageEditorView extends View {
     private static final class SceneUndoSnapshot {
         ArrayList<GameObjectBean> objects = new ArrayList<>();
         ArrayList<GameScriptNode> scripts = new ArrayList<>();
+        Integer backgroundColor;
+        String backgroundSprite;
+        String bgmSound;
+        Float gravityY;
+        Integer worldWidth;
+        Integer worldHeight;
+        String worldBoundsMode;
+        Float ambientDarkness;
+        Boolean showDebugHitboxes;
     }
 
     private final Gson gson = new Gson();
@@ -363,6 +372,11 @@ public class GameStageEditorView extends View {
         getRedoStack().clear();
     }
 
+    public void clearUndoHistory() {
+        undoStacks.clear();
+        redoStacks.clear();
+    }
+
     public boolean canUndo() {
         return scene != null && !getUndoStack().isEmpty();
     }
@@ -500,6 +514,15 @@ public class GameStageEditorView extends View {
         if (scene.scripts != null) {
             snap.scripts = scene.scripts;
         }
+        snap.backgroundColor = scene.backgroundColor;
+        snap.backgroundSprite = scene.backgroundSprite;
+        snap.bgmSound = scene.bgmSound;
+        snap.gravityY = scene.gravityY;
+        snap.worldWidth = scene.worldWidth;
+        snap.worldHeight = scene.worldHeight;
+        snap.worldBoundsMode = scene.worldBoundsMode;
+        snap.ambientDarkness = scene.ambientDarkness;
+        snap.showDebugHitboxes = project != null ? project.showDebugHitboxes : null;
         return gson.toJson(snap);
     }
 
@@ -509,10 +532,12 @@ public class GameStageEditorView extends View {
         }
         ArrayList<GameObjectBean> restoredObjects = null;
         ArrayList<GameScriptNode> restoredScripts = null;
+        SceneUndoSnapshot sceneSnapshot = null;
         String trimmed = json.trim();
         if (trimmed.startsWith("{")) {
             SceneUndoSnapshot snap = gson.fromJson(trimmed, SceneUndoSnapshot.class);
             if (snap != null) {
+                sceneSnapshot = snap;
                 restoredObjects = snap.objects;
                 restoredScripts = snap.scripts;
             }
@@ -534,6 +559,35 @@ public class GameStageEditorView extends View {
             }
             scene.scripts.clear();
             scene.scripts.addAll(restoredScripts);
+        }
+        if (sceneSnapshot != null) {
+            if (sceneSnapshot.backgroundColor != null) {
+                scene.backgroundColor = sceneSnapshot.backgroundColor;
+            }
+            if (sceneSnapshot.backgroundSprite != null) {
+                scene.backgroundSprite = sceneSnapshot.backgroundSprite;
+            }
+            if (sceneSnapshot.bgmSound != null) {
+                scene.bgmSound = sceneSnapshot.bgmSound;
+            }
+            if (sceneSnapshot.gravityY != null) {
+                scene.gravityY = sceneSnapshot.gravityY;
+            }
+            if (sceneSnapshot.worldWidth != null) {
+                scene.worldWidth = sceneSnapshot.worldWidth;
+            }
+            if (sceneSnapshot.worldHeight != null) {
+                scene.worldHeight = sceneSnapshot.worldHeight;
+            }
+            if (sceneSnapshot.worldBoundsMode != null) {
+                scene.worldBoundsMode = sceneSnapshot.worldBoundsMode;
+            }
+            if (sceneSnapshot.ambientDarkness != null) {
+                scene.ambientDarkness = sceneSnapshot.ambientDarkness;
+            }
+            if (sceneSnapshot.showDebugHitboxes != null && project != null) {
+                project.showDebugHitboxes = sceneSnapshot.showDebugHitboxes;
+            }
         }
         selectedObject = prevSelectedId != null ? scene.findObjectById(prevSelectedId) : null;
         if (listener != null) {

@@ -383,7 +383,6 @@ public class GamePropertyPanelView extends LinearLayout {
                         Toast.makeText(getContext(), R.string.ui_scene_name_cannot_be_empty, Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    pushUndo();
                     if (project != null) {
                         if (!project.renameScene(scene, trimmed)) {
                             Toast.makeText(getContext(), R.string.ui_a_scene_with_that_name_already_exists, Toast.LENGTH_SHORT).show();
@@ -392,24 +391,32 @@ public class GamePropertyPanelView extends LinearLayout {
                     } else {
                         scene.name = trimmed;
                     }
+                    if (stageView != null) {
+                        // Renaming rewrites scene references across every scene and prefab, so
+                        // snapshots taken before it can no longer be restored safely.
+                        stageView.clearUndoHistory();
+                    }
                     notifySceneChanged(false);
                 }));
 
         int bgColor = scene.backgroundColor != 0 ? scene.backgroundColor : 0xFF1A2232;
         addPropertyCard(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.game_bg_color), String.format(Locale.US, "#%06X", bgColor & 0xFFFFFF), bgColor,
                 v -> showColorPickerDialog(Helper.getResString(R.string.game_scene_bg_color), bgColor, false, chosen -> {
+                    pushUndo();
                     scene.backgroundColor = chosen;
                     notifySceneChanged(false);
                 }));
 
         addPropertyCard(R.drawable.ic_mtrl_image, Helper.getResString(R.string.game_bg_image), nonEmpty(scene.backgroundSprite, Helper.getResString(R.string.game_none)), 0,
                 v -> showImagePickerDialog(Helper.getResString(R.string.game_scene_bg_image), scene.backgroundSprite, chosen -> {
+                    pushUndo();
                     scene.backgroundSprite = chosen;
                     notifySceneChanged(true);
                 }));
 
         addPropertyCard(R.drawable.ic_mtrl_music, Helper.getResString(R.string.game_bgm_sound), nonEmpty(scene.bgmSound, Helper.getResString(R.string.game_none)), 0,
                 v -> showSoundPickerDialog(Helper.getResString(R.string.game_scene_bgm), scene.bgmSound, chosen -> {
+                    pushUndo();
                     scene.bgmSound = chosen;
                     notifySceneChanged(false);
                 }));
@@ -434,6 +441,7 @@ public class GamePropertyPanelView extends LinearLayout {
         if (project != null) {
             addToggleCard(R.drawable.ic_mtrl_grid, Helper.getResString(R.string.game_hitboxes), project.showDebugHitboxes ? Helper.getResString(R.string.game_visible) : Helper.getResString(R.string.game_hidden), project.showDebugHitboxes,
                     v -> {
+                        pushUndo();
                         project.showDebugHitboxes = !project.showDebugHitboxes;
                         notifySceneChanged(false);
                     });
@@ -1431,6 +1439,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     float wVal = parseFloatOr(etW.getText().toString(), 0f);
                     float hVal = parseFloatOr(etH.getText().toString(), 0f);
+                    pushUndo();
                     scene.worldWidth = wVal <= 0f ? 0 : Math.round(Math.max(240f, Math.min(20000f, wVal)));
                     scene.worldHeight = hVal <= 0f ? 0 : Math.round(Math.max(240f, Math.min(20000f, hVal)));
                     notifySceneChanged(false);
@@ -1472,6 +1481,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     float pct = Math.max(0f, Math.min(95f, parseFloatOr(etPct.getText().toString(), currentPct)));
+                    pushUndo();
                     scene.ambientDarkness = pct / 100f;
                     notifySceneChanged(false);
                 })
@@ -1505,6 +1515,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setTitle(Helper.getResString(R.string.ui_world_bounds_fall_behavior))
                 .setSingleChoiceItems(labels, checked, (d, which) -> chosen[0] = which)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
+                    pushUndo();
                     scene.worldBoundsMode = modes[chosen[0]];
                     notifySceneChanged(false);
                 })
@@ -1772,6 +1783,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setTitle(Helper.getResString(R.string.ui_scene_gravity_y))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_save, (d, w) -> {
+                    pushUndo();
                     scene.gravityY = parseFloatOr(etGrav.getText().toString(), scene.gravityY);
                     notifySceneChanged(false);
                 })

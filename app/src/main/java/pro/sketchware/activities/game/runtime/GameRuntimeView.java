@@ -178,12 +178,19 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 .setAudioAttributes(attrs)
                 .build();
         soundPool.setOnLoadCompleteListener((pool, sampleId, status) -> {
-            if (status == 0) {
-                synchronized (stateLock) {
-                    loadedSoundIds.add(sampleId);
-                    if (pendingPlaySoundIds.remove(sampleId)) {
-                        float vol = clamp(masterVolumePercent / 100f, 0f, 1f);
+            if (status != 0 || released) {
+                return;
+            }
+            synchronized (stateLock) {
+                if (released || pool != soundPool) {
+                    return;
+                }
+                loadedSoundIds.add(sampleId);
+                if (pendingPlaySoundIds.remove(sampleId)) {
+                    float vol = clamp(masterVolumePercent / 100f, 0f, 1f);
+                    try {
                         pool.play(sampleId, vol, vol, 1, 0, 1f);
+                    } catch (Throwable ignored) {
                     }
                 }
             }
@@ -328,6 +335,9 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     accumulator += dt;
                     int steps = 0;
                     synchronized (stateLock) {
+                        if (released) {
+                            return;
+                        }
                         while (accumulator >= FIXED_DT && steps < MAX_SUBSTEPS_PER_FRAME) {
                             stepFixed(FIXED_DT);
                             accumulator -= FIXED_DT;
@@ -347,7 +357,9 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     canvas = holder.lockCanvas();
                     if (canvas != null) {
                         synchronized (stateLock) {
-                            renderScene(canvas);
+                            if (!released) {
+                                renderScene(canvas);
+                            }
                         }
                     }
                 } catch (Throwable ignored) {

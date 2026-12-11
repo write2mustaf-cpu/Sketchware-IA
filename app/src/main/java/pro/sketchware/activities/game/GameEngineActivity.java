@@ -84,7 +84,6 @@ import pro.sketchware.activities.game.ui.GameObjectsTabView;
 import pro.sketchware.activities.game.ui.GamePaletteView;
 import pro.sketchware.activities.game.ui.GamePropertyPanelView;
 import pro.sketchware.activities.game.ui.GameStageEditorView;
-import pro.sketchware.activities.resourceseditor.ResourcesEditorActivity;
 import pro.sketchware.beans.ProjectDataManager;
 import pro.sketchware.compiler.ProjectBuilder;
 import pro.sketchware.core.MapValueUtils;
@@ -400,12 +399,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             public void onOpenAssetsManager() {
                 closeDrawerIfOpen();
                 launchManagerActivity(ManageAssetsActivity.class, resourceManagerLauncher);
-            }
-
-            @Override
-            public void onOpenResourcesEditor() {
-                closeDrawerIfOpen();
-                launchManagerActivity(ResourcesEditorActivity.class, resourceManagerLauncher);
             }
 
             @Override

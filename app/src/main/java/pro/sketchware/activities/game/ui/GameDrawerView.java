@@ -44,8 +44,6 @@ public class GameDrawerView extends LinearLayout {
 
         void onOpenAssetsManager();
 
-        void onOpenResourcesEditor();
-
         void onOpenSceneManager();
 
         void onOpenEngineSettings();
@@ -124,8 +122,6 @@ public class GameDrawerView extends LinearLayout {
                 () -> { if (listener != null) listener.onOpenFontManager(); });
         addDrawerItem(R.drawable.ic_mtrl_file_present, "Assets", "Import extra files in assets/", content,
                 () -> { if (listener != null) listener.onOpenAssetsManager(); });
-        addDrawerItem(R.drawable.ic_mtrl_folder_code, "Strings & Colors", "Edit project XML resources", content,
-                () -> { if (listener != null) listener.onOpenResourcesEditor(); });
 
         addDrawerDivider(content);
 

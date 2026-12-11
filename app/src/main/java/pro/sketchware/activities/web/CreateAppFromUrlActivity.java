@@ -19,6 +19,7 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.concurrent.ExecutorService;
@@ -115,6 +116,9 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
                     btnCreate.setEnabled(true);
                     String message = e.getMessage() == null ? e.toString() : e.getMessage();
                     new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
@@ -126,6 +130,8 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
             }
         });
     }
+
+    private static final long MAX_ICON_BYTES = 20L * 1024 * 1024;
 
     private void onIconPicked(Uri uri) {
         if (uri == null) {
@@ -139,15 +145,24 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                     throw new IllegalStateException("Cannot read image");
                 }
                 byte[] buffer = new byte[8192];
+                long total = 0;
                 int read;
                 while ((read = input.read(buffer)) != -1) {
+                    total += read;
+                    if (total > MAX_ICON_BYTES) {
+                        throw new IOException("Icon is larger than 20 MiB");
+                    }
                     output.write(buffer, 0, read);
                 }
             }
             iconPath = target.getAbsolutePath();
+            android.graphics.Bitmap bitmap = BitmapFactory.decodeFile(iconPath);
+            if (bitmap == null) {
+                throw new IOException("Unsupported image");
+            }
             ImageView preview = findViewById(R.id.img_icon);
             preview.setPadding(0, 0, 0, 0);
-            preview.setImageBitmap(BitmapFactory.decodeFile(iconPath));
+            preview.setImageBitmap(bitmap);
         } catch (Exception e) {
             SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
         }

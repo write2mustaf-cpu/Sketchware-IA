@@ -5032,6 +5032,8 @@ ACTION_VIEW
     <string name="web_editor_build">APK बनाएं</string>
     <string name="web_editor_new_file_title">फ़ाइल नाम</string>
     <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_invalid_file_name">वेब प्रोजेक्ट के अंदर फ़ाइल नाम दर्ज करें</string>
+    <string name="web_editor_file_exists">इस नाम की फ़ाइल पहले से मौजूद है</string>
     <string name="web_editor_delete_file">फ़ाइल हटाएं</string>
     <string name="web_editor_no_files">अभी कोई फ़ाइल नहीं। शुरू करने के लिए index.html जोड़ें।</string>
     <string name="web_editor_preview_unavailable">इस फ़ाइल प्रकार को टेक्स्ट के रूप में संपादित नहीं किया जा सकता</string>

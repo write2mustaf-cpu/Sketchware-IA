@@ -5177,6 +5177,8 @@ ACTION_VIEW
     <string name="web_editor_build">بناء APK</string>
     <string name="web_editor_new_file_title">اسم الملف</string>
     <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_invalid_file_name">أدخل اسم ملف داخل مشروع الويب</string>
+    <string name="web_editor_file_exists">يوجد ملف بهذا الاسم بالفعل</string>
     <string name="web_editor_delete_file">حذف الملف</string>
     <string name="web_editor_no_files">لا توجد ملفات بعد. أضف index.html للبدء.</string>
     <string name="web_editor_preview_unavailable">لا يمكن تعديل هذا النوع كنص</string>

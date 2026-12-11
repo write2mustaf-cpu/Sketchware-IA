@@ -55,11 +55,15 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
         canceled = true;
     }
 
-    public void start() {
+    public synchronized void start() {
         if (running) {
             return;
         }
         running = true;
+        if (canceled) {
+            finish(false, "Build canceled.", null);
+            return;
+        }
         executor.execute(this::runBuild);
     }
 

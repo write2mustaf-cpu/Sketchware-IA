@@ -5194,6 +5194,8 @@ Tap + to create a channel.</string>
     <string name="web_editor_build">Build APK</string>
     <string name="web_editor_new_file_title">File name</string>
     <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_invalid_file_name">Enter a file name inside the web project</string>
+    <string name="web_editor_file_exists">A file with this name already exists</string>
     <string name="web_editor_delete_file">Delete file</string>
     <string name="web_editor_no_files">No files yet. Add index.html to get started.</string>
     <string name="web_editor_preview_unavailable">This file type cannot be edited as text</string>

@@ -4999,6 +4999,8 @@ ACTION_VIEW
     <string name="web_editor_build">生成 APK</string>
     <string name="web_editor_new_file_title">文件名</string>
     <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_invalid_file_name">输入网页项目内的文件名</string>
+    <string name="web_editor_file_exists">已存在同名文件</string>
     <string name="web_editor_delete_file">删除文件</string>
     <string name="web_editor_no_files">暂无文件。添加 index.html 开始使用。</string>
     <string name="web_editor_preview_unavailable">此文件类型无法以文本方式编辑</string>

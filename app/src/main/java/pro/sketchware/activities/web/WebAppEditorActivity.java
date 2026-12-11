@@ -269,6 +269,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
                 .setTitle(R.string.web_editor_delete_file)
                 .setMessage(name)
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
+                    saveCurrentFile();
                     WebProjectStore.deleteFile(scId, name);
                     if (name.equals(currentFile)) {
                         currentFile = null;
@@ -296,10 +297,16 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
                     while (name.startsWith("/")) {
                         name = name.substring(1);
                     }
-                    if (name.isEmpty() || name.contains("..")) {
+                    if (!WebProjectStore.isValidNewFilePath(name)) {
+                        SketchwareUtil.toastError(getString(R.string.web_editor_invalid_file_name));
                         return;
                     }
-                    WebProjectStore.createFile(scId, name);
+                    try {
+                        WebProjectStore.createFile(scId, name);
+                    } catch (IllegalArgumentException e) {
+                        SketchwareUtil.toastError(getString(R.string.web_editor_file_exists));
+                        return;
+                    }
                     loadFiles();
                     openFile(name);
                 })
@@ -364,9 +371,15 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
 
     private void build() {
         if (config.isUrlMode()) {
-            config.url = ((TextInputEditText) findViewById(R.id.et_url)).getText() == null
-                    ? config.url
-                    : ((TextInputEditText) findViewById(R.id.et_url)).getText().toString().trim();
+            TextInputEditText urlField = findViewById(R.id.et_url);
+            String raw = urlField.getText() == null ? "" : urlField.getText().toString().trim();
+            urlField.setError(null);
+            try {
+                config.url = WebProjectStore.normalizeUrl(raw);
+            } catch (Exception e) {
+                urlField.setError(getString(R.string.web_error_url_required));
+                return;
+            }
         } else {
             saveCurrentFile();
             if (currentFile != null && (currentFile.endsWith(".html") || currentFile.endsWith(".htm"))) {

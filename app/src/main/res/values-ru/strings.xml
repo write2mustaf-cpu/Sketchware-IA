@@ -5114,6 +5114,8 @@ ACTION_VIEW
     <string name="web_editor_build">Собрать APK</string>
     <string name="web_editor_new_file_title">Имя файла</string>
     <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_invalid_file_name">Введите имя файла внутри веб-проекта</string>
+    <string name="web_editor_file_exists">Файл с таким именем уже существует</string>
     <string name="web_editor_delete_file">Удалить файл</string>
     <string name="web_editor_no_files">Файлов пока нет. Добавьте index.html, чтобы начать.</string>
     <string name="web_editor_preview_unavailable">Этот тип файла нельзя редактировать как текст</string>

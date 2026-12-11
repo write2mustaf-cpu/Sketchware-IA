@@ -9,11 +9,16 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
@@ -212,19 +217,35 @@ public class WebProjectStore {
     public static List<String> listFiles(String scId) {
         List<String> result = new ArrayList<>();
         File root = new File(WebProjectConfig.wwwDir(scId));
-        collectFiles(root, root, result);
+        collectFiles(root, root, result, new HashSet<>(), 0);
         Collections.sort(result);
         return result;
     }
 
-    private static void collectFiles(File root, File dir, List<String> out) {
+    private static final int MAX_SCAN_DEPTH = 64;
+
+    private static void collectFiles(File root, File dir, List<String> out, Set<String> visited, int depth) {
+        if (depth > MAX_SCAN_DEPTH) {
+            return;
+        }
+        try {
+            if (!visited.add(dir.getCanonicalPath())) {
+                return;
+            }
+        } catch (IOException e) {
+            return;
+        }
         File[] children = dir.listFiles();
         if (children == null) {
             return;
         }
         for (File child : children) {
+            // Skip symlinks that resolve outside the project and break link cycles.
+            if (!isInsideDirectory(root, child)) {
+                continue;
+            }
             if (child.isDirectory()) {
-                collectFiles(root, child, out);
+                collectFiles(root, child, out, visited, depth + 1);
             } else {
                 String relative = toRelativePath(root, child);
                 if (relative != null) {
@@ -306,7 +327,51 @@ public class WebProjectStore {
     }
 
     public static void createFile(String scId, String relativePath) {
+        if (!isValidNewFilePath(relativePath)) {
+            throw new IllegalArgumentException("Invalid file name: " + relativePath);
+        }
+        File target = resolveInside(new File(WebProjectConfig.wwwDir(scId)), relativePath);
+        if (target == null) {
+            throw new IllegalArgumentException("Path escapes the web project: " + relativePath);
+        }
+        if (target.exists()) {
+            throw new IllegalArgumentException("File already exists: " + relativePath);
+        }
         writeFile(scId, relativePath, "");
+    }
+
+    /** Rejects empty, absolute, directory-shaped and dot-segment-only new file paths. */
+    public static boolean isValidNewFilePath(String relativePath) {
+        if (relativePath == null) {
+            return false;
+        }
+        String normalized = relativePath.replace('\\', '/').trim();
+        if (normalized.isEmpty() || normalized.startsWith("/") || normalized.endsWith("/")) {
+            return false;
+        }
+        for (String segment : normalized.split("/", -1)) {
+            if (segment.isEmpty() || ".".equals(segment) || "..".equals(segment)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static File createTempSibling(File target) throws IOException {
+        File parent = target.getParentFile();
+        if (parent == null || (!parent.isDirectory() && !parent.mkdirs())) {
+            throw new IOException("Cannot create folder for " + target);
+        }
+        return File.createTempFile(".import-", ".tmp", parent);
+    }
+
+    private static void commitTempFile(File temp, File target) throws IOException {
+        try {
+            Files.move(temp.toPath(), target.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (AtomicMoveNotSupportedException | UnsupportedOperationException e) {
+            Files.move(temp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        }
     }
 
     /** Copies a single picked document into the web folder. Returns its relative path. */
@@ -320,9 +385,9 @@ public class WebProjectStore {
         if (target == null) {
             throw new IOException("Invalid file name: " + name);
         }
-        boolean existed = target.exists();
+        File temp = createTempSibling(target);
         try (InputStream input = context.getContentResolver().openInputStream(uri);
-             FileOutputStream output = new FileOutputStream(target)) {
+             FileOutputStream output = new FileOutputStream(temp)) {
             if (input == null) {
                 throw new IOException("Cannot read " + uri);
             }
@@ -337,9 +402,13 @@ public class WebProjectStore {
                 output.write(buffer, 0, read);
             }
         } catch (IOException | RuntimeException e) {
-            if (!existed) {
-                FileUtil.deleteFile(target.getAbsolutePath());
-            }
+            FileUtil.deleteFile(temp.getAbsolutePath());
+            throw e;
+        }
+        try {
+            commitTempFile(temp, target);
+        } catch (IOException e) {
+            FileUtil.deleteFile(temp.getAbsolutePath());
             throw e;
         }
         return name;
@@ -377,10 +446,9 @@ public class WebProjectStore {
                         if (parent != null) {
                             FileUtil.makeDir(parent.getAbsolutePath());
                         }
-                        if (!target.exists()) {
-                            created.add(target);
-                        }
-                        try (FileOutputStream output = new FileOutputStream(target)) {
+                        boolean existed = target.exists();
+                        File temp = createTempSibling(target);
+                        try (FileOutputStream output = new FileOutputStream(temp)) {
                             byte[] buffer = new byte[8192];
                             int read;
                             while ((read = zip.read(buffer)) != -1) {
@@ -390,6 +458,18 @@ public class WebProjectStore {
                                 }
                                 output.write(buffer, 0, read);
                             }
+                        } catch (IOException | RuntimeException e) {
+                            FileUtil.deleteFile(temp.getAbsolutePath());
+                            throw e;
+                        }
+                        try {
+                            commitTempFile(temp, target);
+                        } catch (IOException e) {
+                            FileUtil.deleteFile(temp.getAbsolutePath());
+                            throw e;
+                        }
+                        if (!existed) {
+                            created.add(target);
                         }
                     }
                 } catch (IOException | RuntimeException e) {

@@ -5035,6 +5035,8 @@ Kanal oluşturmak için +\'ya dokunun.</string>
     <string name="web_editor_build">APK üret</string>
     <string name="web_editor_new_file_title">Dosya adı</string>
     <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_invalid_file_name">Web projesi içinde bir dosya adı girin</string>
+    <string name="web_editor_file_exists">Bu ada sahip bir dosya zaten var</string>
     <string name="web_editor_delete_file">Dosyayı sil</string>
     <string name="web_editor_no_files">Henüz dosya yok. Başlamak için index.html ekleyin.</string>
     <string name="web_editor_preview_unavailable">Bu dosya türü metin olarak düzenlenemez</string>

@@ -5076,6 +5076,8 @@ Toque em + para criar um canal.</string>
     <string name="web_editor_build">Gerar APK</string>
     <string name="web_editor_new_file_title">Nome do arquivo</string>
     <string name="web_editor_new_file_hint">page.html, style.css, script.js</string>
+    <string name="web_editor_invalid_file_name">Digite um nome de arquivo dentro do projeto web</string>
+    <string name="web_editor_file_exists">Já existe um arquivo com este nome</string>
     <string name="web_editor_delete_file">Excluir arquivo</string>
     <string name="web_editor_no_files">Nenhum arquivo ainda. Adicione index.html para começar.</string>
     <string name="web_editor_preview_unavailable">Este tipo de arquivo não pode ser editado como texto</string>

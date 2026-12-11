@@ -6,14 +6,17 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import org.junit.Assume;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -58,7 +61,9 @@ public class WebAppGenerationTest {
         assertTrue(source.contains("settings.setAllowContentAccess(FILE_MODE)"));
         assertTrue(source.contains("settings.setAllowUniversalAccessFromFileURLs(false)"));
         assertFalse(source.contains("setAllowUniversalAccessFromFileURLs(true)"));
-        assertTrue(source.contains("if (!FILE_MODE && (url.startsWith(\"file:\")"));
+        assertTrue(source.contains("if (!FILE_MODE && (lower.startsWith(\"file:\")"));
+        assertTrue(source.contains("shouldOverrideUrlLoading(WebView view, WebResourceRequest request)"));
+        assertTrue(source.contains("request.isForMainFrame()"));
         assertTrue(source.contains("webView.removeAllViews()"));
         compile("com/example/app/MainActivity.java", source);
     }
@@ -186,6 +191,31 @@ public class WebAppGenerationTest {
     }
 
     @Test
+    public void newFilePathsRejectDirectoriesAndDotSegments() {
+        assertTrue(WebProjectStore.isValidNewFilePath("index.html"));
+        assertTrue(WebProjectStore.isValidNewFilePath("pages/about.html"));
+        assertTrue(WebProjectStore.isValidNewFilePath(".env"));
+
+        for (String invalid : Arrays.asList(null, "", " ", ".", "..", "./index.html", "pages/../index.html",
+                "pages/", "/index.html", "pages//about.html")) {
+            assertFalse("Expected rejection of: " + invalid, WebProjectStore.isValidNewFilePath(invalid));
+        }
+    }
+
+    @Test
+    public void urlNormalizationRejectsNonWebSchemes() {
+        for (String invalid : Arrays.asList("intent://scan/#Intent;end", "file:///sdcard/a.html",
+                "data:text/html,<h1>x</h1>", "content://com.example/file", "mailto:a@example.com")) {
+            try {
+                WebProjectStore.normalizeUrl(invalid);
+                fail("Expected rejection of: " + invalid);
+            } catch (Exception expected) {
+                // expected
+            }
+        }
+    }
+
+    @Test
     public void relativePathsKeepSpacesAndNestedFolders() throws Exception {
         File root = tempFolder.newFolder("www");
         File pages = new File(root, "pages");
@@ -233,6 +263,27 @@ public class WebAppGenerationTest {
         assertEquals("a%3Fb.html", WebApkSourceGenerator.encodePath("a?b.html"));
         assertEquals("100%25.html", WebApkSourceGenerator.encodePath("100%.html"));
         assertEquals("caf%C3%A9.html", WebApkSourceGenerator.encodePath("café.html"));
+    }
+
+    @Test
+    public void webAssetCopySkipsEscapingSymlinksAndCycles() throws Exception {
+        File source = tempFolder.newFolder("copy_source");
+        File destination = tempFolder.newFolder("copy_destination");
+        File outside = tempFolder.newFile("copy_outside.txt");
+        Files.writeString(new File(source, "index.html").toPath(), "<html></html>");
+        Files.writeString(outside.toPath(), "secret");
+        try {
+            Files.createSymbolicLink(new File(source, "outside.txt").toPath(), outside.toPath());
+            Files.createSymbolicLink(new File(source, "loop").toPath(), source.toPath());
+        } catch (UnsupportedOperationException | IOException e) {
+            Assume.assumeNoException("Filesystem does not support symlinks", e);
+        }
+
+        WebApkSourceGenerator.copyTree(source, destination, source.getCanonicalPath(), new HashSet<>(), 0);
+
+        assertTrue(new File(destination, "index.html").isFile());
+        assertFalse(new File(destination, "outside.txt").exists());
+        assertFalse(new File(destination, "loop").exists());
     }
 
     private static int countOccurrences(String text, String needle) {

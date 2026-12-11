@@ -1,7 +1,12 @@
 package pro.sketchware.activities.web;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -60,11 +65,51 @@ public class WebApkSourceGenerator {
             throw new IllegalStateException("Web project folder is missing: " + source);
         }
         File destination = new File(workspace.assetsPath, "www");
-        FileUtil.makeDir(destination.getAbsolutePath());
         try {
-            FileUtil.copyDirectory(source, destination);
+            copyTree(source, destination, source.getCanonicalPath(), new HashSet<>(), 0);
         } catch (Exception e) {
             throw new IllegalStateException("Could not copy web project files", e);
+        }
+    }
+
+    private static final int MAX_COPY_DEPTH = 64;
+
+    static void copyTree(File source, File destination, String rootCanonical,
+                         Set<String> visited, int depth) throws IOException {
+        if (depth > MAX_COPY_DEPTH) {
+            return;
+        }
+        String canonical = source.getCanonicalPath();
+        if (!canonical.equals(rootCanonical) && !canonical.startsWith(rootCanonical + File.separator)) {
+            return;
+        }
+        if (!visited.add(canonical)) {
+            return;
+        }
+        if (source.isDirectory()) {
+            if (!destination.exists() && !destination.mkdirs()) {
+                throw new IOException("Cannot create " + destination);
+            }
+            File[] children = source.listFiles();
+            if (children == null) {
+                return;
+            }
+            for (File child : children) {
+                copyTree(child, new File(destination, child.getName()), rootCanonical, visited, depth + 1);
+            }
+            return;
+        }
+        File parent = destination.getParentFile();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+            throw new IOException("Cannot create " + parent);
+        }
+        try (FileInputStream input = new FileInputStream(source);
+             FileOutputStream output = new FileOutputStream(destination)) {
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
         }
     }
 
@@ -98,6 +143,7 @@ public class WebApkSourceGenerator {
                 + "import android.webkit.WebSettings;\n"
                 + "import android.webkit.WebView;\n"
                 + "import android.webkit.WebViewClient;\n"
+                + "import android.webkit.WebResourceRequest;\n"
                 + "import android.widget.FrameLayout;\n"
                 + "import android.widget.ProgressBar;\n"
                 + "\n"
@@ -161,18 +207,42 @@ public class WebApkSourceGenerator {
                 + "        webView.setWebViewClient(new WebViewClient() {\n"
                 + "            @Override\n"
                 + "            public boolean shouldOverrideUrlLoading(WebView view, String url) {\n"
+                + "                return shouldOverrideUrl(url);\n"
+                + "            }\n"
+                + "\n"
+                + "            @Override\n"
+                + "            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {\n"
+                + "                if (request == null || request.getUrl() == null) {\n"
+                + "                    return false;\n"
+                + "                }\n"
+                + "                String scheme = request.getUrl().getScheme();\n"
+                + "                if (!FILE_MODE && (\"file\".equalsIgnoreCase(scheme) || \"content\".equalsIgnoreCase(scheme))) {\n"
+                + "                    return true;\n"
+                + "                }\n"
+                + "                if (!request.isForMainFrame()) {\n"
+                + "                    return false;\n"
+                + "                }\n"
+                + "                return shouldOverrideUrl(request.getUrl().toString());\n"
+                + "            }\n"
+                + "\n"
+                + "            private boolean shouldOverrideUrl(String url) {\n"
                 + "                if (url == null) {\n"
                 + "                    return false;\n"
                 + "                }\n"
-                + "                if (!FILE_MODE && (url.startsWith(\"file:\") || url.startsWith(\"content:\"))) {\n"
+                + "                String lower = url.toLowerCase(java.util.Locale.ROOT);\n"
+                + "                if (!FILE_MODE && (lower.startsWith(\"file:\") || lower.startsWith(\"content:\"))) {\n"
                 + "                    return true;\n"
                 + "                }\n"
-                + "                boolean internal = url.startsWith(\"about:\")\n"
-                + "                        || url.startsWith(\"data:\")\n"
-                + "                        || url.startsWith(\"javascript:\")\n"
-                + "                        || (FILE_MODE && (url.startsWith(\"file:\") || url.startsWith(\"content:\")));\n"
+                + "                boolean internal = lower.startsWith(\"about:\")\n"
+                + "                        || lower.startsWith(\"data:\")\n"
+                + "                        || lower.startsWith(\"javascript:\")\n"
+                + "                        || (FILE_MODE && (lower.startsWith(\"file:\") || lower.startsWith(\"content:\")));\n"
                 + "                if (internal || ALLOW_IN_APP_NAVIGATION) {\n"
                 + "                    return false;\n"
+                + "                }\n"
+                + "                if (!(lower.startsWith(\"http://\") || lower.startsWith(\"https://\")\n"
+                + "                        || lower.startsWith(\"mailto:\") || lower.startsWith(\"tel:\"))) {\n"
+                + "                    return true;\n"
                 + "                }\n"
                 + "                try {\n"
                 + "                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));\n"

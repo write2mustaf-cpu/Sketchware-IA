@@ -1965,12 +1965,14 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             case "goToTarget": {
                 if (self != null) {
                     String targetStr = evalSlotText(block, 0, "random", fiber).trim();
-                    if ("random".equalsIgnoreCase(targetStr)) {
+                    if ("random".equalsIgnoreCase(targetStr) || "aleatorio".equalsIgnoreCase(targetStr)
+                            || targetStr.isEmpty()) {
                         int vw = Math.max(1, project.virtualWidth);
                         int vh = Math.max(1, project.virtualHeight);
                         self.bean.x = random.nextFloat() * Math.max(0f, vw - self.bean.width);
                         self.bean.y = random.nextFloat() * Math.max(0f, vh - self.bean.height);
-                    } else if ("touch".equalsIgnoreCase(targetStr) || "pointer".equalsIgnoreCase(targetStr)) {
+                    } else if ("touch".equalsIgnoreCase(targetStr) || "pointer".equalsIgnoreCase(targetStr)
+                            || "ponteiro".equalsIgnoreCase(targetStr)) {
                         self.bean.x = touchX - self.bean.width * 0.5f;
                         self.bean.y = touchY - self.bean.height * 0.5f;
                     } else if ("joystick".equalsIgnoreCase(targetStr)) {
@@ -2163,7 +2165,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                         ty = evalSlotFloat(block, 1, "0", fiber);
                     } else {
                         String targetStr = evalSlotText(block, 0, "touch", fiber).trim();
-                        if ("touch".equalsIgnoreCase(targetStr) || "pointer".equalsIgnoreCase(targetStr)) {
+                        if ("touch".equalsIgnoreCase(targetStr) || "pointer".equalsIgnoreCase(targetStr)
+                                || "ponteiro".equalsIgnoreCase(targetStr)) {
                             tx = touchX;
                             ty = touchY;
                         } else if ("joystick".equalsIgnoreCase(targetStr)) {
@@ -2171,7 +2174,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                                 self.bean.rotation = (float) Math.toDegrees(Math.atan2(joyY, joyX));
                             }
                             return false;
-                        } else if ("random".equalsIgnoreCase(targetStr)) {
+                        } else if ("random".equalsIgnoreCase(targetStr) || "aleatorio".equalsIgnoreCase(targetStr)) {
                             tx = random.nextFloat() * Math.max(1, project.virtualWidth);
                             ty = random.nextFloat() * Math.max(1, project.virtualHeight);
                         } else {
@@ -2864,7 +2867,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 String targetName = evalSlotText(b, 0, "touch", fiber).trim();
                 float tx = touchX;
                 float ty = touchY;
-                if (!"touch".equalsIgnoreCase(targetName) && !"pointer".equalsIgnoreCase(targetName)) {
+                if (!"touch".equalsIgnoreCase(targetName) && !"pointer".equalsIgnoreCase(targetName)
+                        && !"ponteiro".equalsIgnoreCase(targetName)) {
                     RuntimeObject t = findRuntimeObjectByIdOrName(targetName);
                     if (t == null) return 0.0;
                     tx = t.bean.x + t.bean.width * 0.5f;
@@ -2875,6 +2879,11 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             case "propOf": {
                 String prop = evalSlotText(b, 0, "x", fiber).trim();
                 String objName = evalSlotText(b, 1, "self", fiber).trim();
+                String p = prop.toLowerCase(Locale.ROOT);
+                if ("backdrop".equals(p) || "cenario".equals(p)
+                        || "stage".equalsIgnoreCase(objName) || "palco".equalsIgnoreCase(objName)) {
+                    return currentScene != null ? currentScene.name : "";
+                }
                 RuntimeObject t = ("self".equalsIgnoreCase(objName) || "myself".equalsIgnoreCase(objName))
                         ? self : findRuntimeObjectByIdOrName(objName);
                 return readObjectProperty(t, prop);
@@ -2965,49 +2974,42 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     }
 
     private static double evalMathFn(String fn, double x) {
-        switch (fn) {
-            case "abs": return Math.abs(x);
-            case "floor": return Math.floor(x);
-            case "ceil":
-            case "ceiling": return Math.ceil(x);
-            case "sqrt": return Math.sqrt(Math.max(0.0, x));
-            case "sin": return Math.sin(Math.toRadians(x));
-            case "cos": return Math.cos(Math.toRadians(x));
-            case "tan": return Math.tan(Math.toRadians(x));
-            case "asin": return Math.toDegrees(Math.asin(Math.max(-1.0, Math.min(1.0, x))));
-            case "acos": return Math.toDegrees(Math.acos(Math.max(-1.0, Math.min(1.0, x))));
-            case "atan": return Math.toDegrees(Math.atan(x));
-            case "ln": return x > 0.0 ? Math.log(x) : 0.0;
-            case "log":
-            case "log10": return x > 0.0 ? Math.log10(x) : 0.0;
-            case "exp":
-            case "e^":
-            case "e ^": return Math.exp(x);
-            case "pow10":
-            case "10^":
-            case "10 ^": return Math.pow(10.0, x);
-            default: return Math.abs(x);
-        }
+        String f = fn == null ? "" : fn.trim().toLowerCase(Locale.ROOT);
+        if (f.contains("abs")) return Math.abs(x);
+        if (f.contains("floor") || f.contains("chao")) return Math.floor(x);
+        if (f.contains("ceil") || f.contains("teto")) return Math.ceil(x);
+        if (f.contains("sqrt") || f.contains("raiz")) return Math.sqrt(Math.max(0.0, x));
+        if ("asin".equals(f)) return Math.toDegrees(Math.asin(Math.max(-1.0, Math.min(1.0, x))));
+        if ("acos".equals(f)) return Math.toDegrees(Math.acos(Math.max(-1.0, Math.min(1.0, x))));
+        if ("atan".equals(f)) return Math.toDegrees(Math.atan(x));
+        if ("sin".equals(f) || "sen".equals(f)) return Math.sin(Math.toRadians(x));
+        if ("cos".equals(f)) return Math.cos(Math.toRadians(x));
+        if ("tan".equals(f)) return Math.tan(Math.toRadians(x));
+        if ("ln".equals(f)) return x > 0.0 ? Math.log(x) : 0.0;
+        if (f.contains("log")) return x > 0.0 ? Math.log10(x) : 0.0;
+        if (f.contains("e^") || f.contains("e ^") || "exp".equals(f)) return Math.exp(x);
+        if (f.contains("10^") || f.contains("10 ^") || "pow10".equals(f)) return Math.pow(10.0, x);
+        return x;
     }
 
     private Object readObjectProperty(RuntimeObject t, String prop) {
         if (t == null || t.bean == null || prop == null) {
             return 0.0;
         }
-        switch (prop) {
-            case "x": return (double) t.bean.x;
-            case "y": return (double) t.bean.y;
-            case "vx": return (double) t.bean.velocityX;
-            case "vy": return (double) t.bean.velocityY;
-            case "rotation":
-            case "direction": return (double) t.bean.rotation;
-            case "size": return (double) (t.bean.scaleX * 100f);
-            case "alpha": return (double) t.bean.alpha;
-            case "spriteName":
-            case "costume": return t.bean.spriteResName != null ? t.bean.spriteResName : "";
-            case "visible": return t.bean.visible;
-            default: return 0.0;
+        String p = prop.trim().toLowerCase(Locale.ROOT);
+        if ("x".equals(p)) return (double) t.bean.x;
+        if ("y".equals(p)) return (double) t.bean.y;
+        if ("vx".equals(p)) return (double) t.bean.velocityX;
+        if ("vy".equals(p)) return (double) t.bean.velocityY;
+        if ("alpha".equals(p) || "opacidade".equals(p)) return (double) t.bean.alpha;
+        if ("spritename".equals(p) || "costume".equals(p)) {
+            return t.bean.spriteResName != null ? t.bean.spriteResName : "";
         }
+        if (p.contains("dir") || p.contains("rot")) return (double) t.bean.rotation;
+        if (p.contains("size") || p.contains("tam")) return (double) (t.bean.scaleX * 100f);
+        if (p.contains("name") || p.contains("nome")) return t.bean.name;
+        if (p.contains("vis")) return t.bean.visible;
+        return (double) t.bean.x;
     }
 
     private static boolean aabbOverlap(GameObjectBean a, GameObjectBean b) {
@@ -3113,7 +3115,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         if (self == null || targetName == null) {
             return false;
         }
-        if ("touch".equalsIgnoreCase(targetName) || "pointer".equalsIgnoreCase(targetName)) {
+        if ("touch".equalsIgnoreCase(targetName) || "pointer".equalsIgnoreCase(targetName)
+                || "ponteiro".equalsIgnoreCase(targetName)) {
             return isTouchingWorld
                     && touchX >= self.bean.x && touchX <= self.bean.x + self.bean.width
                     && touchY >= self.bean.y && touchY <= self.bean.y + self.bean.height;
@@ -3126,7 +3129,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     || self.bean.y + self.bean.height >= wh - 1f;
         }
         RuntimeObject other = findRuntimeObjectByIdOrName(targetName);
-        if (other != null && !other.destroyed) {
+        if (other != null && other != self && !other.destroyed) {
             return aabbTouchingOrOverlapping(self, other);
         }
         return findCollidingWithTag(self, targetName) != null;
@@ -3591,7 +3594,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     String targetName = evalArgs.isEmpty() ? "touch" : valueToString(evalArgs.get(0)).trim();
                     float tx = touchX;
                     float ty = touchY;
-                    if (!"touch".equalsIgnoreCase(targetName) && !"pointer".equalsIgnoreCase(targetName)) {
+                    if (!"touch".equalsIgnoreCase(targetName) && !"pointer".equalsIgnoreCase(targetName)
+                        && !"ponteiro".equalsIgnoreCase(targetName)) {
                         RuntimeObject t = findRuntimeObjectByIdOrName(targetName);
                         if (t == null) return 0.0;
                         tx = t.bean.x + t.bean.width * 0.5f;
@@ -3602,6 +3606,11 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 case "prop": {
                     String prop = evalArgs.size() >= 1 ? valueToString(evalArgs.get(0)) : "x";
                     String objName = evalArgs.size() >= 2 ? valueToString(evalArgs.get(1)) : "self";
+                    String p = prop.toLowerCase(Locale.ROOT);
+                    if ("backdrop".equals(p) || "cenario".equals(p)
+                            || "stage".equalsIgnoreCase(objName) || "palco".equalsIgnoreCase(objName)) {
+                        return currentScene != null ? currentScene.name : "";
+                    }
                     RuntimeObject t = "self".equalsIgnoreCase(objName)
                             ? (fiber != null ? fiber.self : null)
                             : findRuntimeObjectByIdOrName(objName);

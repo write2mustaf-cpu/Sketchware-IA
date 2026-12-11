@@ -158,6 +158,15 @@ public class GameProject {
      * @return {@code true} if a prefab was removed.
      */
     public boolean removePrefab(String prefabId) {
+        return removePrefab(prefabId, true);
+    }
+
+    /**
+     * Removes a saved prefab and its scripts. When {@code detachInstances} is true, placed
+     * objects lose their {@code prefabId} link so they cannot keep targeting a deleted template.
+     * Replacing a prefab by name reuses its ID and passes {@code false} to preserve links.
+     */
+    public boolean removePrefab(String prefabId, boolean detachInstances) {
         if (prefabId == null || prefabId.isEmpty() || prefabs == null) {
             return false;
         }
@@ -174,6 +183,18 @@ public class GameProject {
                 GameScriptNode s = prefabScripts.get(i);
                 if (s != null && prefabId.equals(s.targetObjectId)) {
                     prefabScripts.remove(i);
+                }
+            }
+        }
+        if (detachInstances && scenes != null) {
+            for (GameScene scene : scenes) {
+                if (scene == null || scene.objects == null) {
+                    continue;
+                }
+                for (GameObjectBean obj : scene.objects) {
+                    if (obj != null && prefabId.equals(obj.prefabId)) {
+                        obj.prefabId = "";
+                    }
                 }
             }
         }

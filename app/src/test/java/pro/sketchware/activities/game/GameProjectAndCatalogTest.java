@@ -369,12 +369,23 @@ public class GameProjectAndCatalogTest {
         project.prefabScripts.add(prefabScript);
 
         GameObjectBean spawned = scene1.cloneObjectWithUniqueIdentity(prefab, 40f, 40f, true);
+        scene1.objects.add(spawned);
         assertEquals("prefab_slime", spawned.prefabId);
         assertNotEquals(prefab.id, spawned.id);
 
         assertTrue(project.removePrefab(prefab.id));
         assertTrue(project.prefabs.isEmpty());
         assertTrue(project.prefabScripts.isEmpty());
+        assertEquals("Deleting a prefab must detach placed instances", "", spawned.prefabId);
+
+        // Replacing a prefab by name keeps instance links when detachInstances is false
+        GameObjectBean replacement = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_SPRITE, 0, 0, 2);
+        replacement.id = "prefab_slime";
+        replacement.name = "Slime";
+        project.prefabs.add(replacement);
+        spawned.prefabId = replacement.id;
+        assertTrue(project.removePrefab(replacement.id, false));
+        assertEquals("prefab_slime", spawned.prefabId);
 
         // Scene delete cleanup repairs startSceneId and goal references
         GameObjectBean goal = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_GOAL, 0, 0, 1);

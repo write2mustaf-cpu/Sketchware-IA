@@ -51,6 +51,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 import pro.sketchware.R;
 import pro.sketchware.activities.game.model.GameBitmapUtils;
@@ -2145,17 +2146,24 @@ public class GamePropertyPanelView extends LinearLayout {
             if (project.prefabs == null) {
                 project.prefabs = new ArrayList<>();
             }
-            // Replace existing prefab with same name (case-insensitive) instead of duplicating
+            // Replace existing prefab with same name (case-insensitive) instead of duplicating.
+            // Reuse its ID so placed instances keep their runtime template link.
+            String replacedPrefabId = null;
             for (int i = project.prefabs.size() - 1; i >= 0; i--) {
                 GameObjectBean existing = project.prefabs.get(i);
                 if (existing != null && existing.name != null && trimmed.equalsIgnoreCase(existing.name.trim())) {
-                    project.removePrefab(existing.id);
+                    if (replacedPrefabId == null && existing.id != null && !existing.id.isEmpty()) {
+                        replacedPrefabId = existing.id;
+                    }
+                    project.removePrefab(existing.id, false);
                 }
             }
             GameObjectBean prefab = selected.copy();
             prefab.name = trimmed;
             prefab.prefabId = "";
-            prefab.id = "prefab_" + System.currentTimeMillis();
+            prefab.id = replacedPrefabId != null
+                    ? replacedPrefabId
+                    : "prefab_" + UUID.randomUUID().toString().substring(0, 8);
             project.prefabs.add(prefab);
             if (scene != null && scene.scripts != null && selected.id != null) {
                 if (project.prefabScripts == null) {

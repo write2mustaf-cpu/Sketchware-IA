@@ -23,8 +23,8 @@
 
     <pro.sketchware.ui.IosImageButton
         android:id="@+id/btn_delete_model"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/ia_delete_model"
         android:padding="6dp"

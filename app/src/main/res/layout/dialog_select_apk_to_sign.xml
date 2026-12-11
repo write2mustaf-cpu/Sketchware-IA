@@ -26,7 +26,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="4dp"
                 android:text="@string/ui_selected_apk"
-                android:textColor="#ff7d7d7d"
+                android:textColor="@color/chat_text_secondary"
                 android:textSize="14sp" />
 
             <TextView

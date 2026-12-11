@@ -34,7 +34,7 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:layout_marginEnd="16dp"
-            android:background="#ffbdbdbd"
+            android:background="@color/chat_border"
             android:scaleType="centerCrop" />
 
         <TextView

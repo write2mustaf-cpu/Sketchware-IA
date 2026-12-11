@@ -23,6 +23,8 @@ public final class EventStream {
     private static final int DEFAULT_REPLAY_CAPACITY = 128;
 
     private final List<Consumer<AgentEvent>> subscribers = new CopyOnWriteArrayList<>();
+    private final Object idleLock = new Object();
+    private int pending;
     private final Executor executor;
     private final AgentEvent[] replay;
     private int replayHead;
@@ -60,15 +62,54 @@ public final class EventStream {
         if (subscribers.isEmpty()) {
             return;
         }
-        executor.execute(() -> {
-            for (Consumer<AgentEvent> subscriber : subscribers) {
+        synchronized (idleLock) {
+            pending++;
+        }
+        try {
+            executor.execute(() -> {
                 try {
-                    subscriber.accept(event);
-                } catch (Exception ignored) {
-                    // A broken subscriber must never break the run loop.
+                    for (Consumer<AgentEvent> subscriber : subscribers) {
+                        try {
+                            subscriber.accept(event);
+                        } catch (Exception ignored) {
+                            // A broken subscriber must never break the run loop.
+                        }
+                    }
+                } finally {
+                    synchronized (idleLock) {
+                        pending--;
+                        idleLock.notifyAll();
+                    }
+                }
+            });
+        } catch (RuntimeException e) {
+            synchronized (idleLock) {
+                pending--;
+                idleLock.notifyAll();
+            }
+            throw e;
+        }
+    }
+
+    /**
+     * Waits until every event emitted so far has been delivered. Runs call
+     * this before returning so a host never observes a completed run while
+     * its final tool/status events are still queued behind it.
+     */
+    public void flush() {
+        boolean interrupted = false;
+        synchronized (idleLock) {
+            while (pending > 0) {
+                try {
+                    idleLock.wait();
+                } catch (InterruptedException e) {
+                    interrupted = true;
                 }
             }
-        });
+        }
+        if (interrupted) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private void replayTo(Consumer<AgentEvent> subscriber) {

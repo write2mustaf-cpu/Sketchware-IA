@@ -390,6 +390,9 @@ public final class AgentRuntime {
             emit(new AgentEvent.RunCompleted(scId, false, "Max turns reached"));
             return RunResult.maxTurnsReached(context, "");
         } finally {
+            // Deliver every event emitted by this run before the caller sees
+            // RunResult, so final tool/status UI updates cannot lag behind it.
+            events.flush();
             sessionSnapshot = session;
             // Durable task memory: the NEXT run (and process restart) starts
 

@@ -11,7 +11,7 @@
         android:clickable="true"
         android:gravity="center_horizontal"
         android:paddingTop="2dp"
-        android:textColor="#ff666666"
+        android:textColor="@color/chat_text_secondary"
         android:textSize="12sp" />
 
     <pro.sketchware.ui.IosImageView

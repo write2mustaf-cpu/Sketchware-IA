@@ -265,7 +265,7 @@ public class ProjectsStoreFragment extends Fragment implements MainSearchable {
             if (completed) {
                 importModel(asset, androidStudio);
             } else {
-                new AlertDialog.Builder(requireContext())
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                         .setMessage(R.string.ui_o_v_deo_n_o_foi_conclu_do_tente_novamente_para_u)
                         .setPositiveButton(android.R.string.ok, null)
                         .show();
@@ -317,7 +317,7 @@ public class ProjectsStoreFragment extends Fragment implements MainSearchable {
                 activity.runOnUiThread(() -> {
                     importing = false;
                     if (!isAdded() || activity.isFinishing()) return;
-                    new AlertDialog.Builder(activity)
+                    new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                             .setMessage(R.string.ui_n_o_foi_poss_vel_importar_o_modelo)
                             .setPositiveButton(android.R.string.ok, null).show();
                 });

@@ -125,7 +125,7 @@
         <item name="android:minWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:padding">12dp</item>
-        <item name="cornerRadius">24dp</item>
+        <item name="cornerRadius">999dp</item>
         <item name="backgroundTint">@color/ios_tonal_bg</item>
         <item name="iconTint">@color/ios_accent</item>
         <item name="rippleColor">@color/ios_ripple</item>
@@ -137,7 +137,7 @@
         <item name="android:minWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:padding">12dp</item>
-        <item name="cornerRadius">24dp</item>
+        <item name="cornerRadius">999dp</item>
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="iconTint">@color/ios_accent</item>
         <item name="rippleColor">@color/ios_ripple</item>

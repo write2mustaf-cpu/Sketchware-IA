@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_marginTop="4dp"
-            android:textColor="#ff555555"
+            android:textColor="@color/chat_text_secondary"
             android:textSize="11sp"
             tools:text="&lt;Ad Unit ID&gt;" />
     </LinearLayout>

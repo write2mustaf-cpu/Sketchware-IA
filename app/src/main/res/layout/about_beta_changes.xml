@@ -79,7 +79,7 @@
                     android:gravity="center"
                     android:paddingHorizontal="6dp"
                     android:paddingVertical="1dp"
-                    android:textColor="#FFF"
+                    android:textColor="@color/ios_text_on_accent"
                     android:textSize="11sp"
                     tools:text="Core Team" />
 
@@ -92,7 +92,7 @@
                     android:gravity="center"
                     android:paddingHorizontal="6dp"
                     android:paddingVertical="1dp"
-                    android:textColor="#FFF"
+                    android:textColor="@color/ios_text_on_accent"
                     android:textSize="11sp"
                     tools:text="New update" />
             </LinearLayout>

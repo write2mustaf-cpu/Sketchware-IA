@@ -80,7 +80,7 @@
                 android:layout_margin="8dp"
                 android:text="@string/common_word_import"
                 android:textSize="@dimen/text_size_button_material"
-                app:cornerRadius="15dp" />
+                app:cornerRadius="18dp" />
 
         </com.google.android.material.card.MaterialCardView>
 
@@ -113,7 +113,7 @@
                     android:layout_weight="1"
                     android:text="@string/cancel"
                     android:textSize="@dimen/text_size_button_material"
-                    app:cornerRadius="15dp" />
+                    app:cornerRadius="18dp" />
 
                 <pro.sketchware.ui.IosButton
                     android:id="@+id/btn_delete"
@@ -123,7 +123,7 @@
                     android:layout_weight="1"
                     android:text="@string/common_word_delete"
                     android:textSize="@dimen/text_size_button_material"
-                    app:cornerRadius="15dp" />
+                    app:cornerRadius="18dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -249,7 +249,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text=""
-                    app:cornerRadius="14dp"
+                    app:cornerRadius="18dp"
                     app:icon="@drawable/ic_add_white_24dp"
                     app:iconGravity="textEnd" />
             </LinearLayout>
@@ -286,7 +286,7 @@
                     style="@style/Widget.SketchwarePro.Button.Icon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cornerRadius="14dp"
+                    app:cornerRadius="18dp"
                     app:icon="@drawable/ic_add_white_24dp"
                     app:iconGravity="textEnd" />
             </LinearLayout>
@@ -366,7 +366,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    app:cornerRadius="14dp"
+                    app:cornerRadius="18dp"
                     app:icon="@drawable/ic_add_white_24dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ti_variable"

@@ -209,7 +209,7 @@
                             android:padding="8dp"
                             android:text="@string/ui_cancel"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Button"
-                            android:textColor="#ffffffff"
+                            android:textColor="@color/ios_text_on_accent"
                             android:textSize="11sp" />
 
                         <pro.sketchware.ui.IosButton
@@ -222,7 +222,7 @@
                             android:padding="8dp"
                             android:text="@string/ui_save"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Button"
-                            android:textColor="#ffffffff"
+                            android:textColor="@color/ios_text_on_accent"
                             android:textSize="11sp" />
                     </LinearLayout>
                 </LinearLayout>

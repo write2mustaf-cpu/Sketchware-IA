@@ -765,7 +765,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 "\uD83D\uDE00", "\uD83D\uDE0E", "\uD83E\uDD16", "\uD83D\uDE80", "\u2728",
                 "\uD83D\uDD25", "\uD83D\uDCBB", "\uD83C\uDFA8", "\uD83E\uDDE0", "\u2B50"
         };
-        new AlertDialog.Builder(this)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.kelivo_profile_choose_emoji))
                 .setItems(emojis, (dialog, which) -> {
                     if (which < 0 || which >= emojis.length) {
@@ -816,7 +816,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT
         ));
-        AlertDialog dialog = new AlertDialog.Builder(this)
+        AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.kelivo_profile_edit_name))
                 .setView(frame)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -1148,7 +1148,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT));
 
-        AlertDialog dialog = new AlertDialog.Builder(this)
+        AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.chat_mcp_json_title))
                 .setMessage(R.string.chat_mcp_json_hint)
                 .setView(frame)
@@ -1417,7 +1417,7 @@ public class ChatActivity extends BaseAppCompatActivity {
     }
 
     private void showFullAccessConfirmation(SharedPreferences prefs) {
-        new AlertDialog.Builder(this)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.chat_full_access_dialog_title))
                 .setMessage(R.string.chat_full_access_dialog_message)
                 .setNegativeButton(R.string.cancel, null)
@@ -2107,7 +2107,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         };
         refresh.run();
 
-        AlertDialog dialog = new AlertDialog.Builder(this)
+        AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.chat_reference_picker_title))
                 .setView(container)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -2785,7 +2785,7 @@ public class ChatActivity extends BaseAppCompatActivity {
         for (int i = 0; i < threads.size(); i++) {
             labels[i] = formatThreadLine(threads.get(i));
         }
-        new AlertDialog.Builder(this)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.chat_threads_title))
                 .setItems(labels, (dialog, which) -> {
                     if (which >= 0 && which < threads.size()) {
@@ -2840,7 +2840,7 @@ public class ChatActivity extends BaseAppCompatActivity {
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT
         ));
-        AlertDialog dialog = new AlertDialog.Builder(this)
+        AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.kelivo_thread_rename))
                 .setView(frame)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -2869,7 +2869,7 @@ public class ChatActivity extends BaseAppCompatActivity {
             Toast.makeText(this, R.string.chat_wait_processing, Toast.LENGTH_SHORT).show();
             return;
         }
-        new AlertDialog.Builder(this)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.kelivo_thread_delete))
                 .setMessage(R.string.kelivo_thread_delete_confirm)
                 .setNegativeButton(android.R.string.cancel, null)

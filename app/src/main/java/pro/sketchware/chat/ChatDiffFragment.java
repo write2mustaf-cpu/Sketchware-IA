@@ -433,7 +433,7 @@ public class ChatDiffFragment extends Fragment {
             }
 
             private void confirmReject(FileChangeTracker.FileChange change) {
-                new AlertDialog.Builder(requireContext())
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                         .setTitle(Helper.getResString(R.string.chat_diff_reject_confirm_title))
                         .setMessage(getString(R.string.chat_diff_reject_confirm_message, change.filePath))
                         .setNegativeButton(android.R.string.cancel, null)
@@ -549,7 +549,7 @@ public class ChatDiffFragment extends Fragment {
     }
 
     private void confirmDiscardAllChanges() {
-        new AlertDialog.Builder(requireContext())
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                 .setTitle(Helper.getResString(R.string.chat_diff_bulk_discard_confirm_title))
                 .setMessage(R.string.chat_diff_bulk_discard_confirm_message)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -602,7 +602,7 @@ public class ChatDiffFragment extends Fragment {
         String preview = content.length() > 12000
                 ? content.substring(0, 12000) + "\n\n" + getString(R.string.chat_diff_content_truncated)
                 : content;
-        new AlertDialog.Builder(requireContext())
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                 .setTitle(filePath)
                 .setMessage(preview)
                 .setPositiveButton(android.R.string.ok, null)

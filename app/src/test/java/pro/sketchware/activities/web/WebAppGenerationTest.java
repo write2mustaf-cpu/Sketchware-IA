@@ -54,6 +54,10 @@ public class WebAppGenerationTest {
         assertTrue(source.contains("START_URL = \"https://example.com/path?a=1\""));
         assertTrue(source.contains("ALLOW_IN_APP_NAVIGATION = true"));
         assertTrue(source.contains("FILE_MODE = false"));
+        assertTrue(source.contains("settings.setAllowFileAccess(FILE_MODE)"));
+        assertTrue(source.contains("settings.setAllowContentAccess(FILE_MODE)"));
+        assertTrue(source.contains("if (!FILE_MODE && (url.startsWith(\"file:\")"));
+        assertTrue(source.contains("webView.removeAllViews()"));
         compile("com/example/app/MainActivity.java", source);
     }
 

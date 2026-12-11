@@ -102,7 +102,8 @@
                     android:textColor="@color/chat_accent"
                     app:layout_constraintEnd_toStartOf="@+id/common_dialog_ok_button"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Cancel" />
+                    tools:text="Cancel"
+                    android:background="?attr/selectableItemBackground" />
 
                 <TextView
                     android:id="@+id/common_dialog_ok_button"

@@ -7,6 +7,9 @@ import android.text.InputType;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -58,6 +61,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
     private String currentFile;
     private boolean modified;
     private boolean previewVisible;
+    private volatile boolean destroyed;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -116,7 +120,16 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
             settings.setAllowFileAccessFromFileURLs(true);
             settings.setAllowUniversalAccessFromFileURLs(true);
         }
-        preview.setWebViewClient(new WebViewClient());
+        preview.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (!config.isUrlMode()) {
+                    return false;
+                }
+                String scheme = request.getUrl().getScheme();
+                return !("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme));
+            }
+        });
 
         if (config.isUrlMode()) {
             showUrlPanel();
@@ -152,6 +165,9 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
                         try {
                             String newId = WebProjectStore.createProject(this, config, null);
                             runOnUiThread(() -> {
+                                if (destroyed) {
+                                    return;
+                                }
                                 dialog.dismiss();
                                 setResult(RESULT_OK);
                                 startActivity(new Intent(this, WebAppEditorActivity.class)
@@ -160,6 +176,9 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
                             });
                         } catch (Exception e) {
                             runOnUiThread(() -> {
+                                if (destroyed) {
+                                    return;
+                                }
                                 dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setEnabled(true);
                                 String message = e.getMessage() == null ? e.toString() : e.getMessage();
                                 SketchwareUtil.toastError(getString(R.string.web_error_create_failed, message));
@@ -298,10 +317,20 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
                     String name = SketchwareUtil.getSafDocumentDisplayName(uri).orElse("imported");
                     WebProjectStore.importUri(this, scId, uri, name);
                 } catch (Exception e) {
-                    runOnUiThread(() -> SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred)));
+                    runOnUiThread(() -> {
+                        if (!destroyed) {
+                            SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
+                        }
+                    });
                 }
             }
-            runOnUiThread(this::loadFiles);
+            if (!destroyed) {
+                runOnUiThread(() -> {
+                    if (!destroyed) {
+                        loadFiles();
+                    }
+                });
+            }
         });
     }
 
@@ -427,15 +456,21 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
 
     @Override
     public void onDestroy() {
-        if (preview != null) {
-            preview.stopLoading();
-            preview.loadUrl("about:blank");
-            preview.clearHistory();
-            preview.removeAllViews();
-            preview.destroy();
-            preview = null;
+        destroyed = true;
+        WebView webView = preview;
+        preview = null;
+        if (webView != null) {
+            ViewParent parent = webView.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(webView);
+            }
+            webView.stopLoading();
+            webView.loadUrl("about:blank");
+            webView.clearHistory();
+            webView.removeAllViews();
+            webView.destroy();
         }
-        executor.shutdown();
+        executor.shutdownNow();
         super.onDestroy();
     }
 }

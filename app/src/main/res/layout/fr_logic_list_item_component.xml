@@ -65,10 +65,11 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:clickable="true"
-                android:contentDescription="@null"
+                android:contentDescription="@string/kelivo_action_more"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="16dp"
-                android:src="@drawable/ic_arrow_drop_down_24px" />
+                android:src="@drawable/ic_arrow_drop_down_24px"
+                android:background="?attr/selectableItemBackgroundBorderless" />
         </RelativeLayout>
 
         <LinearLayout

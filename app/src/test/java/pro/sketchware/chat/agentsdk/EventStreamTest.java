@@ -72,6 +72,34 @@ public class EventStreamTest {
     }
 
     @Test
+    public void flushFromSubscriberDoesNotDeadlock() {
+        EventStream stream = new EventStream(Runnable::run, 4);
+        List<Boolean> results = new ArrayList<>();
+        stream.subscribe(event -> results.add(stream.flush(1_000)));
+
+        stream.emit(new AgentEvent.RunStarted("s"));
+
+        assertEquals(1, results.size());
+        assertFalse("a subscriber cannot wait for its own delivery", results.get(0));
+        assertTrue("the run still drains after the reentrant call", stream.flush(1_000));
+    }
+
+    @Test
+    public void assertionErrorInSubscriberIsContained() {
+        EventStream stream = new EventStream(Runnable::run, 4);
+        List<AgentEvent> seen = new ArrayList<>();
+        stream.subscribe(event -> {
+            throw new AssertionError("broken listener");
+        });
+        stream.subscribe(seen::add);
+
+        stream.emit(new AgentEvent.RunStarted("s"));
+
+        assertTrue(stream.flush(1_000));
+        assertEquals(1, seen.size());
+    }
+
+    @Test
     public void lateSubscriberReceivesBoundedReplay() {
         EventStream stream = new EventStream(Runnable::run, 2);
         stream.emit(new AgentEvent.AssistantMessage("s", "first"));

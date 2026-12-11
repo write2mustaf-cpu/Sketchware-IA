@@ -131,7 +131,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
-                tools:text="A version that's newer than v6.3.0. That's it." />
+                tools:text="A version that's newer than v6.3.0. That's it."
+                android:background="?attr/selectableItemBackground" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

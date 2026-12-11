@@ -28,6 +28,7 @@ public final class EventStream {
     private int pending;
     private final Executor executor;
     private final AgentEvent[] replay;
+    private final ThreadLocal<Integer> deliveryDepth = new ThreadLocal<>();
     private int replayHead;
     private int replaySize;
 
@@ -68,15 +69,23 @@ public final class EventStream {
         }
         try {
             executor.execute(() -> {
+                Integer depth = deliveryDepth.get();
+                deliveryDepth.set(depth == null ? 1 : depth + 1);
                 try {
                     for (Consumer<AgentEvent> subscriber : subscribers) {
                         try {
                             subscriber.accept(event);
-                        } catch (Exception ignored) {
+                        } catch (Exception | AssertionError ignored) {
                             // A broken subscriber must never break the run loop.
                         }
                     }
                 } finally {
+                    Integer currentDepth = deliveryDepth.get();
+                    if (currentDepth == null || currentDepth <= 1) {
+                        deliveryDepth.remove();
+                    } else {
+                        deliveryDepth.set(currentDepth - 1);
+                    }
                     synchronized (idleLock) {
                         pending--;
                         idleLock.notifyAll();
@@ -113,6 +122,11 @@ public final class EventStream {
      * @return {@code true} if the queue drained before the deadline
      */
     public boolean flush(long timeoutMillis) {
+        Integer depth = deliveryDepth.get();
+        if (depth != null && depth > 0) {
+            // A subscriber cannot wait for its own event to finish delivering.
+            return false;
+        }
         boolean interrupted = false;
         long deadline = timeoutMillis > 0
                 ? System.nanoTime() + timeoutMillis * 1_000_000L
@@ -150,7 +164,7 @@ public final class EventStream {
             int idx = (replayHead + i) % replay.length;
             try {
                 subscriber.accept(replay[idx]);
-            } catch (Exception ignored) {
+            } catch (Exception | AssertionError ignored) {
                 // Same containment rule as live delivery.
             }
         }

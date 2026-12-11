@@ -1,6 +1,5 @@
 package mod.jbk.editor.manage.library;
 
-import android.content.res.TypedArray;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
@@ -34,8 +33,6 @@ import com.google.gson.reflect.TypeToken;
 
 import java.io.File;
 import java.lang.ref.WeakReference;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -297,21 +294,8 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.ui_select_built_in_libraries));
 
-        // magic to initialize scrollbars even without android:scrollbars defined in XML
-
-        // https://stackoverflow.com/a/48698300/10929762
-
-        TypedArray typedArray = obtainStyledAttributes(null, new int[0]);
-        try {
-            //noinspection JavaReflectionMemberAccess
-
-            Method method = View.class.getDeclaredMethod("initializeScrollbars", TypedArray.class);
-            method.setAccessible(true);
-            method.invoke(binding.recyclerView, typedArray);
-        } catch (NoSuchMethodException | InvocationTargetException | IllegalAccessException e) {
-            LogUtil.e(TAG, "Couldn't add scrollbars to RecyclerView", e);
-        }
-        typedArray.recycle();
+        // dialog_select_libraries.xml declares android:scrollbars="vertical";
+        // no private-API reflection is needed to enable them.
         binding.recyclerView.setVerticalScrollBarEnabled(true);
 
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(null));

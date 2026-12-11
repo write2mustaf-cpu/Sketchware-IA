@@ -73,7 +73,7 @@
                         android:layout_marginBottom="8dp"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_gravity="center_vertical"
@@ -125,7 +125,7 @@
                         android:layout_marginBottom="8dp"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_gravity="center_vertical"
@@ -215,7 +215,7 @@
                         android:layout_marginBottom="8dp"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:layout_width="18dp"
                             android:layout_height="match_parent"
                             android:layout_gravity="center_vertical"
@@ -305,7 +305,7 @@
                         android:layout_marginBottom="8dp"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_gravity="center_vertical"
@@ -390,7 +390,7 @@
                     android:layout_marginBottom="8dp"
                     android:orientation="horizontal">
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:layout_gravity="center_vertical"
@@ -424,9 +424,9 @@
             </LinearLayout>
         </ScrollView>
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/btn_console"
-            style="@style/Widget.Material3Expressive.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             tools:text="@string/design_library_admob_button_goto_console" />

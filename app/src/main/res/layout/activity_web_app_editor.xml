@@ -33,7 +33,7 @@
             android:visibility="gone">
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.SketchwarePro.TextInputLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/web_field_url">
@@ -47,7 +47,7 @@
                     android:textDirection="ltr" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/btn_save_url"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

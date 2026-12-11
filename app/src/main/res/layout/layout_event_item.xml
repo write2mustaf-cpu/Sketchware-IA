@@ -14,7 +14,7 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/event_icon"
             android:layout_width="28dp"
             android:layout_height="28dp" />

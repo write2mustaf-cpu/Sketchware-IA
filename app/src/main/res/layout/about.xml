@@ -116,7 +116,7 @@
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
         tools:visibility="gone">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:scaleType="fitCenter"

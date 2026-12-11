@@ -16,17 +16,17 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#ffffffff"
+            android:background="@color/chat_surface"
             android:spinnerMode="dropdown" />
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/btn_editproperties"
-            style="@style/Widget.Material3Expressive.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="12sp" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_close"
             android:layout_width="24dp"
             android:layout_height="24dp"

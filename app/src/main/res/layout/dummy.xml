@@ -9,7 +9,7 @@
         android:orientation="horizontal"
         android:visibility="invisible">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_notallowed"
             android:layout_width="30dp"
             android:layout_height="30dp"
@@ -17,7 +17,7 @@
             android:padding="5dp"
             android:src="@drawable/ico_notallowed" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_dummy"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

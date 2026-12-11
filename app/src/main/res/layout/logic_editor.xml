@@ -30,7 +30,7 @@
             android:paddingVertical="4dp"
             android:visibility="gone">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/syntax_check_icon"
                 android:layout_width="16dp"
                 android:layout_height="16dp"

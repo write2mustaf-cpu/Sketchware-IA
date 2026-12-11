@@ -50,7 +50,7 @@
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/img_select_banner"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
@@ -154,7 +154,7 @@
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/img_select_inter"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
@@ -258,7 +258,7 @@
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/img_select_reward"
                     android:layout_width="24dp"
                     android:layout_height="24dp"

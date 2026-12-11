@@ -232,18 +232,18 @@
         android:layout_marginStart="24dp"
         android:layout_marginVertical="8dp">
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/cancel"
-            style="@style/Widget.Material3Expressive.Button.TonalButton"
+            style="@style/Widget.SketchwarePro.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:layout_weight="1"
             android:text="@string/common_word_cancel" />
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/save"
-            style="@style/Widget.Material3Expressive.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

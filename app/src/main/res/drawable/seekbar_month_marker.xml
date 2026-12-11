@@ -1,7 +1,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="oval">
-            <solid android:color="#fffafafa" />
+            <solid android:color="@color/chat_surface_soft" />
             <stroke
                 android:width="3.0px"
                 android:color="@color/color_primary" />

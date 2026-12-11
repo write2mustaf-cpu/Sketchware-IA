@@ -41,7 +41,7 @@
                 android:orientation="horizontal"
                 android:padding="20dp">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="46dp"
                     android:layout_height="46dp"
                     android:background="@drawable/bg_ai_hero_icon"
@@ -105,7 +105,7 @@
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="@color/chat_text_secondary" />
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/btn_add_provider"
                         style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="wrap_content"
@@ -181,13 +181,13 @@
                         android:layout_marginTop="12dp"
                         android:orientation="horizontal">
 
-                        <Button
+                        <pro.sketchware.ui.IosButton
                             android:id="@+id/gemini_save"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/gemini_save" />
 
-                        <Button
+                        <pro.sketchware.ui.IosButton
                             android:id="@+id/gemini_clear"
                             style="?attr/materialButtonOutlinedStyle"
                             android:layout_width="wrap_content"
@@ -210,14 +210,14 @@
                         android:layout_marginVertical="14dp"
                         android:background="@color/kelivo_border_soft" />
 
-                    <Button
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/gemini_clear_logs"
                         style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/gemini_clear_logs" />
 
-                    <Button
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/gemini_delete_all"
                         style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="wrap_content"

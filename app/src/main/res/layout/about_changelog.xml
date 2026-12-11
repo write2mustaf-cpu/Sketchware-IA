@@ -49,7 +49,7 @@
                 android:layout_marginVertical="10dp"
                 app:cardCornerRadius="11.2dp">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/img_variant_icon"
                     android:layout_width="45dp"
                     android:layout_height="45dp"
@@ -96,7 +96,7 @@
                     tools:text="Released on: ----- (= never ¯\\_(ツ)_/¯)" />
             </LinearLayout>
 
-            <ImageButton
+            <pro.sketchware.ui.IosImageButton
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"

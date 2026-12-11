@@ -16,7 +16,7 @@
             android:layout_weight="1"
             android:spinnerMode="dialog" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/change_font_size"
             android:layout_width="32dp"
             android:layout_height="32dp"

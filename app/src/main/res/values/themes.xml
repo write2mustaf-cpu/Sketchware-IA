@@ -1,6 +1,30 @@
 <resources>
     <style name="Base.Theme.SketchwarePro" parent="Scheme.SketchwarePro.DayNight" />
     <style name="Theme.SketchwarePro" parent="Platform.Theme.SketchwarePro">
+        <!-- iOS design system -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.SketchwarePro.Ios.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.SketchwarePro.Ios.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.SketchwarePro.Ios.Large</item>
+        <item name="materialButtonStyle">@style/Widget.SketchwarePro.Button</item>
+        <item name="floatingActionButtonStyle">@style/Widget.SketchwarePro.FloatingActionButton</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.SketchwarePro.ExtendedFloatingActionButton</item>
+        <item name="buttonStyle">@style/Widget.SketchwarePro.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.SketchwarePro.Button.Outlined</item>
+        <item name="materialButtonTonalStyle">@style/Widget.SketchwarePro.Button.Tonal</item>
+        <item name="materialButtonElevatedStyle">@style/Widget.SketchwarePro.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.SketchwarePro.CardView</item>
+        <item name="materialCardViewFilledStyle">@style/Widget.SketchwarePro.CardView</item>
+        <item name="materialCardViewOutlinedStyle">@style/Widget.SketchwarePro.CardView</item>
+        <item name="materialCardViewElevatedStyle">@style/Widget.SketchwarePro.CardView</item>
+        <item name="textInputStyle">@style/Widget.SketchwarePro.TextInputLayout</item>
+        <item name="dialogCornerRadius">28dp</item>
+        <item name="android:dialogCornerRadius">28dp</item>
+        <item name="popupMenuStyle">@style/Widget.SketchwarePro.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.SketchwarePro.PopupMenu</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.SketchwarePro.BottomSheetDialog</item>
+        <item name="snackbarStyle">@style/Widget.SketchwarePro.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.SketchwarePro.Snackbar.TextView</item>
+
         <item name="bottomNavigationStyle">@style/Widget.SketchwarePro.BottomNavigationView</item>
         <item name="chipStyle">@style/Widget.SketchwarePro.Chip</item>
         <item name="collapsingToolbarLayoutStyle">?attr/collapsingToolbarLayoutLargeStyle</item>
@@ -16,8 +40,6 @@
         <item name="tabStyle">@style/Widget.SketchwarePro.TabLayout</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.SketchwarePro.AlertDialog</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.SketchwarePro.AlertDialog</item>
-        <item name="popupMenuStyle">@style/Widget.Material3.PopupMenu</item>
-        <item name="android:popupMenuStyle">@style/Widget.Material3.PopupMenu</item>
         <item name="materialCardViewStyle">?attr/materialCardViewFilledStyle</item>
         <item name="materialCardViewFilledStyle">@style/Widget.SketchwarePro.CardView</item>
         <!-- Type styles. -->
@@ -49,8 +71,10 @@
     </style>
 
     <style name="Platform.V21.Theme.SketchwarePro" parent="Base.Theme.SketchwarePro">
-        <item name="android:navigationBarColor">@android:color/black</item>
-        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@color/chat_background</item>
+        <item name="android:statusBarColor">@color/chat_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
     <style name="Platform.Theme.SketchwarePro" parent="Platform.V21.Theme.SketchwarePro" />
 </resources>

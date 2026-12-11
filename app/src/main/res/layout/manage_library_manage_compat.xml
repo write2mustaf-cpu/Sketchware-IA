@@ -63,7 +63,7 @@
             android:orientation="horizontal"
             android:padding="8dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/lib_icon"
                 android:layout_width="32dp"
                 android:layout_height="32dp"

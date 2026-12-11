@@ -35,7 +35,7 @@
             android:paddingEnd="8dp"
             android:paddingBottom="8dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/btn_drawer_menu"
                 android:layout_width="37dp"
                 android:layout_height="37dp"
@@ -71,7 +71,7 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:id="@+id/image_chat_model_icon"
                         android:layout_width="16dp"
                         android:layout_height="16dp"
@@ -92,7 +92,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/btn_header_compile"
                 android:layout_width="37dp"
                 android:layout_height="37dp"
@@ -102,7 +102,7 @@
                 android:src="@drawable/ic_kelivo_hammer"
                 app:tint="@color/chat_text_primary" />
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/btn_header_new_chat"
                 android:layout_width="37dp"
                 android:layout_height="37dp"
@@ -315,7 +315,7 @@
                 android:minHeight="40dp"
                 android:paddingBottom="2dp">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_model_selector"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
@@ -327,7 +327,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_online_search"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
@@ -341,7 +341,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="@color/chat_text_secondary" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_chat_mode"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
@@ -355,7 +355,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="@color/chat_text_primary" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_permissions"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
@@ -369,7 +369,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="@color/chat_text_primary" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_mcp_servers"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
@@ -403,7 +403,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_attach"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
@@ -417,7 +417,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="@color/chat_text_primary" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_microphone"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
@@ -431,7 +431,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="@color/chat_text_primary" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_cancel_run"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
@@ -448,7 +448,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="@color/chat_text_secondary" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/btn_send"
                     android:layout_width="32dp"
                     android:layout_height="32dp"

@@ -62,7 +62,7 @@
                             android:textSize="22sp"
                             android:textStyle="bold" />
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/icon_sort"
                             android:layout_width="@dimen/mtrl_min_touch_target_size"
                             android:layout_height="@dimen/mtrl_min_touch_target_size"

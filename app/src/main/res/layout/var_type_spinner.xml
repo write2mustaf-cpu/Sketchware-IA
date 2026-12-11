@@ -13,7 +13,7 @@
         android:layout_width="0dp"
         android:layout_weight="1" />
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:layout_height="16dp"
         android:layout_width="16dp"
         android:src="@drawable/ic_arrow_drop_down_24px" />

@@ -4,7 +4,7 @@
     android:layout_width="150dp"
     android:layout_height="match_parent"
     android:layout_marginTop="56dp"
-    android:background="?attr/colorSurfaceContainer"
+    android:background="@drawable/bg_ios_group"
     android:orientation="vertical">
 
     <com.google.android.material.card.MaterialCardView
@@ -24,7 +24,7 @@
             android:orientation="vertical"
             android:padding="8dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="8dp"

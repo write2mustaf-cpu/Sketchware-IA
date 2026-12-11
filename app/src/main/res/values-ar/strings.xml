@@ -3118,7 +3118,7 @@ ACTION_VIEW
     <string name="axion_search_providers">مزودي البحث…</string>
     <string name="template_format_studio">Android Studio · Java وXML</string>
     <string name="template_format_sketchware">Sketchware · كتل مرئية</string>
-    <string name="template_unlock_message">%1$s\n\nشاهد الفيديو حتى النهاية لفتح هذا النموذج. ستظهر نسختك القابلة للتحرير ضمن المشاريع.</string>
+    <string name="template_unlock_message">%1$s\n\nهذا النموذج جاهز للاستخدام. ستُضاف نسخة كاملة قابلة للتعديل إلى مشاريعك.</string>
     <string name="template_watch_video">مشاهدة الفيديو</string>
     <string name="store_title">النماذج</string>
     <string name="store_subtitle">اختر مشروعًا جاهزًا للتخصيص</string>

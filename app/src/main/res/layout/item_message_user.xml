@@ -42,7 +42,7 @@
             android:textSize="11sp"
             android:visibility="gone" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/text_avatar_icon"
             android:layout_width="26dp"
             android:layout_height="26dp"
@@ -103,7 +103,7 @@
         android:orientation="horizontal"
         android:visibility="gone">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/action_copy"
             android:layout_width="28dp"
             android:layout_height="28dp"
@@ -113,7 +113,7 @@
             android:src="@drawable/kelivo_lucide_copy"
             app:tint="@color/chat_text_secondary" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/action_refresh"
             android:layout_width="28dp"
             android:layout_height="28dp"
@@ -124,7 +124,7 @@
             android:src="@drawable/kelivo_lucide_refresh_cw"
             app:tint="@color/chat_text_secondary" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/action_edit"
             android:layout_width="28dp"
             android:layout_height="28dp"
@@ -135,7 +135,7 @@
             android:src="@drawable/kelivo_lucide_edit"
             app:tint="@color/chat_text_secondary" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/action_more"
             android:layout_width="28dp"
             android:layout_height="28dp"

@@ -17,7 +17,7 @@
         tools:layout_height="140dp"
         tools:layout_width="140dp">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img"
             android:layout_width="100dp"
             android:layout_height="148dp"
@@ -37,7 +37,7 @@
             android:visibility="gone"
             tools:visibility="visible">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_delete"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
@@ -79,7 +79,7 @@
                 tools:text="Remaker" />
         </LinearLayout>
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_nine_patch"
             android:layout_width="24dp"
             android:layout_height="24dp"

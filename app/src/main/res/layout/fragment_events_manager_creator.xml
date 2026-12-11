@@ -87,7 +87,7 @@
                                 android:inputType="number" />
                         </com.google.android.material.textfield.TextInputLayout>
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/events_creator_chooseicon"
                             android:layout_width="32dp"
                             android:layout_height="32dp"
@@ -156,7 +156,7 @@
                     android:layout_margin="8dp"
                     android:orientation="vertical"
                     android:transitionGroup="true"
-                    app:cardCornerRadius="6dp"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="2dp">
 
                     <LinearLayout
@@ -217,18 +217,18 @@
             android:orientation="horizontal"
             android:paddingVertical="10dp">
 
-            <Button
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/events_creator_cancel"
-                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                style="@style/Widget.SketchwarePro.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
                 android:text="@string/common_word_cancel" />
 
-            <Button
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/events_creator_save"
-                style="@style/Widget.Material3Expressive.Button"
+                style="@style/Widget.SketchwarePro.Button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"

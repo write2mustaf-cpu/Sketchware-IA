@@ -32,7 +32,7 @@
             tools:text="&lt;Ad Unit ID&gt;" />
     </LinearLayout>
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/img_delete"
         android:layout_width="18dp"
         android:layout_height="18dp"

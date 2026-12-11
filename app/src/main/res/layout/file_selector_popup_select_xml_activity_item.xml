@@ -24,7 +24,7 @@
             android:layout_height="90dp"
             android:background="?attr/colorSurfaceContainerHigh">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_edit"
                 android:layout_width="16dp"
                 android:layout_height="16dp"
@@ -35,7 +35,7 @@
                 android:src="@drawable/ic_edit_grey600_24dp"
                 app:tint="?attr/colorOnSurface" />
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_view"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
@@ -76,7 +76,7 @@
             android:padding="8dp"
             android:visibility="gone">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_preset_setting"
                 android:layout_width="24dp"
                 android:layout_height="24dp"

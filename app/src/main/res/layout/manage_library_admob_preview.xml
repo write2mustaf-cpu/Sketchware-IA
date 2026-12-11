@@ -60,7 +60,7 @@
                 android:layout_marginBottom="12dp"
                 android:orientation="horizontal">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_gravity="center_vertical"
@@ -112,7 +112,7 @@
                 android:layout_marginBottom="12dp"
                 android:orientation="horizontal">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_gravity="center_vertical"
@@ -204,7 +204,7 @@
                 android:layout_marginBottom="12dp"
                 android:orientation="horizontal">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_gravity="center_vertical"
@@ -296,7 +296,7 @@
                 android:layout_marginBottom="12dp"
                 android:orientation="horizontal">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_gravity="center_vertical"
@@ -383,7 +383,7 @@
             android:layout_marginBottom="12dp"
             android:orientation="horizontal">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
                 android:layout_gravity="center_vertical"

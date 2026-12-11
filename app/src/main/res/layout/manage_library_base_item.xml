@@ -19,7 +19,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/lib_icon"
             android:layout_width="24dp"
             android:layout_height="wrap_content"

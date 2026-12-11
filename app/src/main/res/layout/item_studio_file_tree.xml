@@ -40,7 +40,7 @@
         Always occupies its space (INVISIBLE when not a directory) so
         file items align with directory items at the same depth.
     -->
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/file_chevron"
         android:layout_width="18dp"
         android:layout_height="18dp"
@@ -49,7 +49,7 @@
         android:src="@drawable/ic_mtrl_chevron_right_24"
         app:tint="@color/studio_text_secondary" />
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/file_icon"
         android:layout_width="19dp"
         android:layout_height="19dp"
@@ -109,7 +109,7 @@
             tools:text="app/src/main/java" />
     </LinearLayout>
 
-    <ImageButton
+    <pro.sketchware.ui.IosImageButton
         android:id="@+id/file_actions"
         android:layout_width="30dp"
         android:layout_height="30dp"

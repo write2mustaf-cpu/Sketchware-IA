@@ -21,7 +21,7 @@
         android:layout_height="36dp"
         android:background="@drawable/bg_kelivo_avatar">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/model_icon"
             android:layout_width="24dp"
             android:layout_height="24dp"
@@ -30,7 +30,7 @@
             android:scaleType="centerInside"
             android:visibility="gone" />
 
-      <ImageView
+      <pro.sketchware.ui.IosImageView
         android:id="@+id/model_avatar"
         android:layout_width="24dp"
         android:layout_height="24dp"
@@ -89,14 +89,14 @@
                 android:paddingStart="6dp"
                 android:paddingEnd="6dp">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="11dp"
                     android:layout_height="11dp"
                     android:contentDescription="@null"
                     android:src="@drawable/kelivo_lucide_type"
                     app:tint="@color/chat_accent" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/model_input_image_icon"
                     android:layout_width="11dp"
                     android:layout_height="11dp"
@@ -106,7 +106,7 @@
                     app:tint="@color/chat_accent"
                     android:visibility="gone" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="11dp"
                     android:layout_height="11dp"
                     android:layout_marginStart="2dp"
@@ -114,7 +114,7 @@
                     android:src="@drawable/kelivo_lucide_chevron_right"
                     app:tint="@color/chat_accent" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="11dp"
                     android:layout_height="11dp"
                     android:layout_marginStart="2dp"
@@ -123,7 +123,7 @@
                     app:tint="@color/chat_accent" />
             </LinearLayout>
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_marginStart="6dp"
@@ -135,7 +135,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/model_favorite"
         android:layout_width="32dp"
         android:layout_height="32dp"

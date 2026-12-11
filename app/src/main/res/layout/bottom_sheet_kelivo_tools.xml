@@ -32,7 +32,7 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:contentDescription="@null"
@@ -58,7 +58,7 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:contentDescription="@null"
@@ -84,7 +84,7 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:contentDescription="@null"

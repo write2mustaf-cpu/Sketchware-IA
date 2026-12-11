@@ -17,7 +17,7 @@
         android:paddingEnd="14dp"
         android:paddingBottom="8dp">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_backbtn"
             android:layout_width="24dp"
             android:layout_height="24dp"
@@ -92,14 +92,14 @@
                 android:layout_height="320dp"
                 android:layout_gravity="center">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/img_album"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_centerInParent="true"
                     tools:src="@tools:sample/backgrounds/scenic" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/img_play"
                     android:layout_width="72dp"
                     android:layout_height="72dp"
@@ -141,9 +141,9 @@
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp" />
 
-                <Button
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/btn_decide"
-                    style="@style/Widget.Material3Expressive.Button"
+                    style="@style/Widget.SketchwarePro.Button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"

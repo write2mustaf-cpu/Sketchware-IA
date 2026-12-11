@@ -14,7 +14,7 @@
             android:layout_height="wrap_content"
             android:background="?selectableItemBackground">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_icon"
                 android:layout_width="28dp"
                 android:layout_height="28dp"
@@ -59,7 +59,7 @@
                 android:layout_toStartOf="@+id/img_menu"
                 android:orientation="horizontal" />
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_menu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

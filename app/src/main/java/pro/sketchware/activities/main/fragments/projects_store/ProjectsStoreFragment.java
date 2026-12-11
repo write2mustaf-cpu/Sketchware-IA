@@ -251,7 +251,7 @@ public class ProjectsStoreFragment extends Fragment implements MainSearchable {
                 .setTitle(title)
                 .setMessage(getString(R.string.template_unlock_message, format))
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.template_watch_video,
+                .setPositiveButton(R.string.template_action_use,
                         (dialog, which) -> unlockModel(asset, androidStudio))
                 .show();
     }

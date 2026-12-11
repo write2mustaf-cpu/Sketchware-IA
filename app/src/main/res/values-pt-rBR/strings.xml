@@ -3573,7 +3573,7 @@ Por favor, tente novamente mais tarde"</string>
     <string name="axion_search_providers">Provedores de pesquisa…</string>
     <string name="template_format_studio">Android Studio · Java e XML</string>
     <string name="template_format_sketchware">Sketchware · Blocos visuais</string>
-    <string name="template_unlock_message">%1$s\n\nAssista ao vídeo até o fim para liberar este modelo. Sua cópia editável aparecerá em Projetos.</string>
+    <string name="template_unlock_message">%1$s\n\nEste modelo está pronto para usar. Uma cópia totalmente editável será adicionada aos seus projetos.</string>
     <string name="template_watch_video">Assistir ao vídeo</string>
     <string name="store_title">Modelos</string>
     <string name="store_subtitle">Escolha um projeto pronto para personalizar</string>

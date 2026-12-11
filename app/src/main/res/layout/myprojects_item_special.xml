@@ -10,7 +10,7 @@
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="@color/chat_surface"
-    app:cardCornerRadius="8dp"
+    app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
     app:strokeColor="@color/chat_border"
     app:strokeWidth="1dp">
@@ -28,12 +28,12 @@
             android:layout_width="46dp"
             android:layout_height="46dp"
             app:cardBackgroundColor="@color/chat_surface_soft"
-            app:cardCornerRadius="8dp"
+            app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/chat_border"
             app:strokeWidth="1dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/iv_create_new"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -73,7 +73,7 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:layout_width="34dp"
             android:layout_height="34dp"
             android:padding="8dp"

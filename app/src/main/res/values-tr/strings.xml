@@ -3540,7 +3540,7 @@ Lütfen daha sonra tekrar deneyin"</string>
     <string name="axion_search_providers">Sağlayıcıları arayın…</string>
     <string name="template_format_studio">Android Studio · Java ve XML</string>
     <string name="template_format_sketchware">Eskiz yazılımı · Görsel bloklar</string>
-    <string name="template_unlock_message">%1$s\n\nBu modelin kilidini açmak için videoyu sonuna kadar izleyin. Düzenlenebilir kopyanız Projeler altında görünecektir.</string>
+    <string name="template_unlock_message">%1$s\n\nBu model kullanıma hazır. Tamamen düzenlenebilir bir kopya projelerinize eklenecek.</string>
     <string name="template_watch_video">Videoyu izle</string>
     <string name="store_title">Modeller</string>
     <string name="store_subtitle">Özelleştirmek için hazır bir proje seçin</string>

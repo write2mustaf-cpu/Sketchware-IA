@@ -54,7 +54,7 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
              android:id="@+id/openColorPalette"
              android:layout_height="35dp"
              android:layout_width="35dp"

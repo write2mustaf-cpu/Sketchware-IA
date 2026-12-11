@@ -125,7 +125,7 @@
                 android:layout_height="56dp"
                 android:background="@drawable/bg_template_icon_sketchware">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:layout_gravity="center"

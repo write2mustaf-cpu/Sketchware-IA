@@ -36,7 +36,7 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/logCard"
-            style="@style/Widget.Material3.CardView.Outlined"
+            style="@style/Widget.SketchwarePro.CardView.Outlined"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_margin="12dp"
@@ -81,7 +81,7 @@
             android:paddingHorizontal="32dp"
             android:visibility="gone">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:src="@drawable/ic_mtrl_terminal"

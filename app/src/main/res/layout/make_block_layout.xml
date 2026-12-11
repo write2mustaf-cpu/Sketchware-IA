@@ -111,7 +111,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/radio_mb_type_void"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.SketchwarePro.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
@@ -122,7 +122,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/radio_mb_type_string"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.SketchwarePro.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="String"
@@ -132,7 +132,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/radio_mb_type_number"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.SketchwarePro.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Number"
@@ -142,7 +142,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/radio_mb_type_boolean"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.SketchwarePro.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Boolean"
@@ -152,7 +152,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/radio_mb_type_map"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.SketchwarePro.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Map"
@@ -162,7 +162,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/radio_mb_type_liststring"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.SketchwarePro.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/ui_list_string"
@@ -172,7 +172,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/radio_mb_type_listmap"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.SketchwarePro.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/ui_list_map"
@@ -182,7 +182,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/radio_mb_type_view"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.SketchwarePro.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="View"
@@ -243,9 +243,9 @@
                         android:lines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/add_variable"
-                    style="@style/Widget.Material3Expressive.Button.IconButton.Filled"
+                    style="@style/Widget.SketchwarePro.Button.Icon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text=""
@@ -281,9 +281,9 @@
                         android:lines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/add_label"
-                    style="@style/Widget.Material3Expressive.Button.IconButton.Filled"
+                    style="@style/Widget.SketchwarePro.Button.Icon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:cornerRadius="14dp"
@@ -360,9 +360,9 @@
                         android:singleLine="true" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/add"
-                    style="@style/Widget.Material3Expressive.Button.IconButton.Filled"
+                    style="@style/Widget.SketchwarePro.Button.Icon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"

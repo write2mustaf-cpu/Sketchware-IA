@@ -98,7 +98,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom"
-                android:background="@color/chat_surface"
+                android:background="@drawable/bg_ios_tabbar"
                 app:itemIconTint="@color/main_bottom_nav_item"
                 app:itemRippleColor="@color/chat_accent_soft"
                 app:itemTextColor="@color/main_bottom_nav_item"

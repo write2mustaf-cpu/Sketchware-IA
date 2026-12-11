@@ -39,7 +39,7 @@
                 android:padding="16dp"
                 android:translationZ="1dp">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/common_dialog_icon"
                     android:layout_width="24dp"
                     android:layout_height="24dp"

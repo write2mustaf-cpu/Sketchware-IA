@@ -15,7 +15,7 @@
         android:orientation="vertical"
         style="?attr/materialCardViewFilledStyle"
         app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-        app:cardCornerRadius="12dp">
+        app:cardCornerRadius="18dp">
 
         <LinearLayout
             android:id="@+id/background"
@@ -72,7 +72,7 @@
                         android:orientation="vertical"
                         style="?attr/materialCardViewFilledStyle"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="5dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="1dp">
 
                         <LinearLayout
@@ -82,7 +82,7 @@
                             android:gravity="center"
                             android:orientation="vertical">
 
-                            <ImageView
+                            <pro.sketchware.ui.IosImageView
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:focusable="false"
@@ -101,7 +101,7 @@
                         android:orientation="vertical"
                         style="?attr/materialCardViewFilledStyle"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="5dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="1dp">
 
                         <LinearLayout
@@ -111,7 +111,7 @@
                             android:gravity="center"
                             android:orientation="vertical">
 
-                            <ImageView
+                            <pro.sketchware.ui.IosImageView
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:focusable="false"

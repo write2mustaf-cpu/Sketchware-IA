@@ -21,7 +21,7 @@
             app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
             app:cardCornerRadius="18dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/icon"
                 android:layout_width="28dp"
                 android:layout_height="28dp"

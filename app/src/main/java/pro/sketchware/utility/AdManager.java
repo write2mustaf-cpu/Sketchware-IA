@@ -40,6 +40,7 @@ import pro.sketchware.BuildConfig;
 
 /** Monetization of Sketchware IA itself; independent of ads in user-generated apps. */
 public final class AdManager {
+    private static final boolean ADS_ENABLED = false;
     public static final String GAME_ID = "800408466";
     public static final String BANNER_PLACEMENT_ID = "BP_Banner_Android";
     // Reserved for explicit fullscreen/reward flows; the app currently only displays banners.
@@ -63,6 +64,8 @@ public final class AdManager {
     private AdManager() { }
 
     public static void initialize(@NonNull Application application) {
+        // Ads are intentionally disabled app-wide.
+        if (!ADS_ENABLED) return;
         if (registered) return;
         registered = true;
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
@@ -138,6 +141,9 @@ public final class AdManager {
     }
 
     public static void loadBanner(@NonNull Activity activity, @NonNull ViewGroup container) {
+        // Ads are intentionally disabled app-wide: never create an ad slot or request inventory.
+        container.setVisibility(View.GONE);
+        if (!ADS_ENABLED) return;
         onMain(() -> {
             if (!usable(activity)) return;
             BannerSlot slot = BANNERS.get(container);
@@ -151,9 +157,11 @@ public final class AdManager {
         });
     }
 
-    /** Grants a single template import only after the opted-in video finishes. */
+    /** Templates are always available; kept as a compatibility entry point. */
     public static void showTemplateReward(@NonNull Activity activity,
                                           @NonNull java.util.function.Consumer<Boolean> result) {
+        onMain(() -> result.accept(true));
+        if (!ADS_ENABLED) return;
         onMain(() -> {
             if (!ready || rewardedRequest != null || !usable(activity) || !RESUMED.contains(activity)) {
                 ensureInitialized();
@@ -193,8 +201,8 @@ public final class AdManager {
     }
     /** Keeps floating controls clear of the banner's actual height. */
     public static void keepAboveBanner(@NonNull View floating, @NonNull View adContainer) {
-        adContainer.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> floating.setTranslationY(-(b - t)));
-        floating.setTranslationY(-adContainer.getHeight());
+        // No banner exists, so no offset is needed.
+        floating.setTranslationY(0f);
     }
 
     private static boolean usable(@Nullable Activity activity) {

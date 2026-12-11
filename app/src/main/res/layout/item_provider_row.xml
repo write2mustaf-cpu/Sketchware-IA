@@ -23,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/provider_icon"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
@@ -77,7 +77,7 @@
             android:textSize="12sp"
             tools:text="OFF" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:layout_width="18dp"
             android:layout_height="18dp"
             android:contentDescription="@null"

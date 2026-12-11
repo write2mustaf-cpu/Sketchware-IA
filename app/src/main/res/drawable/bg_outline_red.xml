@@ -2,7 +2,7 @@
     <stroke
         android:width="0.5dip"
         android:color="@color/color_btn_ltpink_normal" />
-    <corners android:radius="4dp" />
+    <corners android:radius="16dp" />
     <gradient
         android:endColor="#60828282"
         android:startColor="#60828282" />

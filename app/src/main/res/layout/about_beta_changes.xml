@@ -44,7 +44,7 @@
             android:layout_marginBottom="10dp"
             app:cardCornerRadius="22.2dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_user_icon"
                 android:layout_width="45dp"
                 android:layout_height="45dp"

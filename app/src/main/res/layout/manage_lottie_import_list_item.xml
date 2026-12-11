@@ -18,7 +18,7 @@
             android:layout_height="64dp"
             android:layout_centerInParent="true" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/lottie_conflict"
             android:layout_width="16dp"
             android:layout_height="16dp"
@@ -34,7 +34,7 @@
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="2"
-        android:textColor="#ff000000"
+        android:textColor="@color/chat_text_primary"
         android:textSize="12sp"
         tools:text="some_lottie" />
 </LinearLayout>

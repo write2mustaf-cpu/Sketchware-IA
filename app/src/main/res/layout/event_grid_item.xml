@@ -19,7 +19,7 @@
             android:layout_width="32dp"
             android:layout_height="32dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_icon"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
@@ -27,7 +27,7 @@
                 tools:src="@drawable/event_on_click_48dp"
                 tools:tint="?attr/colorOnSurface" />
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_used_event"
                 android:layout_width="12dp"
                 android:layout_height="12dp"

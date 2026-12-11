@@ -3515,7 +3515,7 @@ ACTION_VIEW
     <string name="axion_search_providers">搜索提供商…</string>
     <string name="template_format_studio">Android Studio · Java 和 XML</string>
     <string name="template_format_sketchware">Sketchware · 视觉块</string>
-    <string name="template_unlock_message">%1$s\n\n观看视频直至结束即可解锁该模型。您的可编辑副本将显示在“项目”下。</string>
+    <string name="template_unlock_message">%1$s\n\n此模板已可使用。完整可编辑的副本将添加到您的项目中。</string>
     <string name="template_watch_video">观看视频</string>
     <string name="store_title">型号</string>
     <string name="store_subtitle">选择一个现成的项目进行定制</string>

@@ -14,7 +14,7 @@
         android:textColor="#ff666666"
         android:textSize="12sp" />
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/img_selector"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

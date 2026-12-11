@@ -27,7 +27,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:contentPadding="14dp"
                 app:strokeColor="@color/chat_border"
@@ -45,7 +45,7 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/open_box_48" />
@@ -60,9 +60,9 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <Button
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/export_swb_project"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/myprojects_export_project_actionbar_title"
@@ -78,9 +78,9 @@
                         android:textIsSelectable="true"
                         android:textSize="13sp"
                         android:visibility="gone" />
-                    <Button
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/export_swb_share"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="end"
@@ -98,7 +98,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:contentPadding="14dp"
                 app:strokeColor="@color/chat_border"
@@ -116,7 +116,7 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/sign_apk_ic"
                             android:layout_width="24dp"
                             android:layout_height="24dp"
@@ -133,9 +133,9 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <Button
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/sign_apk_button"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/myprojects_export_project_button_sign_apk"
@@ -159,7 +159,7 @@
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
 
-                                <ImageView
+                                <pro.sketchware.ui.IosImageView
                                     android:layout_width="24dp"
                                     android:layout_height="24dp"
                                     android:src="@drawable/ic_folder_48dp" />
@@ -206,7 +206,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:contentPadding="14dp"
                 app:strokeColor="@color/chat_border"
@@ -224,7 +224,7 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/export_ide_ic"
                             android:layout_width="24dp"
                             android:layout_height="24dp"
@@ -241,9 +241,9 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <Button
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/export_ide_button"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/myprojects_export_project_button_export_ide"
@@ -267,7 +267,7 @@
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
 
-                                <ImageView
+                                <pro.sketchware.ui.IosImageView
                                     android:layout_width="24dp"
                                     android:layout_height="24dp"
                                     android:src="@drawable/ic_folder_48dp" />
@@ -314,7 +314,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:contentPadding="14dp"
                 app:strokeColor="@color/chat_border"
@@ -332,7 +332,7 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/export_source_ic"
                             android:layout_width="24dp"
                             android:layout_height="24dp"
@@ -349,9 +349,9 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <Button
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/export_source_button"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/myprojects_export_project_button_export_src"
@@ -375,7 +375,7 @@
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
 
-                                <ImageView
+                                <pro.sketchware.ui.IosImageView
                                     android:layout_width="24dp"
                                     android:layout_height="24dp"
                                     android:src="@drawable/ic_folder_48dp" />
@@ -403,9 +403,9 @@
                                     android:textSize="13sp" />
                             </HorizontalScrollView>
 
-                            <Button
+                            <pro.sketchware.ui.IosButton
                                 android:id="@+id/export_source_send_button"
-                                style="@style/Widget.Material3Expressive.Button"
+                                style="@style/Widget.SketchwarePro.Button"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="end"
@@ -432,7 +432,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:contentPadding="14dp"
                 app:strokeColor="@color/chat_border"
@@ -450,7 +450,7 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/export_aab_ic"
                             android:layout_width="24dp"
                             android:layout_height="24dp"
@@ -467,9 +467,9 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <Button
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/export_aab_button"
-                        style="@style/Widget.Material3Expressive.Button"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/export_project_button_export_aab"

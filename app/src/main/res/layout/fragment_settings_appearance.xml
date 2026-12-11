@@ -51,7 +51,7 @@
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="12dp">
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:src="@drawable/ic_mtrl_palette"

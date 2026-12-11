@@ -15,7 +15,7 @@
         app:cardElevation="2dp"
         app:strokeWidth="0.5dp">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/icon"
             android:layout_width="100dp"
             android:layout_height="100dp"

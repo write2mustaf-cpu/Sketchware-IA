@@ -53,7 +53,7 @@
                 android:orientation="horizontal"
                 android:padding="8dp">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:layout_marginEnd="8dp"
@@ -97,7 +97,7 @@
                     android:textColor="?attr/colorPrimary"
                     android:textSize="16sp" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:padding="4dp"
@@ -112,7 +112,7 @@
                 android:orientation="horizontal"
                 android:padding="8dp">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:layout_marginEnd="8dp"
@@ -148,7 +148,7 @@
                     android:textColor="?attr/colorPrimary"
                     android:textSize="16sp" />
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:padding="4dp"
@@ -163,7 +163,7 @@
                 android:orientation="horizontal"
                 android:padding="8dp">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:layout_marginEnd="8dp"

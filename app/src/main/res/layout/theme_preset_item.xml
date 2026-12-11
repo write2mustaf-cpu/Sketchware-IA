@@ -14,7 +14,7 @@
         android:layout_width="80dp"
         android:layout_height="48dp"
         app:cardPreventCornerOverlap="true"
-        app:cardCornerRadius="8dp"
+        app:cardCornerRadius="18dp"
         app:strokeColor="@color/chat_border"
         app:strokeWidth="1dp">
 

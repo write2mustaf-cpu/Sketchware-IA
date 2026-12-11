@@ -9,7 +9,7 @@
     android:orientation="horizontal"
     tools:layout_width="match_parent">
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/icon"
         android:layout_width="18dp"
         android:layout_height="18dp"

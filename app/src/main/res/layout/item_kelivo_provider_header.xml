@@ -10,7 +10,7 @@
     android:paddingEnd="16dp"
     android:paddingBottom="6dp">
 
-  <ImageView
+  <pro.sketchware.ui.IosImageView
     android:id="@+id/provider_header_icon"
     android:layout_width="28dp"
     android:layout_height="28dp"

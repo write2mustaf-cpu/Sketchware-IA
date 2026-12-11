@@ -32,7 +32,7 @@
             android:gravity="center"
             android:visibility="gone">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_delete"
                 android:layout_width="18dp"
                 android:layout_height="18dp"
@@ -40,7 +40,7 @@
                 android:src="@drawable/ic_trashcan_white_48dp" />
         </LinearLayout>
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_activity"
             android:layout_width="48dp"
             android:layout_height="52dp"
@@ -69,7 +69,7 @@
                 tools:text="Custom view" />
         </LinearLayout>
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_preset_setting"
             android:layout_width="24dp"
             android:layout_height="24dp"

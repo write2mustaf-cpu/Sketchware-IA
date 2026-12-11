@@ -2,7 +2,7 @@
     <stroke
         android:width="3dp"
         android:color="#ffff8700" />
-    <corners android:radius="2dp" />
+    <corners android:radius="16dp" />
     <padding
         android:bottom="4dp"
         android:left="4dp"

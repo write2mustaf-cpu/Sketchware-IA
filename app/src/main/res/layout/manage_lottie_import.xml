@@ -17,7 +17,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/lottie_backbtn"
             android:layout_width="40dp"
             android:layout_height="40dp"
@@ -126,9 +126,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp" />
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/btn_decide"
-            style="@style/Widget.Material3.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp" />

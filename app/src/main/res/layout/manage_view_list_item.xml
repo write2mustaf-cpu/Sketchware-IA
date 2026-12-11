@@ -31,7 +31,7 @@
             android:gravity="center|start"
             android:orientation="horizontal">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_activity"
                 android:layout_width="48dp"
                 android:layout_height="52dp"
@@ -66,7 +66,7 @@
                     tools:text="MainActivity.java" />
             </LinearLayout>
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_preset_setting"
                 android:layout_width="24dp"
                 android:layout_height="24dp"

@@ -68,7 +68,7 @@
                     android:paddingEnd="12dp"
                     android:visibility="gone">
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:id="@+id/studio_selected_icon"
                         android:layout_width="22dp"
                         android:layout_height="22dp"
@@ -146,7 +146,7 @@
                         android:fillViewport="true"
                         android:visibility="gone">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/studio_image_preview"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -165,7 +165,7 @@
                         android:padding="24dp"
                         android:visibility="gone">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:layout_width="48dp"
                             android:layout_height="48dp"
                             android:contentDescription="@null"
@@ -199,7 +199,7 @@
                     android:id="@+id/studio_search_replace_panel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/studio_surface_alt"
+                    android:background="@drawable/bg_studio_surface_alt"
                     android:orientation="vertical"
                     android:paddingStart="12dp"
                     android:paddingTop="6dp"
@@ -369,7 +369,7 @@
                     android:id="@+id/studio_status"
                     android:layout_width="match_parent"
                     android:layout_height="28dp"
-                    android:background="@color/studio_status_background"
+                    android:background="@drawable/bg_studio_status"
                     android:ellipsize="end"
                     android:gravity="center_vertical"
                     android:paddingStart="12dp"
@@ -395,7 +395,7 @@
                     android:id="@+id/studio_output_header"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/studio_output_sheet_peek_height"
-                    android:background="@color/studio_surface_alt"
+                    android:background="@drawable/bg_studio_surface_alt"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
@@ -404,7 +404,7 @@
                     android:paddingStart="14dp"
                     android:paddingEnd="6dp">
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:contentDescription="@string/studio_build_output"
@@ -440,7 +440,7 @@
                             android:textSize="11sp" />
                     </LinearLayout>
 
-                    <ImageButton
+                    <pro.sketchware.ui.IosImageButton
                         android:id="@+id/studio_output_clear"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
@@ -450,7 +450,7 @@
                         android:src="@drawable/ic_mtrl_clear_all"
                         app:tint="@color/studio_text_secondary" />
 
-                    <ImageButton
+                    <pro.sketchware.ui.IosImageButton
                         android:id="@+id/studio_output_toggle"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
@@ -466,7 +466,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:background="@color/studio_output_background"
+                    android:background="@drawable/bg_studio_output"
                     android:fillViewport="true">
 
                     <TextView
@@ -533,7 +533,7 @@
             android:paddingStart="10dp"
             android:paddingEnd="8dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
                 android:contentDescription="@null"
@@ -556,7 +556,7 @@
                 android:textColorHint="@color/studio_text_secondary"
                 android:textSize="13sp" />
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
                 android:contentDescription="@null"

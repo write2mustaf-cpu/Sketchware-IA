@@ -11,7 +11,7 @@
     android:paddingEnd="12dp"
     android:paddingBottom="11dp">
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/image_thread_pin"
         android:layout_width="36dp"
         android:layout_height="36dp"
@@ -33,7 +33,7 @@
         android:textColor="@color/chat_text_primary"
         android:textSize="15sp" />
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/image_thread_delete"
         android:layout_width="36dp"
         android:layout_height="36dp"

@@ -3,7 +3,7 @@
         <clip>
             <shape android:shape="rectangle">
                 <size android:height="8dp" />
-                <corners android:radius="8dp" />
+                <corners android:radius="16dp" />
                 <solid android:color="@color/color_primary" />
             </shape>
         </clip>

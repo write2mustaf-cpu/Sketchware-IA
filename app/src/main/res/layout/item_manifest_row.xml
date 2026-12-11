@@ -14,7 +14,7 @@
     android:paddingBottom="10dp"
     tools:ignore="ContentDescription">
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/icon"
         android:layout_width="40dp"
         android:layout_height="40dp"
@@ -50,7 +50,7 @@
             tools:text="Default properties for the app" />
     </LinearLayout>
 
-    <ImageButton
+    <pro.sketchware.ui.IosImageButton
         android:id="@+id/action"
         android:layout_width="40dp"
         android:layout_height="40dp"
@@ -58,7 +58,7 @@
         android:visibility="gone"
         app:tint="@color/chat_text_secondary" />
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/chevron"
         android:layout_width="24dp"
         android:layout_height="24dp"

@@ -24,7 +24,7 @@
             android:layout_gravity="center"
             android:padding="2dp">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/icon"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
@@ -41,7 +41,7 @@
             tools:text="onChildAdded" />
     </LinearLayout>
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/add_event"
         android:layout_width="16dp"
         android:layout_height="16dp"

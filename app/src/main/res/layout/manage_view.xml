@@ -82,9 +82,9 @@
             android:layout_margin="4dp"
             android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/btn_cancel"
-                style="?attr/materialIconButtonFilledTonalStyle"
+                style="@style/Widget.SketchwarePro.Button.Icon"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="4dp"
@@ -93,7 +93,7 @@
                 android:textSize="@dimen/text_size_button_material"
                 app:cornerRadius="15dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/btn_delete"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

@@ -24,7 +24,7 @@
                 android:layout_marginBottom="16dp"
                 android:orientation="horizontal">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:layout_marginEnd="12dp"
@@ -41,7 +41,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_game_id"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.SketchwarePro.TextInputLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/unity_ads_library_game_id_hint"
@@ -78,18 +78,18 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/btn_docs"
-                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:contentDescription="@string/unity_ads_library_docs"
                     android:tooltipText="@string/unity_ads_library_docs"
                     app:icon="@drawable/ic_mtrl_help" />
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/btn_clear"
-                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"

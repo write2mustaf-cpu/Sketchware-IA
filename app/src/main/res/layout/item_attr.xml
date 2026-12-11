@@ -130,7 +130,7 @@
                 android:textSize="20sp"
                 tools:text="colorOnSurface" />
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/checked_img"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

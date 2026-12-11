@@ -3675,7 +3675,7 @@ Please try again later"</string>
     <string name='template_author_credit' translatable='false'>Made by Fabio Silva</string>
     <string name="template_format_studio">Android Studio · Java and XML</string>
     <string name="template_format_sketchware">Sketchware · Visual blocks</string>
-    <string name="template_unlock_message">%1$s\n\nWatch the video to the end to unlock this template. Your editable copy will appear in Projects.</string>
+    <string name="template_unlock_message">%1$s\n\nThis template is ready to use. A fully editable copy will be added to your projects.</string>
     <string name="template_watch_video">Watch video</string>
     <string name="store_title">Modelos</string>
     <string name="store_subtitle">Choose a ready-made project to customize</string>

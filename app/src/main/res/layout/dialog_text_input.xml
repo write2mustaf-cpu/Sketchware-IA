@@ -8,7 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/web_project_name_hint"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+        style="@style/Widget.SketchwarePro.TextInputLayout">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/dialog_edit_text"

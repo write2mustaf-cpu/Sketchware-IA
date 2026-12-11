@@ -36,7 +36,7 @@
             android:visibility="gone"
             tools:visibility="visible">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/lottie_delete"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
@@ -78,7 +78,7 @@
                 tools:text="Animation" />
         </LinearLayout>
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/lottie_animation_indicator"
             android:layout_width="24dp"
             android:layout_height="24dp"

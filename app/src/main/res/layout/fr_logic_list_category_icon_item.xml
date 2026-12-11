@@ -10,7 +10,7 @@
     tools:layout_width="120dp"
     tools:background="@drawable/border_top_corner_white_no_stroke">
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/img_icon"
         android:layout_width="24dp"
         android:layout_height="24dp"

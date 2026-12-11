@@ -2,7 +2,7 @@
     <stroke
         android:width="0.5dip"
         android:color="#ffffffff" />
-    <corners android:radius="2dp" />
+    <corners android:radius="16dp" />
     <gradient
         android:endColor="#ffffffff"
         android:startColor="#ffffffff" />

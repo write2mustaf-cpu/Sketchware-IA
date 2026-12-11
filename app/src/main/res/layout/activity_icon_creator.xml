@@ -139,7 +139,7 @@
                 android:layout_margin="14dp"
                 android:orientation="vertical"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -170,17 +170,17 @@
                         app:selectionRequired="true"
                         app:singleSelection="true">
 
-                        <com.google.android.material.button.MaterialButton
+                        <pro.sketchware.ui.IosButton
                             android:id="@+id/bg_color"
-                            style="@style/Widget.Material3Expressive.Button.OutlinedButton"
+                            style="@style/Widget.SketchwarePro.Button.Outlined"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:text="@string/ui_color"
                             android:layout_weight="1"/>
 
-                        <com.google.android.material.button.MaterialButton
+                        <pro.sketchware.ui.IosButton
                             android:id="@+id/bg_gradient"
-                            style="@style/Widget.Material3Expressive.Button.OutlinedButton"
+                            style="@style/Widget.SketchwarePro.Button.Outlined"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:text="@string/ui_gradient"
@@ -286,49 +286,49 @@
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chip_trbl"
-                                style="@style/ChipStyle.SWPro.Chip.Rounded"
+                                style="@style/Widget.SketchwarePro.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 app:chipIcon="@drawable/ic_mtrl_trbl" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chip_lt"
-                                style="@style/ChipStyle.SWPro.Chip.Rounded"
+                                style="@style/Widget.SketchwarePro.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 app:chipIcon="@drawable/ic_mtrl_lt" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chip_top"
-                                style="@style/ChipStyle.SWPro.Chip.Rounded"
+                                style="@style/Widget.SketchwarePro.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 app:chipIcon="@drawable/ic_mtrl_top" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chip_bltr"
-                                style="@style/ChipStyle.SWPro.Chip.Rounded"
+                                style="@style/Widget.SketchwarePro.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 app:chipIcon="@drawable/ic_mtrl_bltr" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chip_rt"
-                                style="@style/ChipStyle.SWPro.Chip.Rounded"
+                                style="@style/Widget.SketchwarePro.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 app:chipIcon="@drawable/ic_mtrl_rt" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chip_tlrb"
-                                style="@style/ChipStyle.SWPro.Chip.Rounded"
+                                style="@style/Widget.SketchwarePro.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 app:chipIcon="@drawable/ic_mtrl_tlrb" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chip_bt"
-                                style="@style/ChipStyle.SWPro.Chip.Rounded"
+                                style="@style/Widget.SketchwarePro.Chip"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 app:chipIcon="@drawable/ic_mtrl_bt" />
@@ -348,7 +348,7 @@
                 android:layout_margin="14dp"
                 android:orientation="vertical"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -406,30 +406,30 @@
                                 app:selectionRequired="true"
                                 app:singleSelection="true">
 
-                                <com.google.android.material.button.MaterialButton
+                                <pro.sketchware.ui.IosButton
                                     android:id="@+id/texture1"
-                                    style="@style/Widget.App.Button.OutlinedButton.IconOnly"
+                                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     app:icon="@drawable/pattern_tech" />
 
-                                <com.google.android.material.button.MaterialButton
+                                <pro.sketchware.ui.IosButton
                                     android:id="@+id/texture2"
-                                    style="@style/Widget.App.Button.OutlinedButton.IconOnly"
+                                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     app:icon="@drawable/pattern_seq" />
 
-                                <com.google.android.material.button.MaterialButton
+                                <pro.sketchware.ui.IosButton
                                     android:id="@+id/texture3"
-                                    style="@style/Widget.App.Button.OutlinedButton.IconOnly"
+                                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     app:icon="@drawable/pattern_waves" />
 
-                                <com.google.android.material.button.MaterialButton
+                                <pro.sketchware.ui.IosButton
                                     android:id="@+id/texture4"
-                                    style="@style/Widget.App.Button.OutlinedButton.IconOnly"
+                                    style="@style/Widget.SketchwarePro.Button.Icon.Outlined"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     app:icon="@drawable/ic_mtrl_image" />
@@ -586,7 +586,7 @@
                 android:layout_marginHorizontal="14dp"
                 android:orientation="vertical"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -644,7 +644,7 @@
                 android:layout_margin="14dp"
                 android:orientation="vertical"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -814,7 +814,7 @@
                 android:layout_margin="14dp"
                 android:orientation="vertical"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -996,7 +996,7 @@
                 android:layout_marginBottom="30dp"
                 android:orientation="vertical"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -1109,18 +1109,18 @@
         android:paddingHorizontal="14dp"
         android:paddingVertical="10dp">
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/cancel"
-            style="@style/Widget.Material3Expressive.Button.TonalButton"
+            style="@style/Widget.SketchwarePro.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:layout_weight="1"
             android:text="@string/common_word_cancel" />
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/save"
-            style="@style/Widget.Material3Expressive.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

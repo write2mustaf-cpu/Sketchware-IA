@@ -2,7 +2,7 @@
     <item>
         <shape android:shape="oval">
             <stroke android:width="3dp" android:color="@color/grey" />
-            <corners android:radius="4dp" />
+            <corners android:radius="16dp" />
         </shape>
     </item>
 </selector>

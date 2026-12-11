@@ -25,7 +25,7 @@
             android:layout_weight="1"
             tools:text="Shared Preferences" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/icon"
             android:layout_width="24dp"
             android:layout_height="24dp"
@@ -60,7 +60,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 app:srcCompat="@drawable/ic_mtrl_warning"
@@ -184,9 +184,9 @@
             android:maxLines="1" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <Button
+    <pro.sketchware.ui.IosButton
         android:id="@+id/btn_read_docs"
-        style="@style/Widget.Material3Expressive.Button.ElevatedButton"
+        style="@style/Widget.SketchwarePro.Button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"
@@ -201,18 +201,18 @@
         android:layout_marginBottom="16dp"
         android:orientation="horizontal">
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/btn_cancel"
-            style="@style/Widget.Material3Expressive.Button.TonalButton"
+            style="@style/Widget.SketchwarePro.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:layout_weight="1"
             android:text="@android:string/cancel" />
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/btn_save"
-            style="@style/Widget.Material3Expressive.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

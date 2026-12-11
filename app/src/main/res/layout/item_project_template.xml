@@ -8,12 +8,12 @@
     android:paddingBottom="10dp">
 
     <com.google.android.material.card.MaterialCardView
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.SketchwarePro.CardView.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:foreground="?attr/selectableItemBackground"
         app:cardBackgroundColor="@color/chat_surface"
-        app:cardCornerRadius="14dp"
+        app:cardCornerRadius="18dp"
         app:cardElevation="0dp"
         app:strokeColor="@color/chat_border"
         app:strokeWidth="1dp">
@@ -39,7 +39,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:id="@+id/template_icon"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
@@ -56,7 +56,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent">
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:layout_width="11dp"
                         android:layout_height="11dp"
                         android:layout_gravity="center"
@@ -146,7 +146,7 @@
                 android:layout_height="36dp"
                 android:background="@drawable/bg_template_action_pill">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_gravity="center"

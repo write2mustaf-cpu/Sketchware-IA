@@ -22,7 +22,7 @@
         android:minHeight="32dp"
         android:orientation="horizontal">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_tool_icon"
             android:layout_width="18dp"
             android:layout_height="18dp"
@@ -57,7 +57,7 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_tool_status"
             android:layout_width="18dp"
             android:layout_height="18dp"
@@ -71,7 +71,7 @@
             android:layout_height="18dp"
             android:visibility="gone" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_expand"
             android:layout_width="20dp"
             android:layout_height="20dp"
@@ -140,7 +140,7 @@
             android:orientation="horizontal"
             android:visibility="gone">
 
-            <Button
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/btn_reject_tool"
                 style="?android:attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
@@ -149,7 +149,7 @@
                 android:textColor="@color/chat_error"
                 android:textSize="13sp" />
 
-            <Button
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/btn_approve_tool"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

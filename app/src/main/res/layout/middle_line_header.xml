@@ -4,7 +4,7 @@
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/header_icon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

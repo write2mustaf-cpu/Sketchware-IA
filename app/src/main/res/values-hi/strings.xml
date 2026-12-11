@@ -3544,7 +3544,7 @@ ACTION_VIEW
     <string name="axion_search_providers">प्रदाता खोजें…</string>
     <string name="template_format_studio">एंड्रॉइड स्टूडियो · जावा और एक्सएमएल</string>
     <string name="template_format_sketchware">स्केचवेयर · दृश्य ब्लॉक</string>
-    <string name="template_unlock_message">%1$s\n\nइस मॉडल को अनलॉक करने के लिए वीडियो को अंत तक देखें। आपकी संपादन योग्य प्रति प्रोजेक्ट्स के अंतर्गत दिखाई देगी।</string>
+    <string name="template_unlock_message">%1$s\n\nयह मॉडल उपयोग के लिए तैयार है। एक पूरी तरह संपादन योग्य प्रति आपके प्रोजेक्ट में जोड़ी जाएगी।</string>
     <string name="template_watch_video">वह वीडियो देखें</string>
     <string name="store_title">मॉडल</string>
     <string name="store_subtitle">अनुकूलित करने के लिए एक तैयार प्रोजेक्ट चुनें</string>

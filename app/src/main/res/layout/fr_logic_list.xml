@@ -25,9 +25,9 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <com.google.android.material.button.MaterialButton
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/tv_import"
-                style="@style/Widget.Material3Expressive.Button.ElevatedButton"
+                style="@style/Widget.SketchwarePro.Button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"

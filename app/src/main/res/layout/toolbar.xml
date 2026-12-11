@@ -10,7 +10,7 @@
     app:elevation="0dp"
     app:layout_scrollFlags="scroll|enterAlways|snap">
 
-    <ImageView
+    <pro.sketchware.ui.IosImageView
         android:id="@+id/layout_main_logo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

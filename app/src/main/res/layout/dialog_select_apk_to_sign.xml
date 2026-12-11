@@ -39,9 +39,9 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <com.google.android.material.button.MaterialButton
+    <pro.sketchware.ui.IosButton
         android:id="@+id/select_file"
-        style="@style/Widget.Material3Expressive.Button.TonalButton"
+        style="@style/Widget.SketchwarePro.Button.Tonal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:scaleType="fitCenter"

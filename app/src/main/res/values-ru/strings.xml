@@ -3602,7 +3602,7 @@ ACTION_VIEW
     <string name="axion_search_providers">Поиск поставщиков…</string>
     <string name="template_format_studio">Android Studio · Java и XML</string>
     <string name="template_format_sketchware">Sketchware · Визуальные блоки</string>
-    <string name="template_unlock_message">%1$s\n\nПосмотрите видео до конца, чтобы разблокировать эту модель. Ваша редактируемая копия появится в разделе «Проекты».</string>
+    <string name="template_unlock_message">%1$s\n\nЭтот шаблон готов к использованию. Полностью редактируемая копия будет добавлена в ваши проекты.</string>
     <string name="template_watch_video">Посмотреть видео</string>
     <string name="store_title">Модели</string>
     <string name="store_subtitle">Выберите готовый проект для настройки</string>

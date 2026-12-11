@@ -2,6 +2,7 @@
     <item>
         <shape android:shape="rectangle">
             <solid android:color="#ff26a69a" />
-        </shape>
+            <corners android:radius="16dp" />
+</shape>
     </item>
 </layer-list>

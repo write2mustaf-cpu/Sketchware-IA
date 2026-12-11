@@ -22,7 +22,7 @@
                 android:gravity="center"
                 android:orientation="vertical">
 
-                <ImageView
+                <pro.sketchware.ui.IosImageView
                     android:id="@+id/tv_desc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -78,7 +78,7 @@
             android:orientation="horizontal"
             android:visibility="gone">
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_rotate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -87,7 +87,7 @@
                 android:padding="8dp"
                 android:src="@drawable/ic_rotate_right_white_48dp" />
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_horizontal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -96,7 +96,7 @@
                 android:padding="8dp"
                 android:src="@drawable/ic_flip_vertical_white_48dp" />
 
-            <ImageView
+            <pro.sketchware.ui.IosImageView
                 android:id="@+id/img_vertical"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

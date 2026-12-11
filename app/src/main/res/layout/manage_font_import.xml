@@ -14,7 +14,7 @@
         android:paddingEnd="16dp"
         android:paddingBottom="8dp">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_backbtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -112,9 +112,9 @@
             android:layout_marginEnd="16dp"
             android:layout_marginStart="16dp" />
 
-        <Button
+        <pro.sketchware.ui.IosButton
             android:id="@+id/btn_decide"
-            style="@style/Widget.Material3Expressive.Button"
+            style="@style/Widget.SketchwarePro.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"

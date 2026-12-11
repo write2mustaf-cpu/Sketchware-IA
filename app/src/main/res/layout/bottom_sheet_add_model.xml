@@ -23,7 +23,7 @@
         android:orientation="horizontal"
         android:paddingHorizontal="16dp">
 
-        <ImageButton
+        <pro.sketchware.ui.IosImageButton
             android:id="@+id/btn_close_add_model"
             android:layout_width="36dp"
             android:layout_height="36dp"
@@ -124,7 +124,7 @@
                     android:textSize="12sp" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.SketchwarePro.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="18dp"
@@ -154,7 +154,7 @@
                     android:textSize="12sp" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.SketchwarePro.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="18dp"
@@ -187,9 +187,9 @@
                     android:layout_marginBottom="18dp"
                     android:orientation="horizontal">
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/chip_type_chat"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SketchwarePro.Button.Outlined"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
@@ -204,9 +204,9 @@
                         app:iconTint="@color/chat_accent"
                         app:strokeColor="@color/chat_accent" />
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/chip_type_embedding"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SketchwarePro.Button.Outlined"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -232,9 +232,9 @@
                     android:layout_marginBottom="18dp"
                     android:orientation="horizontal">
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/chip_input_text"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SketchwarePro.Button.Outlined"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
@@ -249,9 +249,9 @@
                         app:iconTint="@color/chat_accent"
                         app:strokeColor="@color/chat_accent" />
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/chip_input_image"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SketchwarePro.Button.Outlined"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -277,9 +277,9 @@
                     android:layout_marginBottom="18dp"
                     android:orientation="horizontal">
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/chip_output_text"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SketchwarePro.Button.Outlined"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
@@ -294,9 +294,9 @@
                         app:iconTint="@color/chat_accent"
                         app:strokeColor="@color/chat_accent" />
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/chip_output_image"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SketchwarePro.Button.Outlined"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -321,9 +321,9 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/chip_ability_tools"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SketchwarePro.Button.Outlined"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
@@ -335,9 +335,9 @@
                         app:cornerRadius="12dp"
                         app:strokeColor="@color/chat_border" />
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/chip_ability_reasoning"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.SketchwarePro.Button.Outlined"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -367,9 +367,9 @@
                     android:textColor="@color/chat_text_secondary"
                     android:textSize="12sp" />
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/btn_add_provider_override"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.SketchwarePro.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="24dp"
@@ -392,9 +392,9 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/btn_add_header"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.SketchwarePro.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="24dp"
@@ -417,9 +417,9 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/btn_add_body"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.SketchwarePro.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/ia_add_body"
@@ -541,9 +541,9 @@
     </androidx.core.widget.NestedScrollView>
 
     <!-- Add button -->
-    <com.google.android.material.button.MaterialButton
+    <pro.sketchware.ui.IosButton
         android:id="@+id/btn_confirm_add_model"
-        style="@style/Widget.Material3.Button"
+        style="@style/Widget.SketchwarePro.Button"
         android:layout_width="match_parent"
         android:layout_height="46dp"
         android:layout_marginHorizontal="16dp"

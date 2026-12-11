@@ -8,7 +8,7 @@
         android:layout_height="72dp"
         android:background="?attr/selectableItemBackground">
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/img_left_icon"
             android:layout_width="24dp"
             android:layout_height="24dp"
@@ -27,7 +27,7 @@
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="14sp" />
 
-        <ImageView
+        <pro.sketchware.ui.IosImageView
             android:id="@+id/view_image"
             android:layout_width="60dp"
             android:layout_height="60dp"

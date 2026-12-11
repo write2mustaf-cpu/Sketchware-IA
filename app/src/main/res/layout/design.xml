@@ -64,7 +64,7 @@
                 android:id="@+id/progress_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?attr/colorSurfaceContainer"
+                android:background="@drawable/bg_ios_group"
                 android:orientation="vertical"
                 android:visibility="gone"
                 tools:visibility="visible">
@@ -95,7 +95,7 @@
                 android:id="@+id/bottom_bar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?attr/colorSurfaceContainer"
+                android:background="@drawable/bg_ios_group"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingVertical="4dp">
@@ -117,7 +117,7 @@
                         android:gravity="center_vertical"
                         android:paddingVertical="2dp">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/img_orientation"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
@@ -136,7 +136,7 @@
                             android:text="main"
                             android:textAppearance="?attr/textAppearanceBodyMedium" />
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_marginEnd="4dp"
@@ -146,9 +146,9 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.button.MaterialButton
+                <pro.sketchware.ui.IosButton
                     android:id="@+id/btn_canvas_tools"
-                    style="?attr/materialIconButtonFilledTonalStyle"
+                    style="@style/Widget.SketchwarePro.Button.Icon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="4dp"
@@ -163,17 +163,17 @@
                     android:paddingTop="0dp"
                     android:paddingBottom="0dp">
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/btn_run"
-                        style="?attr/materialSplitButtonLeadingFilledStyle"
+                        style="@style/Widget.SketchwarePro.Button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/ui_run"
                         app:icon="@drawable/ic_mtrl_run" />
 
-                    <com.google.android.material.button.MaterialButton
+                    <pro.sketchware.ui.IosButton
                         android:id="@+id/btn_options"
-                        style="?attr/materialSplitButtonIconFilledStyle"
+                        style="@style/Widget.SketchwarePro.Button.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:icon="@drawable/m3_split_button_chevron_avd"

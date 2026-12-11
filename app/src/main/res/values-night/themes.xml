@@ -1,7 +1,9 @@
 <resources>
     <style name="Platform.V21.Theme.SketchwarePro" parent="Base.Theme.SketchwarePro">
-        <item name="android:navigationBarColor">?android:attr/colorBackground</item>
-        <item name="android:statusBarColor">?android:attr/colorBackground</item>
+        <item name="android:navigationBarColor">@color/chat_background</item>
+        <item name="android:statusBarColor">@color/chat_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
     <style name="Platform.Theme.SketchwarePro" parent="Platform.V21.Theme.SketchwarePro" />

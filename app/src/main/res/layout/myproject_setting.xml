@@ -146,7 +146,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="17dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -190,7 +190,7 @@
                             app:dividerInsetEnd="4dp"
                             app:dividerInsetStart="8dp" />
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:id="@+id/img_theme_color_help"
                             android:layout_width="36dp"
                             android:layout_height="36dp"
@@ -200,7 +200,7 @@
                             app:tint="@color/chat_text_secondary" />
                     </LinearLayout>
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:id="@+id/img_color_guide"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -218,7 +218,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="13dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -236,7 +236,7 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <pro.sketchware.ui.IosImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="8dp"
@@ -252,17 +252,17 @@
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
-                        <Button
+                        <pro.sketchware.ui.IosButton
                             android:id="@+id/btn_generate_random_theme"
-                            style="@style/Widget.Material3Expressive.Button.ElevatedButton"
+                            style="@style/Widget.SketchwarePro.Button"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/theme_generate_random"
                             android:textSize="12sp" />
 
-                        <Button
+                        <pro.sketchware.ui.IosButton
                             android:id="@+id/btnReset"
-                            style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
+                            style="@style/Widget.SketchwarePro.Button.Icon"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:padding="8dp"
@@ -292,7 +292,7 @@
                 android:layout_marginTop="13dp"
                 android:layout_marginBottom="64dp"
                 app:cardBackgroundColor="@color/chat_surface"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/chat_border"
                 app:strokeWidth="1dp">
@@ -338,7 +338,7 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <ImageView
+                    <pro.sketchware.ui.IosImageView
                         android:id="@+id/imageView2"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
@@ -395,18 +395,18 @@
         android:paddingHorizontal="16dp"
         android:paddingVertical="12dp">
 
-            <Button
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/cancel"
-                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                style="@style/Widget.SketchwarePro.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:layout_weight="1"
                 android:text="@string/common_word_cancel" />
 
-            <Button
+            <pro.sketchware.ui.IosButton
                 android:id="@+id/ok_button"
-                style="@style/Widget.Material3Expressive.Button"
+                style="@style/Widget.SketchwarePro.Button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

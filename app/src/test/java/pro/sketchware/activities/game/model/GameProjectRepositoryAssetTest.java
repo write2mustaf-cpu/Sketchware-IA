@@ -79,6 +79,20 @@ public class GameProjectRepositoryAssetTest {
     }
 
     @Test
+    public void resolvesUniqueBasenameInsideNestedFolders() throws Exception {
+        File assets = temporaryFolder.newFolder("assets");
+        File sprites = new File(assets, "art/sprites");
+        assertTrue(sprites.mkdirs());
+        File hero = new File(sprites, "hero.9.png");
+        Files.write(hero.toPath(), new byte[]{1});
+
+        File found = GameProjectRepository.findAssetFileRecursive(
+                assets, "hero", GameProjectRepository.AssetKind.IMAGE);
+        assertNotNull(found);
+        assertEquals(hero.getCanonicalPath(), found.getCanonicalPath());
+    }
+
+    @Test
     public void ignoresHiddenEntries() throws Exception {
         File assets = temporaryFolder.newFolder("assets");
         Files.write(new File(assets, ".hidden.png").toPath(), new byte[]{1});

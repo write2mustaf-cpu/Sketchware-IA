@@ -814,6 +814,7 @@ public class MainActivity extends Activity {
 
         private final HashMap<String, Bitmap> bitmapCache = new HashMap<String, Bitmap>();
         private final HashMap<String, Typeface> fontCache = new HashMap<String, Typeface>();
+        private final HashMap<String, String> resolvedAssetKeys = new HashMap<String, String>();
         private final HashMap<String, Integer> soundIdMap = new HashMap<String, Integer>();
         private final Set<Integer> loadedSoundIds = new HashSet<Integer>();
         private final Set<Integer> pendingPlaySoundIds = new HashSet<Integer>();
@@ -922,6 +923,7 @@ public class MainActivity extends Activity {
                 }
                 bitmapCache.clear();
                 fontCache.clear();
+                resolvedAssetKeys.clear();
             }
         }
 
@@ -4586,21 +4588,66 @@ public class MainActivity extends Activity {
             if (rawKey == null) return null;
             String key = rawKey.trim().replace('\\\\', '/');
             if (key.isEmpty()) return null;
-            if (assetExists(key)) return key;
+            StringBuilder cacheKeyBuilder = new StringBuilder(key);
             if (extensions != null) {
+                for (String ext : extensions) cacheKeyBuilder.append('|').append(ext);
+            }
+            String cacheKey = cacheKeyBuilder.toString();
+            if (resolvedAssetKeys.containsKey(cacheKey)) return resolvedAssetKeys.get(cacheKey);
+            String resolved = null;
+            if (assetExists(key)) {
+                resolved = key;
+            }
+            if (resolved == null && extensions != null) {
                 for (String ext : extensions) {
-                    if (ext != null && !ext.isEmpty() && assetExists(key + ext)) return key + ext;
+                    if (ext != null && !ext.isEmpty() && assetExists(key + ext)) {
+                        resolved = key + ext;
+                        break;
+                    }
                 }
             }
             int slash = key.lastIndexOf('/');
             String dir = slash >= 0 ? key.substring(0, slash) : "";
             String base = stripAssetExtension(slash >= 0 ? key.substring(slash + 1) : key);
+            if (resolved == null) {
+                try {
+                    String[] entries = appContext.getAssets().list(dir);
+                    if (entries != null) {
+                        for (String entry : entries) {
+                            if (stripAssetExtension(entry).equalsIgnoreCase(base)) {
+                                resolved = dir.isEmpty() ? entry : dir + "/" + entry;
+                                break;
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            // Preview resolves unique basenames inside nested asset folders; mirror that here.
+            if (resolved == null) resolved = findAssetRecursive("", base, extensions);
+            resolvedAssetKeys.put(cacheKey, resolved);
+            return resolved;
+        }
+
+        private String findAssetRecursive(String dir, String base, String... extensions) {
             try {
                 String[] entries = appContext.getAssets().list(dir);
-                if (entries != null) {
-                    for (String entry : entries) {
-                        if (stripAssetExtension(entry).equalsIgnoreCase(base)) {
-                            return dir.isEmpty() ? entry : dir + "/" + entry;
+                if (entries == null) return null;
+                for (String entry : entries) {
+                    String path = dir.isEmpty() ? entry : dir + "/" + entry;
+                    String[] children = null;
+                    try {
+                        children = appContext.getAssets().list(path);
+                    } catch (Throwable ignored) {
+                    }
+                    if (children != null && children.length > 0) {
+                        String found = findAssetRecursive(path, base, extensions);
+                        if (found != null) return found;
+                    } else if (stripAssetExtension(entry).equalsIgnoreCase(base)) {
+                        return path;
+                    } else if (extensions != null) {
+                        for (String ext : extensions) {
+                            if (ext != null && !ext.isEmpty() && entry.equalsIgnoreCase(base + ext)) return path;
                         }
                     }
                 }

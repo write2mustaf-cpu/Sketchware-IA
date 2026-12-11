@@ -714,6 +714,15 @@ public class GameProjectAndCatalogTest {
         String dialog = new String(Files.readAllBytes(dialogFile.toPath()), StandardCharsets.UTF_8);
         assertTrue(dialog.contains("GameObjectBean.clampZIndex((long) obj.zIndex + 1L)"));
         assertTrue(dialog.contains("GameObjectBean.clampZIndex((long) obj.zIndex - 1L)"));
+
+        File panelFile = new File("src/main/java/pro/sketchware/activities/game/ui/GamePropertyPanelView.java");
+        if (!panelFile.isFile()) {
+            panelFile = new File("../app/src/main/java/pro/sketchware/activities/game/ui/GamePropertyPanelView.java");
+        }
+        assertTrue("GamePropertyPanelView.java must be readable", panelFile.isFile());
+        String panel = new String(Files.readAllBytes(panelFile.toPath()), StandardCharsets.UTF_8);
+        assertTrue(panel.contains("int next = scene.nextTopZIndex(forHud);"));
+        assertTrue(panel.contains("if (next == selected.zIndex) {"));
     }
 
     @Test

@@ -1146,9 +1146,13 @@ public class GamePropertyPanelView extends LinearLayout {
                     notifySceneChanged(false);
                 })
                 .setNeutralButton(R.string.ui_bring_to_front, (d, w) -> {
-                    pushUndo();
                     boolean forHud = selected.isHud || selected.isHudType();
-                    selected.zIndex = scene.nextTopZIndex(forHud);
+                    int next = scene.nextTopZIndex(forHud);
+                    if (next == selected.zIndex) {
+                        return;
+                    }
+                    pushUndo();
+                    selected.zIndex = next;
                     notifySceneChanged(false);
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)

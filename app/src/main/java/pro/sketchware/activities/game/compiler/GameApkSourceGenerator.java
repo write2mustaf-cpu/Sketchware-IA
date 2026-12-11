@@ -539,7 +539,7 @@ public class MainActivity extends Activity {
             d.scaleX = (float) obj.optDouble("scaleX", 1.0);
             d.scaleY = (float) obj.optDouble("scaleY", 1.0);
             d.alpha = (float) obj.optDouble("alpha", 1.0);
-            d.zIndex = obj.optInt("zIndex", 0);
+            d.zIndex = Math.max(-10000, Math.min(10000, obj.optInt("zIndex", 0)));
             d.color = obj.optInt("color", 0xFF4CAF50);
             d.spriteResName = obj.optString("spriteResName", "");
             d.soundResName = obj.optString("soundResName", "");
@@ -805,7 +805,7 @@ public class MainActivity extends Activity {
         private volatile float touchX = 0f;
         private volatile float touchY = 0f;
         private volatile boolean isTouchingWorld = false;
-        private int worldTouchPointerId = -1;
+        private final Set<Integer> worldTouchPointerIds = new HashSet<Integer>();
         private final SparseArray<String> pointerButtons = new SparseArray<String>();
         private final Set<String> pressedButtons = new HashSet<String>();
         private final Set<String> latchedButtons = new HashSet<String>();
@@ -1105,7 +1105,7 @@ public class MainActivity extends Activity {
             joyX = 0f;
             joyY = 0f;
             isTouchingWorld = false;
-            worldTouchPointerId = -1;
+            worldTouchPointerIds.clear();
             pointerButtons.clear();
             pressedButtons.clear();
             latchedButtons.clear();
@@ -1174,7 +1174,7 @@ public class MainActivity extends Activity {
                         dpadDirectionKey = "";
                         joyX = 0f;
                         joyY = 0f;
-                        worldTouchPointerId = -1;
+                        worldTouchPointerIds.clear();
                         isTouchingWorld = false;
                         pointerButtons.clear();
                         rebuildPressedButtons();
@@ -1270,7 +1270,7 @@ public class MainActivity extends Activity {
             touchX = wx;
             touchY = wy;
             isTouchingWorld = true;
-            worldTouchPointerId = pointerId;
+            worldTouchPointerIds.add(pointerId);
 
             RuntimeEntity hitWorld = findTopWorldObjectAt(wx, wy);
             if (hitWorld != null) {
@@ -1286,7 +1286,7 @@ public class MainActivity extends Activity {
             } else if (pointerId == dpadPointerId) {
                 RuntimeEntity dpad = findById(dpadObjectId);
                 if (dpad != null) updateDpadFromPoint(dpad, vx, vy, false);
-            } else if (pointerId == worldTouchPointerId) {
+            } else if (worldTouchPointerIds.contains(pointerId)) {
                 touchX = vx + camX;
                 touchY = vy + camY;
             }
@@ -1313,9 +1313,8 @@ public class MainActivity extends Activity {
                 pointerButtons.remove(pointerId);
                 rebuildPressedButtons();
             }
-            if (pointerId == worldTouchPointerId) {
-                worldTouchPointerId = -1;
-                isTouchingWorld = false;
+            if (worldTouchPointerIds.remove(pointerId)) {
+                isTouchingWorld = !worldTouchPointerIds.isEmpty();
             }
         }
 

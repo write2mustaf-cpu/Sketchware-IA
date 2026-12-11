@@ -1287,7 +1287,7 @@ public class GamePropertyPanelView extends LinearLayout {
 
         EditText etGrav = createStyledEditText(context, formatFloat(selected.gravityScale), "1.0",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        EditText etBounce = createStyledEditText(context, formatFloat(selected.bounce), "0.0 - 1.0",
+        EditText etBounce = createStyledEditText(context, formatFloat(selected.bounce), "0.0 - 1.5",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         EditText etFriction = createStyledEditText(context, formatFloat(selected.friction), "0.0 - 1.0",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
@@ -1311,8 +1311,8 @@ public class GamePropertyPanelView extends LinearLayout {
                     selected.destroyOffscreen = swDestroyOff.isChecked();
                     selected.activeOnlyNearCamera = swNearCam.isChecked();
                     selected.gravityScale = parseFloatOr(etGrav.getText().toString(), selected.gravityScale);
-                    selected.bounce = Math.max(0f, parseFloatOr(etBounce.getText().toString(), selected.bounce));
-                    selected.friction = Math.max(0f, parseFloatOr(etFriction.getText().toString(), selected.friction));
+                    selected.bounce = clamp(parseFloatOr(etBounce.getText().toString(), selected.bounce), 0f, 1.5f);
+                    selected.friction = clamp(parseFloatOr(etFriction.getText().toString(), selected.friction), 0f, 1f);
                     notifySceneChanged(false);
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)

@@ -115,7 +115,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     private volatile float touchX = 0f;
     private volatile float touchY = 0f;
     private volatile boolean isTouchingWorld = false;
-    private int worldTouchPointerId = -1;
+    private final Set<Integer> worldTouchPointerIds = new HashSet<>();
     private float gameTimerSeconds = 0f;
     private float masterVolumePercent = 100f;
     private final SparseArray<String> pointerButtons = new SparseArray<>();
@@ -468,7 +468,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         joyX = 0f;
         joyY = 0f;
         isTouchingWorld = false;
-        worldTouchPointerId = -1;
+        worldTouchPointerIds.clear();
         pointerButtons.clear();
         pressedButtons.clear();
         latchedButtons.clear();
@@ -578,7 +578,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     dpadDirectionKey = "";
                     joyX = 0f;
                     joyY = 0f;
-                    worldTouchPointerId = -1;
+                    worldTouchPointerIds.clear();
                     isTouchingWorld = false;
                     pointerButtons.clear();
                     rebuildPressedButtons();
@@ -685,7 +685,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         touchX = worldX;
         touchY = worldY;
         isTouchingWorld = true;
-        worldTouchPointerId = pointerId;
+        worldTouchPointerIds.add(pointerId);
 
         RuntimeObject hitWorld = findTopWorldObjectAt(worldX, worldY);
         if (hitWorld != null) {
@@ -705,7 +705,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             if (dpadObj != null) {
                 updateDpadFromPoint(dpadObj, vx, vy, false);
             }
-        } else if (pointerId == worldTouchPointerId) {
+        } else if (worldTouchPointerIds.contains(pointerId)) {
             touchX = vx + camX;
             touchY = vy + camY;
         }
@@ -732,9 +732,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             pointerButtons.remove(pointerId);
             rebuildPressedButtons();
         }
-        if (pointerId == worldTouchPointerId) {
-            worldTouchPointerId = -1;
-            isTouchingWorld = false;
+        if (worldTouchPointerIds.remove(pointerId)) {
+            isTouchingWorld = !worldTouchPointerIds.isEmpty();
         }
     }
 

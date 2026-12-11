@@ -15,6 +15,10 @@ public class GameObjectBean {
     private static final float MIN_DIMENSION = 1f;
     private static final float MAX_SCALE = 100f;
     private static final float MAX_GRAVITY_SCALE = 10f;
+    private static final float MAX_BOUNCE = 1.5f;
+    private static final float MAX_FRICTION = 1f;
+    private static final int MIN_Z_INDEX = -10000;
+    private static final int MAX_Z_INDEX = 10000;
     private static final float MIN_ANIM_FPS = 0.5f;
     private static final float MAX_ANIM_FPS = 120f;
     public static final String TYPE_SPRITE = "sprite";
@@ -146,9 +150,10 @@ public class GameObjectBean {
         scaleX = clamp(finite(scaleX, 1f), -MAX_SCALE, MAX_SCALE);
         scaleY = clamp(finite(scaleY, 1f), -MAX_SCALE, MAX_SCALE);
         alpha = Math.max(0f, Math.min(1f, finite(alpha, 1f)));
+        zIndex = Math.max(MIN_Z_INDEX, Math.min(MAX_Z_INDEX, zIndex));
         gravityScale = clamp(finite(gravityScale, 1f), -MAX_GRAVITY_SCALE, MAX_GRAVITY_SCALE);
-        bounce = finite(bounce, 0f);
-        friction = finite(friction, 0.2f);
+        bounce = clamp(finite(bounce, 0f), 0f, MAX_BOUNCE);
+        friction = clamp(finite(friction, 0.2f), 0f, MAX_FRICTION);
         velocityX = finite(velocityX, 0f);
         velocityY = finite(velocityY, 0f);
         speed = finite(speed, 120f);

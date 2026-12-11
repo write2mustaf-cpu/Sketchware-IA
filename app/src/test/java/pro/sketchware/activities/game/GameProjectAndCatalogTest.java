@@ -644,6 +644,9 @@ public class GameProjectAndCatalogTest {
         object.height = 1e9f;
         object.scaleX = 1e9f;
         object.gravityScale = -1e9f;
+        object.bounce = 1e9f;
+        object.friction = -1e9f;
+        object.zIndex = Integer.MAX_VALUE;
         object.animFps = 1e9f;
         object.ensureInitialized();
         assertEquals(1_000_000f, object.x, 0f);
@@ -652,6 +655,9 @@ public class GameProjectAndCatalogTest {
         assertEquals(100_000f, object.height, 0f);
         assertEquals(100f, object.scaleX, 0f);
         assertEquals(-10f, object.gravityScale, 0f);
+        assertEquals(1.5f, object.bounce, 0f);
+        assertEquals(0f, object.friction, 0f);
+        assertEquals(10000, object.zIndex);
         assertEquals(120f, object.animFps, 0f);
     }
 
@@ -666,6 +672,8 @@ public class GameProjectAndCatalogTest {
         assertTrue(source.contains("coyoteTimer"));
         assertTrue(source.contains("dstOutXfermode"));
         assertTrue(source.contains("isKnownBuiltInIdentifier"));
+        assertTrue(source.contains("worldTouchPointerIds"));
+        assertFalse(source.contains("worldTouchPointerId ="));
 
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
         assertNotNull("JDK JavaCompiler must be available in test environment", compiler);

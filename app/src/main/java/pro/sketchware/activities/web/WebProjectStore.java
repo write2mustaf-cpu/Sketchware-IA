@@ -32,6 +32,7 @@ public class WebProjectStore {
             Pattern.compile("^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$");
     private static final int MAX_ZIP_ENTRIES = 20_000;
     private static final long MAX_ZIP_UNCOMPRESSED_BYTES = 1024L * 1024 * 1024;
+    private static final long MAX_SINGLE_IMPORT_BYTES = 512L * 1024 * 1024;
 
     public static final String[] TEXT_EXTENSIONS = {
             "html", "htm", "css", "js", "json", "svg", "txt", "md", "xml", "webmanifest"
@@ -315,17 +316,31 @@ public class WebProjectStore {
             importZip(context, scId, uri);
             return "";
         }
-        File target = new File(WebProjectConfig.wwwDir(scId), name);
+        File target = resolveInside(new File(WebProjectConfig.wwwDir(scId)), name);
+        if (target == null) {
+            throw new IOException("Invalid file name: " + name);
+        }
+        boolean existed = target.exists();
         try (InputStream input = context.getContentResolver().openInputStream(uri);
              FileOutputStream output = new FileOutputStream(target)) {
             if (input == null) {
                 throw new IOException("Cannot read " + uri);
             }
             byte[] buffer = new byte[8192];
+            long totalBytes = 0;
             int read;
             while ((read = input.read(buffer)) != -1) {
+                totalBytes += read;
+                if (totalBytes > MAX_SINGLE_IMPORT_BYTES) {
+                    throw new IOException("File is larger than the import limit");
+                }
                 output.write(buffer, 0, read);
             }
+        } catch (IOException | RuntimeException e) {
+            if (!existed) {
+                FileUtil.deleteFile(target.getAbsolutePath());
+            }
+            throw e;
         }
         return name;
     }
@@ -340,37 +355,48 @@ public class WebProjectStore {
                 ZipEntry entry;
                 int entryCount = 0;
                 long totalBytes = 0;
-                while ((entry = zip.getNextEntry()) != null) {
-                    if (++entryCount > MAX_ZIP_ENTRIES) {
-                        throw new IOException("Archive has too many entries");
-                    }
-                    String name = entry.getName().replace('\\', '/');
-                    if (name.startsWith("__MACOSX/") || name.contains("../")) {
-                        continue;
-                    }
-                    File target = new File(root, name);
-                    if (!isInsideDirectory(root, target)) {
-                        continue;
-                    }
-                    if (entry.isDirectory()) {
-                        FileUtil.makeDir(target.getAbsolutePath());
-                        continue;
-                    }
-                    File parent = target.getParentFile();
-                    if (parent != null) {
-                        FileUtil.makeDir(parent.getAbsolutePath());
-                    }
-                    try (FileOutputStream output = new FileOutputStream(target)) {
-                        byte[] buffer = new byte[8192];
-                        int read;
-                        while ((read = zip.read(buffer)) != -1) {
-                            totalBytes += read;
-                            if (totalBytes > MAX_ZIP_UNCOMPRESSED_BYTES) {
-                                throw new IOException("Archive expands beyond the size limit");
+                List<File> created = new ArrayList<>();
+                try {
+                    while ((entry = zip.getNextEntry()) != null) {
+                        if (++entryCount > MAX_ZIP_ENTRIES) {
+                            throw new IOException("Archive has too many entries");
+                        }
+                        String name = entry.getName().replace('\\', '/');
+                        if (name.isEmpty() || name.startsWith("__MACOSX/") || name.contains("../")) {
+                            continue;
+                        }
+                        File target = new File(root, name);
+                        if (!isInsideDirectory(root, target)) {
+                            continue;
+                        }
+                        if (entry.isDirectory() || name.endsWith("/")) {
+                            FileUtil.makeDir(target.getAbsolutePath());
+                            continue;
+                        }
+                        File parent = target.getParentFile();
+                        if (parent != null) {
+                            FileUtil.makeDir(parent.getAbsolutePath());
+                        }
+                        if (!target.exists()) {
+                            created.add(target);
+                        }
+                        try (FileOutputStream output = new FileOutputStream(target)) {
+                            byte[] buffer = new byte[8192];
+                            int read;
+                            while ((read = zip.read(buffer)) != -1) {
+                                totalBytes += read;
+                                if (totalBytes > MAX_ZIP_UNCOMPRESSED_BYTES) {
+                                    throw new IOException("Archive expands beyond the size limit");
+                                }
+                                output.write(buffer, 0, read);
                             }
-                            output.write(buffer, 0, read);
                         }
                     }
+                } catch (IOException | RuntimeException e) {
+                    for (File file : created) {
+                        FileUtil.deleteFile(file.getAbsolutePath());
+                    }
+                    throw e;
                 }
             }
         }
@@ -381,8 +407,7 @@ public class WebProjectStore {
         try {
             String rootPath = root.getCanonicalPath();
             String targetPath = target.getCanonicalPath();
-            return targetPath.equals(rootPath)
-                    || targetPath.startsWith(rootPath + File.separator);
+            return targetPath.startsWith(rootPath + File.separator);
         } catch (IOException e) {
             return false;
         }

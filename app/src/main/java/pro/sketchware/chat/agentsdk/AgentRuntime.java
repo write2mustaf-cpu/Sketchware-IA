@@ -193,14 +193,13 @@ public final class AgentRuntime {
 
         // where the task stands.
 
-        TaskMemoryStore.restoreInto(scId, context.taskMemory());
-
         Agent activeAgent = agent;
         int turns = 0;
         // Removed: recoveryNudges - Codex alignment: no artificial recovery
 
-        router.resetForNewRun();
         try {
+            TaskMemoryStore.restoreInto(scId, context.taskMemory());
+            router.resetForNewRun();
             while (turns++ < maxTurns) {
                 if (cancelRequested) {
                     session.setStatus(AgentSession.Status.CANCELLED);

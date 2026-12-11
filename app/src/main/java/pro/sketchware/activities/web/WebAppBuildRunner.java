@@ -165,6 +165,8 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
         } catch (ProjectResourceStore e) {
             new CompileErrorSaver(scId).writeLogsToFile(e.getMessage());
             finish(false, e.getMessage(), null);
+        } catch (IllegalStateException e) {
+            finish(false, e.getMessage(), null);
         } catch (Throwable t) {
             String stackTrace = Log.getStackTraceString(t);
             new CompileErrorSaver(scId).writeLogsToFile(stackTrace);

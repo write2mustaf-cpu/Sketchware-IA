@@ -157,13 +157,19 @@ public final class EventStream {
     }
 
     private void replayTo(Consumer<AgentEvent> subscriber) {
-        if (replay == null || replaySize == 0) {
-            return;
+        AgentEvent[] snapshot;
+        synchronized (this) {
+            if (replay == null || replaySize == 0) {
+                return;
+            }
+            snapshot = new AgentEvent[replaySize];
+            for (int i = 0; i < replaySize; i++) {
+                snapshot[i] = replay[(replayHead + i) % replay.length];
+            }
         }
-        for (int i = 0; i < replaySize; i++) {
-            int idx = (replayHead + i) % replay.length;
+        for (AgentEvent event : snapshot) {
             try {
-                subscriber.accept(replay[idx]);
+                subscriber.accept(event);
             } catch (Exception | AssertionError ignored) {
                 // Same containment rule as live delivery.
             }

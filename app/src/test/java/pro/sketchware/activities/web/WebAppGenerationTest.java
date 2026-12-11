@@ -56,6 +56,8 @@ public class WebAppGenerationTest {
         assertTrue(source.contains("FILE_MODE = false"));
         assertTrue(source.contains("settings.setAllowFileAccess(FILE_MODE)"));
         assertTrue(source.contains("settings.setAllowContentAccess(FILE_MODE)"));
+        assertTrue(source.contains("settings.setAllowUniversalAccessFromFileURLs(false)"));
+        assertFalse(source.contains("setAllowUniversalAccessFromFileURLs(true)"));
         assertTrue(source.contains("if (!FILE_MODE && (url.startsWith(\"file:\")"));
         assertTrue(source.contains("webView.removeAllViews()"));
         compile("com/example/app/MainActivity.java", source);
@@ -201,6 +203,7 @@ public class WebAppGenerationTest {
 
         assertTrue(WebProjectStore.isInsideDirectory(root, new File(root, "index.html")));
         assertTrue(WebProjectStore.isInsideDirectory(root, new File(root, "pages/app.js")));
+        assertFalse(WebProjectStore.isInsideDirectory(root, root));
         assertFalse(WebProjectStore.isInsideDirectory(root, new File(root, "../escape.html")));
         assertFalse(WebProjectStore.isInsideDirectory(root, new File(root.getParentFile(), "escape.html")));
     }

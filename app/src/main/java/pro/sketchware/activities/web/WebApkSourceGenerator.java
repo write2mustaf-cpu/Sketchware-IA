@@ -57,13 +57,14 @@ public class WebApkSourceGenerator {
     private static void copyWebFiles(String scId, ProjectWorkspaceManager workspace) {
         File source = new File(WebProjectConfig.wwwDir(scId));
         if (!source.isDirectory()) {
-            return;
+            throw new IllegalStateException("Web project folder is missing: " + source);
         }
         File destination = new File(workspace.assetsPath, "www");
         FileUtil.makeDir(destination.getAbsolutePath());
         try {
             FileUtil.copyDirectory(source, destination);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not copy web project files", e);
         }
     }
 
@@ -86,7 +87,6 @@ public class WebApkSourceGenerator {
                 + "import android.content.Intent;\n"
                 + "import android.graphics.Color;\n"
                 + "import android.net.Uri;\n"
-                + "import android.os.Build;\n"
                 + "import android.os.Bundle;\n"
                 + "import android.view.Gravity;\n"
                 + "import android.view.KeyEvent;\n"
@@ -145,10 +145,8 @@ public class WebApkSourceGenerator {
                 + "        settings.setUseWideViewPort(true);\n"
                 + "        settings.setAllowFileAccess(FILE_MODE);\n"
                 + "        settings.setAllowContentAccess(FILE_MODE);\n"
-                + "        if (FILE_MODE && Build.VERSION.SDK_INT >= 16) {\n"
-                + "            settings.setAllowFileAccessFromFileURLs(true);\n"
-                + "            settings.setAllowUniversalAccessFromFileURLs(true);\n"
-                + "        }\n"
+                + "        settings.setAllowFileAccessFromFileURLs(FILE_MODE);\n"
+                + "        settings.setAllowUniversalAccessFromFileURLs(false);\n"
                 + "        if (KEEP_SCREEN_ON) {\n"
                 + "            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);\n"
                 + "        }\n"

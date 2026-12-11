@@ -650,6 +650,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                         if (hud.bean.toggled) {
                             justPressedButtons.add(key);
                             latchedButtons.add(key);
+                        } else {
+                            latchedButtons.remove(key);
                         }
                     }
                     pendingEvents.add(new PendingEvent(GameScriptNode.EVENT_BUTTON, key, null, null, hud.bean.id));

@@ -25,6 +25,7 @@ import pro.sketchware.workspace.WorkspacePathManager;
  */
 public final class GameProjectRepository {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final int MAX_ASSET_DEPTH = 64;
 
     public enum AssetKind {
         IMAGE,
@@ -138,15 +139,19 @@ public final class GameProjectRepository {
         if (project == null || file == null) {
             return false;
         }
-        String safeId = safeScId(scId);
-        project.ensureInitialized(safeId);
-        project.scId = safeId;
+        try {
+            String safeId = safeScId(scId);
+            project.ensureInitialized(safeId);
+            project.scId = safeId;
 
-        File dir = file.getParentFile();
-        if (dir != null && !dir.exists()) {
-            dir.mkdirs();
+            File dir = file.getParentFile();
+            if (dir != null && !dir.exists()) {
+                dir.mkdirs();
+            }
+            return writeUtf8FileAtomic(file, toJson(project), true);
+        } catch (Throwable t) {
+            return false;
         }
-        return writeUtf8FileAtomic(file, toJson(project), true);
     }
 
     public static String toJson(GameProject project) {
@@ -309,17 +314,33 @@ public final class GameProjectRepository {
         if (dir == null || !dir.exists() || !dir.isDirectory() || out == null) {
             return;
         }
+        String root;
+        try {
+            root = dir.getCanonicalPath();
+        } catch (IOException e) {
+            return;
+        }
+        collectAssetNamesRecursive(dir, prefix, out, kind, 0, root);
+    }
+
+    private static void collectAssetNamesRecursive(
+            File dir, String prefix, Set<String> out, AssetKind kind, int depth, String rootPath) {
+        if (depth > MAX_ASSET_DEPTH) {
+            return;
+        }
         File[] files = dir.listFiles();
         if (files == null) {
             return;
         }
         for (File file : files) {
-            if (file == null || file.getName().startsWith(".")) {
+            if (file == null || file.getName().startsWith(".") || !isInsideDirectory(rootPath, file)) {
                 continue;
             }
             String relative = prefix + file.getName();
             if (file.isDirectory()) {
-                collectAssetNamesRecursive(file, relative + "/", out, kind);
+                if (depth < MAX_ASSET_DEPTH) {
+                    collectAssetNamesRecursive(file, relative + "/", out, kind, depth + 1, rootPath);
+                }
             } else if (isAssetFileForKind(file.getName(), kind)) {
                 addNormalizedName(out, relative);
             }
@@ -334,10 +355,20 @@ public final class GameProjectRepository {
         if (target.isEmpty()) {
             return null;
         }
-        return findAssetFileRecursive(dir, "", target, kind);
+        String root;
+        try {
+            root = dir.getCanonicalPath();
+        } catch (IOException e) {
+            return null;
+        }
+        return findAssetFileRecursive(dir, "", target, kind, 0, root);
     }
 
-    private static File findAssetFileRecursive(File dir, String prefix, String target, AssetKind kind) {
+    private static File findAssetFileRecursive(
+            File dir, String prefix, String target, AssetKind kind, int depth, String rootPath) {
+        if (depth > MAX_ASSET_DEPTH) {
+            return null;
+        }
         File[] files = dir.listFiles();
         if (files == null) {
             return null;
@@ -345,14 +376,16 @@ public final class GameProjectRepository {
         String targetNoExt = stripResourceExtension(target);
         boolean basenameOnly = !target.contains("/");
         for (File file : files) {
-            if (file == null || file.getName().startsWith(".")) {
+            if (file == null || file.getName().startsWith(".") || !isInsideDirectory(rootPath, file)) {
                 continue;
             }
             String relative = prefix + file.getName();
             if (file.isDirectory()) {
-                File found = findAssetFileRecursive(file, relative + "/", target, kind);
-                if (found != null) {
-                    return found;
+                if (depth < MAX_ASSET_DEPTH) {
+                    File found = findAssetFileRecursive(file, relative + "/", target, kind, depth + 1, rootPath);
+                    if (found != null) {
+                        return found;
+                    }
                 }
                 continue;
             }
@@ -382,7 +415,7 @@ public final class GameProjectRepository {
         };
     }
 
-    private static File findResourceFileInDir(File dir, String resName) {
+    static File findResourceFileInDir(File dir, String resName) {
         if (dir == null || !dir.exists() || !dir.isDirectory() || resName == null) {
             return null;
         }
@@ -390,8 +423,14 @@ public final class GameProjectRepository {
         if (trimmed.isEmpty()) {
             return null;
         }
+        String rootPath;
+        try {
+            rootPath = dir.getCanonicalPath();
+        } catch (IOException e) {
+            return null;
+        }
         File direct = new File(dir, trimmed);
-        if (direct.exists() && direct.isFile()) {
+        if (isInsideDirectory(rootPath, direct) && direct.isFile()) {
             return direct;
         }
         File[] files = dir.listFiles();
@@ -401,7 +440,7 @@ public final class GameProjectRepository {
         String targetBase = stripResourceExtension(trimmed).toLowerCase(Locale.ROOT);
         String targetSanitized = sanitizeResourceKey(targetBase);
         for (File file : files) {
-            if (file == null || !file.isFile()) {
+            if (file == null || !file.isFile() || !isInsideDirectory(rootPath, file)) {
                 continue;
             }
             String fileName = file.getName();
@@ -414,6 +453,18 @@ public final class GameProjectRepository {
             }
         }
         return null;
+    }
+
+    private static boolean isInsideDirectory(String rootPath, File candidate) {
+        if (rootPath == null || candidate == null) {
+            return false;
+        }
+        try {
+            String path = candidate.getCanonicalPath();
+            return path.equals(rootPath) || path.startsWith(rootPath + File.separator);
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     private static String stripResourceExtension(String name) {

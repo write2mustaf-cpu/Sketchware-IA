@@ -592,6 +592,29 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void nonFiniteObjectAndSceneValuesAreSanitized() {
+        GameObjectBean object = new GameObjectBean();
+        object.x = Float.NaN;
+        object.y = Float.POSITIVE_INFINITY;
+        object.width = Float.NaN;
+        object.alpha = Float.NEGATIVE_INFINITY;
+        object.animFps = Float.NaN;
+        object.ensureInitialized();
+        assertEquals(100f, object.x, 0f);
+        assertEquals(100f, object.y, 0f);
+        assertEquals(96f, object.width, 0f);
+        assertEquals(1f, object.alpha, 0f);
+        assertEquals(8f, object.animFps, 0f);
+
+        GameScene scene = new GameScene("scene_1", "Scene 1");
+        scene.gravityY = Float.NaN;
+        scene.ambientDarkness = Float.POSITIVE_INFINITY;
+        scene.ensureInitialized();
+        assertEquals(980f, scene.gravityY, 0f);
+        assertEquals(0f, scene.ambientDarkness, 0f);
+    }
+
+    @Test
     public void generatedApkMainActivityCompilesCleanlyWithJavac() throws Exception {
         String source = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
         assertTrue(source.contains("spawned.isClone = true;"));

@@ -741,68 +741,80 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         }
         final Context appContext = getApplicationContext();
         ioExecutor.execute(() -> {
-            ProjectTracker.setScId(scId);
-            DesignActivity.sc_id = scId;
+            try {
+                ProjectTracker.setScId(scId);
+                DesignActivity.sc_id = scId;
 
-            boolean reuseState = hasSavedState
-                    && ProjectDataManagerRegistry.a != null
-                    && ProjectDataManagerRegistry.b != null
-                    && ProjectDataManagerRegistry.c != null
-                    && ProjectDataManagerRegistry.d != null;
+                boolean reuseState = hasSavedState
+                        && ProjectDataManagerRegistry.a != null
+                        && ProjectDataManagerRegistry.b != null
+                        && ProjectDataManagerRegistry.c != null
+                        && ProjectDataManagerRegistry.d != null;
 
-            ProjectDataManagerRegistry.a(scId, reuseState);
-            ProjectFileManager fileMgr = ProjectDataManagerRegistry.b(scId, reuseState);
-            if (fileMgr != null && fileMgr.b().isEmpty()) {
-                fileMgr.a(0, "main");
-            }
-            ProjectResourceManager resMgr = ProjectDataManagerRegistry.d(scId, reuseState);
-            ProjectDataManagerRegistry.c(scId, reuseState);
-            if (!reuseState && resMgr != null) {
-                resMgr.f();
-                resMgr.g();
-                resMgr.e();
-            }
-
-            HashMap<String, Object> metadata = RecentProjectsRegistry.b(scId);
-            ProjectWorkspaceManager loadedWorkspace =
-                    new ProjectWorkspaceManager(appContext, WorkspacePathManager.d(scId), metadata);
-            GameProject loadedProject = GameProjectRepository.loadOrCreate(scId);
-            loadedProject.ensureInitialized(scId);
-
-            GameScene initialScene = !TextUtils.isEmpty(pendingSceneId)
-                    ? loadedProject.getSceneById(pendingSceneId)
-                    : null;
-            if (initialScene == null) {
-                initialScene = loadedProject.getStartScene();
-            }
-            final GameScene targetScene = initialScene;
-
-            runOnUiThread(() -> {
-                if (isFinishing() || isDestroyed()) {
-                    return;
+                ProjectDataManagerRegistry.a(scId, reuseState);
+                ProjectFileManager fileMgr = ProjectDataManagerRegistry.b(scId, reuseState);
+                if (fileMgr != null && fileMgr.b().isEmpty()) {
+                    fileMgr.a(0, "main");
                 }
-                h();
-
-                projectMetadata = metadata;
-                workspace = loadedWorkspace;
-                gameProject = loadedProject;
-                currentScene = targetScene;
-                projectLoaded = true;
-
-                String projectName = MapValueUtils.c(projectMetadata, "my_ws_name");
-                toolbar.setTitle(TextUtils.isEmpty(projectName)
-                        ? getString(R.string.project_type_game_2d)
-                        : projectName);
-                toolbar.setSubtitle(scId);
-
-                bindAllViewsToCurrentScene(null);
-                updateBottomMenu();
-
-                if (currentTab != TAB_DESIGN) {
-                    viewPager.setCurrentItem(currentTab, false);
+                ProjectResourceManager resMgr = ProjectDataManagerRegistry.d(scId, reuseState);
+                ProjectDataManagerRegistry.c(scId, reuseState);
+                if (!reuseState && resMgr != null) {
+                    resMgr.f();
+                    resMgr.g();
+                    resMgr.e();
                 }
-                handleTabSelected(currentTab, false);
-            });
+
+                HashMap<String, Object> metadata = RecentProjectsRegistry.b(scId);
+                ProjectWorkspaceManager loadedWorkspace =
+                        new ProjectWorkspaceManager(appContext, WorkspacePathManager.d(scId), metadata);
+                GameProject loadedProject = GameProjectRepository.loadOrCreate(scId);
+                loadedProject.ensureInitialized(scId);
+
+                GameScene initialScene = !TextUtils.isEmpty(pendingSceneId)
+                        ? loadedProject.getSceneById(pendingSceneId)
+                        : null;
+                if (initialScene == null) {
+                    initialScene = loadedProject.getStartScene();
+                }
+                final GameScene targetScene = initialScene;
+
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    h();
+
+                    projectMetadata = metadata;
+                    workspace = loadedWorkspace;
+                    gameProject = loadedProject;
+                    currentScene = targetScene;
+                    projectLoaded = true;
+
+                    String projectName = MapValueUtils.c(projectMetadata, "my_ws_name");
+                    toolbar.setTitle(TextUtils.isEmpty(projectName)
+                            ? getString(R.string.project_type_game_2d)
+                            : projectName);
+                    toolbar.setSubtitle(scId);
+
+                    bindAllViewsToCurrentScene(null);
+                    updateBottomMenu();
+
+                    if (currentTab != TAB_DESIGN) {
+                        viewPager.setCurrentItem(currentTab, false);
+                    }
+                    handleTabSelected(currentTab, false);
+                });
+            } catch (Throwable t) {
+                Log.e("GameEngineActivity", "Failed to load game project", t);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    h();
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_project));
+                    finish();
+                });
+            }
         });
     }
 

@@ -1238,6 +1238,8 @@ public class MainActivity extends Activity {
                             if (hud.bean.toggled) {
                                 justPressedButtons.add(key);
                                 latchedButtons.add(key);
+                            } else {
+                                latchedButtons.remove(key);
                             }
                         }
                         pendingEvents.add(new QueuedEvent("on_button", key, null, hud.bean.id));

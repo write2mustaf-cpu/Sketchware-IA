@@ -2396,7 +2396,8 @@ public class GamePropertyPanelView extends LinearLayout {
 
     private static float parseFloatOr(String s, float fallback) {
         try {
-            return Float.parseFloat(s.trim().replace(',', '.'));
+            float value = Float.parseFloat(s.trim().replace(',', '.'));
+            return (Float.isNaN(value) || Float.isInfinite(value)) ? fallback : value;
         } catch (Exception e) {
             return fallback;
         }

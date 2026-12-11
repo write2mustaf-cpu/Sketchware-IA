@@ -104,4 +104,35 @@ public class GameProjectRepositoryAssetTest {
         assertEquals(1, images.size());
         assertTrue(images.contains("visible"));
     }
+
+    @Test
+    public void rejectsResourceNameEscapingAssetDirectory() throws Exception {
+        File assets = temporaryFolder.newFolder("assets");
+        File outside = new File(temporaryFolder.getRoot(), "outside.png");
+        Files.write(outside.toPath(), new byte[]{1});
+        File inside = new File(assets, "inside.png");
+        Files.write(inside.toPath(), new byte[]{2});
+
+        assertNull(GameProjectRepository.findResourceFileInDir(assets, "../outside.png"));
+        assertNull(GameProjectRepository.findResourceFileInDir(assets, "../outside"));
+        assertNotNull(GameProjectRepository.findResourceFileInDir(assets, "inside.png"));
+    }
+
+    @Test
+    public void boundsAssetTraversalDepth() throws Exception {
+        File assets = temporaryFolder.newFolder("assets");
+        File current = assets;
+        for (int i = 0; i < 70; i++) {
+            current = new File(current, "d" + i);
+            assertTrue(current.mkdirs());
+        }
+        Files.write(new File(current, "deep.png").toPath(), new byte[]{1});
+
+        Set<String> images = new LinkedHashSet<>();
+        GameProjectRepository.collectAssetNamesRecursive(
+                assets, "", images, GameProjectRepository.AssetKind.IMAGE);
+        assertTrue(images.isEmpty());
+        assertNull(GameProjectRepository.findAssetFileRecursive(
+                assets, "deep", GameProjectRepository.AssetKind.IMAGE));
+    }
 }

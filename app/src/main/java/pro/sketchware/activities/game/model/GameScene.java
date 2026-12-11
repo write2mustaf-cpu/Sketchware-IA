@@ -55,6 +55,8 @@ public class GameScene {
         if (worldBoundsMode == null || worldBoundsMode.isEmpty()) {
             worldBoundsMode = WORLD_BOUNDS_FREE;
         }
+        gravityY = finite(gravityY, 980f);
+        ambientDarkness = finite(ambientDarkness, 0f);
         if (ambientDarkness < 0f) {
             ambientDarkness = 0f;
         } else if (ambientDarkness > 0.95f) {
@@ -111,6 +113,10 @@ public class GameScene {
 
     private static String lower(String value) {
         return value == null ? "" : value.toLowerCase(Locale.ROOT);
+    }
+
+    private static float finite(float value, float fallback) {
+        return (Float.isNaN(value) || Float.isInfinite(value)) ? fallback : value;
     }
 
     public GameObjectBean findObjectById(String id) {

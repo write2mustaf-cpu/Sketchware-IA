@@ -127,6 +127,27 @@ public class GameObjectBean {
         if (prefabId == null) prefabId = "";
         if (targetScene == null) targetScene = "__next__";
         if (spriteFrames == null) spriteFrames = "";
+        x = finite(x, 100f);
+        y = finite(y, 100f);
+        width = finite(width, 96f);
+        height = finite(height, 96f);
+        rotation = finite(rotation, 0f);
+        scaleX = finite(scaleX, 1f);
+        scaleY = finite(scaleY, 1f);
+        alpha = Math.max(0f, Math.min(1f, finite(alpha, 1f)));
+        gravityScale = finite(gravityScale, 1f);
+        bounce = finite(bounce, 0f);
+        friction = finite(friction, 0.2f);
+        velocityX = finite(velocityX, 0f);
+        velocityY = finite(velocityY, 0f);
+        speed = finite(speed, 120f);
+        moveX = finite(moveX, 0f);
+        moveY = finite(moveY, 0f);
+        parallaxX = finite(parallaxX, 1f);
+        parallaxY = finite(parallaxY, 1f);
+        damage = finite(damage, 1f);
+        cooldownSec = finite(cooldownSec, 1.5f);
+        animFps = finite(animFps, 8f);
         if (animFps <= 0f) animFps = 8f;
         if (TYPE_PHYSICS_CIRCLE.equals(type)) {
             circleCollider = true;
@@ -137,6 +158,10 @@ public class GameObjectBean {
         if (isHudType()) {
             isHud = true;
         }
+    }
+
+    private static float finite(float value, float fallback) {
+        return (Float.isNaN(value) || Float.isInfinite(value)) ? fallback : value;
     }
 
     /**

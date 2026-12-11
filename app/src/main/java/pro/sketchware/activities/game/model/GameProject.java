@@ -89,6 +89,47 @@ public class GameProject {
         }
     }
 
+    /**
+     * Deep copy suitable for handing to a background save task; the live project may keep
+     * mutating while the snapshot is serialized and written.
+     */
+    public GameProject copy() {
+        GameProject clone = new GameProject();
+        clone.schemaVersion = schemaVersion;
+        clone.scId = scId;
+        clone.virtualWidth = virtualWidth;
+        clone.virtualHeight = virtualHeight;
+        clone.landscape = landscape;
+        clone.targetFps = targetFps;
+        clone.showDebugHitboxes = showDebugHitboxes;
+        clone.startSceneId = startSceneId;
+        if (scenes != null) {
+            for (GameScene scene : scenes) {
+                if (scene != null) {
+                    clone.scenes.add(scene.copy(scene.id, scene.name));
+                }
+            }
+        }
+        if (prefabs != null) {
+            for (GameObjectBean prefab : prefabs) {
+                if (prefab != null) {
+                    clone.prefabs.add(prefab.copy());
+                }
+            }
+        }
+        if (prefabScripts != null) {
+            for (GameScriptNode script : prefabScripts) {
+                if (script != null) {
+                    clone.prefabScripts.add(script.copy());
+                }
+            }
+        }
+        if (globalVariables != null) {
+            clone.globalVariables = new HashMap<>(globalVariables);
+        }
+        return clone;
+    }
+
     private void normalizeSceneIdentities() {
         Set<String> usedIds = new HashSet<>();
         for (int i = 0; i < scenes.size(); i++) {

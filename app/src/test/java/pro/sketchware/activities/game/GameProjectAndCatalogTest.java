@@ -555,6 +555,43 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void projectCopyIsDeepAndIndependent() {
+        GameProject original = GameProject.createDefault("601");
+        original.globalVariables.put("score", "10");
+        GameScene scene = original.scenes.get(0);
+        scene.name = "Level 1";
+        GameObjectBean object = new GameObjectBean();
+        object.id = "hero";
+        object.name = "Hero";
+        object.x = 120f;
+        scene.objects.add(object);
+        GameScriptNode script = new GameScriptNode();
+        script.targetObjectId = "hero";
+        script.eventType = GameScriptNode.EVENT_UPDATE;
+        scene.scripts.add(script);
+
+        GameProject copy = original.copy();
+
+        assertTrue(copy != original);
+        assertTrue(copy.scenes != original.scenes);
+        assertTrue(copy.globalVariables != original.globalVariables);
+        assertNotEquals(scene, copy.scenes.get(0));
+        assertEquals("10", copy.globalVariables.get("score"));
+        assertEquals(1, copy.scenes.get(0).objects.size());
+        assertEquals(1, copy.scenes.get(0).scripts.size());
+
+        copy.globalVariables.put("score", "99");
+        copy.scenes.get(0).name = "Changed";
+        copy.scenes.get(0).objects.get(0).x = 999f;
+        copy.scenes.get(0).scripts.get(0).eventType = GameScriptNode.EVENT_TOUCH;
+
+        assertEquals("10", original.globalVariables.get("score"));
+        assertEquals("Level 1", original.scenes.get(0).name);
+        assertEquals(120f, original.scenes.get(0).objects.get(0).x, 0.001f);
+        assertEquals(GameScriptNode.EVENT_UPDATE, original.scenes.get(0).scripts.get(0).eventType);
+    }
+
+    @Test
     public void generatedApkMainActivityCompilesCleanlyWithJavac() throws Exception {
         String source = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
         assertTrue(source.contains("spawned.isClone = true;"));

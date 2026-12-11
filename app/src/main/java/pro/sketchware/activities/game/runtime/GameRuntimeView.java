@@ -1523,6 +1523,46 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         transitionProgress = 0f;
     }
 
+    /**
+     * Adds a short feet probe so scripts that move an object and immediately ask
+     * "on ground?" do not read the previous physics frame.
+     */
+    private boolean isGrounded(RuntimeObject obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (obj.onGround || obj.coyoteTimer > 0f) {
+            return true;
+        }
+        if (obj.isHud() || !obj.bean.physicsEnabled || obj.bean.isStatic || obj.bean.isSensor) {
+            return false;
+        }
+        float feet = obj.bean.y + obj.bean.height;
+        float left = obj.bean.x + 1f;
+        float right = obj.bean.x + Math.max(1f, obj.bean.width - 1f);
+        if (currentScene != null && GameScene.WORLD_BOUNDS_SOLID.equals(currentScene.worldBoundsMode)
+                && feet >= getWorldHeight() - 1f) {
+            return true;
+        }
+        for (RuntimeObject other : objects) {
+            if (other == obj || other.destroyed || other.isHud() || !other.bean.physicsEnabled
+                    || other.bean.isSensor) {
+                continue;
+            }
+            if (other.bean.oneWay && obj.bean.velocityY < -1f) {
+                continue;
+            }
+            if (right <= other.bean.x || left >= other.bean.x + other.bean.width) {
+                continue;
+            }
+            float top = other.bean.y;
+            if (feet >= top - 1f && feet <= top + 6f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private boolean overlapsXPass(RuntimeObject a, RuntimeObject b) {
         return a.bean.x + a.bean.width > b.bean.x
                 && a.bean.x < b.bean.x + b.bean.width
@@ -1946,7 +1986,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 return false;
             }
             case "ifOnGround": {
-                if (self != null && (self.onGround || self.coyoteTimer > 0f)) {
+                if (isGrounded(self)) {
                     pushSubStack(fiber, block.subStack1, 1);
                 }
                 return false;
@@ -2815,7 +2855,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             case "isTouchingScreen":
                 return isTouchingWorld;
             case "isOnGround":
-                return self != null && (self.onGround || self.coyoteTimer > 0f);
+                return isGrounded(self);
             case "getWorldWidth":
                 return (double) getWorldWidth();
             case "getWorldHeight":

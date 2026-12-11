@@ -57,6 +57,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import dev.chrisbanes.insetter.Insetter;
 import mod.agus.jcoderz.editor.manage.permission.ManagePermissionActivity;
@@ -237,7 +238,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         super.onPause();
         if (projectLoaded && gameProject != null) {
             flushPendingGameSave();
-            GameProjectRepository.save(scId, gameProject);
             saveSketchwareRegistriesAsync(false);
         }
     }
@@ -286,7 +286,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         } else if (itemId == R.id.design_option_menu_title_save_project) {
             if (projectLoaded && gameProject != null) {
                 flushPendingGameSave();
-                GameProjectRepository.save(scId, gameProject);
                 saveSketchwareRegistriesAsync(true);
             }
             return true;
@@ -313,7 +312,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         }
         if (projectLoaded && gameProject != null) {
             flushPendingGameSave();
-            GameProjectRepository.save(scId, gameProject);
             saveAndCloseProject();
             return;
         }
@@ -949,7 +947,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         currentScene = scene;
         bindAllViewsToCurrentScene(null);
         flushPendingGameSave();
-        GameProjectRepository.save(scId, gameProject);
     }
 
     private void openLogicEditor(
@@ -963,7 +960,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return;
         }
         flushPendingGameSave();
-        GameProjectRepository.save(scId, gameProject);
         String sceneId = currentScene != null ? currentScene.id : gameProject.startSceneId;
         Intent intent = GameLogicEditorActivity.createIntent(
                 this,
@@ -1064,18 +1060,40 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         }
         pendingGameSave = () -> {
             pendingGameSave = null;
-            if (projectLoaded && gameProject != null) {
-                GameProjectRepository.save(scId, gameProject);
+            if (!projectLoaded || gameProject == null) {
+                return;
             }
+            if (ioExecutor.isShutdown()) {
+                return;
+            }
+            final GameProject snapshot = gameProject.copy();
+            final String projectId = scId;
+            ioExecutor.execute(() -> GameProjectRepository.save(projectId, snapshot));
         };
         mainHandler.postDelayed(pendingGameSave, 300L);
     }
 
-    /** Cancels a debounced save so the caller can persist the latest state immediately. */
+    /** Cancels the debounce and synchronously waits for a snapshot save to hit disk. */
     private void flushPendingGameSave() {
         if (pendingGameSave != null) {
             mainHandler.removeCallbacks(pendingGameSave);
             pendingGameSave = null;
+        }
+        if (!projectLoaded || gameProject == null) {
+            return;
+        }
+        if (ioExecutor.isShutdown()) {
+            GameProjectRepository.save(scId, gameProject);
+            return;
+        }
+        final GameProject snapshot = gameProject.copy();
+        final String projectId = scId;
+        Future<?> save = ioExecutor.submit(() -> GameProjectRepository.save(projectId, snapshot));
+        try {
+            save.get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (Exception ignored) {
         }
     }
 
@@ -1180,7 +1198,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return;
         }
         flushPendingGameSave();
-        GameProjectRepository.save(scId, gameProject);
         Intent intent = new Intent(getApplicationContext(), GamePreviewActivity.class);
         intent.putExtra(GamePreviewActivity.EXTRA_SC_ID, scId);
         if (currentScene != null && !TextUtils.isEmpty(currentScene.id)) {

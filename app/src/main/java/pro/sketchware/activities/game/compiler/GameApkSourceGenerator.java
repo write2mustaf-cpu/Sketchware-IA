@@ -2041,6 +2041,33 @@ public class MainActivity extends Activity {
             transitionProgress = 0f;
         }
 
+        /**
+         * Feet probe so a script that moves an object and immediately checks
+         * "on ground?" sees the new position instead of the previous physics frame.
+         */
+        private boolean isGrounded(RuntimeEntity obj) {
+            if (obj == null) return false;
+            if (obj.onGround || obj.coyoteTimer > 0f) return true;
+            if (obj.isHud() || !obj.bean.physicsEnabled || obj.bean.isStatic || obj.bean.isSensor) return false;
+            float feet = obj.bean.y + obj.bean.height;
+            float left = obj.bean.x + 1f;
+            float right = obj.bean.x + Math.max(1f, obj.bean.width - 1f);
+            if (currentScene != null && "solid".equals(currentScene.worldBoundsMode)
+                    && feet >= getWorldHeight() - 1f) {
+                return true;
+            }
+            for (RuntimeEntity other : objects) {
+                if (other == obj || other.destroyed || other.isHud() || !other.bean.physicsEnabled
+                        || other.bean.isSensor) {
+                    continue;
+                }
+                if (other.bean.oneWay && obj.bean.velocityY < -1f) continue;
+                if (right <= other.bean.x || left >= other.bean.x + other.bean.width) continue;
+                float top = other.bean.y;
+                if (feet >= top - 1f && feet <= top + 6f) return true;
+            }
+            return false;
+        }
         private boolean overlapsXPass(RuntimeEntity a, RuntimeEntity b) {
             return a.bean.x + a.bean.width > b.bean.x
                     && a.bean.x < b.bean.x + b.bean.width
@@ -2415,7 +2442,7 @@ public class MainActivity extends Activity {
                 }
                 return false;
             } else if ("ifOnGround".equals(op)) {
-                if (self != null && (self.onGround || self.coyoteTimer > 0f)) pushStack(fiber, block.subStack1, 1);
+                if (isGrounded(self)) pushStack(fiber, block.subStack1, 1);
                 return false;
             } else if ("moveSteps".equals(op)) {
                 if (self != null) {
@@ -3235,7 +3262,7 @@ public class MainActivity extends Activity {
                 String k = normalizeActionKey(evalSlotText(b, 0, "JUMP", fiber));
                 return pressedButtons.contains(k) || latchedButtons.contains(k);
             }
-            if ("isOnGround".equals(op)) return self != null && (self.onGround || self.coyoteTimer > 0f);
+            if ("isOnGround".equals(op)) return isGrounded(self);
             if ("getWorldWidth".equals(op)) return (double) getWorldWidth();
             if ("getWorldHeight".equals(op)) return (double) getWorldHeight();
             if ("getSceneName".equals(op)) return currentScene != null ? currentScene.name : "";
@@ -3495,7 +3522,7 @@ public class MainActivity extends Activity {
             if ("hasNextScene".equals(name)) return resolveAdjacentSceneId(1) != null;
             if ("outsideWorld".equals(name)) return isOutsideWorld(fiber != null ? fiber.self : null);
             if ("leftScreen".equals(name)) return hasLeftScreen(fiber != null ? fiber.self : null);
-            if ("isOnGround".equals(name) || "onGround".equals(name)) return fiber != null && fiber.self != null && (fiber.self.onGround || fiber.self.coyoteTimer > 0f);
+            if ("isOnGround".equals(name) || "onGround".equals(name)) return isGrounded(fiber != null ? fiber.self : null);
             if ("true".equals(name)) return true;
             if ("false".equals(name)) return false;
             if ("selfX".equals(name) || "x".equals(name)) return fiber != null && fiber.self != null ? (double) fiber.self.bean.x : 0.0;
@@ -3780,7 +3807,7 @@ public class MainActivity extends Activity {
                     String target = evalArgs.size() >= 2 ? valueToString(evalArgs.get(1)) : "self";
                     return evalObjectProperty(target, prop, fiber != null ? fiber.self : null);
                 } else if ("isOnGround".equals(fn) || "onGround".equals(fn)) {
-                    return fiber != null && fiber.self != null && (fiber.self.onGround || fiber.self.coyoteTimer > 0f);
+                    return isGrounded(fiber != null ? fiber.self : null);
                 } else if ("joystickX".equals(fn) || "joyX".equals(fn)) return (double) joyX;
                 else if ("joystickY".equals(fn) || "joyY".equals(fn)) return (double) joyY;
                 else if ("worldWidth".equals(fn)) return (double) getWorldWidth();

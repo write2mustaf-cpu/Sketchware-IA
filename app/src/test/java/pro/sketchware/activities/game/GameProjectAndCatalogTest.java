@@ -717,6 +717,41 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void cloneOffsetsStayInsideModelBounds() {
+        GameScene scene = new GameScene("scene_1", "Scene 1");
+        GameObjectBean source = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_SPRITE, 0, 0, 1);
+        source.id = "obj_edge";
+        source.x = 1_000_000f;
+        source.y = -1_000_000f;
+        source.ensureInitialized();
+        scene.objects.add(source);
+
+        GameObjectBean copy = scene.cloneObjectWithUniqueIdentity(source, 24f, -24f, false);
+        assertEquals(1_000_000f, copy.x, 0f);
+        assertEquals(-1_000_000f, copy.y, 0f);
+    }
+
+    @Test
+    public void resetInputDiscardsQueuedTouchEvents() throws Exception {
+        File runtimeFile = new File("src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
+        if (!runtimeFile.isFile()) {
+            runtimeFile = new File("../app/src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
+        }
+        assertTrue("GameRuntimeView.java must be readable", runtimeFile.isFile());
+        String runtime = new String(Files.readAllBytes(runtimeFile.toPath()), StandardCharsets.UTF_8);
+        int runtimeStart = runtime.indexOf("private void resetInputStateLocked()");
+        int runtimeEnd = runtime.indexOf("private void rebuildPressedButtons", runtimeStart);
+        assertTrue(runtimeStart >= 0 && runtimeEnd > runtimeStart);
+        assertTrue(runtime.substring(runtimeStart, runtimeEnd).contains("pendingEvents.clear();"));
+
+        String apk = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
+        int apkStart = apk.indexOf("private void resetInputState()");
+        int apkEnd = apk.indexOf("private void rebuildPressedButtons", apkStart);
+        assertTrue(apkStart >= 0 && apkEnd > apkStart);
+        assertTrue(apk.substring(apkStart, apkEnd).contains("pendingEvents.clear();"));
+    }
+
+    @Test
     public void runtimeAndApkZIndexBlocksShareAliasesAndOverflowSafeBounds() throws Exception {
         File runtimeFile = new File("src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
         if (!runtimeFile.isFile()) {

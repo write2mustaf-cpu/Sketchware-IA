@@ -743,6 +743,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         pointerButtons.clear();
         latchedButtons.clear();
         justPressedButtons.clear();
+        pendingEvents.clear();
         rebuildPressedButtons();
     }
 

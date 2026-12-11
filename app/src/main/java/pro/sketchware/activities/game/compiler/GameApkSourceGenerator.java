@@ -1332,6 +1332,7 @@ public class MainActivity extends Activity {
             pointerButtons.clear();
             latchedButtons.clear();
             justPressedButtons.clear();
+            pendingEvents.clear();
             rebuildPressedButtons();
         }
 

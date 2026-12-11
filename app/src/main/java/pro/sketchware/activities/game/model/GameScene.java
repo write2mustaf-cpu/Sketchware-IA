@@ -281,12 +281,12 @@ public class GameScene {
     public GameObjectBean cloneObjectWithUniqueIdentity(
             GameObjectBean source, float offsetX, float offsetY, boolean linkToPrefab) {
         GameObjectBean copy = source.copy();
-        copy.ensureInitialized();
         if (linkToPrefab && source.id != null && !source.id.isEmpty()) {
             copy.prefabId = source.id;
         }
         copy.x += offsetX;
         copy.y += offsetY;
+        copy.ensureInitialized();
         boolean forHud = copy.isHud || copy.isHudType();
         if (!GameObjectBean.TYPE_PARALLAX_BG.equals(copy.type)) {
             copy.zIndex = nextTopZIndex(forHud);

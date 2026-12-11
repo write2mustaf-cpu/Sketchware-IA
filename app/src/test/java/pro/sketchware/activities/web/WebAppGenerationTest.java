@@ -2,10 +2,13 @@ package pro.sketchware.activities.web;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -20,6 +23,9 @@ import javax.tools.SimpleJavaFileObject;
 import javax.tools.ToolProvider;
 
 public class WebAppGenerationTest {
+
+    @Rule
+    public TemporaryFolder tempFolder = new TemporaryFolder();
 
     private static final String MANIFEST = """
             <?xml version="1.0" encoding="utf-8"?>
@@ -160,6 +166,41 @@ public class WebAppGenerationTest {
         } catch (Exception expected) {
             // expected
         }
+    }
+
+    @Test
+    public void relativePathsKeepSpacesAndNestedFolders() throws Exception {
+        File root = tempFolder.newFolder("www");
+        File pages = new File(root, "pages");
+        assertTrue(pages.mkdirs());
+        File child = new File(pages, "my page.html");
+        assertTrue(child.createNewFile());
+
+        assertEquals("pages/my page.html", WebProjectStore.toRelativePath(root, child));
+        assertNull(WebProjectStore.toRelativePath(root, new File(root.getParentFile(), "outside.html")));
+    }
+
+    @Test
+    public void zipEntryGuardRejectsPathsOutsideWebDirectory() throws Exception {
+        File root = tempFolder.newFolder("www_zip");
+
+        assertTrue(WebProjectStore.isInsideDirectory(root, new File(root, "index.html")));
+        assertTrue(WebProjectStore.isInsideDirectory(root, new File(root, "pages/app.js")));
+        assertFalse(WebProjectStore.isInsideDirectory(root, new File(root, "../escape.html")));
+        assertFalse(WebProjectStore.isInsideDirectory(root, new File(root.getParentFile(), "escape.html")));
+    }
+
+    @Test
+    public void assetPathsArePercentEncoded() {
+        assertEquals("", WebApkSourceGenerator.encodePath(null));
+        assertEquals("", WebApkSourceGenerator.encodePath(""));
+        assertEquals("index.html", WebApkSourceGenerator.encodePath("index.html"));
+        assertEquals("my%20page.html", WebApkSourceGenerator.encodePath("my page.html"));
+        assertEquals("pages/a%20b.html", WebApkSourceGenerator.encodePath("pages/a b.html"));
+        assertEquals("a%23b.html", WebApkSourceGenerator.encodePath("a#b.html"));
+        assertEquals("a%3Fb.html", WebApkSourceGenerator.encodePath("a?b.html"));
+        assertEquals("100%25.html", WebApkSourceGenerator.encodePath("100%.html"));
+        assertEquals("caf%C3%A9.html", WebApkSourceGenerator.encodePath("café.html"));
     }
 
     private static int countOccurrences(String text, String needle) {

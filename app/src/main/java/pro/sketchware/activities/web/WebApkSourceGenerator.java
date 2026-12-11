@@ -1,6 +1,7 @@
 package pro.sketchware.activities.web;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -27,10 +28,30 @@ public class WebApkSourceGenerator {
         } else {
             String page = WebProjectStore.startPageOrDefault(scId, config);
             copyWebFiles(scId, workspace);
-            startUrl = "file:///android_asset/www/" + page;
+            startUrl = "file:///android_asset/www/" + encodePath(page);
         }
         writeMainActivity(workspace, config, startUrl);
         patchManifest(workspace, config);
+    }
+
+    private static final char[] HEX = "0123456789ABCDEF".toCharArray();
+
+    /** Percent-encodes a relative file path so spaces and reserved characters work in a WebView URL. */
+    static String encodePath(String path) {
+        if (path == null || path.isEmpty()) {
+            return "";
+        }
+        StringBuilder encoded = new StringBuilder(path.length());
+        for (byte value : path.getBytes(StandardCharsets.UTF_8)) {
+            int c = value & 0xFF;
+            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+                    || c == '-' || c == '_' || c == '.' || c == '~' || c == '/') {
+                encoded.append((char) c);
+            } else {
+                encoded.append('%').append(HEX[c >> 4]).append(HEX[c & 0x0F]);
+            }
+        }
+        return encoded.toString();
     }
 
     private static void copyWebFiles(String scId, ProjectWorkspaceManager workspace) {

@@ -313,7 +313,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
             File file = new File(WebProjectConfig.wwwDir(scId), page);
             preview.setVisibility(View.VISIBLE);
             editor.setVisibility(View.GONE);
-            preview.loadUrl("file://" + file.getAbsolutePath());
+            preview.loadUrl(Uri.fromFile(file).toString());
         } else {
             preview.setVisibility(View.GONE);
             editor.setVisibility(View.VISIBLE);
@@ -348,11 +348,19 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        handleBack();
+        if (previewVisible) {
+            togglePreview();
+            return;
+        }
+        saveCurrentFile();
+        super.onBackPressed();
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
+        if (config == null) {
+            return false;
+        }
         if (!config.isUrlMode()) {
             menu.add(Menu.NONE, 0, 0, R.string.web_editor_add_file)
                     .setIcon(R.drawable.ic_mtrl_add)
@@ -372,6 +380,9 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (config == null) {
+            return super.onOptionsItemSelected(item);
+        }
         switch (item.getItemId()) {
             case 0 -> {
                 addFile();

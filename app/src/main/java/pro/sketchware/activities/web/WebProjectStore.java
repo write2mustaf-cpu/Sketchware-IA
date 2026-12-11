@@ -223,9 +223,25 @@ public class WebProjectStore {
             if (child.isDirectory()) {
                 collectFiles(root, child, out);
             } else {
-                out.add(root.toURI().relativize(child.toURI()).getPath());
+                String relative = toRelativePath(root, child);
+                if (relative != null) {
+                    out.add(relative);
+                }
             }
         }
+    }
+
+    /**
+     * Returns the filesystem-relative path of {@code child} below {@code root}, using {@code /}
+     * separators. Unlike {@link File#toURI()} this keeps spaces and non-ASCII names literal.
+     */
+    static String toRelativePath(File root, File child) {
+        String rootPath = root.getAbsolutePath();
+        String childPath = child.getAbsolutePath();
+        if (!childPath.startsWith(rootPath + File.separator)) {
+            return null;
+        }
+        return childPath.substring(rootPath.length() + 1).replace(File.separatorChar, '/');
     }
 
     public static boolean isTextFile(String relativePath) {
@@ -267,7 +283,7 @@ public class WebProjectStore {
     }
 
     public static void createFile(String scId, String relativePath) {
-        writeFile(scId, relativePath, isTextFile(relativePath) ? "" : "");
+        writeFile(scId, relativePath, "");
     }
 
     /** Copies a single picked document into the web folder. Returns its relative path. */
@@ -294,40 +310,59 @@ public class WebProjectStore {
 
     public static void importZip(Context context, String scId, Uri uri) throws IOException {
         File root = new File(WebProjectConfig.wwwDir(scId));
-        try (InputStream input = context.getContentResolver().openInputStream(uri);
-             ZipInputStream zip = new ZipInputStream(input)) {
+        try (InputStream input = context.getContentResolver().openInputStream(uri)) {
             if (input == null) {
                 throw new IOException("Cannot read " + uri);
             }
-            ZipEntry entry;
-            while ((entry = zip.getNextEntry()) != null) {
-                String name = entry.getName().replace('\\', '/');
-                if (name.startsWith("__MACOSX/") || name.contains("../")) {
-                    continue;
-                }
-                File target = new File(root, name);
-                if (entry.isDirectory()) {
-                    FileUtil.makeDir(target.getAbsolutePath());
-                    continue;
-                }
-                File parent = target.getParentFile();
-                if (parent != null) {
-                    FileUtil.makeDir(parent.getAbsolutePath());
-                }
-                try (FileOutputStream output = new FileOutputStream(target)) {
-                    byte[] buffer = new byte[8192];
-                    int read;
-                    while ((read = zip.read(buffer)) != -1) {
-                        output.write(buffer, 0, read);
+            try (ZipInputStream zip = new ZipInputStream(input)) {
+                ZipEntry entry;
+                while ((entry = zip.getNextEntry()) != null) {
+                    String name = entry.getName().replace('\\', '/');
+                    if (name.startsWith("__MACOSX/") || name.contains("../")) {
+                        continue;
+                    }
+                    File target = new File(root, name);
+                    if (!isInsideDirectory(root, target)) {
+                        continue;
+                    }
+                    if (entry.isDirectory()) {
+                        FileUtil.makeDir(target.getAbsolutePath());
+                        continue;
+                    }
+                    File parent = target.getParentFile();
+                    if (parent != null) {
+                        FileUtil.makeDir(parent.getAbsolutePath());
+                    }
+                    try (FileOutputStream output = new FileOutputStream(target)) {
+                        byte[] buffer = new byte[8192];
+                        int read;
+                        while ((read = zip.read(buffer)) != -1) {
+                            output.write(buffer, 0, read);
+                        }
                     }
                 }
             }
         }
     }
 
+    /** Rejects zip entries whose canonical path escapes the project's web directory. */
+    static boolean isInsideDirectory(File root, File target) {
+        try {
+            String rootPath = root.getCanonicalPath();
+            String targetPath = target.getCanonicalPath();
+            return targetPath.equals(rootPath)
+                    || targetPath.startsWith(rootPath + File.separator);
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
     private static String sanitizeFileName(String name) {
         String cleaned = name.replace('/', '_').replace('\\', '_').trim();
-        return cleaned.isEmpty() ? "imported" : cleaned;
+        if (cleaned.isEmpty() || ".".equals(cleaned) || "..".equals(cleaned)) {
+            return "imported";
+        }
+        return cleaned;
     }
 
     public static String startPageOrDefault(String scId, WebProjectConfig config) {

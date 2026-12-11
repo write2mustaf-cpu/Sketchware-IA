@@ -260,6 +260,9 @@ public final class AgentRuntime {
                             snapshot(history),
                             runContextIdentity);
                 } catch (Exception e) {
+                    if (budget != null && reservation != null) {
+                        budget.release(reservation);
+                    }
                     String reason = "LLM turn failed: " + e.getMessage();
                     emit(new AgentEvent.Error(scId, reason));
                     session.setStatus(AgentSession.Status.FAILED);

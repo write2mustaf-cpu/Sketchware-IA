@@ -213,6 +213,25 @@ public final class RunBudget {
         }
     }
 
+    /**
+     * Returns an unused reservation when a turn fails before it can settle.
+     * Safe to call after {@link #settle}: unknown handles are ignored.
+     */
+    public void release(Handle handle) {
+        if (handle == null) {
+            return;
+        }
+        lock.lock();
+        try {
+            Long held = holds.remove(handle);
+            if (held != null) {
+                pending -= held;
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
     /** Permanently stops the run: no further reservations are accepted. */
     public void block() {
         lock.lock();

@@ -4,6 +4,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.IOException;
 
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.workspace.WorkspacePathManager;
@@ -63,6 +64,14 @@ public class WebProjectConfig {
             config.zoomEnabled = json.optBoolean("zoomEnabled", true);
             config.keepScreenOn = json.optBoolean("keepScreenOn", false);
         } catch (JSONException ignored) {
+        }
+        if (config.isUrlMode()) {
+            try {
+                config.url = WebProjectStore.normalizeUrl(config.url);
+            } catch (IOException e) {
+                // A tampered config must not turn the preview into a local-file reader.
+                config.url = "";
+            }
         }
         return config;
     }

@@ -65,6 +65,20 @@ public class RunBudgetTest {
     }
 
     @Test
+    public void releaseReturnsUnusedReservationAfterFailedTurn() {
+        RunBudget budget = new RunBudget(10_000);
+        RunBudget.Handle handle = budget.reserve(4_000);
+        assertEquals(6_000, budget.remaining());
+
+        budget.release(handle);
+        assertEquals(10_000, budget.remaining());
+        assertEquals(0, budget.spent());
+
+        budget.release(handle); // idempotent
+        assertEquals(10_000, budget.remaining());
+    }
+
+    @Test
     public void blockFailsClosedRegardlessOfRemaining() {
         RunBudget budget = new RunBudget(100_000);
         budget.block();

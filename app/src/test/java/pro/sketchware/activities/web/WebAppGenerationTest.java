@@ -136,6 +136,17 @@ public class WebAppGenerationTest {
     }
 
     @Test
+    public void configRejectsUnsafeStoredUrls() {
+        WebProjectConfig restored = WebProjectConfig.fromJson(
+                "{\"mode\":\"url\",\"url\":\"javascript:alert(1)\"}");
+        assertEquals("", restored.url);
+
+        WebProjectConfig fileUrl = WebProjectConfig.fromJson(
+                "{\"mode\":\"url\",\"url\":\"file:///sdcard/secret.txt\"}");
+        assertEquals("", fileUrl.url);
+    }
+
+    @Test
     public void configFallsBackToDefaultsOnBrokenJson() {
         WebProjectConfig restored = WebProjectConfig.fromJson("not json at all");
 
@@ -192,6 +203,20 @@ public class WebAppGenerationTest {
         assertTrue(WebProjectStore.isInsideDirectory(root, new File(root, "pages/app.js")));
         assertFalse(WebProjectStore.isInsideDirectory(root, new File(root, "../escape.html")));
         assertFalse(WebProjectStore.isInsideDirectory(root, new File(root.getParentFile(), "escape.html")));
+    }
+
+    @Test
+    public void projectPathsCannotEscapeWebDirectory() throws Exception {
+        File root = tempFolder.newFolder("www_paths");
+        File safe = WebProjectStore.resolveInside(root, "pages/index.html");
+        assertTrue(WebProjectStore.isInsideDirectory(root, safe));
+
+        assertNull(WebProjectStore.resolveInside(root, "../escape.html"));
+        assertNull(WebProjectStore.resolveInside(root, "pages/../../escape.html"));
+        assertNull(WebProjectStore.resolveInside(root, ""));
+        assertNull(WebProjectStore.resolveInside(root, "."));
+        assertNull(WebProjectStore.resolveInside(root, "pages/.."));
+        assertNull(WebProjectStore.resolveInside(root, null));
     }
 
     @Test

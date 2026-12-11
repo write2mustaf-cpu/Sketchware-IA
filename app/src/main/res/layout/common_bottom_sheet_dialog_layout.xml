@@ -86,8 +86,8 @@
                     android:textColor="@color/chat_accent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Default" />
-
+                    tools:text="Default"
+                    android:background="?attr/selectableItemBackground" />
 
                 <TextView
                     android:id="@+id/common_dialog_cancel_button"
@@ -116,7 +116,8 @@
                     android:textColor="@color/chat_accent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Okay" />
+                    tools:text="Okay"
+                    android:background="?attr/selectableItemBackground" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

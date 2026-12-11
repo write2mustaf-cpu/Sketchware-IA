@@ -30,6 +30,8 @@ public class WebProjectStore {
 
     private static final Pattern PACKAGE_PATTERN =
             Pattern.compile("^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$");
+    private static final int MAX_ZIP_ENTRIES = 20_000;
+    private static final long MAX_ZIP_UNCOMPRESSED_BYTES = 1024L * 1024 * 1024;
 
     public static final String[] TEXT_EXTENSIONS = {
             "html", "htm", "css", "js", "json", "svg", "txt", "md", "xml", "webmanifest"
@@ -261,11 +263,15 @@ public class WebProjectStore {
     }
 
     public static String readFile(String scId, String relativePath) {
-        return FileUtil.readFile(new File(WebProjectConfig.wwwDir(scId), relativePath).getAbsolutePath());
+        File target = resolveInside(new File(WebProjectConfig.wwwDir(scId)), relativePath);
+        return target == null ? "" : FileUtil.readFile(target.getAbsolutePath());
     }
 
     public static void writeFile(String scId, String relativePath, String content) {
-        File target = new File(WebProjectConfig.wwwDir(scId), relativePath);
+        File target = resolveInside(new File(WebProjectConfig.wwwDir(scId)), relativePath);
+        if (target == null) {
+            throw new IllegalArgumentException("Path escapes the web project: " + relativePath);
+        }
         File parent = target.getParentFile();
         if (parent != null) {
             FileUtil.makeDir(parent.getAbsolutePath());
@@ -274,11 +280,27 @@ public class WebProjectStore {
     }
 
     public static void deleteFile(String scId, String relativePath) {
-        File target = new File(WebProjectConfig.wwwDir(scId), relativePath);
-        if (target.isDirectory()) {
+        File target = resolveInside(new File(WebProjectConfig.wwwDir(scId)), relativePath);
+        if (target != null && target.exists()) {
             FileUtil.deleteFile(target.getAbsolutePath());
-        } else if (target.exists()) {
-            FileUtil.deleteFile(target.getAbsolutePath());
+        }
+    }
+
+    /**
+     * Resolves a user-supplied relative path below the project root, or returns
+     * {@code null} when it escapes the root (e.g. {@code ../../secret}).
+     */
+    static File resolveInside(File root, String relativePath) {
+        if (relativePath == null || relativePath.trim().isEmpty()) {
+            return null;
+        }
+        File target = new File(root, relativePath);
+        try {
+            String canonicalRoot = root.getCanonicalPath();
+            String canonicalTarget = target.getCanonicalPath();
+            return canonicalTarget.startsWith(canonicalRoot + File.separator) ? target : null;
+        } catch (IOException e) {
+            return null;
         }
     }
 
@@ -316,7 +338,12 @@ public class WebProjectStore {
             }
             try (ZipInputStream zip = new ZipInputStream(input)) {
                 ZipEntry entry;
+                int entryCount = 0;
+                long totalBytes = 0;
                 while ((entry = zip.getNextEntry()) != null) {
+                    if (++entryCount > MAX_ZIP_ENTRIES) {
+                        throw new IOException("Archive has too many entries");
+                    }
                     String name = entry.getName().replace('\\', '/');
                     if (name.startsWith("__MACOSX/") || name.contains("../")) {
                         continue;
@@ -337,6 +364,10 @@ public class WebProjectStore {
                         byte[] buffer = new byte[8192];
                         int read;
                         while ((read = zip.read(buffer)) != -1) {
+                            totalBytes += read;
+                            if (totalBytes > MAX_ZIP_UNCOMPRESSED_BYTES) {
+                                throw new IOException("Archive expands beyond the size limit");
+                            }
                             output.write(buffer, 0, read);
                         }
                     }
@@ -366,11 +397,13 @@ public class WebProjectStore {
     }
 
     public static String startPageOrDefault(String scId, WebProjectConfig config) {
+        File root = new File(WebProjectConfig.wwwDir(scId));
         String page = config.startPage == null ? "" : config.startPage.trim();
-        if (!page.isEmpty() && new File(WebProjectConfig.wwwDir(scId), page).isFile()) {
+        File configured = resolveInside(root, page);
+        if (configured != null && configured.isFile()) {
             return page;
         }
-        if (new File(WebProjectConfig.wwwDir(scId), "index.html").isFile()) {
+        if (new File(root, "index.html").isFile()) {
             return "index.html";
         }
         List<String> files = listFiles(scId);

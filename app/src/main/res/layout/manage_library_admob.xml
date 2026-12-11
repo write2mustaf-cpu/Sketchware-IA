@@ -24,6 +24,7 @@
             android:clickable="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:padding="16dp"
+            android:contentDescription="@string/common_word_goback"
             android:src="@drawable/ic_arrow_left_primary_48dp"
             app:tint="?attr/colorControlNormal" />
 

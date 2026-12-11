@@ -92,7 +92,8 @@
                         android:paddingHorizontal="18dp"
                         android:paddingVertical="12dp"
                         android:textColor="?colorPrimary"
-                        tools:text="Default" />
+                        tools:text="Default"
+                        android:background="?attr/selectableItemBackground" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -124,7 +125,8 @@
                             android:paddingHorizontal="18dp"
                             android:paddingVertical="12dp"
                             android:textColor="?colorPrimary"
-                            tools:text="Okay" />
+                            tools:text="Okay"
+                            android:background="?attr/selectableItemBackground" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>

@@ -459,6 +459,91 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void ensureInitializedRepairsNullAndDuplicateSceneIdentities() {
+        GameProject project = new GameProject();
+        project.scenes.add(null);
+        GameScene first = new GameScene("dup", "Shared");
+        GameScene second = new GameScene("dup", "Shared");
+        GameScene third = new GameScene("", "dup_2");
+        project.scenes.add(first);
+        project.scenes.add(second);
+        project.scenes.add(third);
+        project.startSceneId = "missing";
+
+        project.ensureInitialized("123");
+
+        assertEquals(3, project.scenes.size());
+        Set<String> ids = new HashSet<>();
+        Set<String> names = new HashSet<>();
+        for (GameScene scene : project.scenes) {
+            assertNotNull(scene.id);
+            assertFalse(scene.id.trim().isEmpty());
+            assertNotNull(scene.name);
+            assertFalse(scene.name.trim().isEmpty());
+            assertTrue("Duplicate scene id: " + scene.id, ids.add(scene.id.toLowerCase()));
+            assertTrue("Duplicate scene name: " + scene.name, names.add(scene.name.toLowerCase()));
+        }
+        for (GameScene scene : project.scenes) {
+            assertFalse("Scene name must not shadow a scene id: " + scene.name,
+                    ids.contains(scene.name.toLowerCase()));
+        }
+        assertNotNull(project.getSceneById(project.startSceneId));
+    }
+
+    @Test
+    public void ensureInitializedRepairsDuplicateObjectAndPrefabIdentities() {
+        GameScene scene = new GameScene("scene_1", "Scene 1");
+        GameObjectBean first = new GameObjectBean();
+        first.id = "hero";
+        first.name = "Hero";
+        GameObjectBean second = new GameObjectBean();
+        second.id = "hero";
+        second.name = "Hero";
+        GameObjectBean third = new GameObjectBean();
+        third.id = "";
+        third.name = "hero";
+        scene.objects.add(null);
+        scene.objects.add(first);
+        scene.objects.add(second);
+        scene.objects.add(third);
+
+        GameProject project = new GameProject();
+        project.scenes.add(scene);
+        GameObjectBean prefabA = new GameObjectBean();
+        prefabA.id = "coin";
+        prefabA.name = "Coin";
+        GameObjectBean prefabB = new GameObjectBean();
+        prefabB.id = "coin";
+        prefabB.name = "Coin";
+        project.prefabs.add(prefabA);
+        project.prefabs.add(prefabB);
+
+        project.ensureInitialized("123");
+
+        assertEquals(3, scene.objects.size());
+        Set<String> objectIds = new HashSet<>();
+        Set<String> objectNames = new HashSet<>();
+        for (GameObjectBean obj : scene.objects) {
+            assertTrue("Duplicate object id: " + obj.id, objectIds.add(obj.id.toLowerCase()));
+            assertTrue("Duplicate object name: " + obj.name, objectNames.add(obj.name.toLowerCase()));
+        }
+        for (GameObjectBean obj : scene.objects) {
+            for (GameObjectBean other : scene.objects) {
+                if (other == obj) continue;
+                assertFalse("Object name must not shadow another object id: " + obj.name,
+                        obj.name.equalsIgnoreCase(other.id));
+            }
+        }
+        assertEquals(2, project.prefabs.size());
+        Set<String> prefabIds = new HashSet<>();
+        Set<String> prefabNames = new HashSet<>();
+        for (GameObjectBean prefab : project.prefabs) {
+            assertTrue("Duplicate prefab id: " + prefab.id, prefabIds.add(prefab.id.toLowerCase()));
+            assertTrue("Duplicate prefab name: " + prefab.name, prefabNames.add(prefab.name.toLowerCase()));
+        }
+    }
+
+    @Test
     public void generatedApkMainActivityCompilesCleanlyWithJavac() throws Exception {
         String source = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
         assertTrue(source.contains("spawned.isClone = true;"));

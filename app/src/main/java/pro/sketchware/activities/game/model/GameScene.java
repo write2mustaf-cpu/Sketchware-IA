@@ -1,8 +1,11 @@
 package pro.sketchware.activities.game.model;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * Single playable scene/level containing 2D objects, physics settings, and event scripts.
@@ -59,13 +62,12 @@ public class GameScene {
         }
         if (objects == null) {
             objects = new ArrayList<>();
-        } else {
-            for (GameObjectBean obj : objects) {
-                if (obj != null) {
-                    obj.ensureInitialized();
-                }
-            }
         }
+        objects.removeIf(Objects::isNull);
+        for (GameObjectBean obj : objects) {
+            obj.ensureInitialized();
+        }
+        normalizeObjectIdentities();
         if (scripts == null) {
             scripts = new ArrayList<>();
         } else {
@@ -75,6 +77,40 @@ public class GameScene {
                 }
             }
         }
+    }
+
+    private void normalizeObjectIdentities() {
+        Set<String> allIds = new HashSet<>();
+        for (int i = 0; i < objects.size(); i++) {
+            GameObjectBean obj = objects.get(i);
+            String base = obj.id == null || obj.id.trim().isEmpty()
+                    ? "obj_" + (i + 1) : obj.id;
+            String id = base;
+            int suffix = 2;
+            while (allIds.contains(lower(id))) {
+                id = base + "_" + suffix++;
+            }
+            obj.id = id;
+            allIds.add(lower(id));
+        }
+        Set<String> usedNames = new HashSet<>();
+        for (int i = 0; i < objects.size(); i++) {
+            GameObjectBean obj = objects.get(i);
+            String base = obj.name == null || obj.name.trim().isEmpty()
+                    ? "Object " + (i + 1) : obj.name.trim();
+            String name = base;
+            int suffix = 2;
+            while (usedNames.contains(lower(name))
+                    || (allIds.contains(lower(name)) && !name.equalsIgnoreCase(obj.id))) {
+                name = base + " (" + suffix++ + ")";
+            }
+            obj.name = name;
+            usedNames.add(lower(name));
+        }
+    }
+
+    private static String lower(String value) {
+        return value == null ? "" : value.toLowerCase(Locale.ROOT);
     }
 
     public GameObjectBean findObjectById(String id) {
@@ -195,7 +231,7 @@ public class GameScene {
         String baseId = candidate.id;
         String candidateId = baseId;
         int suffix = 1;
-        while (hasObjectWithId(candidateId, candidate)) {
+        while (hasObjectWithId(candidateId, candidate) || !isObjectNameAvailable(candidateId, null)) {
             candidateId = baseId + "_" + suffix;
             suffix++;
         }

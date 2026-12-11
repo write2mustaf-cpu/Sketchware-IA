@@ -2,7 +2,10 @@ package pro.sketchware.activities.game.model;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * Root 2D game project configuration containing scenes, prefabs, and global variables.
@@ -45,6 +48,7 @@ public class GameProject {
         if (scenes == null) {
             scenes = new ArrayList<>();
         }
+        scenes.removeIf(java.util.Objects::isNull);
         if (scenes.isEmpty()) {
             GameProject def = createDefault(scId);
             scenes.addAll(def.scenes);
@@ -57,19 +61,17 @@ public class GameProject {
             startSceneId = def.startSceneId;
         }
         for (GameScene scene : scenes) {
-            if (scene != null) {
-                scene.ensureInitialized();
-            }
+            scene.ensureInitialized();
         }
+        normalizeSceneIdentities();
         if (prefabs == null) {
             prefabs = new ArrayList<>();
-        } else {
-            for (GameObjectBean prefab : prefabs) {
-                if (prefab != null) {
-                    prefab.ensureInitialized();
-                }
-            }
         }
+        prefabs.removeIf(java.util.Objects::isNull);
+        for (GameObjectBean prefab : prefabs) {
+            prefab.ensureInitialized();
+        }
+        normalizePrefabIdentities();
         if (prefabScripts == null) {
             prefabScripts = new ArrayList<>();
         } else {
@@ -85,6 +87,69 @@ public class GameProject {
         if (startSceneId == null || startSceneId.isEmpty() || getSceneById(startSceneId) == null) {
             startSceneId = scenes.get(0).id;
         }
+    }
+
+    private void normalizeSceneIdentities() {
+        Set<String> usedIds = new HashSet<>();
+        for (int i = 0; i < scenes.size(); i++) {
+            GameScene scene = scenes.get(i);
+            String base = scene.id == null || scene.id.trim().isEmpty()
+                    ? "scene_" + (i + 1) : scene.id;
+            String id = uniqueFrom(base, usedIds);
+            scene.id = id;
+            usedIds.add(lower(id));
+        }
+        Set<String> usedNames = new HashSet<>();
+        for (int i = 0; i < scenes.size(); i++) {
+            GameScene scene = scenes.get(i);
+            String base = scene.name == null || scene.name.trim().isEmpty()
+                    ? "Scene " + (i + 1) : scene.name.trim();
+            String name = base;
+            int suffix = 2;
+            while (usedNames.contains(lower(name)) || usedIds.contains(lower(name))) {
+                name = base + " (" + suffix++ + ")";
+            }
+            scene.name = name;
+            usedNames.add(lower(name));
+        }
+    }
+
+    private void normalizePrefabIdentities() {
+        Set<String> usedIds = new HashSet<>();
+        for (int i = 0; i < prefabs.size(); i++) {
+            GameObjectBean prefab = prefabs.get(i);
+            String base = prefab.id == null || prefab.id.trim().isEmpty()
+                    ? "prefab_" + (i + 1) : prefab.id;
+            String id = uniqueFrom(base, usedIds);
+            prefab.id = id;
+            usedIds.add(lower(id));
+        }
+        Set<String> usedNames = new HashSet<>();
+        for (int i = 0; i < prefabs.size(); i++) {
+            GameObjectBean prefab = prefabs.get(i);
+            String base = prefab.name == null || prefab.name.trim().isEmpty()
+                    ? "Prefab " + (i + 1) : prefab.name.trim();
+            String name = base;
+            int suffix = 2;
+            while (usedNames.contains(lower(name)) || usedIds.contains(lower(name))) {
+                name = base + " (" + suffix++ + ")";
+            }
+            prefab.name = name;
+            usedNames.add(lower(name));
+        }
+    }
+
+    private static String uniqueFrom(String base, Set<String> usedLower) {
+        String candidate = base;
+        int suffix = 2;
+        while (usedLower.contains(lower(candidate))) {
+            candidate = base + "_" + suffix++;
+        }
+        return candidate;
+    }
+
+    private static String lower(String value) {
+        return value == null ? "" : value.toLowerCase(Locale.ROOT);
     }
 
     /**

@@ -108,6 +108,24 @@ public class GameProjectAndCatalogTest {
         assertFalse(scene.isObjectNameAvailable("enemy", "player"));
         assertFalse(scene.isObjectNameAvailable("  ", "player"));
         assertTrue(scene.isObjectNameAvailable("Hero", "player"));
+
+        scene.objects = null;
+        assertTrue(scene.isObjectNameAvailable("Hero", "player"));
+    }
+
+    @Test
+    public void sceneNamesCannotShadowSceneIds() {
+        GameProject project = new GameProject();
+        project.scenes = new ArrayList<>();
+        GameScene first = new GameScene("scene_1", "Stage 1");
+        GameScene second = new GameScene("scene_2", "Stage 2");
+        project.scenes.add(first);
+        project.scenes.add(second);
+
+        assertFalse(project.renameScene(second, "scene_1"));
+        assertFalse(project.renameScene(second, "Stage 1"));
+        assertTrue(project.renameScene(second, "Boss"));
+        assertEquals("Boss", second.name);
     }
 
     @Test
@@ -289,8 +307,9 @@ public class GameProjectAndCatalogTest {
         for (File f : files) {
             if (f.getName().contains(".corrupt.")) {
                 hasQuarantine = true;
-                break;
             }
+            assertFalse("Atomic saves must not leave temp files behind: " + f.getName(),
+                    f.getName().endsWith(".tmp"));
         }
         assertTrue("Corrupt JSON must be quarantined instead of erased", hasQuarantine);
     }

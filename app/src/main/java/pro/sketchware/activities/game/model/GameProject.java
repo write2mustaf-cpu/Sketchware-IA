@@ -191,13 +191,14 @@ public class GameProject {
             return false;
         }
         for (GameScene scene : scenes) {
-            if (scene == null || scene.name == null) {
+            if (scene == null) {
                 continue;
             }
             if (excludeSceneId != null && excludeSceneId.equals(scene.id)) {
                 continue;
             }
-            if (candidate.equalsIgnoreCase(scene.name.trim())) {
+            if ((scene.name != null && candidate.equalsIgnoreCase(scene.name.trim()))
+                    || (scene.id != null && candidate.equalsIgnoreCase(scene.id))) {
                 return true;
             }
         }

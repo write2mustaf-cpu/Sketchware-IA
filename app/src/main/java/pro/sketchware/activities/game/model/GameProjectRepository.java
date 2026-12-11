@@ -392,12 +392,21 @@ public final class GameProjectRepository {
         if (file == null) {
             return false;
         }
-        File parent = file.getParentFile();
-        if (parent != null && !parent.exists()) {
+        File parent = file.getAbsoluteFile().getParentFile();
+        if (parent == null) {
+            return false;
+        }
+        if (!parent.exists()) {
             parent.mkdirs();
         }
         byte[] bytes = (content == null ? "" : content).getBytes(StandardCharsets.UTF_8);
-        File tmp = new File(parent, file.getName() + ".tmp");
+        File tmp;
+        try {
+            // Unique temp names prevent concurrent saves from interleaving partial JSON.
+            tmp = File.createTempFile("game-", ".tmp", parent);
+        } catch (IOException e) {
+            return false;
+        }
         try (FileOutputStream fos = new FileOutputStream(tmp, false)) {
             fos.write(bytes);
             fos.flush();

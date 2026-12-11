@@ -255,8 +255,11 @@ public class GameScene {
      * scripts target the wrong object.
      */
     public boolean isObjectNameAvailable(String name, String ignoreId) {
-        if (objects == null || name == null || name.trim().isEmpty()) {
+        if (name == null || name.trim().isEmpty()) {
             return false;
+        }
+        if (objects == null) {
+            return true;
         }
         String candidate = name.trim();
         for (GameObjectBean o : objects) {

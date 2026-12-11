@@ -30,7 +30,6 @@ public final class GameBlockCatalog {
     public static final String KIND_ACTION = "action";
     public static final String KIND_BOOL = "bool";
     public static final String KIND_COND = "cond";
-    public static final String KIND_OP = "op";
     public static final String KIND_VAR = "var";
     public static final String KIND_VAR_REF = "var_ref";
     public static final String KIND_COLOR = "color";

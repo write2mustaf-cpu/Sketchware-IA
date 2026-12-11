@@ -884,7 +884,8 @@ public class GameHierarchyDialog {
 
     private static boolean sceneNameExists(GameProject project, String name) {
         for (GameScene s : project.scenes) {
-            if (s.name != null && s.name.equalsIgnoreCase(name)) {
+            if ((s.name != null && s.name.equalsIgnoreCase(name))
+                    || (s.id != null && s.id.equalsIgnoreCase(name))) {
                 return true;
             }
         }

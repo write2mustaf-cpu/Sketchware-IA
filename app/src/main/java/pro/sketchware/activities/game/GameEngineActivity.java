@@ -42,7 +42,6 @@ import androidx.viewpager.widget.ViewPager;
 import com.besome.sketch.design.DesignActivity;
 import com.besome.sketch.editor.manage.font.ManageFontActivity;
 import com.besome.sketch.editor.manage.image.ManageImageActivity;
-import com.besome.sketch.editor.manage.lottie.ManageLottieActivity;
 import com.besome.sketch.editor.manage.sound.ManageSoundActivity;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.besome.sketch.lib.ui.CustomViewPager;
@@ -147,6 +146,7 @@ public class GameEngineActivity extends BaseAppCompatActivity {
     private GameObjectsTabView gameObjectsTabView;
     private GamePropertyPanelView gamePropertyPanel;
     private GameDrawerView gameDrawer;
+    private View bottomBar;
 
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService buildExecutor = Executors.newSingleThreadExecutor();
@@ -355,9 +355,18 @@ public class GameEngineActivity extends BaseAppCompatActivity {
         progressContainer = findViewById(R.id.progress_container);
         progressText = findViewById(R.id.progress_text);
         progressBar = findViewById(R.id.progress);
+        bottomBar = findViewById(R.id.bottom_bar);
 
         gamePropertyPanel = findViewById(R.id.game_property_panel);
         gameDrawer = findViewById(R.id.game_drawer);
+
+        if (bottomBar != null) {
+            bottomBar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                if (inspectorVisible) {
+                    setPropertyPanelVisible(true, false, false);
+                }
+            });
+        }
     }
 
     private void initToolbarAndDrawer() {
@@ -385,12 +394,6 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             public void onOpenFontManager() {
                 closeDrawerIfOpen();
                 launchManagerActivity(ManageFontActivity.class, resourceManagerLauncher);
-            }
-
-            @Override
-            public void onOpenLottieManager() {
-                closeDrawerIfOpen();
-                launchManagerActivity(ManageLottieActivity.class, resourceManagerLauncher);
             }
 
             @Override
@@ -706,7 +709,10 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             return;
         }
         gamePropertyPanel.animate().cancel();
-        float targetY = visible ? 0f : (float) dp(PROPERTY_PANEL_HEIGHT_DP);
+        // Keep the inspector above the bottom bar so Scene/Run/Canvas controls stay reachable.
+        float bottomBarHeight = bottomBar != null && bottomBar.getHeight() > 0
+                ? bottomBar.getHeight() : dp(56);
+        float targetY = visible ? -bottomBarHeight : (float) dp(PROPERTY_PANEL_HEIGHT_DP);
         if (animate) {
             gamePropertyPanel.animate()
                     .translationY(targetY)
@@ -887,7 +893,16 @@ public class GameEngineActivity extends BaseAppCompatActivity {
             }
 
             @Override
+            public void onBeforeObjectsModified() {
+                gameStage.pushUndoState();
+            }
+
+            @Override
             public void onObjectsModified() {
+                GameObjectBean selected = gameStage.getSelectedObject();
+                if (selected != null && currentScene != null && currentScene.findObjectById(selected.id) == null) {
+                    gameStage.selectObject(null);
+                }
                 gameStage.invalidate();
                 gamePropertyPanel.updateSelection(gameStage.getSelectedObject());
                 refreshEventsTabOnly();
@@ -1136,6 +1151,11 @@ public class GameEngineActivity extends BaseAppCompatActivity {
                         } else if (!inspectorVisible) {
                             setPropertyPanelVisible(true, true, true);
                         }
+                    }
+
+                    @Override
+                    public void onBeforeSceneUpdated() {
+                        gameStage.pushUndoState();
                     }
 
                     @Override

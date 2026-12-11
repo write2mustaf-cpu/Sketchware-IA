@@ -59,6 +59,8 @@ public class GameObjectsTabView extends FrameLayout {
 
         void onOpenObjectEventLogic(GameObjectBean obj, String eventType, String eventParam, String eventName);
 
+        void onBeforeObjectsModified();
+
         void onObjectsModified();
     }
 
@@ -341,6 +343,9 @@ public class GameObjectsTabView extends FrameLayout {
                         notifyItemChanged(pos);
                     } else if (v.getId() == R.id.confirm_yes) {
                         row.isConfirmation = false;
+                        if (listener != null) {
+                            listener.onBeforeObjectsModified();
+                        }
                         if (scene != null && row.obj != null) {
                             scene.removeObjectCascade(row.obj.id);
                         }

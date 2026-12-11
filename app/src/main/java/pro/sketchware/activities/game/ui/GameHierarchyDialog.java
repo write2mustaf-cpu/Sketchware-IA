@@ -59,6 +59,8 @@ public class GameHierarchyDialog {
     public interface HierarchyDialogCallback {
         void onSelectObject(GameObjectBean obj);
 
+        void onBeforeSceneUpdated();
+
         void onSceneUpdated();
     }
 
@@ -365,6 +367,7 @@ public class GameHierarchyDialog {
                     // Visibility toggle
                     ImageView btnVis = createIconAction(context, R.drawable.ic_mtrl_visibility,
                             obj.visible ? colorPrimary : colorOnSurfaceVariant, Helper.getResString(R.string.game_visibility), v -> {
+                                if (callback != null) callback.onBeforeSceneUpdated();
                                 obj.visible = !obj.visible;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
@@ -375,6 +378,7 @@ public class GameHierarchyDialog {
                     // Lock toggle
                     ImageView btnLock = createIconAction(context, R.drawable.ic_game_lock,
                             obj.locked ? colorError : colorOnSurfaceVariant, Helper.getResString(R.string.game_lock), v -> {
+                                if (callback != null) callback.onBeforeSceneUpdated();
                                 obj.locked = !obj.locked;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
@@ -385,12 +389,14 @@ public class GameHierarchyDialog {
                     // Z-Index +1 / -1
                     row.addView(createIconAction(context, R.drawable.ic_mtrl_arrow_up,
                             colorOnSurfaceVariant, Helper.getResString(R.string.game_bring_forward), v -> {
+                                if (callback != null) callback.onBeforeSceneUpdated();
                                 obj.zIndex += 1;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
                             }));
                     row.addView(createIconAction(context, R.drawable.ic_mtrl_arrow_down,
                             colorOnSurfaceVariant, Helper.getResString(R.string.game_send_backward), v -> {
+                                if (callback != null) callback.onBeforeSceneUpdated();
                                 obj.zIndex -= 1;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
@@ -399,6 +405,7 @@ public class GameHierarchyDialog {
                     // Duplicate
                     row.addView(createIconAction(context, R.drawable.ic_mtrl_content_copy,
                             colorOnSurfaceVariant, Helper.getResString(R.string.game_duplicate), v -> {
+                                if (callback != null) callback.onBeforeSceneUpdated();
                                 GameObjectBean copy = currentScene.cloneObjectWithUniqueIdentity(obj, 20f, 20f, false);
                                 currentScene.objects.add(copy);
                                 if (callback != null) callback.onSceneUpdated();
@@ -411,6 +418,7 @@ public class GameHierarchyDialog {
                                     .setTitle(Helper.getResString(R.string.ui_delete_object))
                                     .setMessage(Helper.getResString(R.string.game_delete_object_message, nonEmpty(obj.name, obj.id)))
                                     .setPositiveButton(R.string.common_word_delete, (d2, w2) -> {
+                                        if (callback != null) callback.onBeforeSceneUpdated();
                                         currentScene.removeObjectCascade(obj.id);
                                         if (callback != null) callback.onSceneUpdated();
                                         rebuild[0].run();
@@ -493,6 +501,7 @@ public class GameHierarchyDialog {
 
                     MaterialButton btnSpawn = GamePropertyPanelView.createCompactOutlinedButton(context, Helper.getResString(R.string.game_spawn), 12f);
                     btnSpawn.setOnClickListener(v -> {
+                        if (callback != null) callback.onBeforeSceneUpdated();
                         GameObjectBean instance = currentScene.cloneObjectWithUniqueIdentity(prefab, 0f, 0f, true);
                         int vw = project.virtualWidth > 0 ? project.virtualWidth : 1280;
                         int vh = project.virtualHeight > 0 ? project.virtualHeight : 720;

@@ -42,8 +42,6 @@ public class GameDrawerView extends LinearLayout {
 
         void onOpenFontManager();
 
-        void onOpenLottieManager();
-
         void onOpenAssetsManager();
 
         void onOpenResourcesEditor();
@@ -124,8 +122,6 @@ public class GameDrawerView extends LinearLayout {
                 () -> { if (listener != null) listener.onOpenSoundManager(); });
         addDrawerItem(R.drawable.ic_mtrl_font, "Fonts", "Import TTF and OTF fonts", content,
                 () -> { if (listener != null) listener.onOpenFontManager(); });
-        addDrawerItem(R.drawable.ic_mtrl_animation, "Lottie", "Manage Lottie vector animations", content,
-                () -> { if (listener != null) listener.onOpenLottieManager(); });
         addDrawerItem(R.drawable.ic_mtrl_file_present, "Assets", "Import extra files in assets/", content,
                 () -> { if (listener != null) listener.onOpenAssetsManager(); });
         addDrawerItem(R.drawable.ic_mtrl_folder_code, "Strings & Colors", "Edit project XML resources", content,

@@ -1349,7 +1349,7 @@ public class GamePropertyPanelView extends LinearLayout {
                 addPropertyCard(R.drawable.ic_mtrl_animation, Helper.getResString(R.string.game_anim_frames), fLabel, 0,
                         v -> showAnimFramesDialog());
             }
-            case GameObjectBean.TYPE_HAZARD, GameObjectBean.TYPE_COLLECTIBLE, GameObjectBean.TYPE_DEATH_ZONE -> {
+            case GameObjectBean.TYPE_HAZARD, GameObjectBean.TYPE_COLLECTIBLE -> {
                 String lbl = GameObjectBean.TYPE_COLLECTIBLE.equals(selected.type) ? Helper.getResString(R.string.game_points) : Helper.getResString(R.string.game_damage);
                 addPropertyCard(R.drawable.ic_mtrl_star, lbl, formatFloat(selected.damage), 0,
                         v -> showDamageOrValueDialog(lbl));

@@ -10,7 +10,8 @@
     android:focusable="true"
     android:clickable="true"
     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-    app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium">
+    app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium"
+    android:foreground="?attr/selectableItemBackground">
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

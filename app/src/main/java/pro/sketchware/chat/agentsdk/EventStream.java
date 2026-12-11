@@ -21,6 +21,7 @@ import java.util.function.Consumer;
 public final class EventStream {
 
     private static final int DEFAULT_REPLAY_CAPACITY = 128;
+    private static final long DEFAULT_FLUSH_TIMEOUT_MS = 5_000L;
 
     private final List<Consumer<AgentEvent>> subscribers = new CopyOnWriteArrayList<>();
     private final Object idleLock = new Object();
@@ -92,23 +93,52 @@ public final class EventStream {
     }
 
     /**
-     * Waits until every event emitted so far has been delivered. Runs call
-     * this before returning so a host never observes a completed run while
-     * its final tool/status events are still queued behind it.
+     * Waits up to {@value #DEFAULT_FLUSH_TIMEOUT_MS} ms until every event
+     * emitted so far has been delivered. Runs call this before returning so a
+     * host never observes a completed run while its final tool/status events
+     * are still queued behind it.
+     *
+     * @return {@code true} if the queue drained, {@code false} on timeout
      */
-    public void flush() {
+    public boolean flush() {
+        return flush(DEFAULT_FLUSH_TIMEOUT_MS);
+    }
+
+    /**
+     * Bounded variant of {@link #flush()}. A stuck subscriber must not hang a
+     * completed run forever; on timeout the remaining events stay queued and
+     * may still be delivered later.
+     *
+     * @param timeoutMillis maximum wait, or {@code <= 0} to wait indefinitely
+     * @return {@code true} if the queue drained before the deadline
+     */
+    public boolean flush(long timeoutMillis) {
         boolean interrupted = false;
+        long deadline = timeoutMillis > 0
+                ? System.nanoTime() + timeoutMillis * 1_000_000L
+                : Long.MAX_VALUE;
         synchronized (idleLock) {
             while (pending > 0) {
                 try {
-                    idleLock.wait();
+                    if (timeoutMillis <= 0) {
+                        idleLock.wait();
+                        continue;
+                    }
+                    long remainingNanos = deadline - System.nanoTime();
+                    if (remainingNanos <= 0) {
+                        break;
+                    }
+                    idleLock.wait(Math.max(1L, remainingNanos / 1_000_000L));
                 } catch (InterruptedException e) {
                     interrupted = true;
+                    break;
                 }
             }
-        }
-        if (interrupted) {
-            Thread.currentThread().interrupt();
+            boolean drained = pending == 0;
+            if (interrupted) {
+                Thread.currentThread().interrupt();
+            }
+            return drained;
         }
     }
 

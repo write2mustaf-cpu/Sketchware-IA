@@ -31,7 +31,7 @@ public class IosButton extends MaterialButton {
         setElevation(0f);
         if (getCornerRadius() <= 0) {
             boolean iconOnly = getIcon() != null && TextUtils.isEmpty(getText());
-            setCornerRadius(dp(iconOnly ? 24 : 16));
+            setCornerRadius(dp(iconOnly ? 24 : 18));
         }
         StateListAnimator animator = AnimatorInflater.loadStateListAnimator(
                 context, R.animator.ios_button_press);

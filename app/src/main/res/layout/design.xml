@@ -109,7 +109,8 @@
                     android:layout_weight="1"
                     android:clickable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
-                    app:contentPadding="8dp">
+                    app:contentPadding="8dp"
+                    android:foreground="?attr/selectableItemBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"

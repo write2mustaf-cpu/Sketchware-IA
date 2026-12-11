@@ -99,7 +99,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:focusable="true"
-            android:clickable="true">
+            android:clickable="true"
+            android:foreground="?attr/selectableItemBackground">
 
             <LinearLayout
                 android:id="@+id/ll_goto_console"

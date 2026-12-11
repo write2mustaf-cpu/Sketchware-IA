@@ -44,7 +44,7 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:stateListAnimator">@animator/ios_button_press</item>
-        <item name="cornerRadius">16dp</item>
+        <item name="cornerRadius">18dp</item>
         <item name="backgroundTint">@color/ios_button_bg</item>
         <item name="android:textColor">@color/ios_button_text</item>
         <item name="iconTint">@color/ios_text_on_accent</item>
@@ -67,7 +67,7 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:stateListAnimator">@animator/ios_button_press</item>
-        <item name="cornerRadius">16dp</item>
+        <item name="cornerRadius">18dp</item>
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="android:textColor">@color/ios_accent</item>
         <item name="iconTint">@color/ios_accent</item>
@@ -91,7 +91,7 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:stateListAnimator">@animator/ios_button_press</item>
-        <item name="cornerRadius">16dp</item>
+        <item name="cornerRadius">18dp</item>
         <item name="backgroundTint">@color/ios_tonal_bg</item>
         <item name="android:textColor">@color/ios_accent</item>
         <item name="iconTint">@color/ios_accent</item>
@@ -102,7 +102,7 @@
     </style>
 
     <style name="Widget.SketchwarePro.Button.Text" parent="Widget.Material3Expressive.Button.TextButton">
-        <item name="android:minHeight">44dp</item>
+        <item name="android:minHeight">48dp</item>
         <item name="android:minWidth">0dp</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
@@ -113,7 +113,7 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:stateListAnimator">@animator/ios_button_press</item>
-        <item name="cornerRadius">14dp</item>
+        <item name="cornerRadius">18dp</item>
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="android:textColor">@color/ios_accent</item>
         <item name="iconTint">@color/ios_accent</item>

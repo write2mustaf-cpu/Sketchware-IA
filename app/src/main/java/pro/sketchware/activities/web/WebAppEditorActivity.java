@@ -98,11 +98,24 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
         WebSettings settings = preview.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setAllowFileAccess(true);
-        settings.setAllowFileAccessFromFileURLs(true);
-        settings.setAllowUniversalAccessFromFileURLs(true);
+        settings.setSafeBrowsingEnabled(true);
+        settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
+        if (config.isUrlMode()) {
+            // A remote page has no reason to read the device filesystem.
+            settings.setAllowFileAccess(false);
+            settings.setAllowContentAccess(false);
+            settings.setAllowFileAccessFromFileURLs(false);
+            settings.setAllowUniversalAccessFromFileURLs(false);
+        } else {
+            // Local projects need relative file:// assets; keep universal
+            // access limited to code mode so their fetch/XHR calls still work.
+            settings.setAllowFileAccess(true);
+            settings.setAllowContentAccess(false);
+            settings.setAllowFileAccessFromFileURLs(true);
+            settings.setAllowUniversalAccessFromFileURLs(true);
+        }
         preview.setWebViewClient(new WebViewClient());
 
         if (config.isUrlMode()) {
@@ -414,7 +427,15 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
 
     @Override
     public void onDestroy() {
-        super.onDestroy();
+        if (preview != null) {
+            preview.stopLoading();
+            preview.loadUrl("about:blank");
+            preview.clearHistory();
+            preview.removeAllViews();
+            preview.destroy();
+            preview = null;
+        }
         executor.shutdown();
+        super.onDestroy();
     }
 }

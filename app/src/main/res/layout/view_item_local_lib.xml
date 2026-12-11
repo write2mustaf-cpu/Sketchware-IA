@@ -18,7 +18,8 @@
         app:cardCornerRadius="24dp"
         app:checkedIcon="@null"
         app:strokeColor="?attr/colorOutlineVariant"
-        app:strokeWidth="1dp">
+        app:strokeWidth="1dp"
+        android:foreground="?attr/selectableItemBackground">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

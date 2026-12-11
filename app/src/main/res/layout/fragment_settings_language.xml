@@ -40,7 +40,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge">
+                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge"
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -91,7 +92,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge">
+                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge"
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -128,7 +130,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge">
+                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge"
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -178,7 +181,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge">
+                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge"
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -215,7 +219,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge">
+                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge"
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -252,7 +257,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge">
+                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge"
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -289,7 +295,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge">
+                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge"
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -326,7 +333,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge">
+                app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerLarge"
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"

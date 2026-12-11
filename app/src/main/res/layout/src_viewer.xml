@@ -18,12 +18,14 @@
 
         <pro.sketchware.ui.IosImageView
             android:id="@+id/change_font_size"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:layout_margin="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
+            android:contentDescription="@string/compile_log_option_font_size"
             android:focusable="true"
-            android:padding="4dp"
+            android:padding="10dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_mtrl_formattext" />
     </LinearLayout>

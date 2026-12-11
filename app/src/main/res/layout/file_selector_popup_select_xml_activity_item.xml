@@ -9,7 +9,8 @@
     android:layout_marginVertical="8dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerLow">
+    app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
+    android:foreground="?attr/selectableItemBackground">
 
     <LinearLayout
         android:id="@+id/container"

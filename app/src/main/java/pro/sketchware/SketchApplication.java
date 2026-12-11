@@ -70,13 +70,19 @@ public class SketchApplication extends Application {
     @Override
     public void onCreate() {
         mApplicationContext = getApplicationContext();
-        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-            @Override
-            public void uncaughtException(@NonNull Thread thread, @NonNull Throwable throwable) {
+        Thread.UncaughtExceptionHandler previousHandler = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+            try {
                 Intent intent = new Intent(getApplicationContext(), CollectErrorActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 intent.putExtra("error", Log.getStackTraceString(throwable));
                 startActivity(intent);
+            } catch (Throwable launchFailure) {
+                if (previousHandler != null) {
+                    previousHandler.uncaughtException(thread, throwable);
+                    return;
+                }
+            } finally {
                 Process.killProcess(Process.myPid());
                 System.exit(1);
             }

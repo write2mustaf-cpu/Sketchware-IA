@@ -169,7 +169,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
-import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -202,6 +201,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -4563,6 +4564,79 @@ public class MainActivity extends Activity {
             return s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_]", "_");
         }
 
+        private static String stripAssetExtension(String name) {
+            if (name == null) return "";
+            int dot = name.lastIndexOf('.');
+            return dot > 0 ? name.substring(0, dot) : name;
+        }
+
+        private boolean assetExists(String path) {
+            InputStream is = null;
+            try {
+                is = appContext.getAssets().open(path);
+                return true;
+            } catch (Throwable ignored) {
+                return false;
+            } finally {
+                if (is != null) try { is.close(); } catch (Throwable ignored) {}
+            }
+        }
+
+        private String resolveAssetKey(String rawKey, String... extensions) {
+            if (rawKey == null) return null;
+            String key = rawKey.trim().replace('\\\\', '/');
+            if (key.isEmpty()) return null;
+            if (assetExists(key)) return key;
+            if (extensions != null) {
+                for (String ext : extensions) {
+                    if (ext != null && !ext.isEmpty() && assetExists(key + ext)) return key + ext;
+                }
+            }
+            int slash = key.lastIndexOf('/');
+            String dir = slash >= 0 ? key.substring(0, slash) : "";
+            String base = stripAssetExtension(slash >= 0 ? key.substring(slash + 1) : key);
+            try {
+                String[] entries = appContext.getAssets().list(dir);
+                if (entries != null) {
+                    for (String entry : entries) {
+                        if (stripAssetExtension(entry).equalsIgnoreCase(base)) {
+                            return dir.isEmpty() ? entry : dir + "/" + entry;
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+            return null;
+        }
+
+        private String cacheAsset(String assetKey, String prefix) {
+            if (assetKey == null || assetKey.trim().isEmpty()) return null;
+            try {
+                String safe = assetKey.replaceAll("[^A-Za-z0-9._-]", "_");
+                File out = new File(appContext.getCacheDir(),
+                        "game_" + prefix + "_" + Math.abs(assetKey.hashCode()) + "_" + safe);
+                if (out.isFile() && out.length() > 0) return out.getAbsolutePath();
+                InputStream is = null;
+                FileOutputStream fos = null;
+                try {
+                    is = appContext.getAssets().open(assetKey);
+                    fos = new FileOutputStream(out);
+                    byte[] buf = new byte[8192];
+                    int read;
+                    while ((read = is.read(buf)) != -1) {
+                        fos.write(buf, 0, read);
+                    }
+                    fos.flush();
+                } finally {
+                    if (is != null) try { is.close(); } catch (Throwable ignored) {}
+                    if (fos != null) try { fos.close(); } catch (Throwable ignored) {}
+                }
+                return out.isFile() && out.length() > 0 ? out.getAbsolutePath() : null;
+            } catch (Throwable ignored) {
+                return null;
+            }
+        }
+
         private Bitmap loadBitmap(String resName) {
             if (resName == null || resName.trim().isEmpty()) return null;
             String key = resName.trim();
@@ -4582,24 +4656,28 @@ public class MainActivity extends Activity {
                     bmp = BitmapFactory.decodeResource(appContext.getResources(), resId, opts);
                 }
                 if (bmp == null) {
+                    String assetKey = resolveAssetKey(key,
+                            ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif");
                     InputStream is = null;
                     try {
-                        is = appContext.getAssets().open(key);
-                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                        byte[] buf = new byte[8192];
-                        int read;
-                        while ((read = is.read(buf)) != -1) {
-                            baos.write(buf, 0, read);
+                        if (assetKey != null) {
+                            is = appContext.getAssets().open(assetKey);
+                            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                            byte[] buf = new byte[8192];
+                            int read;
+                            while ((read = is.read(buf)) != -1) {
+                                baos.write(buf, 0, read);
+                            }
+                            byte[] data = baos.toByteArray();
+                            BitmapFactory.Options opts = new BitmapFactory.Options();
+                            opts.inJustDecodeBounds = true;
+                            BitmapFactory.decodeByteArray(data, 0, data.length, opts);
+                            int sample = 1;
+                            while (opts.outWidth / sample > 2048 || opts.outHeight / sample > 2048) sample *= 2;
+                            opts.inJustDecodeBounds = false;
+                            opts.inSampleSize = sample;
+                            bmp = BitmapFactory.decodeByteArray(data, 0, data.length, opts);
                         }
-                        byte[] data = baos.toByteArray();
-                        BitmapFactory.Options opts = new BitmapFactory.Options();
-                        opts.inJustDecodeBounds = true;
-                        BitmapFactory.decodeByteArray(data, 0, data.length, opts);
-                        int sample = 1;
-                        while (opts.outWidth / sample > 2048 || opts.outHeight / sample > 2048) sample *= 2;
-                        opts.inJustDecodeBounds = false;
-                        opts.inSampleSize = sample;
-                        bmp = BitmapFactory.decodeByteArray(data, 0, data.length, opts);
                     } catch (Throwable ignored) {
                     } finally {
                         if (is != null) try { is.close(); } catch (Throwable ignored) {}
@@ -4629,6 +4707,15 @@ public class MainActivity extends Activity {
                         }
                     }
                 }
+                if (tf == null) {
+                    String assetKey = resolveAssetKey(key, ".ttf", ".otf", ".ttc");
+                    if (assetKey == null) {
+                        assetKey = resolveAssetKey("fonts/" + key, ".ttf", ".otf", ".ttc");
+                    }
+                    if (assetKey != null) {
+                        tf = Typeface.createFromAsset(appContext.getAssets(), assetKey);
+                    }
+                }
             } catch (Throwable ignored) {
             }
             fontCache.put(key, tf);
@@ -4656,6 +4743,16 @@ public class MainActivity extends Activity {
                     if (sid > 0) {
                         soundIdMap.put(key, sid);
                         pendingPlaySoundIds.add(sid);
+                    }
+                } else {
+                    String assetKey = resolveAssetKey(key, ".mp3", ".ogg", ".wav", ".m4a", ".aac");
+                    String cached = cacheAsset(assetKey, "sfx");
+                    if (cached != null) {
+                        int sid = soundPool.load(cached, 1);
+                        if (sid > 0) {
+                            soundIdMap.put(key, sid);
+                            pendingPlaySoundIds.add(sid);
+                        }
                     }
                 }
             } catch (Throwable ignored) {
@@ -4688,14 +4785,12 @@ public class MainActivity extends Activity {
                 if (resId != 0) {
                     mp = MediaPlayer.create(appContext, resId);
                 } else {
-                    AssetFileDescriptor afd = null;
-                    try {
-                        afd = appContext.getAssets().openFd(key);
+                    String assetKey = resolveAssetKey(key, ".mp3", ".ogg", ".wav", ".m4a", ".aac");
+                    String cached = cacheAsset(assetKey, "bgm");
+                    if (cached != null) {
                         mp = new MediaPlayer();
-                        mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+                        mp.setDataSource(cached);
                         mp.prepare();
-                    } finally {
-                        if (afd != null) try { afd.close(); } catch (Throwable ignored) {}
                     }
                 }
                 if (mp != null) {

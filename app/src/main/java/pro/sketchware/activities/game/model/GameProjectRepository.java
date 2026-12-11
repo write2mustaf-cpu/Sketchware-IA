@@ -211,6 +211,13 @@ public final class GameProjectRepository {
         } catch (Throwable ignored) {
         }
         collectDirectoryNames(getAssetDirectory(safeId, kind), names);
+        // The APK build copies files/assets into the APK assets root, so expose the same
+        // recursive media entries in the editor's asset pickers.
+        try {
+            File assetsDir = new File(WorkspacePathManager.b(safeId), "files/assets");
+            collectAssetNamesRecursive(assetsDir, "", names, kind);
+        } catch (Throwable ignored) {
+        }
         return new ArrayList<>(names);
     }
 
@@ -255,7 +262,7 @@ public final class GameProjectRepository {
         // Fallback to project assets/ directory for Preview <-> APK asset parity
         try {
             File assetsDir = new File(WorkspacePathManager.b(safeId), "files/assets");
-            return findResourceFileInDir(assetsDir, resName);
+            return findAssetFileRecursive(assetsDir, resName, kind);
         } catch (Throwable ignored) {
             return null;
         }
@@ -296,6 +303,83 @@ public final class GameProjectRepository {
                 addNormalizedName(out, file.getName());
             }
         }
+    }
+
+    static void collectAssetNamesRecursive(File dir, String prefix, Set<String> out, AssetKind kind) {
+        if (dir == null || !dir.exists() || !dir.isDirectory() || out == null) {
+            return;
+        }
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return;
+        }
+        for (File file : files) {
+            if (file == null || file.getName().startsWith(".")) {
+                continue;
+            }
+            String relative = prefix + file.getName();
+            if (file.isDirectory()) {
+                collectAssetNamesRecursive(file, relative + "/", out, kind);
+            } else if (isAssetFileForKind(file.getName(), kind)) {
+                addNormalizedName(out, relative);
+            }
+        }
+    }
+
+    static File findAssetFileRecursive(File dir, String resName, AssetKind kind) {
+        if (dir == null || !dir.exists() || !dir.isDirectory() || resName == null) {
+            return null;
+        }
+        String target = resName.trim().replace('\\', '/');
+        if (target.isEmpty()) {
+            return null;
+        }
+        return findAssetFileRecursive(dir, "", target, kind);
+    }
+
+    private static File findAssetFileRecursive(File dir, String prefix, String target, AssetKind kind) {
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return null;
+        }
+        String targetNoExt = stripResourceExtension(target);
+        boolean basenameOnly = !target.contains("/");
+        for (File file : files) {
+            if (file == null || file.getName().startsWith(".")) {
+                continue;
+            }
+            String relative = prefix + file.getName();
+            if (file.isDirectory()) {
+                File found = findAssetFileRecursive(file, relative + "/", target, kind);
+                if (found != null) {
+                    return found;
+                }
+                continue;
+            }
+            if (!isAssetFileForKind(file.getName(), kind)) {
+                continue;
+            }
+            String relativeNoExt = stripResourceExtension(relative);
+            if (relative.equalsIgnoreCase(target) || relativeNoExt.equalsIgnoreCase(target)
+                    || relativeNoExt.equalsIgnoreCase(targetNoExt)) {
+                return file;
+            }
+            if (basenameOnly && stripResourceExtension(file.getName()).equalsIgnoreCase(targetNoExt)) {
+                return file;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isAssetFileForKind(String fileName, AssetKind kind) {
+        String lower = fileName.toLowerCase(Locale.ROOT);
+        return switch (kind) {
+            case IMAGE -> lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg")
+                    || lower.endsWith(".webp") || lower.endsWith(".bmp") || lower.endsWith(".gif");
+            case SOUND -> lower.endsWith(".mp3") || lower.endsWith(".ogg") || lower.endsWith(".wav")
+                    || lower.endsWith(".m4a") || lower.endsWith(".aac");
+            case FONT -> lower.endsWith(".ttf") || lower.endsWith(".otf") || lower.endsWith(".ttc");
+        };
     }
 
     private static File findResourceFileInDir(File dir, String resName) {

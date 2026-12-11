@@ -1294,11 +1294,13 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setView(sv)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
-                    selected.physicsEnabled = swEnabled.isChecked();
                     selected.isStatic = swStatic.isChecked();
                     selected.isSensor = swSensor.isChecked();
                     selected.circleCollider = swCircle.isChecked();
                     selected.oneWay = swOneWay.isChecked();
+                    selected.physicsEnabled = swEnabled.isChecked()
+                            || selected.isStatic || selected.isSensor
+                            || selected.circleCollider || selected.oneWay;
                     selected.destroyOffscreen = swDestroyOff.isChecked();
                     selected.activeOnlyNearCamera = swNearCam.isChecked();
                     selected.gravityScale = parseFloatOr(etGrav.getText().toString(), selected.gravityScale);
@@ -1546,10 +1548,21 @@ public class GamePropertyPanelView extends LinearLayout {
             }
         }
         int currentIdx = 0;
+        String currentTarget = selected.targetScene == null ? "" : selected.targetScene.trim();
         for (int i = 0; i < keys.size(); i++) {
-            if (keys.get(i).equals(selected.targetScene)) {
+            if (keys.get(i).equals(currentTarget)) {
                 currentIdx = i;
                 break;
+            }
+        }
+        // Legacy projects may store the scene display name instead of its ID
+        if (currentIdx == 0 && !currentTarget.isEmpty() && project != null && project.scenes != null) {
+            for (int i = 0; i < project.scenes.size(); i++) {
+                GameScene s = project.scenes.get(i);
+                if (s != null && s.name != null && currentTarget.equalsIgnoreCase(s.name.trim())) {
+                    currentIdx = i + 2;
+                    break;
+                }
             }
         }
         final int[] chosen = new int[]{currentIdx};

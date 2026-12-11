@@ -671,6 +671,27 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void nextTopZIndexIsCappedAtModelLimit() {
+        GameScene scene = new GameScene("scene_1", "Scene 1");
+        GameObjectBean top = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_SPRITE, 0, 0, 1);
+        top.id = "obj_top";
+        top.zIndex = 10000;
+        scene.objects.add(top);
+
+        GameObjectBean hudTop = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_HUD_BUTTON, 0, 0, 1);
+        hudTop.id = "obj_hud_top";
+        hudTop.isHud = true;
+        hudTop.zIndex = 10000;
+        scene.objects.add(hudTop);
+
+        assertEquals(10000, scene.nextTopZIndex(false));
+        assertEquals(10000, scene.nextTopZIndex(true));
+
+        GameObjectBean copy = scene.cloneObjectWithUniqueIdentity(top, 10f, 10f, false);
+        assertEquals(10000, copy.zIndex);
+    }
+
+    @Test
     public void generatedApkMainActivityCompilesCleanlyWithJavac() throws Exception {
         String source = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
         assertTrue(source.contains("spawned.isClone = true;"));
@@ -686,6 +707,8 @@ public class GameProjectAndCatalogTest {
         assertTrue(source.contains("bounded((float) obj.optDouble(\"x\""));
         assertTrue(source.contains("bounded((float) obj.optDouble(\"gravityY\""));
         assertTrue(source.contains("Math.min(8192, obj.optInt(\"virtualWidth\""));
+        assertTrue(source.contains("private void resetInputState()"));
+        assertTrue(source.split("resetInputState\\(\\);", -1).length - 1 >= 2);
 
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
         assertNotNull("JDK JavaCompiler must be available in test environment", compiler);

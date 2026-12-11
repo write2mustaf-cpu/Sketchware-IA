@@ -240,6 +240,14 @@ public class GameScene {
     }
 
     /**
+     * Returns the next free z-index in the requested layer, capped at the model limit so
+     * "bring to front" and new objects cannot exceed {@code GameObjectBean}'s clamp.
+     */
+    public int nextTopZIndex(boolean forHud) {
+        return Math.min(10000, computeTopZIndex(forHud) + 1);
+    }
+
+    /**
      * Ensures {@code candidate} has a unique {@code id} and {@code name} within this scene.
      */
     public void ensureUniqueIdentity(GameObjectBean candidate) {
@@ -281,7 +289,7 @@ public class GameScene {
         copy.y += offsetY;
         boolean forHud = copy.isHud || copy.isHudType();
         if (!GameObjectBean.TYPE_PARALLAX_BG.equals(copy.type)) {
-            copy.zIndex = computeTopZIndex(forHud) + 1;
+            copy.zIndex = nextTopZIndex(forHud);
         }
         // Force a fresh ID/name distinct from existing scene objects and source
         String baseId = copy.id;

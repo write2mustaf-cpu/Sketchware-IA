@@ -476,7 +476,7 @@ public class GameStageEditorView extends View {
                 obj.x = snap(obj.x);
                 obj.y = snap(obj.y);
             }
-            obj.zIndex = scene.computeTopZIndex(objIsHud) + 1;
+            obj.zIndex = scene.nextTopZIndex(objIsHud);
         }
         scene.ensureUniqueIdentity(obj);
         if (objIsHud) {

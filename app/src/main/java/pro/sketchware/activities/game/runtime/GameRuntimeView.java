@@ -200,6 +200,9 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
     public void setPaused(boolean paused) {
         this.paused = paused;
         synchronized (stateLock) {
+            if (paused) {
+                resetInputStateLocked();
+            }
             if (bgmPlayer != null) {
                 try {
                     if (paused && bgmPlayer.isPlaying()) {
@@ -571,17 +574,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     break;
                 }
                 case MotionEvent.ACTION_CANCEL: {
-                    joystickPointerId = -1;
-                    joystickObjectId = "";
-                    dpadPointerId = -1;
-                    dpadObjectId = "";
-                    dpadDirectionKey = "";
-                    joyX = 0f;
-                    joyY = 0f;
-                    worldTouchPointerIds.clear();
-                    isTouchingWorld = false;
-                    pointerButtons.clear();
-                    rebuildPressedButtons();
+                    resetInputStateLocked();
                     break;
                 }
                 default:
@@ -735,6 +728,22 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         if (worldTouchPointerIds.remove(pointerId)) {
             isTouchingWorld = !worldTouchPointerIds.isEmpty();
         }
+    }
+
+    private void resetInputStateLocked() {
+        joystickPointerId = -1;
+        joystickObjectId = "";
+        dpadPointerId = -1;
+        dpadObjectId = "";
+        dpadDirectionKey = "";
+        joyX = 0f;
+        joyY = 0f;
+        worldTouchPointerIds.clear();
+        isTouchingWorld = false;
+        pointerButtons.clear();
+        latchedButtons.clear();
+        justPressedButtons.clear();
+        rebuildPressedButtons();
     }
 
     private void rebuildPressedButtons() {
@@ -950,6 +959,15 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             if (!obj.isHud() && isInCameraViewport(obj, 0f)) {
                 obj.enteredScreen = true;
             }
+            if (!obj.isHud() && b.destroyOffscreen) {
+                if ((obj.enteredScreen && !isInCameraViewport(obj, 96f)) || isFarOutsideWorldAndCamera(obj, 900f)) {
+                    obj.destroyed = true;
+                    continue;
+                }
+            }
+            if (!obj.isHud() && b.activeOnlyNearCamera && !isInCameraViewport(obj, 360f)) {
+                continue;
+            }
             if (GameObjectBean.TYPE_MOVING_PLATFORM.equals(b.type)) {
                 if ((b.moveX != 0f || b.moveY != 0f) && b.speed > 0f && !obj.glideActive) {
                     float endX = obj.startX + b.moveX;
@@ -1028,12 +1046,6 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             } else if (GameObjectBean.TYPE_HUD_DIALOG.equals(b.type)) {
                 if (b.visible && b.text != null && obj.dialogVisibleChars < b.text.length()) {
                     obj.dialogVisibleChars = Math.min(b.text.length(), obj.dialogVisibleChars + 45f * dt);
-                }
-            }
-
-            if (!obj.isHud() && b.destroyOffscreen) {
-                if ((obj.enteredScreen && !isInCameraViewport(obj, 96f)) || isFarOutsideWorldAndCamera(obj, 900f)) {
-                    obj.destroyed = true;
                 }
             }
         }
@@ -2350,22 +2362,24 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                         for (RuntimeObject o : objects) {
                             if (o.isHud() == selfIsHud && o.bean.zIndex > maxZ) maxZ = o.bean.zIndex;
                         }
-                        self.bean.zIndex = maxZ + 1;
+                        self.bean.zIndex = Math.min(10000, maxZ + 1);
                     } else if ("back".equalsIgnoreCase(layer)) {
                         int minZ = self.bean.zIndex;
                         for (RuntimeObject o : objects) {
                             if (o.isHud() == selfIsHud && o.bean.zIndex < minZ) minZ = o.bean.zIndex;
                         }
-                        self.bean.zIndex = minZ - 1;
+                        self.bean.zIndex = Math.max(-10000, minZ - 1);
                     } else {
-                        self.bean.zIndex = Math.round(evalSlotFloat(block, 0, "0", fiber));
+                        self.bean.zIndex = Math.max(-10000, Math.min(10000,
+                                Math.round(evalSlotFloat(block, 0, "0", fiber))));
                     }
                 }
                 return false;
             }
             case "changeZIndex": {
                 if (self != null) {
-                    self.bean.zIndex += Math.round(evalSlotFloat(block, 0, "1", fiber));
+                    int delta = Math.round(evalSlotFloat(block, 0, "1", fiber));
+                    self.bean.zIndex = Math.max(-10000, Math.min(10000, self.bean.zIndex + delta));
                 }
                 return false;
             }

@@ -239,7 +239,7 @@ public class GameObjectsTabView extends FrameLayout {
                     }
                     if (!GameObjectBean.TYPE_PARALLAX_BG.equals(chosenType)) {
                         boolean isHud = created.isHud || created.isHudType();
-                        created.zIndex = scene.computeTopZIndex(isHud) + 1;
+                        created.zIndex = scene.nextTopZIndex(isHud);
                     }
                     scene.ensureUniqueIdentity(created);
                     scene.objects.add(created);

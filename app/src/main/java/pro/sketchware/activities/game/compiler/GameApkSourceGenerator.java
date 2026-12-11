@@ -895,6 +895,9 @@ public class MainActivity extends Activity {
         void setPaused(boolean paused) {
             this.paused = paused;
             synchronized (stateLock) {
+                if (paused) {
+                    resetInputState();
+                }
                 if (bgmPlayer != null) {
                     try {
                         if (paused && bgmPlayer.isPlaying()) {
@@ -1175,17 +1178,7 @@ public class MainActivity extends Activity {
                         break;
                     }
                     case MotionEvent.ACTION_CANCEL: {
-                        joystickPointerId = -1;
-                        joystickObjectId = "";
-                        dpadPointerId = -1;
-                        dpadObjectId = "";
-                        dpadDirectionKey = "";
-                        joyX = 0f;
-                        joyY = 0f;
-                        worldTouchPointerIds.clear();
-                        isTouchingWorld = false;
-                        pointerButtons.clear();
-                        rebuildPressedButtons();
+                        resetInputState();
                         break;
                     }
                     default:
@@ -1324,6 +1317,22 @@ public class MainActivity extends Activity {
             if (worldTouchPointerIds.remove(pointerId)) {
                 isTouchingWorld = !worldTouchPointerIds.isEmpty();
             }
+        }
+
+        private void resetInputState() {
+            joystickPointerId = -1;
+            joystickObjectId = "";
+            dpadPointerId = -1;
+            dpadObjectId = "";
+            dpadDirectionKey = "";
+            joyX = 0f;
+            joyY = 0f;
+            worldTouchPointerIds.clear();
+            isTouchingWorld = false;
+            pointerButtons.clear();
+            latchedButtons.clear();
+            justPressedButtons.clear();
+            rebuildPressedButtons();
         }
 
         private void rebuildPressedButtons() {
@@ -2779,28 +2788,30 @@ public class MainActivity extends Activity {
                         for (RuntimeEntity o : objects) {
                             if (o.isHud() == selfIsHud && o.bean.zIndex > maxZ) maxZ = o.bean.zIndex;
                         }
-                        self.bean.zIndex = maxZ + 1;
+                        self.bean.zIndex = Math.min(10000, maxZ + 1);
                     } else if ("back".equals(arg) || "tras".equals(arg)) {
                         int minZ = self.bean.zIndex;
                         for (RuntimeEntity o : objects) {
                             if (o.isHud() == selfIsHud && o.bean.zIndex < minZ) minZ = o.bean.zIndex;
                         }
-                        self.bean.zIndex = minZ - 1;
+                        self.bean.zIndex = Math.max(-10000, minZ - 1);
                     } else {
-                        self.bean.zIndex = Math.round(evalSlotFloat(block, 0, self.bean.zIndex, fiber));
+                        self.bean.zIndex = Math.max(-10000, Math.min(10000,
+                                Math.round(evalSlotFloat(block, 0, self.bean.zIndex, fiber))));
                     }
                 }
                 return false;
             } else if ("changeZIndex".equals(op)) {
                 if (self != null) {
+                    int delta;
                     if (hasSlot(block, 1)) {
                         String dir = evalSlotText(block, 0, "forward", fiber).toLowerCase(Locale.ROOT);
-                        int delta = Math.round(evalSlotFloat(block, 1, 1f, fiber));
+                        delta = Math.round(evalSlotFloat(block, 1, 1f, fiber));
                         if (dir.contains("back") || dir.contains("tras")) delta = -delta;
-                        self.bean.zIndex += delta;
                     } else {
-                        self.bean.zIndex += Math.round(evalSlotFloat(block, 0, 1f, fiber));
+                        delta = Math.round(evalSlotFloat(block, 0, 1f, fiber));
                     }
+                    self.bean.zIndex = Math.max(-10000, Math.min(10000, self.bean.zIndex + delta));
                 }
                 return false;
             } else if ("setAlpha".equals(op)) {

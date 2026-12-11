@@ -369,14 +369,23 @@ public class GameProjectAndCatalogTest {
         project.prefabScripts.add(prefabScript);
 
         GameObjectBean spawned = scene1.cloneObjectWithUniqueIdentity(prefab, 40f, 40f, true);
+        spawned.prefabName = prefab.name;
         scene1.objects.add(spawned);
         assertEquals("prefab_slime", spawned.prefabId);
         assertNotEquals(prefab.id, spawned.id);
+        GameScriptNode legacySceneCopy = new GameScriptNode();
+        legacySceneCopy.targetObjectId = prefab.id;
+        scene1.scripts.add(legacySceneCopy);
 
         assertTrue(project.removePrefab(prefab.id));
         assertTrue(project.prefabs.isEmpty());
         assertTrue(project.prefabScripts.isEmpty());
+        for (GameScriptNode remaining : scene1.scripts) {
+            assertNotEquals("Legacy prefab script copies must not survive prefab deletion",
+                    prefab.id, remaining.targetObjectId);
+        }
         assertEquals("Deleting a prefab must detach placed instances", "", spawned.prefabId);
+        assertEquals("Deleting a prefab must clear stale instance labels", "", spawned.prefabName);
 
         // Replacing a prefab by name keeps instance links when detachInstances is false
         GameObjectBean replacement = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_SPRITE, 0, 0, 2);
@@ -674,6 +683,9 @@ public class GameProjectAndCatalogTest {
         assertTrue(source.contains("isKnownBuiltInIdentifier"));
         assertTrue(source.contains("worldTouchPointerIds"));
         assertFalse(source.contains("worldTouchPointerId ="));
+        assertTrue(source.contains("bounded((float) obj.optDouble(\"x\""));
+        assertTrue(source.contains("bounded((float) obj.optDouble(\"gravityY\""));
+        assertTrue(source.contains("Math.min(8192, obj.optInt(\"virtualWidth\""));
 
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
         assertNotNull("JDK JavaCompiler must be available in test environment", compiler);

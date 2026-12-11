@@ -219,9 +219,13 @@ public class GameProject {
             return false;
         }
         boolean removed = false;
+        String prefabName = "";
         for (int i = prefabs.size() - 1; i >= 0; i--) {
             GameObjectBean p = prefabs.get(i);
             if (p != null && prefabId.equals(p.id)) {
+                if (p.name != null) {
+                    prefabName = p.name;
+                }
                 prefabs.remove(i);
                 removed = true;
             }
@@ -236,12 +240,23 @@ public class GameProject {
         }
         if (detachInstances && scenes != null) {
             for (GameScene scene : scenes) {
-                if (scene == null || scene.objects == null) {
+                if (scene == null) {
+                    continue;
+                }
+                // Older editor builds copied prefab scripts into scene.scripts; drop those
+                // stale copies together with the template they belonged to.
+                if (scene.scripts != null) {
+                    scene.scripts.removeIf(s -> s != null && prefabId.equals(s.targetObjectId));
+                }
+                if (scene.objects == null) {
                     continue;
                 }
                 for (GameObjectBean obj : scene.objects) {
                     if (obj != null && prefabId.equals(obj.prefabId)) {
                         obj.prefabId = "";
+                        if (!prefabName.isEmpty() && prefabName.equals(obj.prefabName)) {
+                            obj.prefabName = "";
+                        }
                     }
                 }
             }

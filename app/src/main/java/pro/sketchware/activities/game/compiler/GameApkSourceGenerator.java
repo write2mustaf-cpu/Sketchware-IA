@@ -524,6 +524,14 @@ public class MainActivity extends Activity {
                     || "hud_toggle".equals(type);
         }
 
+        static float finite(float value, float fallback) {
+            return (Float.isNaN(value) || Float.isInfinite(value)) ? fallback : value;
+        }
+
+        static float bounded(float value, float fallback, float min, float max) {
+            return Math.max(min, Math.min(max, finite(value, fallback)));
+        }
+
         static ObjectData fromJson(JSONObject obj) {
             ObjectData d = new ObjectData();
             if (obj == null) return d;
@@ -531,14 +539,14 @@ public class MainActivity extends Activity {
             d.name = obj.optString("name", "Object");
             d.type = obj.optString("type", "sprite");
             d.isHud = obj.optBoolean("isHud", false) || d.isHudType();
-            d.x = (float) obj.optDouble("x", 100.0);
-            d.y = (float) obj.optDouble("y", 100.0);
-            d.width = (float) obj.optDouble("width", 96.0);
-            d.height = (float) obj.optDouble("height", 96.0);
-            d.rotation = (float) obj.optDouble("rotation", 0.0);
-            d.scaleX = (float) obj.optDouble("scaleX", 1.0);
-            d.scaleY = (float) obj.optDouble("scaleY", 1.0);
-            d.alpha = (float) obj.optDouble("alpha", 1.0);
+            d.x = bounded((float) obj.optDouble("x", 100.0), 100f, -1000000f, 1000000f);
+            d.y = bounded((float) obj.optDouble("y", 100.0), 100f, -1000000f, 1000000f);
+            d.width = bounded((float) obj.optDouble("width", 96.0), 96f, 1f, 100000f);
+            d.height = bounded((float) obj.optDouble("height", 96.0), 96f, 1f, 100000f);
+            d.rotation = finite((float) obj.optDouble("rotation", 0.0), 0f);
+            d.scaleX = bounded((float) obj.optDouble("scaleX", 1.0), 1f, -100f, 100f);
+            d.scaleY = bounded((float) obj.optDouble("scaleY", 1.0), 1f, -100f, 100f);
+            d.alpha = bounded((float) obj.optDouble("alpha", 1.0), 1f, 0f, 1f);
             d.zIndex = Math.max(-10000, Math.min(10000, obj.optInt("zIndex", 0)));
             d.color = obj.optInt("color", 0xFF4CAF50);
             d.spriteResName = obj.optString("spriteResName", "");
@@ -552,23 +560,23 @@ public class MainActivity extends Activity {
             d.isSensor = obj.optBoolean("isSensor", false);
             d.circleCollider = obj.optBoolean("circleCollider", "physics_circle".equals(d.type));
             d.oneWay = obj.optBoolean("oneWay", "oneway_platform".equals(d.type));
-            d.gravityScale = (float) obj.optDouble("gravityScale", 1.0);
-            d.bounce = (float) obj.optDouble("bounce", 0.0);
-            d.friction = (float) obj.optDouble("friction", 0.2);
-            d.velocityX = (float) obj.optDouble("velocityX", 0.0);
-            d.velocityY = (float) obj.optDouble("velocityY", 0.0);
-            d.speed = (float) obj.optDouble("speed", 120.0);
-            d.moveX = (float) obj.optDouble("moveX", 0.0);
-            d.moveY = (float) obj.optDouble("moveY", 0.0);
-            d.parallaxX = (float) obj.optDouble("parallaxX", 1.0);
-            d.parallaxY = (float) obj.optDouble("parallaxY", 1.0);
-            d.damage = (float) obj.optDouble("damage", 1.0);
-            d.cooldownSec = (float) obj.optDouble("cooldownSec", 1.5);
+            d.gravityScale = bounded((float) obj.optDouble("gravityScale", 1.0), 1f, -10f, 10f);
+            d.bounce = bounded((float) obj.optDouble("bounce", 0.0), 0f, 0f, 1.5f);
+            d.friction = bounded((float) obj.optDouble("friction", 0.2), 0.2f, 0f, 1f);
+            d.velocityX = finite((float) obj.optDouble("velocityX", 0.0), 0f);
+            d.velocityY = finite((float) obj.optDouble("velocityY", 0.0), 0f);
+            d.speed = finite((float) obj.optDouble("speed", 120.0), 120f);
+            d.moveX = finite((float) obj.optDouble("moveX", 0.0), 0f);
+            d.moveY = finite((float) obj.optDouble("moveY", 0.0), 0f);
+            d.parallaxX = bounded((float) obj.optDouble("parallaxX", 1.0), 1f, 0f, 3f);
+            d.parallaxY = bounded((float) obj.optDouble("parallaxY", 1.0), 1f, 0f, 3f);
+            d.damage = finite((float) obj.optDouble("damage", 1.0), 1f);
+            d.cooldownSec = finite((float) obj.optDouble("cooldownSec", 1.5), 1.5f);
             d.prefabName = obj.optString("prefabName", "");
             d.prefabId = obj.optString("prefabId", "");
             d.targetScene = obj.optString("targetScene", "__next__");
             d.spriteFrames = obj.optString("spriteFrames", "");
-            d.animFps = (float) obj.optDouble("animFps", 8.0);
+            d.animFps = bounded((float) obj.optDouble("animFps", 8.0), 8f, 0.5f, 120f);
             d.destroyOffscreen = obj.optBoolean("destroyOffscreen", false);
             d.activeOnlyNearCamera = obj.optBoolean("activeOnlyNearCamera", false);
             d.toggled = obj.optBoolean("toggled", false);
@@ -634,11 +642,11 @@ public class MainActivity extends Activity {
             sc.backgroundColor = obj.optInt("backgroundColor", 0xFF141A24);
             sc.backgroundSprite = obj.optString("backgroundSprite", "");
             sc.bgmSound = obj.optString("bgmSound", "");
-            sc.gravityY = (float) obj.optDouble("gravityY", 980.0);
-            sc.worldWidth = (float) obj.optDouble("worldWidth", 0.0);
-            sc.worldHeight = (float) obj.optDouble("worldHeight", 0.0);
+            sc.gravityY = ObjectData.bounded((float) obj.optDouble("gravityY", 980.0), 980f, -10000f, 10000f);
+            sc.worldWidth = ObjectData.bounded((float) obj.optDouble("worldWidth", 0.0), 0f, 0f, 20000f);
+            sc.worldHeight = ObjectData.bounded((float) obj.optDouble("worldHeight", 0.0), 0f, 0f, 20000f);
             sc.worldBoundsMode = obj.optString("worldBoundsMode", "free");
-            sc.ambientDarkness = (float) obj.optDouble("ambientDarkness", 0.0);
+            sc.ambientDarkness = ObjectData.bounded((float) obj.optDouble("ambientDarkness", 0.0), 0f, 0f, 0.95f);
             JSONArray objs = obj.optJSONArray("objects");
             if (objs != null) {
                 for (int i = 0; i < objs.length(); i++) {
@@ -680,9 +688,9 @@ public class MainActivity extends Activity {
                 JSONObject obj = new JSONObject(json);
                 GameProjectData p = new GameProjectData();
                 p.landscape = obj.optBoolean("landscape", true);
-                p.virtualWidth = Math.max(1, obj.optInt("virtualWidth", p.landscape ? 1280 : 720));
-                p.virtualHeight = Math.max(1, obj.optInt("virtualHeight", p.landscape ? 720 : 1280));
-                p.targetFps = Math.max(15, obj.optInt("targetFps", 60));
+                p.virtualWidth = Math.max(240, Math.min(8192, obj.optInt("virtualWidth", p.landscape ? 1280 : 720)));
+                p.virtualHeight = Math.max(240, Math.min(8192, obj.optInt("virtualHeight", p.landscape ? 720 : 1280)));
+                p.targetFps = Math.max(15, Math.min(120, obj.optInt("targetFps", 60)));
                 p.showDebugHitboxes = obj.optBoolean("showDebugHitboxes", false);
                 p.startSceneId = obj.optString("startSceneId", "scene_1");
 

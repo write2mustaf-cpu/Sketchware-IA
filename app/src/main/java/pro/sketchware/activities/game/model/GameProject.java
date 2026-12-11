@@ -134,10 +134,52 @@ public class GameProject {
             for (GameScene s : scenes) {
                 if (s != null) {
                     resetDeletedSceneTargets(s.objects, idTrim, nameTrim);
+                    resetDeletedSceneRefsInScripts(s.scripts, idTrim, nameTrim);
                 }
             }
         }
         resetDeletedSceneTargets(prefabs, idTrim, nameTrim);
+        resetDeletedSceneRefsInScripts(prefabScripts, idTrim, nameTrim);
+    }
+
+    private static void resetDeletedSceneRefsInScripts(List<GameScriptNode> scripts, String deletedId, String deletedName) {
+        if (scripts == null) {
+            return;
+        }
+        for (GameScriptNode node : scripts) {
+            if (node == null) {
+                continue;
+            }
+            resetDeletedSceneRefsInBlocks(node.blocks, deletedId, deletedName);
+            if (node.floatingStacks != null) {
+                for (ArrayList<GameBlockItem> stack : node.floatingStacks) {
+                    resetDeletedSceneRefsInBlocks(stack, deletedId, deletedName);
+                }
+            }
+        }
+    }
+
+    private static void resetDeletedSceneRefsInBlocks(List<GameBlockItem> blocks, String deletedId, String deletedName) {
+        if (blocks == null) {
+            return;
+        }
+        for (GameBlockItem b : blocks) {
+            if (b == null) {
+                continue;
+            }
+            if (("loadScene".equals(b.opCode) || "loadSceneWithTransition".equals(b.opCode))
+                    && b.parameters != null && !b.parameters.isEmpty()) {
+                String ref = b.parameters.get(0);
+                String trimmed = ref == null ? "" : ref.trim();
+                if ((!deletedId.isEmpty() && deletedId.equalsIgnoreCase(trimmed))
+                        || (!deletedName.isEmpty() && deletedName.equalsIgnoreCase(trimmed))) {
+                    b.parameters.set(0, "__next__");
+                }
+            }
+            resetDeletedSceneRefsInBlocks(b.paramBlocks, deletedId, deletedName);
+            resetDeletedSceneRefsInBlocks(b.subStack1, deletedId, deletedName);
+            resetDeletedSceneRefsInBlocks(b.subStack2, deletedId, deletedName);
+        }
     }
 
     private static void resetDeletedSceneTargets(List<GameObjectBean> objs, String deletedId, String deletedName) {

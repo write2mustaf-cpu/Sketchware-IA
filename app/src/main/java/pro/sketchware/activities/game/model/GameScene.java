@@ -232,7 +232,8 @@ public class GameScene {
         String baseId = copy.id;
         int idIdx = 1;
         String candId = baseId + "_" + idIdx;
-        while (hasObjectWithId(candId, null) || candId.equals(source.id)) {
+        while (hasObjectWithId(candId, null) || !isObjectNameAvailable(candId, null)
+                || candId.equals(source.id)) {
             idIdx++;
             candId = baseId + "_" + idIdx;
         }
@@ -291,7 +292,11 @@ public class GameScene {
             return false;
         }
         for (GameObjectBean o : objects) {
-            if (o != null && o != ignore && o.name != null && name.equalsIgnoreCase(o.name)) {
+            if (o == null || o == ignore) {
+                continue;
+            }
+            if ((o.name != null && name.equalsIgnoreCase(o.name))
+                    || (o.id != null && name.equalsIgnoreCase(o.id))) {
                 return true;
             }
         }

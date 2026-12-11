@@ -114,6 +114,24 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void clonedObjectDoesNotShadowExistingIdsOrNames() {
+        GameScene scene = new GameScene("scene_1", "Scene 1");
+        GameObjectBean source = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_SPRITE, 0, 0, 1);
+        source.id = "obj_a";
+        source.name = "Hero";
+        GameObjectBean other = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_SPRITE, 50, 0, 2);
+        other.id = "hero_1";
+        other.name = "Enemy";
+        scene.objects.add(source);
+        scene.objects.add(other);
+
+        GameObjectBean clone = scene.cloneObjectWithUniqueIdentity(source, 10f, 10f, false);
+        assertNotEquals("hero_1", clone.name.toLowerCase(java.util.Locale.ROOT));
+        assertTrue(scene.isObjectNameAvailable(clone.name, clone.id));
+        assertNotEquals(other.id, clone.id);
+    }
+
+    @Test
     public void sceneNamesCannotShadowSceneIds() {
         GameProject project = new GameProject();
         project.scenes = new ArrayList<>();
@@ -362,10 +380,23 @@ public class GameProjectAndCatalogTest {
         GameObjectBean goal = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_GOAL, 0, 0, 1);
         goal.targetScene = "Level 2";
         scene1.objects.add(goal);
+
+        GameScriptNode sceneLoadScript = new GameScriptNode();
+        GameBlockItem byName = new GameBlockItem(null, "loadScene", "go to scene %m.scene", " ", 0, "Level 2");
+        GameBlockItem byId = new GameBlockItem(null, "loadSceneWithTransition", "go to scene %m.scene", " ", 0, "scene_2");
+        GameBlockItem nested = new GameBlockItem(null, "loadScene", "go to scene %m.scene", " ", 0, "Level 2");
+        byId.subStack1.add(nested);
+        sceneLoadScript.blocks.add(byName);
+        sceneLoadScript.blocks.add(byId);
+        scene1.scripts.add(sceneLoadScript);
+
         project.scenes.remove(scene2);
         project.cleanupDeletedSceneReferences(scene2.id, scene2.name);
         assertEquals("scene_1", project.startSceneId);
         assertEquals("__next__", goal.targetScene);
+        assertEquals("__next__", byName.parameters.get(0));
+        assertEquals("__next__", byId.parameters.get(0));
+        assertEquals("__next__", nested.parameters.get(0));
 
         // Physics capability filtering for Inspector UX
         assertTrue(GamePropertyPanelView.supportsPhysics(

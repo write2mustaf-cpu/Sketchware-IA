@@ -8,7 +8,6 @@ import java.util.regex.Pattern;
 import pro.sketchware.activities.game.model.GameProject;
 import pro.sketchware.activities.game.model.GameProjectRepository;
 import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileUtil;
 import pro.sketchware.workspace.ProjectWorkspaceManager;
 
 /**
@@ -44,7 +43,7 @@ public final class GameApkSourceGenerator {
             if (userAssetsDir.exists() && userAssetsDir.isDirectory()) {
                 File[] children = userAssetsDir.listFiles();
                 if (children != null && children.length > 0) {
-                    FileUtil.copyDirectory(userAssetsDir, new File(workspace.assetsPath));
+                    GameProjectRepository.copyAssetsSafely(userAssetsDir, new File(workspace.assetsPath));
                 }
             }
         } catch (Throwable ignored) {
@@ -1217,8 +1216,9 @@ public class MainActivity extends Activity {
                         return;
                     }
                 } else if ("hud_dialog".equals(hud.bean.type)) {
-                    if (vx >= hud.bean.x && vx <= hud.bean.x + hud.bean.width
-                            && vy >= hud.bean.y && vy <= hud.bean.y + hud.bean.height) {
+                    float pad = 10f;
+                    if (vx >= hud.bean.x - pad && vx <= hud.bean.x + hud.bean.width + pad
+                            && vy >= hud.bean.y - pad && vy <= hud.bean.y + hud.bean.height + pad) {
                         int totalLen = hud.bean.text != null ? hud.bean.text.length() : 0;
                         if (hud.dialogVisibleChars < totalLen) {
                             hud.dialogVisibleChars = totalLen;

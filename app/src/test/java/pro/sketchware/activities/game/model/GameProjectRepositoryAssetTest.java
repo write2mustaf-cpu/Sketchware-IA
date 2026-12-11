@@ -1,6 +1,7 @@
 package pro.sketchware.activities.game.model;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -119,20 +120,25 @@ public class GameProjectRepositoryAssetTest {
     }
 
     @Test
-    public void boundsAssetTraversalDepth() throws Exception {
-        File assets = temporaryFolder.newFolder("assets");
-        File current = assets;
-        for (int i = 0; i < 70; i++) {
-            current = new File(current, "d" + i);
-            assertTrue(current.mkdirs());
-        }
-        Files.write(new File(current, "deep.png").toPath(), new byte[]{1});
+    public void copiesAssetsWithoutFollowingSymlinksOrEscapingDestination() throws Exception {
+        File source = temporaryFolder.newFolder("user_assets");
+        File dest = temporaryFolder.newFolder("workspace_assets");
+        File outside = temporaryFolder.newFolder("outside");
+        File secret = new File(outside, "secret.png");
+        Files.write(secret.toPath(), new byte[]{1});
+        Files.write(new File(source, "hero.png").toPath(), new byte[]{2});
+        Files.createSymbolicLink(new File(source, "linked.png").toPath(), secret.toPath());
 
-        Set<String> images = new LinkedHashSet<>();
-        GameProjectRepository.collectAssetNamesRecursive(
-                assets, "", images, GameProjectRepository.AssetKind.IMAGE);
-        assertTrue(images.isEmpty());
-        assertNull(GameProjectRepository.findAssetFileRecursive(
-                assets, "deep", GameProjectRepository.AssetKind.IMAGE));
+        File sourceLinkedDir = new File(source, "linked_dir");
+        assertTrue(sourceLinkedDir.mkdirs());
+        Files.write(new File(sourceLinkedDir, "pwn.png").toPath(), new byte[]{3});
+        File destLinkedDir = new File(dest, "linked_dir");
+        Files.createSymbolicLink(destLinkedDir.toPath(), outside.toPath());
+
+        assertTrue(GameProjectRepository.copyAssetsSafely(source, dest));
+        assertTrue(new File(dest, "hero.png").isFile());
+        assertFalse(new File(dest, "linked.png").exists());
+        assertFalse(new File(outside, "pwn.png").exists());
+        assertFalse(GameProjectRepository.copyAssetsSafely(new File(outside, "missing"), dest));
     }
 }

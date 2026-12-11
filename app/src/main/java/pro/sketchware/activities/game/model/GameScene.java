@@ -15,6 +15,8 @@ public class GameScene {
     public static final String WORLD_BOUNDS_SOLID = "solid";
     public static final String WORLD_BOUNDS_RESPAWN_BOTTOM = "respawn_bottom";
     public static final String WORLD_BOUNDS_RESTART_BOTTOM = "restart_bottom";
+    private static final int MAX_WORLD_SIZE = 20000;
+    private static final float MAX_GRAVITY = 10000f;
 
     public String id;
     public String name;
@@ -56,6 +58,17 @@ public class GameScene {
             worldBoundsMode = WORLD_BOUNDS_FREE;
         }
         gravityY = finite(gravityY, 980f);
+        gravityY = Math.max(-MAX_GRAVITY, Math.min(MAX_GRAVITY, gravityY));
+        if (worldWidth < 0) {
+            worldWidth = 0;
+        } else if (worldWidth > MAX_WORLD_SIZE) {
+            worldWidth = MAX_WORLD_SIZE;
+        }
+        if (worldHeight < 0) {
+            worldHeight = 0;
+        } else if (worldHeight > MAX_WORLD_SIZE) {
+            worldHeight = MAX_WORLD_SIZE;
+        }
         ambientDarkness = finite(ambientDarkness, 0f);
         if (ambientDarkness < 0f) {
             ambientDarkness = 0f;

@@ -12,6 +12,10 @@ import java.util.Set;
  */
 public class GameProject {
     public static final int CURRENT_SCHEMA_VERSION = 1;
+    private static final int MIN_VIEWPORT_SIZE = 240;
+    private static final int MAX_VIEWPORT_SIZE = 8192;
+    private static final int MIN_TARGET_FPS = 15;
+    private static final int MAX_TARGET_FPS = 120;
 
     public int schemaVersion = CURRENT_SCHEMA_VERSION;
     public String scId;
@@ -45,6 +49,9 @@ public class GameProject {
         if (targetFps <= 0) {
             targetFps = 60;
         }
+        virtualWidth = clampInt(virtualWidth, MIN_VIEWPORT_SIZE, MAX_VIEWPORT_SIZE);
+        virtualHeight = clampInt(virtualHeight, MIN_VIEWPORT_SIZE, MAX_VIEWPORT_SIZE);
+        targetFps = clampInt(targetFps, MIN_TARGET_FPS, MAX_TARGET_FPS);
         if (scenes == null) {
             scenes = new ArrayList<>();
         }
@@ -464,6 +471,10 @@ public class GameProject {
             updateSceneRefsInBlocks(b.subStack1, oldName, newName);
             updateSceneRefsInBlocks(b.subStack2, oldName, newName);
         }
+    }
+
+    private static int clampInt(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
     }
 
     /**

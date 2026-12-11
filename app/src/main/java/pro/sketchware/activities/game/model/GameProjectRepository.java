@@ -9,6 +9,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -521,6 +522,73 @@ public final class GameProjectRepository {
 
     public static String readUtf8File(File file) throws IOException {
         return new String(readBytes(file), StandardCharsets.UTF_8);
+    }
+
+    /**
+     * Copies user assets into the build workspace without following symlinks or escaping
+     * either root. Returns {@code false} when the source is not a usable directory.
+     */
+    public static boolean copyAssetsSafely(File sourceDir, File destDir) {
+        if (sourceDir == null || destDir == null || !sourceDir.isDirectory()
+                || Files.isSymbolicLink(sourceDir.toPath())) {
+            return false;
+        }
+        try {
+            if (!destDir.exists() && !destDir.mkdirs()) {
+                return false;
+            }
+            String sourceRoot = sourceDir.getCanonicalPath();
+            String destRoot = destDir.getCanonicalPath();
+            copyAssetsRecursive(sourceDir, destDir, sourceRoot, destRoot, 0);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static void copyAssetsRecursive(File source, File dest, String sourceRoot,
+                                            String destRoot, int depth) throws IOException {
+        if (depth > MAX_ASSET_DEPTH || Files.isSymbolicLink(source.toPath())) {
+            return;
+        }
+        String canonicalSource = source.getCanonicalPath();
+        if (!canonicalSource.equals(sourceRoot)
+                && !canonicalSource.startsWith(sourceRoot + File.separator)) {
+            return;
+        }
+        if (source.isDirectory()) {
+            if (!isInsideDirectory(destRoot, dest) && !destRoot.equals(dest.getCanonicalPath())) {
+                return;
+            }
+            if (!dest.exists() && !dest.mkdirs()) {
+                return;
+            }
+            File[] children = source.listFiles();
+            if (children == null) {
+                return;
+            }
+            for (File child : children) {
+                copyAssetsRecursive(child, new File(dest, child.getName()),
+                        sourceRoot, destRoot, depth + 1);
+            }
+            return;
+        }
+        if (!source.isFile() || !isInsideDirectory(destRoot, dest)) {
+            return;
+        }
+        File parent = dest.getParentFile();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+            return;
+        }
+        try (FileInputStream in = new FileInputStream(source);
+             FileOutputStream out = new FileOutputStream(dest, false)) {
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+            }
+            out.flush();
+        }
     }
 
     public static boolean writeUtf8FileAtomic(File file, String content, boolean keepBackup) {

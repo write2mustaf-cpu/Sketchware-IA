@@ -1031,10 +1031,10 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
-                    selected.x = parseFloatOr(etX.getText().toString(), selected.x);
-                    selected.y = parseFloatOr(etY.getText().toString(), selected.y);
-                    selected.width = Math.max(16f, parseFloatOr(etW.getText().toString(), selected.width));
-                    selected.height = Math.max(16f, parseFloatOr(etH.getText().toString(), selected.height));
+                    selected.x = clamp(parseFloatOr(etX.getText().toString(), selected.x), -1_000_000f, 1_000_000f);
+                    selected.y = clamp(parseFloatOr(etY.getText().toString(), selected.y), -1_000_000f, 1_000_000f);
+                    selected.width = clamp(Math.max(16f, parseFloatOr(etW.getText().toString(), selected.width)), 16f, 100_000f);
+                    selected.height = clamp(Math.max(16f, parseFloatOr(etH.getText().toString(), selected.height)), 16f, 100_000f);
                     notifySceneChanged(false);
                 })
                 .setNeutralButton(R.string.ui_center, (d, w) -> {
@@ -1102,9 +1102,9 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
                     pushUndo();
-                    selected.rotation = parseFloatOr(etRot.getText().toString(), selected.rotation);
-                    selected.scaleX = parseFloatOr(etScaleX.getText().toString(), 1f);
-                    selected.scaleY = parseFloatOr(etScaleY.getText().toString(), 1f);
+                    selected.rotation = clamp(parseFloatOr(etRot.getText().toString(), selected.rotation), -36000f, 36000f);
+                    selected.scaleX = clamp(parseFloatOr(etScaleX.getText().toString(), 1f), -100f, 100f);
+                    selected.scaleY = clamp(parseFloatOr(etScaleY.getText().toString(), 1f), -100f, 100f);
                     selected.alpha = Math.max(0.05f, Math.min(1f, parseFloatOr(etAlpha.getText().toString(), 1f)));
                     notifySceneChanged(false);
                 })
@@ -1131,11 +1131,18 @@ public class GamePropertyPanelView extends LinearLayout {
                 .setTitle(Helper.getResString(R.string.ui_layer_order_z_index))
                 .setView(box)
                 .setPositiveButton(R.string.common_word_apply, (d, w) -> {
-                    pushUndo();
+                    int parsed;
                     try {
-                        selected.zIndex = Integer.parseInt(etZ.getText().toString().trim());
+                        parsed = Integer.parseInt(etZ.getText().toString().trim());
                     } catch (NumberFormatException ignored) {
+                        return;
                     }
+                    int clamped = (int) clamp(parsed, -10000f, 10000f);
+                    if (clamped == selected.zIndex) {
+                        return;
+                    }
+                    pushUndo();
+                    selected.zIndex = clamped;
                     notifySceneChanged(false);
                 })
                 .setNeutralButton(R.string.ui_bring_to_front, (d, w) -> {

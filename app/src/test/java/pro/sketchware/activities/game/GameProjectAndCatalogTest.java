@@ -615,6 +615,47 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void extremeProjectAndSceneValuesAreClamped() {
+        GameProject project = new GameProject();
+        project.virtualWidth = Integer.MAX_VALUE;
+        project.virtualHeight = 10;
+        project.targetFps = 100000;
+        project.ensureInitialized("601");
+        assertEquals(8192, project.virtualWidth);
+        assertEquals(240, project.virtualHeight);
+        assertEquals(120, project.targetFps);
+
+        GameScene scene = new GameScene("scene_1", "Scene 1");
+        scene.worldWidth = Integer.MAX_VALUE;
+        scene.worldHeight = -5;
+        scene.gravityY = 1e30f;
+        scene.ensureInitialized();
+        assertEquals(20000, scene.worldWidth);
+        assertEquals(0, scene.worldHeight);
+        assertEquals(10000f, scene.gravityY, 0f);
+    }
+
+    @Test
+    public void extremeObjectValuesAreClamped() {
+        GameObjectBean object = new GameObjectBean();
+        object.x = 1e30f;
+        object.y = -1e30f;
+        object.width = -5f;
+        object.height = 1e9f;
+        object.scaleX = 1e9f;
+        object.gravityScale = -1e9f;
+        object.animFps = 1e9f;
+        object.ensureInitialized();
+        assertEquals(1_000_000f, object.x, 0f);
+        assertEquals(-1_000_000f, object.y, 0f);
+        assertEquals(1f, object.width, 0f);
+        assertEquals(100_000f, object.height, 0f);
+        assertEquals(100f, object.scaleX, 0f);
+        assertEquals(-10f, object.gravityScale, 0f);
+        assertEquals(120f, object.animFps, 0f);
+    }
+
+    @Test
     public void generatedApkMainActivityCompilesCleanlyWithJavac() throws Exception {
         String source = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
         assertTrue(source.contains("spawned.isClone = true;"));

@@ -10,6 +10,13 @@ import java.util.UUID;
  * Represents a 2D game entity or HUD widget inside a {@link GameScene}.
  */
 public class GameObjectBean {
+    private static final float MAX_POSITION = 1_000_000f;
+    private static final float MAX_DIMENSION = 100_000f;
+    private static final float MIN_DIMENSION = 1f;
+    private static final float MAX_SCALE = 100f;
+    private static final float MAX_GRAVITY_SCALE = 10f;
+    private static final float MIN_ANIM_FPS = 0.5f;
+    private static final float MAX_ANIM_FPS = 120f;
     public static final String TYPE_SPRITE = "sprite";
     public static final String TYPE_ANIMATED_SPRITE = "animated_sprite";
     public static final String TYPE_PARALLAX_BG = "parallax_bg";
@@ -131,11 +138,15 @@ public class GameObjectBean {
         y = finite(y, 100f);
         width = finite(width, 96f);
         height = finite(height, 96f);
+        x = clamp(x, -MAX_POSITION, MAX_POSITION);
+        y = clamp(y, -MAX_POSITION, MAX_POSITION);
+        width = clamp(width, MIN_DIMENSION, MAX_DIMENSION);
+        height = clamp(height, MIN_DIMENSION, MAX_DIMENSION);
         rotation = finite(rotation, 0f);
-        scaleX = finite(scaleX, 1f);
-        scaleY = finite(scaleY, 1f);
+        scaleX = clamp(finite(scaleX, 1f), -MAX_SCALE, MAX_SCALE);
+        scaleY = clamp(finite(scaleY, 1f), -MAX_SCALE, MAX_SCALE);
         alpha = Math.max(0f, Math.min(1f, finite(alpha, 1f)));
-        gravityScale = finite(gravityScale, 1f);
+        gravityScale = clamp(finite(gravityScale, 1f), -MAX_GRAVITY_SCALE, MAX_GRAVITY_SCALE);
         bounce = finite(bounce, 0f);
         friction = finite(friction, 0.2f);
         velocityX = finite(velocityX, 0f);
@@ -149,6 +160,7 @@ public class GameObjectBean {
         cooldownSec = finite(cooldownSec, 1.5f);
         animFps = finite(animFps, 8f);
         if (animFps <= 0f) animFps = 8f;
+        animFps = clamp(animFps, MIN_ANIM_FPS, MAX_ANIM_FPS);
         if (TYPE_PHYSICS_CIRCLE.equals(type)) {
             circleCollider = true;
         }
@@ -162,6 +174,10 @@ public class GameObjectBean {
 
     private static float finite(float value, float fallback) {
         return (Float.isNaN(value) || Float.isInfinite(value)) ? fallback : value;
+    }
+
+    private static float clamp(float value, float min, float max) {
+        return Math.max(min, Math.min(max, value));
     }
 
     /**

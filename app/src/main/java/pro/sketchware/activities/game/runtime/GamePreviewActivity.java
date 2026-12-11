@@ -3,6 +3,7 @@ package pro.sketchware.activities.game.runtime;
 import android.content.pm.ActivityInfo;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.WindowManager;
 
 import androidx.core.view.WindowCompat;
@@ -11,14 +12,18 @@ import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
+import mod.hey.studios.util.Helper;
+import pro.sketchware.R;
 import pro.sketchware.activities.game.model.GameProject;
 import pro.sketchware.activities.game.model.GameProjectRepository;
+import pro.sketchware.utility.SketchwareUtil;
 
 /**
  * Fullscreen immersive activity for live-testing a 2D {@link GameProject} inside Sketchware.
  */
 public class GamePreviewActivity extends BaseAppCompatActivity {
 
+    private static final String TAG = "GamePreviewActivity";
     public static final String EXTRA_SC_ID = "sc_id";
     public static final String EXTRA_SCENE_ID = "scene_id";
 
@@ -35,7 +40,15 @@ public class GamePreviewActivity extends BaseAppCompatActivity {
             scId = "";
         }
 
-        GameProject project = GameProjectRepository.loadOrCreate(scId);
+        GameProject project;
+        try {
+            project = GameProjectRepository.loadOrCreate(scId);
+        } catch (Throwable t) {
+            Log.e(TAG, "Failed to load game project for preview", t);
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_project));
+            finish();
+            return;
+        }
         setRequestedOrientation(project.landscape
                 ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 : ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
@@ -48,8 +61,15 @@ public class GamePreviewActivity extends BaseAppCompatActivity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         applyImmersiveFullscreen();
 
-        runtimeView = new GameRuntimeView(this, scId, project, sceneId);
-        setContentView(runtimeView);
+        try {
+            runtimeView = new GameRuntimeView(this, scId, project, sceneId);
+            setContentView(runtimeView);
+        } catch (Throwable t) {
+            Log.e(TAG, "Failed to start game runtime for preview", t);
+            runtimeView = null;
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_project));
+            finish();
+        }
     }
 
     private void applyImmersiveFullscreen() {

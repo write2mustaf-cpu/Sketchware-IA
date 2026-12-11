@@ -629,8 +629,9 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     return;
                 }
             } else if (GameObjectBean.TYPE_HUD_DIALOG.equals(hud.bean.type)) {
-                if (vx >= hud.bean.x && vx <= hud.bean.x + hud.bean.width
-                        && vy >= hud.bean.y && vy <= hud.bean.y + hud.bean.height) {
+                float pad = 10f;
+                if (vx >= hud.bean.x - pad && vx <= hud.bean.x + hud.bean.width + pad
+                        && vy >= hud.bean.y - pad && vy <= hud.bean.y + hud.bean.height + pad) {
                     int totalLen = hud.bean.text != null ? hud.bean.text.length() : 0;
                     if (hud.dialogVisibleChars < totalLen) {
                         hud.dialogVisibleChars = totalLen;

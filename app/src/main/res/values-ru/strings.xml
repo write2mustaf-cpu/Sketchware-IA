@@ -4800,6 +4800,7 @@ ACTION_VIEW
     <string name="game_name">Имя</string>
     <string name="game_object_name">Имя объекта</string>
     <string name="game_object_name_hint">например, игрок</string>
+    <string name="game_object_name_in_use">Другой объект уже использует это имя или идентификатор.</string>
     <string name="game_tag">Ярлык</string>
     <string name="game_no_tag">Нет тега</string>
     <string name="game_transform">Трансформировать</string>

@@ -4887,6 +4887,7 @@ Tap + to add one.</string>
     <string name="game_name">Name</string>
     <string name="game_object_name">Object Name</string>
     <string name="game_object_name_hint">e.g., player</string>
+    <string name="game_object_name_in_use">Another object already uses that name or ID.</string>
     <string name="game_tag">Tag</string>
     <string name="game_no_tag">No tag</string>
     <string name="game_transform">Transform</string>

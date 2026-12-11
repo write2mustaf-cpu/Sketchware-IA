@@ -4325,6 +4325,7 @@ ACTION_VIEW
     <string name="game_name">الاسم</string>
     <string name="game_object_name">اسم الكائن</string>
     <string name="game_object_name_hint">مثال: player</string>
+    <string name="game_object_name_in_use">يوجد كائن آخر يستخدم هذا الاسم أو المعرّف بالفعل.</string>
     <string name="game_tag">الوسم</string>
     <string name="game_no_tag">بدون وسم</string>
     <string name="game_transform">التحويل</string>

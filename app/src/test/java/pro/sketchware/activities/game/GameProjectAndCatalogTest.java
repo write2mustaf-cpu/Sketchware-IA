@@ -92,6 +92,32 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void objectRenameRejectsDuplicateNameOrId() {
+        GameScene scene = new GameScene("scene_1", "Stage 1");
+        GameObjectBean player = new GameObjectBean();
+        player.id = "player";
+        player.name = "Player";
+        GameObjectBean enemy = new GameObjectBean();
+        enemy.id = "enemy";
+        enemy.name = "Enemy";
+        scene.objects.add(player);
+        scene.objects.add(enemy);
+
+        assertTrue(scene.isObjectNameAvailable("Player", "player"));
+        assertFalse(scene.isObjectNameAvailable("player", "enemy"));
+        assertFalse(scene.isObjectNameAvailable("enemy", "player"));
+        assertFalse(scene.isObjectNameAvailable("  ", "player"));
+        assertTrue(scene.isObjectNameAvailable("Hero", "player"));
+    }
+
+    @Test
+    public void foreverBlockIsTerminal() {
+        GameBlockCatalog.BlockDef forever = GameBlockCatalog.findByOpCode("forever");
+        assertNotNull(forever);
+        assertEquals("f", forever.type);
+    }
+
+    @Test
     public void catalogHidesRawExprAndUsesScratchBooleanDefaults() {
         Set<String> emptyHexOps = new HashSet<>(Arrays.asList(
                 "if", "ifElse", "waitUntil", "repeatUntil", "opAnd", "opOr", "opNot"));

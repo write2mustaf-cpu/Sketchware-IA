@@ -4736,6 +4736,7 @@ ACTION_VIEW
     <string name="game_name">नाम</string>
     <string name="game_object_name">वस्तु का नाम</string>
     <string name="game_object_name_hint">जैसे, खिलाड़ी</string>
+    <string name="game_object_name_in_use">इस नाम या आईडी का उपयोग पहले से किसी अन्य ऑब्जेक्ट द्वारा किया जा रहा है।</string>
     <string name="game_tag">टैग</string>
     <string name="game_no_tag">कोई टैग नहीं</string>
     <string name="game_transform">परिवर्तन</string>

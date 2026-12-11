@@ -4732,6 +4732,7 @@ Bir tane eklemek için +\'ya dokunun.</string>
     <string name="game_name">İsim</string>
     <string name="game_object_name">Nesne Adı</string>
     <string name="game_object_name_hint">örneğin oyuncu</string>
+    <string name="game_object_name_in_use">Bu ad veya kimlik zaten başka bir nesne tarafından kullanılıyor.</string>
     <string name="game_tag">Etiket</string>
     <string name="game_no_tag">Etiket yok</string>
     <string name="game_transform">Dönüştür</string>

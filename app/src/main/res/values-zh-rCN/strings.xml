@@ -4704,6 +4704,7 @@ ACTION_VIEW
     <string name="game_name">姓名</string>
     <string name="game_object_name">对象名称</string>
     <string name="game_object_name_hint">例如，玩家</string>
+    <string name="game_object_name_in_use">另一个对象已使用该名称或 ID。</string>
     <string name="game_tag">标签</string>
     <string name="game_no_tag">无标签</string>
     <string name="game_transform">转换</string>

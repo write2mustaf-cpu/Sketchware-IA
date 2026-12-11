@@ -513,11 +513,16 @@ public class GamePropertyPanelView extends LinearLayout {
         addPropertyCard(R.drawable.ic_mtrl_edit, Helper.getResString(R.string.game_name), nonEmpty(selected.name, selected.id), 0,
                 v -> showTextInputDialog(Helper.getResString(R.string.game_object_name), nonEmpty(selected.name, ""), Helper.getResString(R.string.game_object_name_hint), value -> {
                     String trimmed = value.trim();
-                    if (!trimmed.isEmpty()) {
-                        pushUndo();
-                        selected.name = trimmed;
-                        notifySceneChanged(false);
+                    if (trimmed.isEmpty()) {
+                        return;
                     }
+                    if (scene != null && !scene.isObjectNameAvailable(trimmed, selected.id)) {
+                        Toast.makeText(getContext(), R.string.game_object_name_in_use, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    pushUndo();
+                    selected.name = trimmed;
+                    notifySceneChanged(false);
                 }));
 
         if (supportsPhysics(selected)) {

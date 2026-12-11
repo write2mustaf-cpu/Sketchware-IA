@@ -249,6 +249,28 @@ public class GameScene {
         return copy;
     }
 
+    /**
+     * Returns true when {@code name} is not already used by another object's display name
+     * or runtime ID. Runtime lookups accept either value, so allowing a collision would make
+     * scripts target the wrong object.
+     */
+    public boolean isObjectNameAvailable(String name, String ignoreId) {
+        if (objects == null || name == null || name.trim().isEmpty()) {
+            return false;
+        }
+        String candidate = name.trim();
+        for (GameObjectBean o : objects) {
+            if (o == null || (ignoreId != null && ignoreId.equals(o.id))) {
+                continue;
+            }
+            if ((o.name != null && candidate.equalsIgnoreCase(o.name.trim()))
+                    || (o.id != null && candidate.equalsIgnoreCase(o.id))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private boolean hasObjectWithId(String id, GameObjectBean ignore) {
         if (objects == null || id == null) {
             return false;

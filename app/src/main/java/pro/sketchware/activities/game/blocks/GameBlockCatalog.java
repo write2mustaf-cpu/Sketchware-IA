@@ -229,7 +229,7 @@ public final class GameBlockCatalog {
                         arr("1.0"), arr(KIND_NUMBER)),
                 def("repeat", "repeat %d", "c", COLOR_CONTROL,
                         arr("5"), arr(KIND_NUMBER)),
-                def("forever", "forever", "c", COLOR_CONTROL,
+                def("forever", "forever", "f", COLOR_CONTROL,
                         arr(), arr()),
                 def("if", "if %b then", "c", COLOR_CONTROL,
                         arr(""), arr(KIND_COND)),

@@ -4768,6 +4768,7 @@ Toque em + para adicionar um.</string>
     <string name="game_name">Nome</string>
     <string name="game_object_name">Nome do objeto</string>
     <string name="game_object_name_hint">por exemplo, jogador</string>
+    <string name="game_object_name_in_use">Outro objeto já usa esse nome ou ID.</string>
     <string name="game_tag">Marcação</string>
     <string name="game_no_tag">Sem etiqueta</string>
     <string name="game_transform">Transformar</string>

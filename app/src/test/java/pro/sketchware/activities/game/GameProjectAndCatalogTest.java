@@ -692,6 +692,26 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void runtimeAndApkZIndexBlocksShareAliasesAndOverflowSafeBounds() throws Exception {
+        File runtimeFile = new File("src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
+        if (!runtimeFile.isFile()) {
+            runtimeFile = new File("../app/src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
+        }
+        assertTrue("GameRuntimeView.java must be readable", runtimeFile.isFile());
+        String runtime = new String(Files.readAllBytes(runtimeFile.toPath()), StandardCharsets.UTF_8);
+        String apk = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
+
+        for (String source : Arrays.asList(runtime, apk)) {
+            assertTrue(source.contains("\"frente\""));
+            assertTrue(source.contains("\"tras\""));
+            assertTrue(source.contains("(long) maxZ + 1L"));
+            assertTrue(source.contains("(long) minZ - 1L"));
+            assertTrue(source.contains("(long) self.bean.zIndex + delta"));
+            assertTrue(source.contains("dir.contains(\"back\") || dir.contains(\"tras\")"));
+        }
+    }
+
+    @Test
     public void generatedApkMainActivityCompilesCleanlyWithJavac() throws Exception {
         String source = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
         assertTrue(source.contains("spawned.isClone = true;"));

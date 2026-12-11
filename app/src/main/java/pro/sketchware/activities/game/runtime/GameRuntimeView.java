@@ -2355,31 +2355,38 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             }
             case "setZIndex": {
                 if (self != null) {
-                    String layer = evalSlotText(block, 0, "front", fiber).trim();
+                    String layer = evalSlotText(block, 0, "front", fiber).trim().toLowerCase(Locale.ROOT);
                     boolean selfIsHud = self.isHud();
-                    if ("front".equalsIgnoreCase(layer)) {
+                    if ("front".equals(layer) || "frente".equals(layer)) {
                         int maxZ = self.bean.zIndex;
                         for (RuntimeObject o : objects) {
                             if (o.isHud() == selfIsHud && o.bean.zIndex > maxZ) maxZ = o.bean.zIndex;
                         }
-                        self.bean.zIndex = Math.min(10000, maxZ + 1);
-                    } else if ("back".equalsIgnoreCase(layer)) {
+                        self.bean.zIndex = (int) Math.max(-10000L, Math.min(10000L, (long) maxZ + 1L));
+                    } else if ("back".equals(layer) || "tras".equals(layer)) {
                         int minZ = self.bean.zIndex;
                         for (RuntimeObject o : objects) {
                             if (o.isHud() == selfIsHud && o.bean.zIndex < minZ) minZ = o.bean.zIndex;
                         }
-                        self.bean.zIndex = Math.max(-10000, minZ - 1);
+                        self.bean.zIndex = (int) Math.max(-10000L, Math.min(10000L, (long) minZ - 1L));
                     } else {
                         self.bean.zIndex = Math.max(-10000, Math.min(10000,
-                                Math.round(evalSlotFloat(block, 0, "0", fiber))));
+                                Math.round(evalSlotFloat(block, 0, String.valueOf(self.bean.zIndex), fiber))));
                     }
                 }
                 return false;
             }
             case "changeZIndex": {
                 if (self != null) {
-                    int delta = Math.round(evalSlotFloat(block, 0, "1", fiber));
-                    self.bean.zIndex = Math.max(-10000, Math.min(10000, self.bean.zIndex + delta));
+                    long delta;
+                    if (hasParam(block, 1) || block.getParamBlock(1) != null) {
+                        String dir = evalSlotText(block, 0, "forward", fiber).toLowerCase(Locale.ROOT);
+                        delta = Math.round(evalSlotFloat(block, 1, "1", fiber));
+                        if (dir.contains("back") || dir.contains("tras")) delta = -delta;
+                    } else {
+                        delta = Math.round(evalSlotFloat(block, 0, "1", fiber));
+                    }
+                    self.bean.zIndex = (int) Math.max(-10000L, Math.min(10000L, (long) self.bean.zIndex + delta));
                 }
                 return false;
             }

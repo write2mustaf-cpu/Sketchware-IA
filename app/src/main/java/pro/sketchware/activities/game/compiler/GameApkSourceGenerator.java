@@ -2788,13 +2788,13 @@ public class MainActivity extends Activity {
                         for (RuntimeEntity o : objects) {
                             if (o.isHud() == selfIsHud && o.bean.zIndex > maxZ) maxZ = o.bean.zIndex;
                         }
-                        self.bean.zIndex = Math.min(10000, maxZ + 1);
+                        self.bean.zIndex = (int) Math.max(-10000L, Math.min(10000L, (long) maxZ + 1L));
                     } else if ("back".equals(arg) || "tras".equals(arg)) {
                         int minZ = self.bean.zIndex;
                         for (RuntimeEntity o : objects) {
                             if (o.isHud() == selfIsHud && o.bean.zIndex < minZ) minZ = o.bean.zIndex;
                         }
-                        self.bean.zIndex = Math.max(-10000, minZ - 1);
+                        self.bean.zIndex = (int) Math.max(-10000L, Math.min(10000L, (long) minZ - 1L));
                     } else {
                         self.bean.zIndex = Math.max(-10000, Math.min(10000,
                                 Math.round(evalSlotFloat(block, 0, self.bean.zIndex, fiber))));
@@ -2803,7 +2803,7 @@ public class MainActivity extends Activity {
                 return false;
             } else if ("changeZIndex".equals(op)) {
                 if (self != null) {
-                    int delta;
+                    long delta;
                     if (hasSlot(block, 1)) {
                         String dir = evalSlotText(block, 0, "forward", fiber).toLowerCase(Locale.ROOT);
                         delta = Math.round(evalSlotFloat(block, 1, 1f, fiber));
@@ -2811,7 +2811,7 @@ public class MainActivity extends Activity {
                     } else {
                         delta = Math.round(evalSlotFloat(block, 0, 1f, fiber));
                     }
-                    self.bean.zIndex = Math.max(-10000, Math.min(10000, self.bean.zIndex + delta));
+                    self.bean.zIndex = (int) Math.max(-10000L, Math.min(10000L, (long) self.bean.zIndex + delta));
                 }
                 return false;
             } else if ("setAlpha".equals(op)) {

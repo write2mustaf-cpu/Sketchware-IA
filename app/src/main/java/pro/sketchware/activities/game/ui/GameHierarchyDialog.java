@@ -389,15 +389,23 @@ public class GameHierarchyDialog {
                     // Z-Index +1 / -1
                     row.addView(createIconAction(context, R.drawable.ic_mtrl_arrow_up,
                             colorOnSurfaceVariant, Helper.getResString(R.string.game_bring_forward), v -> {
+                                int next = GameObjectBean.clampZIndex((long) obj.zIndex + 1L);
+                                if (next == obj.zIndex) {
+                                    return;
+                                }
                                 if (callback != null) callback.onBeforeSceneUpdated();
-                                obj.zIndex += 1;
+                                obj.zIndex = next;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
                             }));
                     row.addView(createIconAction(context, R.drawable.ic_mtrl_arrow_down,
                             colorOnSurfaceVariant, Helper.getResString(R.string.game_send_backward), v -> {
+                                int next = GameObjectBean.clampZIndex((long) obj.zIndex - 1L);
+                                if (next == obj.zIndex) {
+                                    return;
+                                }
                                 if (callback != null) callback.onBeforeSceneUpdated();
-                                obj.zIndex -= 1;
+                                obj.zIndex = next;
                                 if (callback != null) callback.onSceneUpdated();
                                 rebuild[0].run();
                             }));

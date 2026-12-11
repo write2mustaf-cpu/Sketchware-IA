@@ -244,7 +244,7 @@ public class GameScene {
      * "bring to front" and new objects cannot exceed {@code GameObjectBean}'s clamp.
      */
     public int nextTopZIndex(boolean forHud) {
-        return Math.min(10000, computeTopZIndex(forHud) + 1);
+        return GameObjectBean.clampZIndex((long) computeTopZIndex(forHud) + 1L);
     }
 
     /**

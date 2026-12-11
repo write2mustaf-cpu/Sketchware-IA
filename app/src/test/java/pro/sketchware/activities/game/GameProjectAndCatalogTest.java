@@ -692,6 +692,31 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void nextTopZIndexIsOverflowSafeForUnclampedMaximum() {
+        GameScene scene = new GameScene("scene_1", "Scene 1");
+        GameObjectBean top = GameObjectBean.createDefaultForType(GameObjectBean.TYPE_SPRITE, 0, 0, 1);
+        top.id = "obj_top";
+        top.zIndex = Integer.MAX_VALUE;
+        scene.objects.add(top);
+
+        assertEquals(10000, scene.nextTopZIndex(false));
+        assertEquals(10000, GameObjectBean.clampZIndex(Long.MAX_VALUE));
+        assertEquals(-10000, GameObjectBean.clampZIndex(Long.MIN_VALUE));
+    }
+
+    @Test
+    public void editorLayerButtonsUseOverflowSafeClamp() throws Exception {
+        File dialogFile = new File("src/main/java/pro/sketchware/activities/game/ui/GameHierarchyDialog.java");
+        if (!dialogFile.isFile()) {
+            dialogFile = new File("../app/src/main/java/pro/sketchware/activities/game/ui/GameHierarchyDialog.java");
+        }
+        assertTrue("GameHierarchyDialog.java must be readable", dialogFile.isFile());
+        String dialog = new String(Files.readAllBytes(dialogFile.toPath()), StandardCharsets.UTF_8);
+        assertTrue(dialog.contains("GameObjectBean.clampZIndex((long) obj.zIndex + 1L)"));
+        assertTrue(dialog.contains("GameObjectBean.clampZIndex((long) obj.zIndex - 1L)"));
+    }
+
+    @Test
     public void runtimeAndApkZIndexBlocksShareAliasesAndOverflowSafeBounds() throws Exception {
         File runtimeFile = new File("src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
         if (!runtimeFile.isFile()) {

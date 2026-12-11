@@ -1137,7 +1137,7 @@ public class GamePropertyPanelView extends LinearLayout {
                     } catch (NumberFormatException ignored) {
                         return;
                     }
-                    int clamped = (int) clamp(parsed, -10000f, 10000f);
+                    int clamped = GameObjectBean.clampZIndex(parsed);
                     if (clamped == selected.zIndex) {
                         return;
                     }

@@ -8,6 +8,7 @@ import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 
 import mod.hey.studios.util.ProjectMapUtils;
 import mod.jbk.build.BuildProgressReceiver;
@@ -40,6 +41,7 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean running;
     private volatile boolean canceled;
+    private volatile boolean finished;
 
     public WebAppBuildRunner(Context context, String scId, Listener listener) {
         this.contextRef = new WeakReference<>(context.getApplicationContext());
@@ -56,7 +58,7 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
     }
 
     public synchronized void start() {
-        if (running) {
+        if (running || finished) {
             return;
         }
         running = true;
@@ -64,7 +66,11 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
             finish(false, "Build canceled.", null);
             return;
         }
-        executor.execute(this::runBuild);
+        try {
+            executor.execute(this::runBuild);
+        } catch (RejectedExecutionException e) {
+            finish(false, "Build executor is unavailable.", null);
+        }
     }
 
     private void runBuild() {
@@ -162,6 +168,10 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
             builder.buildApk();
             progress("Signing APK...", 20);
             builder.signDebugApk();
+            if (!new File(workspace.finalToInstallApkPath).isFile()) {
+                finish(false, "The build finished without producing an APK.", null);
+                return;
+            }
             finish(true, "Build finished", workspace.finalToInstallApkPath);
         } catch (MissingFileException e) {
             String path = e.getMissingFile() != null ? e.getMissingFile().getAbsolutePath() : "";
@@ -190,7 +200,11 @@ public class WebAppBuildRunner implements BuildProgressReceiver {
         onProgress(message, step);
     }
 
-    private void finish(boolean success, String message, String apkPath) {
+    private synchronized void finish(boolean success, String message, String apkPath) {
+        if (finished) {
+            return;
+        }
+        finished = true;
         running = false;
         executor.shutdown();
         if (listener != null) {

@@ -3,6 +3,7 @@ package pro.sketchware.activities.web;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -59,11 +60,12 @@ public class WebAppGenerationTest {
         assertTrue(source.contains("FILE_MODE = false"));
         assertTrue(source.contains("settings.setAllowFileAccess(FILE_MODE)"));
         assertTrue(source.contains("settings.setAllowContentAccess(FILE_MODE)"));
-        assertTrue(source.contains("settings.setAllowUniversalAccessFromFileURLs(false)"));
-        assertFalse(source.contains("setAllowUniversalAccessFromFileURLs(true)"));
+        assertTrue(source.contains("settings.setAllowUniversalAccessFromFileURLs(FILE_MODE)"));
         assertTrue(source.contains("if (!FILE_MODE && (lower.startsWith(\"file:\")"));
         assertTrue(source.contains("shouldOverrideUrlLoading(WebView view, WebResourceRequest request)"));
         assertTrue(source.contains("request.isForMainFrame()"));
+        assertTrue(source.contains("ALLOW_IN_APP_NAVIGATION && web"));
+        assertTrue(source.contains("lower.startsWith(\"mailto:\")"));
         assertTrue(source.contains("webView.removeAllViews()"));
         compile("com/example/app/MainActivity.java", source);
     }
@@ -79,6 +81,7 @@ public class WebAppGenerationTest {
 
         assertTrue(source.contains("START_URL = \"file:///android_asset/www/index.html\""));
         assertTrue(source.contains("FILE_MODE = true"));
+        assertTrue(source.contains("settings.setAllowUniversalAccessFromFileURLs(FILE_MODE)"));
         assertTrue(source.contains("ZOOM_ENABLED = false"));
         compile("com/example/app/MainActivity.java", source);
     }
@@ -112,6 +115,30 @@ public class WebAppGenerationTest {
 
         String twice = WebApkSourceGenerator.patchManifestXml(https, false);
         assertEquals(1, countOccurrences(twice, "android.permission.INTERNET"));
+    }
+
+    @Test
+    public void manifestUpgradesSingleQuotedFalseCleartextFlag() {
+        String manifest = MANIFEST.replace("android:theme=\"@style/AppTheme\"",
+                "android:usesCleartextTraffic='false' android:theme=\"@style/AppTheme\"");
+
+        String patched = WebApkSourceGenerator.patchManifestXml(manifest, true);
+
+        assertTrue(patched.contains("android:usesCleartextTraffic='true'"));
+        assertFalse(patched.contains("usesCleartextTraffic='false'"));
+    }
+
+    @Test
+    public void manifestAddsCleartextFlagToSelfClosingApplication() {
+        String manifest = "<?xml version=\"1.0\"?>\n"
+                + "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\" package=\"com.example.app\">\n"
+                + "    <application android:label=\"Demo\"/>\n"
+                + "</manifest>\n";
+
+        String patched = WebApkSourceGenerator.patchManifestXml(manifest, true);
+
+        assertTrue(patched.contains("android:usesCleartextTraffic=\"true\"/>"));
+        assertFalse(patched.contains("/ android:usesCleartextTraffic"));
     }
 
     @Test
@@ -178,9 +205,13 @@ public class WebAppGenerationTest {
         assertEquals("https://example.com", WebProjectStore.normalizeUrl("example.com"));
         assertEquals("http://example.com", WebProjectStore.normalizeUrl("  http://example.com "));
         assertEquals("https://example.com/a", WebProjectStore.normalizeUrl("https://example.com/a"));
+        assertEquals("https://example.com:8443", WebProjectStore.normalizeUrl("https://example.com:8443"));
+        assertEquals("http://[::1]:8080/a", WebProjectStore.normalizeUrl("http://[::1]:8080/a"));
 
         for (String invalid : Arrays.asList("", "   ", "ftp://example.com", "javascript:alert(1)",
-                "https://example.com:0", "https://example.com:70000")) {
+                "https://example.com:0", "https://example.com:70000",
+                "https://example.com:abc", "https://example.com:999999999999",
+                "https://example.com:")) {
             try {
                 WebProjectStore.normalizeUrl(invalid);
                 fail("Expected rejection of: " + invalid);
@@ -200,6 +231,10 @@ public class WebAppGenerationTest {
         } catch (Exception expected) {
             // expected
         }
+        assertThrows(IOException.class,
+                () -> WebProjectStore.normalizePackage("com.example.new", "600"));
+        assertThrows(IOException.class,
+                () -> WebProjectStore.normalizePackage("com.example._", "600"));
     }
 
     @Test
@@ -212,6 +247,15 @@ public class WebAppGenerationTest {
                 "pages/", "/index.html", "pages//about.html")) {
             assertFalse("Expected rejection of: " + invalid, WebProjectStore.isValidNewFilePath(invalid));
         }
+    }
+
+    @Test
+    public void textFileDetectionCoversWebSourcesAndDotfiles() {
+        assertTrue(WebProjectStore.isTextFile("index.html"));
+        assertTrue(WebProjectStore.isTextFile("app.ts"));
+        assertTrue(WebProjectStore.isTextFile(".env"));
+        assertTrue(WebProjectStore.isTextFile(".gitignore"));
+        assertFalse(WebProjectStore.isTextFile("logo.png"));
     }
 
     @Test

@@ -5,6 +5,10 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.workspace.WorkspacePathManager;
@@ -78,8 +82,27 @@ public class WebProjectConfig {
 
     public void save(String scId) {
         String path = configPath(scId);
-        FileUtil.makeDir(path.substring(0, path.lastIndexOf(File.separator)));
-        FileUtil.writeFile(path, toJson());
+        File target = new File(path);
+        File parent = target.getParentFile();
+        if (parent == null || (!parent.isDirectory() && !parent.mkdirs())) {
+            return;
+        }
+        File temp = null;
+        try {
+            temp = File.createTempFile(".webapp-", ".tmp", parent);
+            Files.writeString(temp.toPath(), toJson(), StandardCharsets.UTF_8);
+            try {
+                Files.move(temp.toPath(), target.toPath(),
+                        StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException | UnsupportedOperationException e) {
+                Files.move(temp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            if (temp != null) {
+                // Keep the previous config rather than leaving a truncated one.
+                temp.delete();
+            }
+        }
     }
 
     public String toJson() {

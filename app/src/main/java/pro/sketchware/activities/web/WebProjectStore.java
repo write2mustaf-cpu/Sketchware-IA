@@ -35,12 +35,21 @@ public class WebProjectStore {
 
     private static final Pattern PACKAGE_PATTERN =
             Pattern.compile("^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$");
+    private static final Set<String> JAVA_RESERVED = Set.of(
+            "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char",
+            "class", "const", "continue", "default", "do", "double", "else", "enum",
+            "extends", "final", "finally", "float", "for", "goto", "if", "implements",
+            "import", "instanceof", "int", "interface", "long", "native", "new",
+            "package", "private", "protected", "public", "return", "short", "static",
+            "strictfp", "super", "switch", "synchronized", "this", "throw", "throws",
+            "transient", "try", "void", "volatile", "while", "true", "false", "null", "_");
     private static final int MAX_ZIP_ENTRIES = 20_000;
     private static final long MAX_ZIP_UNCOMPRESSED_BYTES = 1024L * 1024 * 1024;
     private static final long MAX_SINGLE_IMPORT_BYTES = 512L * 1024 * 1024;
 
     public static final String[] TEXT_EXTENSIONS = {
-            "html", "htm", "css", "js", "json", "svg", "txt", "md", "xml", "webmanifest"
+            "html", "htm", "css", "js", "jsx", "ts", "tsx", "json", "svg", "txt", "md",
+            "xml", "webmanifest", "env", "yml", "yaml", "csv", "gitignore"
     };
 
     /**
@@ -57,6 +66,9 @@ public class WebProjectStore {
         String packageName = normalizePackage(config.packageName, scId);
         config.packageName = packageName;
         config.appName = appName;
+        if (config.isUrlMode()) {
+            config.url = normalizeUrl(config.url);
+        }
 
         HashMap<String, Object> data = new HashMap<>();
         data.put("sc_id", scId);
@@ -80,17 +92,26 @@ public class WebProjectStore {
         if (!wwwDir.exists() && !wwwDir.mkdirs()) {
             throw new IOException("Could not create " + wwwDir.getAbsolutePath());
         }
-        if (config.isUrlMode()) {
-            config.url = normalizeUrl(config.url);
-        } else {
+        if (!config.isUrlMode()) {
             writeStarterFiles(scId, appName);
+            for (String starter : new String[]{"index.html", "style.css", "app.js"}) {
+                if (!new File(wwwDir, starter).isFile()) {
+                    throw new IOException("Could not create starter file " + starter);
+                }
+            }
         }
         config.save(scId);
 
         if (hasIcon) {
             File iconDir = new File(WorkspacePathManager.e(), scId);
+            File iconFile = new File(iconDir, "icon.png");
             if (iconDir.exists() || iconDir.mkdirs()) {
-                FileUtil.resizeBitmapFileToSquare(iconPath, new File(iconDir, "icon.png").getAbsolutePath(), 512);
+                FileUtil.resizeBitmapFileToSquare(iconPath, iconFile.getAbsolutePath(), 512);
+            }
+            if (!iconFile.isFile()) {
+                // Do not make the build runner look for an icon that was never written.
+                data.put("custom_icon", false);
+                RecentProjectsRegistry.a(scId, data);
             }
         }
         return scId;
@@ -127,10 +148,49 @@ public class WebProjectStore {
             if (port == 0 || port > 65535) {
                 throw new IOException("URL has an invalid port");
             }
+            validateExplicitPort(parsed);
         } catch (URISyntaxException e) {
             throw new IOException("Malformed URL: " + url);
         }
         return url;
+    }
+
+    private static void validateExplicitPort(URI parsed) throws IOException {
+        String authority = parsed.getRawAuthority();
+        if (authority == null) {
+            return;
+        }
+        int at = authority.lastIndexOf('@');
+        String hostPort = at >= 0 ? authority.substring(at + 1) : authority;
+        String portPart = null;
+        if (hostPort.startsWith("[")) {
+            int end = hostPort.indexOf(']');
+            if (end >= 0 && end + 1 < hostPort.length()) {
+                if (hostPort.charAt(end + 1) != ':') {
+                    throw new IOException("URL has an invalid port");
+                }
+                portPart = hostPort.substring(end + 2);
+            }
+        } else {
+            int colon = hostPort.lastIndexOf(':');
+            if (colon >= 0) {
+                portPart = hostPort.substring(colon + 1);
+            }
+        }
+        if (portPart == null) {
+            return;
+        }
+        if (portPart.isEmpty() || !portPart.matches("\\d+")) {
+            throw new IOException("URL has an invalid port");
+        }
+        try {
+            long value = Long.parseLong(portPart);
+            if (value < 1 || value > 65535) {
+                throw new IOException("URL has an invalid port");
+            }
+        } catch (NumberFormatException e) {
+            throw new IOException("URL has an invalid port");
+        }
     }
 
     static String normalizePackage(String requested, String scId) throws IOException {
@@ -140,6 +200,11 @@ public class WebProjectStore {
         }
         if (!PACKAGE_PATTERN.matcher(pkg).matches()) {
             throw new IOException("Invalid package name: " + requested);
+        }
+        for (String segment : pkg.split("\\.")) {
+            if (JAVA_RESERVED.contains(segment)) {
+                throw new IOException("Invalid package name: " + requested);
+            }
         }
         return pkg;
     }
@@ -430,6 +495,8 @@ public class WebProjectStore {
                 int entryCount = 0;
                 long totalBytes = 0;
                 List<File> created = new ArrayList<>();
+                List<File> backups = new ArrayList<>();
+                List<File> backupTargets = new ArrayList<>();
                 try {
                     while ((entry = zip.getNextEntry()) != null) {
                         if (++entryCount > MAX_ZIP_ENTRIES) {
@@ -444,15 +511,42 @@ public class WebProjectStore {
                             continue;
                         }
                         if (entry.isDirectory() || name.endsWith("/")) {
-                            FileUtil.makeDir(target.getAbsolutePath());
+                            if (target.exists() && !target.isDirectory()) {
+                                throw new IOException("Archive folder conflicts with a file: " + name);
+                            }
+                            if (!target.exists() && !target.mkdirs()) {
+                                throw new IOException("Cannot create " + target);
+                            }
                             continue;
                         }
-                        File parent = target.getParentFile();
-                        if (parent != null) {
-                            FileUtil.makeDir(parent.getAbsolutePath());
+                        if (target.exists() && !target.isFile()) {
+                            throw new IOException("Archive entry conflicts with a folder: " + name);
                         }
-                        boolean existed = target.exists();
-                        File temp = createTempSibling(target);
+                        File parent = target.getParentFile();
+                        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+                            throw new IOException("Cannot create " + parent);
+                        }
+                        boolean existed = target.isFile();
+                        File backup = null;
+                        if (existed) {
+                            backup = createTempSibling(target);
+                            try {
+                                Files.copy(target.toPath(), backup.toPath(),
+                                        StandardCopyOption.REPLACE_EXISTING);
+                            } catch (IOException | RuntimeException e) {
+                                FileUtil.deleteFile(backup.getAbsolutePath());
+                                throw e;
+                            }
+                        }
+                        File temp;
+                        try {
+                            temp = createTempSibling(target);
+                        } catch (IOException e) {
+                            if (backup != null) {
+                                FileUtil.deleteFile(backup.getAbsolutePath());
+                            }
+                            throw e;
+                        }
                         try (FileOutputStream output = new FileOutputStream(temp)) {
                             byte[] buffer = new byte[8192];
                             int read;
@@ -465,24 +559,48 @@ public class WebProjectStore {
                             }
                         } catch (IOException | RuntimeException e) {
                             FileUtil.deleteFile(temp.getAbsolutePath());
+                            if (backup != null) {
+                                FileUtil.deleteFile(backup.getAbsolutePath());
+                            }
                             throw e;
                         }
                         try {
                             commitTempFile(temp, target);
                         } catch (IOException e) {
                             FileUtil.deleteFile(temp.getAbsolutePath());
+                            if (backup != null) {
+                                FileUtil.deleteFile(backup.getAbsolutePath());
+                            }
                             throw e;
                         }
-                        if (!existed) {
+                        if (backup == null) {
                             created.add(target);
+                        } else {
+                            backups.add(backup);
+                            backupTargets.add(target);
                         }
                     }
                 } catch (IOException | RuntimeException e) {
+                    restoreBackups(backups, backupTargets);
                     for (File file : created) {
                         FileUtil.deleteFile(file.getAbsolutePath());
                     }
                     throw e;
                 }
+                for (File backup : backups) {
+                    FileUtil.deleteFile(backup.getAbsolutePath());
+                }
+            }
+        }
+    }
+
+    private static void restoreBackups(List<File> backups, List<File> targets) {
+        for (int i = backups.size() - 1; i >= 0; i--) {
+            try {
+                Files.move(backups.get(i).toPath(), targets.get(i).toPath(),
+                        StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException ignored) {
+                // Leave the backup in place rather than deleting the only remaining copy.
             }
         }
     }
@@ -513,7 +631,8 @@ public class WebProjectStore {
         if (configured != null && configured.isFile()) {
             return page;
         }
-        if (new File(root, "index.html").isFile()) {
+        File defaultIndex = resolveInside(root, "index.html");
+        if (defaultIndex != null && defaultIndex.isFile()) {
             return "index.html";
         }
         List<String> files = listFiles(scId);

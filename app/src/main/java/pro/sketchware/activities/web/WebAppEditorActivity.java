@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 
 import io.github.rosemoe.sora.lang.EmptyLanguage;
 import io.github.rosemoe.sora.widget.CodeEditor;
@@ -124,11 +125,24 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
         preview.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                if (!config.isUrlMode()) {
+                if (request == null || request.getUrl() == null) {
                     return false;
                 }
                 String scheme = request.getUrl().getScheme();
-                return !("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme));
+                if ("mailto".equalsIgnoreCase(scheme) || "tel".equalsIgnoreCase(scheme)) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()));
+                    } catch (Exception ignored) {
+                    }
+                    return true;
+                }
+                if (!config.isUrlMode()) {
+                    return false;
+                }
+                if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                    return false;
+                }
+                return true;
             }
         });
 
@@ -162,7 +176,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
                     config.mode = WebProjectConfig.MODE_CODE;
                     config.appName = appName;
                     config.packageName = pkg.getText() == null ? "" : pkg.getText().toString().trim();
-                    executor.execute(() -> {
+                    submitBackground(() -> {
                         try {
                             String newId = WebProjectStore.createProject(this, config, null);
                             runOnUiThread(() -> {
@@ -315,11 +329,21 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
                 .show();
     }
 
+    private void submitBackground(Runnable task) {
+        try {
+            executor.execute(task);
+        } catch (RejectedExecutionException e) {
+            if (!destroyed) {
+                SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
+            }
+        }
+    }
+
     private void onFilesPicked(List<Uri> uris) {
         if (uris == null || uris.isEmpty()) {
             return;
         }
-        executor.execute(() -> {
+        submitBackground(() -> {
             for (Uri uri : uris) {
                 try {
                     String name = SketchwareUtil.getSafDocumentDisplayName(uri).orElse("imported");
@@ -344,6 +368,18 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
 
     private void togglePreview() {
         if (config.isUrlMode()) {
+            if (!previewVisible) {
+                TextInputEditText urlField = findViewById(R.id.et_url);
+                String raw = urlField.getText() == null ? "" : urlField.getText().toString().trim();
+                urlField.setError(null);
+                try {
+                    config.url = WebProjectStore.normalizeUrl(raw);
+                    config.save(scId);
+                } catch (Exception e) {
+                    urlField.setError(getString(R.string.web_error_url_required));
+                    return;
+                }
+            }
             previewVisible = !previewVisible;
             if (previewVisible) {
                 preview.setVisibility(View.VISIBLE);
@@ -358,9 +394,15 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
         if (previewVisible) {
             if (currentFile != null && (currentFile.endsWith(".html") || currentFile.endsWith(".htm"))) {
                 config.startPage = currentFile;
+                config.save(scId);
             }
             String page = WebProjectStore.startPageOrDefault(scId, config);
-            File file = new File(WebProjectConfig.wwwDir(scId), page);
+            File file = WebProjectStore.resolveInside(new File(WebProjectConfig.wwwDir(scId)), page);
+            if (file == null || !file.isFile()) {
+                previewVisible = false;
+                SketchwareUtil.toast(getString(R.string.web_editor_preview_unavailable));
+                return;
+            }
             preview.setVisibility(View.VISIBLE);
             editor.setVisibility(View.GONE);
             preview.loadUrl(Uri.fromFile(file).toString());

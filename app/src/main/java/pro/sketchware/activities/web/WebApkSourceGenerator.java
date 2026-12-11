@@ -21,7 +21,9 @@ import pro.sketchware.workspace.ProjectWorkspaceManager;
 public class WebApkSourceGenerator {
 
     private static final Pattern MANIFEST_ROOT = Pattern.compile("(<manifest[^>]*>)");
-    private static final Pattern APPLICATION_TAG = Pattern.compile("<application([^>]*)>");
+    private static final Pattern APPLICATION_TAG = Pattern.compile("<application([^>]*?)(/?)>");
+    private static final Pattern CLEARTEXT_FALSE =
+            Pattern.compile("android:usesCleartextTraffic\\s*=\\s*([\"'])false\\1");
 
     public static void injectIntoWorkspace(String scId, ProjectWorkspaceManager workspace, WebProjectConfig config) {
         if (workspace == null || config == null) {
@@ -29,7 +31,12 @@ public class WebApkSourceGenerator {
         }
         String startUrl;
         if (config.isUrlMode()) {
-            startUrl = config.url;
+            try {
+                startUrl = WebProjectStore.normalizeUrl(config.url);
+                config.url = startUrl;
+            } catch (IOException e) {
+                throw new IllegalStateException("Invalid web app URL", e);
+            }
         } else {
             String page = WebProjectStore.startPageOrDefault(scId, config);
             copyWebFiles(scId, workspace);
@@ -192,7 +199,7 @@ public class WebApkSourceGenerator {
                 + "        settings.setAllowFileAccess(FILE_MODE);\n"
                 + "        settings.setAllowContentAccess(FILE_MODE);\n"
                 + "        settings.setAllowFileAccessFromFileURLs(FILE_MODE);\n"
-                + "        settings.setAllowUniversalAccessFromFileURLs(false);\n"
+                + "        settings.setAllowUniversalAccessFromFileURLs(FILE_MODE);\n"
                 + "        if (KEEP_SCREEN_ON) {\n"
                 + "            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);\n"
                 + "        }\n"
@@ -237,11 +244,11 @@ public class WebApkSourceGenerator {
                 + "                        || lower.startsWith(\"data:\")\n"
                 + "                        || lower.startsWith(\"javascript:\")\n"
                 + "                        || (FILE_MODE && (lower.startsWith(\"file:\") || lower.startsWith(\"content:\")));\n"
-                + "                if (internal || ALLOW_IN_APP_NAVIGATION) {\n"
+                + "                boolean web = lower.startsWith(\"http://\") || lower.startsWith(\"https://\");\n"
+                + "                if (internal || (ALLOW_IN_APP_NAVIGATION && web)) {\n"
                 + "                    return false;\n"
                 + "                }\n"
-                + "                if (!(lower.startsWith(\"http://\") || lower.startsWith(\"https://\")\n"
-                + "                        || lower.startsWith(\"mailto:\") || lower.startsWith(\"tel:\"))) {\n"
+                + "                if (!(web || lower.startsWith(\"mailto:\") || lower.startsWith(\"tel:\"))) {\n"
                 + "                    return true;\n"
                 + "                }\n"
                 + "                try {\n"
@@ -335,14 +342,19 @@ public class WebApkSourceGenerator {
             }
         }
         if (cleartextNeeded) {
-            if (xml.contains("android:usesCleartextTraffic=\"false\"")) {
-                xml = xml.replace("android:usesCleartextTraffic=\"false\"",
-                        "android:usesCleartextTraffic=\"true\"");
+            Matcher falseFlag = CLEARTEXT_FALSE.matcher(xml);
+            if (falseFlag.find()) {
+                String quote = falseFlag.group(1);
+                xml = xml.substring(0, falseFlag.start())
+                        + "android:usesCleartextTraffic=" + quote + "true" + quote
+                        + xml.substring(falseFlag.end());
             } else if (!xml.contains("usesCleartextTraffic")) {
                 Matcher matcher = APPLICATION_TAG.matcher(xml);
                 if (matcher.find()) {
+                    String closing = "/".equals(matcher.group(2)) ? "/>" : ">";
                     xml = matcher.replaceFirst(Matcher.quoteReplacement(
-                            "<application" + matcher.group(1) + " android:usesCleartextTraffic=\"true\">"));
+                            "<application" + matcher.group(1)
+                                    + " android:usesCleartextTraffic=\"true\"" + closing));
                 }
             }
         }

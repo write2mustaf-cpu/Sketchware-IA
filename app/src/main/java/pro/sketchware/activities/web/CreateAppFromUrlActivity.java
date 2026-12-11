@@ -105,32 +105,39 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
         config.allowNavigation = switchNavigation.isChecked();
 
         btnCreate.setEnabled(false);
-        executor.execute(() -> {
-            try {
-                String scId = WebProjectStore.createProject(this, config, iconPath);
-                runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) {
-                        return;
-                    }
-                    setResult(RESULT_OK);
-                    WebBuildProgressDialog dialog = new WebBuildProgressDialog(this, scId, path -> finish());
-                    dialog.start();
-                });
-            } catch (Exception e) {
-                runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) {
-                        return;
-                    }
-                    btnCreate.setEnabled(true);
-                    String message = e.getMessage() == null ? e.toString() : e.getMessage();
-                    new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-                            .setTitle(R.string.web_build_failed_title)
-                            .setMessage(getString(R.string.web_error_create_failed, message))
-                            .setPositiveButton(R.string.web_done, null)
-                            .show();
-                });
-            }
-        });
+        String selectedIcon = iconPath;
+        try {
+            executor.execute(() -> {
+                try {
+                    String scId = WebProjectStore.createProject(this, config, selectedIcon);
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) {
+                            return;
+                        }
+                        setResult(RESULT_OK);
+                        WebBuildProgressDialog dialog = new WebBuildProgressDialog(this, scId, path -> finish(),
+                                this::finish);
+                        dialog.start();
+                    });
+                } catch (Exception e) {
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) {
+                            return;
+                        }
+                        btnCreate.setEnabled(true);
+                        String message = e.getMessage() == null ? e.toString() : e.getMessage();
+                        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                                .setTitle(R.string.web_build_failed_title)
+                                .setMessage(getString(R.string.web_error_create_failed, message))
+                                .setPositiveButton(R.string.web_done, null)
+                                .show();
+                    });
+                }
+            });
+        } catch (RejectedExecutionException e) {
+            btnCreate.setEnabled(true);
+            SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
+        }
     }
 
     private static final long MAX_ICON_BYTES = 20L * 1024 * 1024;
@@ -161,9 +168,14 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
                             output.write(buffer, 0, read);
                         }
                     }
-                    bitmap = BitmapFactory.decodeFile(target.getAbsolutePath());
+                    bitmap = decodeBoundedIcon(target);
                     if (bitmap == null) {
                         throw new IOException("Unsupported image");
+                    }
+                    try (OutputStream output = new FileOutputStream(target)) {
+                        if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)) {
+                            throw new IOException("Could not normalize image");
+                        }
                     }
                     path = target.getAbsolutePath();
                 } catch (Exception e) {
@@ -190,6 +202,25 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
         } catch (RejectedExecutionException e) {
             SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
         }
+    }
+
+    private static final int MAX_ICON_PREVIEW_PX = 1024;
+
+    private static Bitmap decodeBoundedIcon(File file) {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(file.getAbsolutePath(), bounds);
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+            return null;
+        }
+        int sample = 1;
+        while (bounds.outWidth / sample > MAX_ICON_PREVIEW_PX
+                || bounds.outHeight / sample > MAX_ICON_PREVIEW_PX) {
+            sample *= 2;
+        }
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inSampleSize = sample;
+        return BitmapFactory.decodeFile(file.getAbsolutePath(), options);
     }
 
     private void hideKeyboard() {

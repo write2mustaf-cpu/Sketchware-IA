@@ -24,6 +24,7 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
     private final Activity activity;
     private final WebAppBuildRunner runner;
     private final Consumer<String> onSuccess;
+    private final Runnable onFailure;
     private final MaterialAlertDialogBuilder builder;
     private androidx.appcompat.app.AlertDialog dialog;
     private LinearProgressIndicator progress;
@@ -32,8 +33,14 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
     private boolean finished;
 
     public WebBuildProgressDialog(Activity activity, String scId, Consumer<String> onSuccess) {
+        this(activity, scId, onSuccess, null);
+    }
+
+    public WebBuildProgressDialog(Activity activity, String scId, Consumer<String> onSuccess,
+                                  Runnable onFailure) {
         this.activity = activity;
         this.onSuccess = onSuccess;
+        this.onFailure = onFailure;
         this.runner = new WebAppBuildRunner(activity, scId, this);
         this.builder = new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.web_building_title)
@@ -42,6 +49,9 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
     }
 
     public void start() {
+        if (dialog != null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
         View view = LayoutInflater.from(activity).inflate(R.layout.dialog_web_build, null, false);
         progress = view.findViewById(R.id.build_progress);
         message = view.findViewById(R.id.build_message);
@@ -107,6 +117,11 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
                         .setTitle(R.string.web_build_failed_title)
                         .setMessage(shorten(result))
                         .setPositiveButton(R.string.web_done, null)
+                        .setOnDismissListener(d -> {
+                            if (onFailure != null) {
+                                onFailure.run();
+                            }
+                        })
                         .show();
             }
         });

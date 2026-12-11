@@ -1,5 +1,6 @@
 package pro.sketchware.activities.web;
 
+import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
@@ -24,6 +25,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 
 import pro.sketchware.R;
 import pro.sketchware.utility.SketchwareUtil;
@@ -134,36 +136,58 @@ public class CreateAppFromUrlActivity extends BaseAppCompatActivity {
     private static final long MAX_ICON_BYTES = 20L * 1024 * 1024;
 
     private void onIconPicked(Uri uri) {
-        if (uri == null) {
+        if (uri == null || isFinishing() || isDestroyed()) {
             return;
         }
         try {
-            File target = new File(getCacheDir(), "web_app_icon.png");
-            try (InputStream input = getContentResolver().openInputStream(uri);
-                 OutputStream output = new FileOutputStream(target)) {
-                if (input == null) {
-                    throw new IllegalStateException("Cannot read image");
-                }
-                byte[] buffer = new byte[8192];
-                long total = 0;
-                int read;
-                while ((read = input.read(buffer)) != -1) {
-                    total += read;
-                    if (total > MAX_ICON_BYTES) {
-                        throw new IOException("Icon is larger than 20 MiB");
+            executor.execute(() -> {
+                String path = null;
+                Bitmap bitmap = null;
+                try {
+                    File target = new File(getCacheDir(), "web_app_icon.png");
+                    try (InputStream input = getContentResolver().openInputStream(uri);
+                         OutputStream output = new FileOutputStream(target)) {
+                        if (input == null) {
+                            throw new IllegalStateException("Cannot read image");
+                        }
+                        byte[] buffer = new byte[8192];
+                        long total = 0;
+                        int read;
+                        while ((read = input.read(buffer)) != -1) {
+                            total += read;
+                            if (total > MAX_ICON_BYTES) {
+                                throw new IOException("Icon is larger than 20 MiB");
+                            }
+                            output.write(buffer, 0, read);
+                        }
                     }
-                    output.write(buffer, 0, read);
+                    bitmap = BitmapFactory.decodeFile(target.getAbsolutePath());
+                    if (bitmap == null) {
+                        throw new IOException("Unsupported image");
+                    }
+                    path = target.getAbsolutePath();
+                } catch (Exception e) {
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && !isDestroyed()) {
+                            SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
+                        }
+                    });
+                    return;
                 }
-            }
-            iconPath = target.getAbsolutePath();
-            android.graphics.Bitmap bitmap = BitmapFactory.decodeFile(iconPath);
-            if (bitmap == null) {
-                throw new IOException("Unsupported image");
-            }
-            ImageView preview = findViewById(R.id.img_icon);
-            preview.setPadding(0, 0, 0, 0);
-            preview.setImageBitmap(bitmap);
-        } catch (Exception e) {
+                String finalPath = path;
+                Bitmap finalBitmap = bitmap;
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        finalBitmap.recycle();
+                        return;
+                    }
+                    iconPath = finalPath;
+                    ImageView preview = findViewById(R.id.img_icon);
+                    preview.setPadding(0, 0, 0, 0);
+                    preview.setImageBitmap(finalBitmap);
+                });
+            });
+        } catch (RejectedExecutionException e) {
             SketchwareUtil.toastError(getString(R.string.common_error_an_error_occurred));
         }
     }

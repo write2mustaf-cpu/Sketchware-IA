@@ -115,6 +115,17 @@ public class WebAppGenerationTest {
     }
 
     @Test
+    public void manifestUpgradesExistingFalseCleartextFlag() {
+        String manifest = MANIFEST.replace("android:theme=\"@style/AppTheme\"",
+                "android:usesCleartextTraffic=\"false\" android:theme=\"@style/AppTheme\"");
+
+        String patched = WebApkSourceGenerator.patchManifestXml(manifest, true);
+
+        assertTrue(patched.contains("android:usesCleartextTraffic=\"true\""));
+        assertFalse(patched.contains("android:usesCleartextTraffic=\"false\""));
+    }
+
+    @Test
     public void configJsonRoundTripKeepsEverySetting() {
         WebProjectConfig config = new WebProjectConfig();
         config.mode = WebProjectConfig.MODE_URL;
@@ -168,7 +179,8 @@ public class WebAppGenerationTest {
         assertEquals("http://example.com", WebProjectStore.normalizeUrl("  http://example.com "));
         assertEquals("https://example.com/a", WebProjectStore.normalizeUrl("https://example.com/a"));
 
-        for (String invalid : Arrays.asList("", "   ", "ftp://example.com", "javascript:alert(1)")) {
+        for (String invalid : Arrays.asList("", "   ", "ftp://example.com", "javascript:alert(1)",
+                "https://example.com:0", "https://example.com:70000")) {
             try {
                 WebProjectStore.normalizeUrl(invalid);
                 fail("Expected rejection of: " + invalid);

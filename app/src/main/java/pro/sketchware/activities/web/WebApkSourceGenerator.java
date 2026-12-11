@@ -334,11 +334,16 @@ public class WebApkSourceGenerator {
                         + "\n    <uses-permission android:name=\"android.permission.INTERNET\"/>"));
             }
         }
-        if (cleartextNeeded && !xml.contains("usesCleartextTraffic")) {
-            Matcher matcher = APPLICATION_TAG.matcher(xml);
-            if (matcher.find()) {
-                xml = matcher.replaceFirst(Matcher.quoteReplacement(
-                        "<application" + matcher.group(1) + " android:usesCleartextTraffic=\"true\">"));
+        if (cleartextNeeded) {
+            if (xml.contains("android:usesCleartextTraffic=\"false\"")) {
+                xml = xml.replace("android:usesCleartextTraffic=\"false\"",
+                        "android:usesCleartextTraffic=\"true\"");
+            } else if (!xml.contains("usesCleartextTraffic")) {
+                Matcher matcher = APPLICATION_TAG.matcher(xml);
+                if (matcher.find()) {
+                    xml = matcher.replaceFirst(Matcher.quoteReplacement(
+                            "<application" + matcher.group(1) + " android:usesCleartextTraffic=\"true\">"));
+                }
             }
         }
         return xml;

@@ -118,9 +118,14 @@ public class WebProjectStore {
             url = "https://" + url;
         }
         try {
-            String host = new URI(url).getHost();
+            URI parsed = new URI(url);
+            String host = parsed.getHost();
             if (host == null || host.isEmpty()) {
                 throw new IOException("URL has no host");
+            }
+            int port = parsed.getPort();
+            if (port == 0 || port > 65535) {
+                throw new IOException("URL has an invalid port");
             }
         } catch (URISyntaxException e) {
             throw new IOException("Malformed URL: " + url);

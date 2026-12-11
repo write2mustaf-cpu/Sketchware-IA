@@ -63,9 +63,17 @@ public class WebBuildProgressDialog implements WebAppBuildRunner.Listener {
         }
     }
 
+    public void cancel() {
+        runner.cancel();
+        dismiss();
+    }
+
     @Override
     public void onBuildProgress(String text, int value) {
         activity.runOnUiThread(() -> {
+            if (activity.isFinishing() || activity.isDestroyed()) {
+                return;
+            }
             if (message != null) {
                 message.setText(text);
             }

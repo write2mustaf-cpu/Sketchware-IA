@@ -58,6 +58,7 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
     private ListView fileList;
     private final List<String> files = new ArrayList<>();
     private ArrayAdapter<String> filesAdapter;
+    private WebBuildProgressDialog buildDialog;
     private String currentFile;
     private boolean modified;
     private boolean previewVisible;
@@ -370,6 +371,9 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
     }
 
     private void build() {
+        if (buildDialog != null && buildDialog.isRunning()) {
+            return;
+        }
         if (config.isUrlMode()) {
             TextInputEditText urlField = findViewById(R.id.et_url);
             String raw = urlField.getText() == null ? "" : urlField.getText().toString().trim();
@@ -387,9 +391,9 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
             }
         }
         config.save(scId);
-        WebBuildProgressDialog dialog = new WebBuildProgressDialog(this, scId, path -> {
+        buildDialog = new WebBuildProgressDialog(this, scId, path -> {
         });
-        dialog.start();
+        buildDialog.start();
     }
 
     private void handleBack() {
@@ -482,6 +486,10 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
             webView.clearHistory();
             webView.removeAllViews();
             webView.destroy();
+        }
+        if (buildDialog != null) {
+            buildDialog.cancel();
+            buildDialog = null;
         }
         executor.shutdownNow();
         super.onDestroy();

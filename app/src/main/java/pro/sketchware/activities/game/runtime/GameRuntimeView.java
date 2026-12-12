@@ -545,6 +545,9 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         int actionIndex = event.getActionIndex();
 
         synchronized (stateLock) {
+            if (released) {
+                return false;
+            }
             switch (action) {
                 case MotionEvent.ACTION_DOWN:
                 case MotionEvent.ACTION_POINTER_DOWN: {

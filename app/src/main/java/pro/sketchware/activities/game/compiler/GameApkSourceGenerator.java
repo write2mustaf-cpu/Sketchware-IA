@@ -1153,6 +1153,7 @@ public class MainActivity extends Activity {
             int action = event.getActionMasked();
             int idx = event.getActionIndex();
             synchronized (stateLock) {
+                if (released) return false;
                 switch (action) {
                     case MotionEvent.ACTION_DOWN:
                     case MotionEvent.ACTION_POINTER_DOWN: {

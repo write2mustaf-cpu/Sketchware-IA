@@ -761,6 +761,39 @@ public class GameProjectAndCatalogTest {
     }
 
     @Test
+    public void touchEventsAreRejectedAfterReleaseInBothRuntimes() throws Exception {
+        File runtimeFile = new File("src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
+        if (!runtimeFile.isFile()) {
+            runtimeFile = new File("../app/src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
+        }
+        assertTrue("GameRuntimeView.java must be readable", runtimeFile.isFile());
+        String runtime = new String(Files.readAllBytes(runtimeFile.toPath()), StandardCharsets.UTF_8);
+        String apk = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
+
+        String runtimeTouch = runtime.substring(
+                runtime.indexOf("public boolean onTouchEvent"),
+                runtime.indexOf("private float screenToVirtualX"));
+        String apkTouch = apk.substring(
+                apk.indexOf("public boolean onTouchEvent"),
+                apk.indexOf("private void handlePointerDown"));
+
+        assertTrue("runtime must re-check released under the state lock",
+                countOccurrences(runtimeTouch, "if (released)") >= 2);
+        assertTrue("generated runtime must re-check released under the state lock",
+                countOccurrences(apkTouch, "if (released)") >= 2);
+    }
+
+    private static int countOccurrences(String text, String needle) {
+        int count = 0;
+        int from = 0;
+        while ((from = text.indexOf(needle, from)) >= 0) {
+            count++;
+            from += needle.length();
+        }
+        return count;
+    }
+
+    @Test
     public void runtimeAndApkZIndexBlocksShareAliasesAndOverflowSafeBounds() throws Exception {
         File runtimeFile = new File("src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
         if (!runtimeFile.isFile()) {

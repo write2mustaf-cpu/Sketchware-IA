@@ -20,6 +20,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.tools.Diagnostic;
 import javax.tools.DiagnosticCollector;
@@ -791,6 +793,54 @@ public class GameProjectAndCatalogTest {
             from += needle.length();
         }
         return count;
+    }
+
+    @Test
+    public void previewExecutesEveryActionSupportedByGeneratedApk() throws Exception {
+        File runtimeFile = new File("src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
+        if (!runtimeFile.isFile()) {
+            runtimeFile = new File("../app/src/main/java/pro/sketchware/activities/game/runtime/GameRuntimeView.java");
+        }
+        assertTrue("GameRuntimeView.java must be readable", runtimeFile.isFile());
+        String runtime = new String(Files.readAllBytes(runtimeFile.toPath()), StandardCharsets.UTF_8);
+        String apk = GameApkSourceGenerator.buildMainActivitySource("com.example.gameparity", true);
+
+        Set<String> previewOps = new HashSet<>();
+        Matcher previewMatcher = Pattern.compile("case \"([^\"]+)\"")
+                .matcher(methodBody(runtime, "private boolean executeBlock("));
+        while (previewMatcher.find()) {
+            previewOps.add(previewMatcher.group(1));
+        }
+
+        Set<String> packagedOps = new HashSet<>();
+        Matcher packagedMatcher = Pattern.compile("\"([^\"]+)\"\\.equals\\(op\\)")
+                .matcher(methodBody(apk, "private boolean executeBlock("));
+        while (packagedMatcher.find()) {
+            packagedOps.add(packagedMatcher.group(1));
+        }
+
+        packagedOps.removeAll(previewOps);
+        assertTrue("Preview runtime ignores actions shipped in the APK: " + packagedOps,
+                packagedOps.isEmpty());
+    }
+
+    private static String methodBody(String text, String marker) {
+        int start = text.indexOf(marker);
+        assertTrue("Method not found: " + marker, start >= 0);
+        int open = text.indexOf('{', start);
+        int depth = 0;
+        for (int i = open; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == '{') {
+                depth++;
+            } else if (c == '}') {
+                depth--;
+                if (depth == 0) {
+                    return text.substring(start, i + 1);
+                }
+            }
+        }
+        throw new IllegalStateException("Unbalanced method: " + marker);
     }
 
     @Test

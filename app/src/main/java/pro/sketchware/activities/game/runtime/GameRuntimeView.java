@@ -1984,6 +1984,26 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 fiber.finished = true;
                 return true;
             }
+            case "stopAll": {
+                String mode = evalSlotText(block, 0, "this", fiber).toLowerCase(Locale.ROOT);
+                if (mode.contains("all") || mode.contains("tudo")) {
+                    for (ScriptFiber other : activeFibers) {
+                        other.finished = true;
+                    }
+                    fiber.finished = true;
+                    return true;
+                }
+                if (mode.contains("other") || mode.contains("outro")) {
+                    for (ScriptFiber other : activeFibers) {
+                        if (other != fiber && other.self == self) {
+                            other.finished = true;
+                        }
+                    }
+                    return false;
+                }
+                fiber.finished = true;
+                return true;
+            }
             case "ifButtonPressed":
             case "ifKeyPressed": {
                 String key = normalizeActionKey(evalSlotText(block, 0, "JUMP", fiber));
@@ -2064,6 +2084,45 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                     self.glideStartY = self.bean.y;
                     self.glideTargetX = tx;
                     self.glideTargetY = ty;
+                    fiber.waitTimer = dur;
+                    return true;
+                }
+                return false;
+            }
+            case "glideToTarget": {
+                if (self != null) {
+                    float dur = Math.max(0f, evalSlotFloat(block, 0, "1", fiber));
+                    String target = evalSlotText(block, 1, "random", fiber);
+                    float gx = self.bean.x;
+                    float gy = self.bean.y;
+                    if ("touch".equalsIgnoreCase(target) || "pointer".equalsIgnoreCase(target)
+                            || "ponteiro".equalsIgnoreCase(target)) {
+                        gx = touchX - self.bean.width * 0.5f;
+                        gy = touchY - self.bean.height * 0.5f;
+                    } else if ("random".equalsIgnoreCase(target) || "aleatorio".equalsIgnoreCase(target)
+                            || target.isEmpty()) {
+                        gx = random.nextFloat() * Math.max(0f, project.virtualWidth - self.bean.width);
+                        gy = random.nextFloat() * Math.max(0f, project.virtualHeight - self.bean.height);
+                    } else {
+                        RuntimeObject t = findRuntimeObjectByIdOrName(target);
+                        if (t != null) {
+                            gx = t.bean.x;
+                            gy = t.bean.y;
+                        }
+                    }
+                    if (dur <= 0.001f) {
+                        self.glideActive = false;
+                        self.bean.x = gx;
+                        self.bean.y = gy;
+                        return false;
+                    }
+                    self.glideActive = true;
+                    self.glideElapsed = 0f;
+                    self.glideDuration = dur;
+                    self.glideStartX = self.bean.x;
+                    self.glideStartY = self.bean.y;
+                    self.glideTargetX = gx;
+                    self.glideTargetY = gy;
                     fiber.waitTimer = dur;
                     return true;
                 }
@@ -2212,7 +2271,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 }
                 return false;
             }
-            case "pointToward": {
+            case "pointToward":
+            case "pointTowards": {
                 if (self != null) {
                     float cx = self.bean.x + self.bean.width * 0.5f;
                     float cy = self.bean.y + self.bean.height * 0.5f;
@@ -2276,9 +2336,11 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             }
 
             // ---- Appearance & Effects ----
-            case "sayForSecs": {
+            case "sayForSecs":
+            case "thinkForSecs": {
                 if (self != null) {
                     self.speechText = evalSlotText(block, 0, "", fiber);
+                    self.speechThink = "thinkForSecs".equals(op);
                     float secs = Math.max(0f, evalSlotFloat(block, 1, "2", fiber));
                     self.speechTimer = secs;
                     if (secs > 0f && !self.speechText.isEmpty()) {
@@ -2288,9 +2350,11 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 }
                 return false;
             }
-            case "sayText": {
+            case "sayText":
+            case "thinkText": {
                 if (self != null) {
                     self.speechText = evalSlotText(block, 0, "", fiber);
+                    self.speechThink = "thinkText".equals(op);
                     self.speechTimer = self.speechText.isEmpty() ? 0f : -1f;
                 }
                 return false;
@@ -2318,6 +2382,29 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
             case "setBackdrop": {
                 if (currentScene != null) {
                     currentScene.backgroundSprite = evalSlotText(block, 0, "", fiber);
+                }
+                return false;
+            }
+            case "switchBackdrop": {
+                String target = evalSlotText(block, 0, "", fiber);
+                GameScene scene = project.getSceneById(target);
+                if (scene == null) {
+                    scene = findSceneByName(target);
+                }
+                if (scene != null) {
+                    pendingSceneLoadId = scene.id;
+                    return true;
+                }
+                if (currentScene != null && !target.isEmpty()) {
+                    currentScene.backgroundSprite = target;
+                }
+                return false;
+            }
+            case "nextBackdrop": {
+                String nextId = resolveAdjacentSceneId(1);
+                if (nextId != null) {
+                    pendingSceneLoadId = nextId;
+                    return true;
                 }
                 return false;
             }
@@ -2466,6 +2553,12 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 }
                 return false;
             }
+            case "setFriction": {
+                if (self != null) {
+                    self.bean.friction = clamp(evalSlotFloat(block, 0, "0.2", fiber), 0f, 1f);
+                }
+                return false;
+            }
             case "setCircleCollider": {
                 if (self != null) {
                     self.bean.circleCollider = evalSlotBool(block, 0, "true", fiber);
@@ -2491,7 +2584,8 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
                 playBgmInternal(res, loop);
                 return false;
             }
-            case "stopBgm": {
+            case "stopBgm":
+            case "stopAllSounds": {
                 stopBgmInternal();
                 return false;
             }
@@ -4189,6 +4283,18 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         strokePaint.setAlpha(220);
         canvas.drawRoundRect(tempRect, 14f, 14f, strokePaint);
 
+        float cx = b.x + b.width * 0.5f;
+        if (obj.speechThink) {
+            fillPaint.setColor(0xFFFFFFFF);
+            fillPaint.setAlpha(245);
+            strokePaint.setColor(0xFF94A3B8);
+            strokePaint.setAlpha(220);
+            canvas.drawCircle(cx - 4f, b.y - 12f, 5.5f, fillPaint);
+            canvas.drawCircle(cx - 4f, b.y - 12f, 5.5f, strokePaint);
+            canvas.drawCircle(cx - 10f, b.y - 3f, 3.5f, fillPaint);
+            canvas.drawCircle(cx - 10f, b.y - 3f, 3.5f, strokePaint);
+        }
+
         textPaint.setColor(0xFF0F172A);
         textPaint.setAlpha(255);
         Paint.FontMetrics fm = textPaint.getFontMetrics();
@@ -4926,6 +5032,7 @@ public class GameRuntimeView extends SurfaceView implements SurfaceHolder.Callba
         boolean isClone = false;
         String speechText = "";
         float speechTimer = 0f;
+        boolean speechThink = false;
         boolean glideActive = false;
         float glideElapsed = 0f;
         float glideDuration = 0f;

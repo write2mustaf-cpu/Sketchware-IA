@@ -53,7 +53,7 @@
 sha256sum -c SHA256SUMS.txt
 ```
 
-ملف البصمات: [SHA256SUMS.txt](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.23-preview-hardened-15apks/SHA256SUMS.txt) (0.0 MiB)
+ملف البصمات: [SHA256SUMS.txt](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.23-preview-hardened-15apks/SHA256SUMS.txt) (1.8 KiB)
 
 ## المصدر وملفات البناء · Source and build files
 
@@ -100,4 +100,4 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-_آخر تحديث تلقائي · Last generated: 2026-12-15 04:16 UTC_
+_آخر تحديث تلقائي · Last generated: 2026-12-15 04:23 UTC_

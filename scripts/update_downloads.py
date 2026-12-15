@@ -33,6 +33,7 @@ ABI_ALIASES = {
     "x86": "x86",
     "arm": "arm",
 }
+KIB = 1024
 MIB = 1024 * 1024
 
 
@@ -46,6 +47,10 @@ def fetch_releases() -> list[dict]:
 
 
 def human_size(size: int) -> str:
+    if size < KIB:
+        return f"{size} B"
+    if size < MIB:
+        return f"{size / KIB:.1f} KiB"
     return f"{size / MIB:.1f} MiB"
 
 

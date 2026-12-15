@@ -23,10 +23,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/releases/latest"><img src="https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84-%D8%A3%D8%AD%D8%AF%D8%AB%20APK-7C4DFF?style=for-the-badge" alt="تنزيل أحدث APK"></a>
-  <a href="docs/DOWNLOADS.md"><img src="https://img.shields.io/badge/%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D8%AA%D9%86%D8%B2%D9%8A%D9%84%D8%A7%D8%AA-Download%20Center-5B6BFF?style=for-the-badge" alt="مركز التنزيلات"></a>
-  <a href="docs/BUILD.md"><img src="https://img.shields.io/badge/%D8%A8%D9%86%D8%A7%D8%A1%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B5%D8%AF%D8%B1-Build-0E7490?style=for-the-badge" alt="بناء من المصدر"></a>
-  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/issues/new/choose"><img src="https://img.shields.io/badge/%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9-Issues-E11D48?style=for-the-badge" alt="بلاغ عن مشكلة"></a>
+  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/releases/latest"><img src="https://img.shields.io/badge/Download-%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-7C4DFF?style=for-the-badge" alt="تنزيل أحدث إصدار"></a>
+  <a href="docs/DOWNLOADS.md"><img src="https://img.shields.io/badge/Downloads-%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D8%AA%D9%86%D8%B2%D9%8A%D9%84%D8%A7%D8%AA-5B6BFF?style=for-the-badge" alt="مركز التنزيلات"></a>
+  <a href="docs/BUILD.md"><img src="https://img.shields.io/badge/Build-%D8%A8%D9%86%D8%A7%D8%A1%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B5%D8%AF%D8%B1-0E7490?style=for-the-badge" alt="بناء من المصدر"></a>
+  <a href="https://github.com/write2mustaf-cpu/Sketchware-IA/issues/new/choose"><img src="https://img.shields.io/badge/Issues-%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9-E11D48?style=for-the-badge" alt="بلاغ عن مشكلة"></a>
 </p>
 
 ---
@@ -117,41 +117,41 @@ It is built for people who want a real Android app fast: beginners who prefer vi
 <table>
   <tr>
     <td width="50%" align="center">
-      <a href="screenshots/activity_create_app_from_url.png"><img src="screenshots/activity_create_app_from_url.png" width="100%" alt="App from URL"></a>
+      <a href="screenshots/activity_create_app_from_url.png"><img src="screenshots/activity_create_app_from_url.png" width="240" alt="App from URL"></a>
       <br><sub><b>تطبيق من رابط</b> — حوّل أي موقع إلى تطبيق بأيقونة وحزمة خاصة.</sub>
     </td>
     <td width="50%" align="center">
-      <a href="screenshots/activity_ia_settings.png"><img src="screenshots/activity_ia_settings.png" width="100%" alt="AI Center"></a>
+      <a href="screenshots/activity_ia_settings.png"><img src="screenshots/activity_ia_settings.png" width="240" alt="AI Center"></a>
       <br><sub><b>مركز الذكاء الاصطناعي</b> — إدارة المزوّدين والنماذج والمفاتيح المشفّرة.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="screenshots/activity_icon_creator.png"><img src="screenshots/activity_icon_creator.png" width="100%" alt="Icon creator"></a>
+      <a href="screenshots/activity_icon_creator.png"><img src="screenshots/activity_icon_creator.png" width="240" alt="Icon creator"></a>
       <br><sub><b>صانع الأيقونات</b> — خلفية لون أو تدرّج، تأثيرات، ومعاينة مباشرة.</sub>
     </td>
     <td width="50%" align="center">
-      <a href="screenshots/manage_library_material3.png"><img src="screenshots/manage_library_material3.png" width="100%" alt="Material 3"></a>
+      <a href="screenshots/manage_library_material3.png"><img src="screenshots/manage_library_material3.png" width="240" alt="Material 3"></a>
       <br><sub><b>مدير Material 3</b> — التصميم الحديث، الوضع الليلي، والألوان الديناميكية.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="screenshots_game_engine/01_stage_inspector_basic.png"><img src="screenshots_game_engine/01_stage_inspector_basic.png" width="100%" alt="2D game engine"></a>
+      <a href="screenshots_game_engine/01_stage_inspector_basic.png"><img src="screenshots_game_engine/01_stage_inspector_basic.png" width="240" alt="2D game engine"></a>
       <br><sub><b>محرك الألعاب 2D</b> — مشهد حقيقي بكائنات وفيزياء وخصائص قابلة للتحرير.</sub>
     </td>
     <td width="50%" align="center">
-      <a href="screenshots/android_manifest_injection.png"><img src="screenshots/android_manifest_injection.png" width="100%" alt="AndroidManifest editor"></a>
+      <a href="screenshots/android_manifest_injection.png"><img src="screenshots/android_manifest_injection.png" width="240" alt="AndroidManifest editor"></a>
       <br><sub><b>محرر AndroidManifest</b> — بيان مولّد تلقائياً أو XML مخصّص بالكامل.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="screenshots/export_project.png"><img src="screenshots/export_project.png" width="100%" alt="Export project"></a>
+      <a href="screenshots/export_project.png"><img src="screenshots/export_project.png" width="240" alt="Export project"></a>
       <br><sub><b>تصدير المشروع</b> — أرشيف مصدر جاهز للفتح في Android Studio.</sub>
     </td>
     <td width="50%" align="center">
-      <a href="screenshots_game_engine/10_preview_runtime_60fps.png"><img src="screenshots_game_engine/10_preview_runtime_60fps.png" width="100%" alt="Runtime preview"></a>
+      <a href="screenshots_game_engine/10_preview_runtime_60fps.png"><img src="screenshots_game_engine/10_preview_runtime_60fps.png" width="240" alt="Runtime preview"></a>
       <br><sub><b>معاينة التشغيل</b> — تشغيل المشهد داخل التطبيق قبل البناء.</sub>
     </td>
   </tr>

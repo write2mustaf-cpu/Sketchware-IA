@@ -1,88 +1,108 @@
-name: Bug report
-description: Report a reproducible problem in Sketchware IA
+name: "الإبلاغ عن خطأ · Bug report"
+description: "بلّغ عن مشكلة يمكن إعادة إنتاجها في Sketchware IA · Report a reproducible problem"
+title: "[خطأ · Bug]: "
 labels: [ "bug" ]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve Sketchware IA. Please include enough detail for us to reproduce the issue.
+        شكراً لمساعدتك في تحسين Sketchware IA. كلما كان البلاغ أوضح، كان الإصلاح أسرع.
+
+        _Thanks for helping improve Sketchware IA. Clear reports get fixed faster._
+
   - type: textarea
-    id: bug-description
+    id: description
     attributes:
-      label: Describe the bug
-      description: A clear and concise description of what the bug is.
-      placeholder: Tell us what you see!
+      label: "وصف المشكلة · Describe the bug"
+      description: "ماذا حدث فعلاً؟ اكتب وصفاً واضحاً ومختصراً. · What actually happened?"
+      placeholder: "مثال: عند الضغط على «بناء APK» تتوقف العملية عند 40% ويظهر خطأ في السجل."
     validations:
       required: true
+
   - type: textarea
-    id: reproduction-steps
+    id: steps
     attributes:
-      label: To Reproduce
-      description: Steps to reproduce the behavior.
+      label: "خطوات إعادة الإنتاج · Steps to reproduce"
+      description: "اكتب الخطوات بالترتيب حتى نستطيع تكرار المشكلة. · Exact steps, in order."
       placeholder: |
-        1. Go to '...'
-        2. Click on '....'
-        3. Scroll down to '....'
-        4. See error
+        1. افتح مشروعاً جديداً
+        2. أضف زراً إلى الشاشة الرئيسية
+        3. اضغط «بناء APK»
+        4. تظهر الرسالة ...
     validations:
       required: true
+
   - type: textarea
-    id: expected-behavior
+    id: expected
     attributes:
-      label: Expected behavior
-      description: A clear and concise description of what you expected to happen.
-      placeholder: What did you expect to happen?
+      label: "السلوك المتوقع · Expected behaviour"
+      description: "ماذا كان يجب أن يحدث؟ · What should have happened?"
     validations:
       required: true
+
   - type: textarea
-    id: screenshots
+    id: actual
     attributes:
-      label: Screenshots
-      description: If applicable, add screenshots to help explain your problem.
-      placeholder: You can drag and drop images here.
+      label: "السلوك الفعلي · Actual behaviour"
+      description: "ماذا حدث بدلاً من ذلك؟ أرفق لقطة شاشة أو نص الخطأ إن أمكن. · What happened instead?"
     validations:
       required: false
-  - type: markdown
+
+  - type: textarea
+    id: logs
     attributes:
-      value: |
-        ### Device and app information
+      label: "السجل أو نص الخطأ · Logs or error text"
+      description: "الصق سجل البناء أو رسالة الخطأ كاملة. · Paste the full build log or error message."
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: app-version
+    attributes:
+      label: "إصدار التطبيق · App version"
+      description: "تجده في «حول التطبيق» أو في اسم ملف APK. · Found in About, or in the APK file name."
+      placeholder: "9.7.23 Preview"
+    validations:
+      required: true
+
   - type: input
     id: device
     attributes:
-      label: Device
-      description: e.g. Xiaomi Note 10
-      placeholder: Your device model
+      label: "الجهاز · Device model"
+      placeholder: "Xiaomi Redmi Note 12"
     validations:
       required: true
+
   - type: input
-    id: os
+    id: android-version
     attributes:
-      label: OS
-      description: e.g. Android 13
-      placeholder: Your Android OS version
+      label: "إصدار أندرويد · Android version"
+      placeholder: "Android 14"
     validations:
       required: true
-  - type: input
-    id: sketchware-pro-version
+
+  - type: dropdown
+    id: abi
     attributes:
-      label: Sketchware IA version
-      description: e.g. v7.0.0 or commit hash
-      placeholder: Your Sketchware IA version
-    validations:
-      required: true
-  - type: input
-    id: commit-hash
-    attributes:
-      label: Commit hash
-      description: Optional, but helpful if you built from source
-      placeholder: e.g. abc1234
+      label: "معمارية ملف APK · APK architecture"
+      description: "اختر المعمارية من اسم الملف الذي ثبّتته. · Pick the ABI from the file name you installed."
+      options:
+        - "arm64-v8a"
+        - "armeabi-v7a"
+        - "x86"
+        - "x86_64"
+        - "متعدد المعماريات · multi-ABI"
+        - "لا أعرف · Not sure"
     validations:
       required: false
-  - type: textarea
-    id: additional-context
+
+  - type: checkboxes
+    id: checks
     attributes:
-      label: Additional context
-      description: Add any other context about the problem here.
-      placeholder: Any other relevant information.
-    validations:
-      required: false
+      label: "قبل الإرسال · Before submitting"
+      options:
+        - label: "بحثت في البلاغات المفتوحة والمغلقة عن نفس المشكلة · I searched existing issues"
+          required: true
+        - label: "أستخدم أحدث إصدار متاح · I am on the latest available release"
+          required: false

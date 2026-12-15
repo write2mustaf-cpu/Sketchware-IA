@@ -201,6 +201,61 @@ def render(releases: list[dict]) -> str:
     return "\n".join(lines)
 
 
+README = ROOT / "README.md"
+README_START = "<!-- downloads:start -->"
+README_END = "<!-- downloads:end -->"
+PREFERRED_ABIS = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86"]
+
+
+def render_readme_block(release: dict) -> str:
+    """Compact, always-current download table embedded in README.md."""
+    assets = apk_assets(release)
+    chosen = []
+    for abi in PREFERRED_ABIS:
+        for asset in assets:
+            if parse_abis(asset["name"]) == abi and asset not in chosen:
+                chosen.append(asset)
+                break
+    if not chosen:
+        chosen = assets[:4]
+
+    total_size = sum(asset["size"] for asset in assets)
+    lines = [
+        f"**أحدث إصدار · Latest release:** [`{release['tag_name']}`]({release['html_url']}) — "
+        f"{len(assets)} ملف APK · {human_size(total_size)} · {release['published_at'][:10]}",
+        "",
+        "| المعمارية · ABI | الحجم · Size | SHA-256 | التنزيل · Download |",
+        "| --- | --- | --- | --- |",
+    ]
+    for asset in chosen:
+        digest = (asset.get("digest") or "").removeprefix("sha256:") or "—"
+        lines.append(
+            f"| `{parse_abis(asset['name'])}` | {human_size(asset['size'])} | "
+            f"`{digest[:12]}` | [تنزيل · Download]({asset['browser_download_url']}) |"
+        )
+    lines += [
+        "",
+        "[كل الملفات والإصدارات مع البصمات الكاملة · All files and releases →](docs/DOWNLOADS.md)",
+    ]
+    return "\n".join(lines)
+
+
+def update_readme(release: dict) -> bool:
+    if not README.is_file():
+        return False
+    text = README.read_text(encoding="utf-8")
+    if README_START not in text or README_END not in text:
+        return False
+    head, rest = text.split(README_START, 1)
+    _, tail = rest.split(README_END, 1)
+    block = f"{README_START}\n{render_readme_block(release)}\n{README_END}"
+    updated = head + block + tail
+    if updated == text:
+        return False
+    README.write_text(updated, encoding="utf-8")
+    return True
+
+
 def main() -> int:
     try:
         releases = fetch_releases()
@@ -217,12 +272,16 @@ def main() -> int:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     previous = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else ""
-    if previous.strip() == content.strip():
-        print("docs/DOWNLOADS.md is already up to date.")
-        return 0
+    changed = previous.strip() != content.strip()
+    if changed:
+        OUTPUT.write_text(content, encoding="utf-8")
+        print(f"Wrote {OUTPUT.relative_to(ROOT)} ({len(releases)} releases).")
 
-    OUTPUT.write_text(content, encoding="utf-8")
-    print(f"Wrote {OUTPUT.relative_to(ROOT)} ({len(releases)} releases).")
+    if releases and update_readme(releases[0]):
+        print("Updated the download block in README.md.")
+
+    if not changed:
+        print("docs/DOWNLOADS.md is already up to date.")
     return 0
 
 

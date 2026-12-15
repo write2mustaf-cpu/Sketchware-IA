@@ -23,6 +23,7 @@ jobs:
   structure:
     name: Project structure
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +54,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
-        run: ./gradlew --no-daemon --stacktrace assembleDebug
+        run: ./scripts/run_gradle.sh assembleDebug
 
       - name: Report APK details
         if: always()

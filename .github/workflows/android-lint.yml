@@ -23,6 +23,7 @@ jobs:
   lint:
     name: Lint debug variant
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +44,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run Android Lint
-        run: ./gradlew --no-daemon --stacktrace lintDebug
+        run: ./scripts/run_gradle.sh lintDebug
 
       - name: Publish lint summary
         if: always()

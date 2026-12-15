@@ -18,6 +18,7 @@ jobs:
   refresh:
     name: Refresh docs/DOWNLOADS.md
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:

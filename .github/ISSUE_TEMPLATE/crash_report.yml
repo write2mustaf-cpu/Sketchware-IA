@@ -1,0 +1,100 @@
+name: "الإبلاغ عن انهيار التطبيق · Crash report"
+description: "التطبيق يُغلق فجأة أو يتوقف عن الاستجابة · The app closes unexpectedly or freezes"
+title: "[انهيار · Crash]: "
+labels: [ "crash", "bug" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        الانهيار يعني توقف التطبيق فجأة أو ظهور «توقف التطبيق». نحتاج أثر التتبع (stack trace) أو آخر خطوات قمت بها.
+
+        _A crash is an unexpected shutdown or a “Sketchware IA has stopped” dialog. We need the stack trace or your last steps._
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "ماذا كنت تفعل قبل الانهيار؟ · What were you doing?"
+      description: "آخر إجراء قبل توقف التطبيق مباشرة. · The last action before it stopped."
+      placeholder: "كنت أضيف صورة إلى مدير الصور ثم ضغطت «حفظ»."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: timing
+    attributes:
+      label: "متى يحدث الانهيار؟ · When does it happen?"
+      options:
+        - "عند فتح التطبيق · At launch"
+        - "أثناء تعديل المشروع · While editing a project"
+        - "أثناء بناء APK · During an APK build"
+        - "أثناء استخدام الذكاء الاصطناعي · While using the AI assistant"
+        - "أثناء تشغيل محرك الألعاب · While using the game engine"
+        - "بشكل عشوائي · Randomly"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: repeatable
+    attributes:
+      label: "هل يتكرر الانهيار؟ · Is it repeatable?"
+      options:
+        - "نعم، في كل مرة · Yes, every time"
+        - "أحياناً · Sometimes"
+        - "مرة واحدة فقط · Only once"
+    validations:
+      required: true
+
+  - type: textarea
+    id: stacktrace
+    attributes:
+      label: "أثر التتبع · Stack trace"
+      description: "من سجل النظام أو نافذة الانهيار. الصق النص كاملاً بدل صورة إن أمكن. · Paste the full text, not a screenshot if possible."
+      render: shell
+      placeholder: |
+        java.lang.NullPointerException: Attempt to invoke virtual method ...
+            at pro.sketchware...
+    validations:
+      required: false
+
+  - type: textarea
+    id: project
+    attributes:
+      label: "وصف المشروع · Project details"
+      description: "نوع المشروع، المكتبات المستخدمة، وأي تعديل على البيان أو الموارد. · Project type, libraries, manifest or resource edits."
+    validations:
+      required: false
+
+  - type: input
+    id: app-version
+    attributes:
+      label: "إصدار التطبيق · App version"
+      placeholder: "9.7.23 Preview"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: "الجهاز والنظام · Device and OS"
+      placeholder: "Samsung A54 — Android 14"
+    validations:
+      required: true
+
+  - type: input
+    id: storage-free
+    attributes:
+      label: "المساحة الحرة · Free storage"
+      description: "قلة المساحة تسبب انهيارات أثناء البناء. · Low storage often causes build crashes."
+      placeholder: "مثال: 2.4 GB"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "قبل الإرسال · Before submitting"
+      options:
+        - label: "جرّبت إعادة تشغيل التطبيق والجهاز · I restarted the app and the device"
+          required: false
+        - label: "أرفقت أثر التتبع أو لقطة شاشة للخطأ · I attached the stack trace or a screenshot"
+          required: false

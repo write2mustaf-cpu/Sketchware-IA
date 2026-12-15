@@ -1,0 +1,98 @@
+name: "الإبلاغ عن مشكلة توافق · Compatibility issue"
+description: "مشكلة مرتبطة بجهاز أو إصدار أندرويد أو معمارية معينة · A device, Android version or ABI specific problem"
+title: "[توافق · Compatibility]: "
+labels: [ "compatibility", "bug" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        استخدم هذا النموذج عندما يعمل التطبيق على جهاز ولا يعمل على جهاز آخر، أو عندما يفشل ملف APK معيّن في التثبيت.
+
+        _Use this form when the app works on one device but not another, or when a specific APK fails to install._
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "ملخص المشكلة · Summary"
+      description: "ما الذي لا يعمل على هذا الجهاز تحديداً؟ · What fails on this specific device?"
+    validations:
+      required: true
+
+  - type: input
+    id: working-device
+    attributes:
+      label: "جهاز يعمل عليه التطبيق · Device where it works"
+      placeholder: "مثال: Xiaomi Note 11 — Android 13"
+    validations:
+      required: false
+
+  - type: input
+    id: failing-device
+    attributes:
+      label: "الجهاز المتأثر · Affected device"
+      placeholder: "مثال: Samsung A04 — Android 12"
+    validations:
+      required: true
+
+  - type: input
+    id: android-version
+    attributes:
+      label: "إصدار أندرويد · Android version"
+      placeholder: "Android 12 (API 31)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: abi
+    attributes:
+      label: "معمارية المعالج · CPU architecture"
+      description: "من اسم ملف APK أو من تطبيق معلومات الجهاز. · From the APK name or a device-info app."
+      options:
+        - "arm64-v8a"
+        - "armeabi-v7a"
+        - "x86"
+        - "x86_64"
+        - "لا أعرف · Not sure"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "أين تتوقف المشكلة؟ · Where does it fail?"
+      options:
+        - "تنزيل الملف · Downloading the file"
+        - "تثبيت APK · Installing the APK"
+        - "فتح التطبيق · Launching the app"
+        - "بناء مشروع · Building a project"
+        - "تشغيل التطبيق الناتج · Running the built app"
+        - "أخرى · Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: message
+    attributes:
+      label: "رسالة الخطأ · Error message"
+      description: "الصق نص رسالة النظام أو سجل التثبيت. · Paste the system message or install log."
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: app-version
+    attributes:
+      label: "إصدار التطبيق · App version"
+      placeholder: "9.7.23 Preview"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "قبل الإرسال · Before submitting"
+      options:
+        - label: "جرّبت ملف APK آخر (معمارية مختلفة) · I tried a different APK (other ABI)"
+          required: false
+        - label: "تأكدت من مساحة التخزين المتاحة · I checked available storage"
+          required: false

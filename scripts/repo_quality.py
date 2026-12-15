@@ -22,6 +22,7 @@ SKIP_DIRS = {".git", "build", ".gradle", ".idea", "node_modules", "assets", "scr
 
 CONFLICT_MARKERS = re.compile(r"^(<<<<<<< |>>>>>>> |=======$)", re.MULTILINE)
 PACKAGE_PATTERN = re.compile(r"^\s*package\s+([\w.]+)\s*;?\s*$", re.MULTILINE)
+BOLD_OPENER = re.compile(r"(?<![\s*])\*\*(\[|`|\*)")
 
 
 def tracked_files(suffixes: tuple[str, ...]) -> list[Path]:
@@ -118,6 +119,36 @@ def check_readme_links(problems: list[str]) -> int:
     return checked
 
 
+def check_markdown_emphasis(problems: list[str]) -> int:
+    """Flag bold markers that CommonMark will not render.
+
+    Arabic prose puts a letter straight before the marker ("و**[…]**"), and a `**`
+    followed by `[` only opens emphasis when a space or punctuation precedes it.
+    GitHub then shows the asterisks literally, which is invisible to every other
+    check because the file is valid Markdown.
+    """
+    checked = 0
+    documents = [ROOT / name for name in ("README.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md")]
+    documents += sorted((ROOT / "docs").glob("*.md"))
+    for document in documents:
+        if not document.is_file():
+            continue
+        in_fence = False
+        for number, line in enumerate(document.read_text(encoding="utf-8").splitlines(), 1):
+            if line.lstrip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            checked += 1
+            if BOLD_OPENER.search(line):
+                problems.append(
+                    f"{document.relative_to(ROOT)}:{number} has a ** that cannot open emphasis "
+                    "(add a space before it)"
+                )
+    return checked
+
+
 def check_no_build_outputs(problems: list[str]) -> int:
     checked = 0
     for relative in ("app/build", "build", ".gradle", ".idea", "local.properties"):
@@ -157,6 +188,7 @@ def main() -> int:
         "source files scanned": check_conflict_markers(problems),
         "packages verified": check_packages(problems),
         "README links verified": check_readme_links(problems),
+        "Markdown lines scanned": check_markdown_emphasis(problems),
         "repository files scanned": check_no_build_outputs(problems),
         "workflows validated": check_workflows(problems),
     }

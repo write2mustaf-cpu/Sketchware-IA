@@ -358,7 +358,7 @@ No. This is an independent project, not affiliated with Sketchware.
 
 <div dir="rtl">
 
-المساهمة في الكود مرحّب بها: اقرأ **[دليل المساهمة](CONTRIBUTING.md)** و**[ميثاق السلوك](CODE_OF_CONDUCT.md)** قبل إرسال Pull Request. البلاغات الأمنية تُرسل عبر **[SECURITY.md](SECURITY.md)** وليس عبر Issues عامة.
+المساهمة في الكود مرحّب بها: اقرأ **[دليل المساهمة](CONTRIBUTING.md)** و **[ميثاق السلوك](CODE_OF_CONDUCT.md)** قبل إرسال Pull Request. البلاغات الأمنية تُرسل عبر **[SECURITY.md](SECURITY.md)** وليس عبر Issues عامة.
 
 </div>
 

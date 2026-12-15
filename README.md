@@ -344,12 +344,17 @@ No. This is an independent project, not affiliated with Sketchware.
 | مجموعة الدعم · Support group | [الانضمام](https://t.me/+ZXt8aHvs5ok2ZjM0) |
 | فيسبوك · Facebook | [الصفحة](https://www.facebook.com/share/1DuqpyXuTa/) |
 | بلاغ عن خطأ · Report a bug | [نماذج البلاغات](https://github.com/write2mustaf-cpu/Sketchware-IA/issues/new/choose) |
-| دعم مالي · Donations | معرّف شام كاش: `963793dbb5e910b81683981b2c8fd9f6` |
 | دعم مفصّل · Detailed support | [docs/SUPPORT.md](docs/SUPPORT.md) |
 
 <div dir="rtl">
 
 المساهمة في الكود مرحّب بها: اقرأ **[دليل المساهمة](CONTRIBUTING.md)** و**[ميثاق السلوك](CODE_OF_CONDUCT.md)** قبل إرسال Pull Request. البلاغات الأمنية تُرسل عبر **[SECURITY.md](SECURITY.md)** وليس عبر Issues عامة.
+
+</div>
+
+<div dir="rtl">
+
+**دعم مالي اختياري · Optional donation:** شام كاش — <code dir="ltr">963793dbb5e910b81683981b2c8fd9f6</code>
 
 </div>
 

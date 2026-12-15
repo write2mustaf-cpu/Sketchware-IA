@@ -3,6 +3,11 @@ name: Download Center
 on:
   release:
     types: [ published, edited, deleted ]
+  # Releases published by `android.yml` use GITHUB_TOKEN, and GitHub does not
+  # fire `release` events for those, so refresh after the build finishes too.
+  workflow_run:
+    workflows: [ "Android CI" ]
+    types: [ completed ]
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:

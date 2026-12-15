@@ -163,6 +163,55 @@ def check_no_build_outputs(problems: list[str]) -> int:
     return checked
 
 
+FORM_ITEM_TYPES = {"markdown", "input", "textarea", "dropdown", "checkboxes"}
+
+
+def check_issue_templates(problems: list[str]) -> int:
+    """GitHub silently hides an issue form whose schema is wrong, so validate it here."""
+    directory = ROOT / ".github/ISSUE_TEMPLATE"
+    if not directory.is_dir():
+        problems.append(".github/ISSUE_TEMPLATE is missing")
+        return 0
+    try:
+        import yaml
+    except ImportError:  # pragma: no cover - the workflow installs PyYAML
+        problems.append("PyYAML is not installed, cannot validate issue templates")
+        return 0
+
+    checked = 0
+    for file in sorted(directory.glob("*.yml")):
+        checked += 1
+        try:
+            data = yaml.safe_load(file.read_text(encoding="utf-8"))
+        except yaml.YAMLError as error:
+            problems.append(f"{file.name} is not valid YAML: {error}")
+            continue
+        if not isinstance(data, dict):
+            problems.append(f"{file.name} is not a mapping")
+            continue
+
+        if file.name == "config.yml":
+            for link in data.get("contact_links") or []:
+                missing = [key for key in ("name", "url", "about") if key not in link]
+                if missing:
+                    problems.append(f"{file.name} contact link is missing {', '.join(missing)}")
+            continue
+
+        for key in ("name", "description", "body"):
+            if key not in data:
+                problems.append(f"{file.name} has no {key}")
+        for index, item in enumerate(data.get("body") or []):
+            kind = item.get("type")
+            if kind not in FORM_ITEM_TYPES:
+                problems.append(f"{file.name} body[{index}] has unsupported type {kind!r}")
+            attributes = item.get("attributes") or {}
+            if kind != "markdown" and not attributes.get("label"):
+                problems.append(f"{file.name} body[{index}] has no label")
+            if kind != "markdown" and not item.get("id"):
+                problems.append(f"{file.name} body[{index}] has no id")
+    return checked
+
+
 def check_workflows(problems: list[str]) -> int:
     directory = ROOT / ".github/workflows"
     if not directory.is_dir():
@@ -191,6 +240,7 @@ def main() -> int:
         "Markdown lines scanned": check_markdown_emphasis(problems),
         "repository files scanned": check_no_build_outputs(problems),
         "workflows validated": check_workflows(problems),
+        "issue templates validated": check_issue_templates(problems),
     }
 
     lines = ["### Code quality", "", "| Check | Count |", "| --- | --- |"]

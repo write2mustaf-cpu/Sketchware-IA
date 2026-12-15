@@ -33,6 +33,31 @@ fix; credit is offered on request.
 | سير عمل GitHub Actions · Workflows in `.github/` | مشكلات إعداد الجهاز المحلي · Local environment misconfiguration |
 | التعامل مع مفاتيح الـ API وتخزينها · API key handling and storage | ميزات تعتمد على مزوّد خارجي وتعمل كما صُمّمت · By-design third-party behaviour |
 
+## توقيع الإصدارات · Release signing
+
+<div dir="rtl">
+
+التوقيع في هذا المستودع **لا يُثبت الأصالة**، وهذا مقصود:
+
+- نسخ التصحيح (debug) تُوقَّع بمفتاح الاختبار العام في أندرويد (`testkey.keystore`) — لا توزّعها أبداً.
+- نسخ الإصدار تفضّل أسرار CI (`KEYSTORE_BASE64`, `STORE_PASSWORD`, `KEY_PASSWORD`). عند غيابها ترتدّ إلى مفتاح المستودع `sketchware-ia.keystore`، وكلمة مروره مكتوبة في `app/build.gradle`.
+
+أي شخص يملك هذا المستودع يستطيع توقيع APK بالمفتاح نفسه، فتبدو بصمة الشهادة متطابقة.
+
+لذلك تحقّق من **بصمة SHA-256** المنشورة في صفحة الإصدارات، لا من التوقيع وحده.
+
+</div>
+
+The signature is **not** proof of authenticity here, by design:
+
+- Debug builds use Android's public test key (`testkey.keystore`). Never distribute them.
+- Release builds prefer CI secrets (`KEYSTORE_BASE64`, `STORE_PASSWORD`, `KEY_PASSWORD`) and fall back to the
+  repository keystore `sketchware-ia.keystore`, whose password is committed in `app/build.gradle`.
+
+Anyone holding this repository can sign an APK with the same key, so the certificate fingerprint will match.
+
+Verify the published **SHA-256 digest** on the releases page instead of trusting the signature alone.
+
 ## ممارسات المستخدمين · User practices
 
 <div dir="rtl">

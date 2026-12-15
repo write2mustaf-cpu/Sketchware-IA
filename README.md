@@ -250,6 +250,12 @@ Sketchware-IA/
 └── public-stable-ids.txt         # Stable resource ids used by AAPT2
 ```
 
+<div dir="rtl">
+
+لخريطة الشفرة التفصيلية — أين تعيش كل طبقة وكيف يصل التغيير إلى صفحة التنزيلات — اقرأ **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+
+</div>
+
 | الطبقة · Layer | التقنية · Technology |
 | --- | --- |
 | لغة التطبيق · App language | Java 17 + Kotlin |

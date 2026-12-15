@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Repository quality gate.
+
+Checks that keep the project healthy without compiling it: configuration files
+must parse, source packages must match their directory, documentation links must
+resolve, and build outputs must stay out of version control.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SUMMARY_FILE = Path(os.environ.get("GITHUB_STEP_SUMMARY", "/dev/stdout"))
+
+SKIP_DIRS = {".git", "build", ".gradle", ".idea", "node_modules", "assets", "screenshots",
+             "screenshots_game_engine", "atualizacao_game_engine_2d", "tools"}
+
+CONFLICT_MARKERS = re.compile(r"^(<<<<<<< |>>>>>>> |=======$)", re.MULTILINE)
+PACKAGE_PATTERN = re.compile(r"^\s*package\s+([\w.]+)\s*;?\s*$", re.MULTILINE)
+
+
+def tracked_files(suffixes: tuple[str, ...]) -> list[Path]:
+    found: list[Path] = []
+    for directory, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [name for name in dirnames if name not in SKIP_DIRS]
+        for filename in filenames:
+            if filename.endswith(suffixes):
+                found.append(Path(directory) / filename)
+    return found
+
+
+def check_yaml(problems: list[str]) -> int:
+    try:
+        import yaml
+    except ImportError:  # pragma: no cover - the workflow installs PyYAML
+        problems.append("PyYAML is not installed, cannot validate YAML files")
+        return 0
+
+    checked = 0
+    for file in tracked_files((".yml", ".yaml")):
+        checked += 1
+        try:
+            yaml.safe_load(file.read_text(encoding="utf-8"))
+        except yaml.YAMLError as error:
+            problems.append(f"invalid YAML in {file.relative_to(ROOT)}: {error}")
+    return checked
+
+
+def check_json(problems: list[str]) -> int:
+    checked = 0
+    for file in tracked_files((".json",)):
+        checked += 1
+        try:
+            json.loads(file.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            problems.append(f"invalid JSON in {file.relative_to(ROOT)}: {error}")
+    return checked
+
+
+def check_conflict_markers(problems: list[str]) -> int:
+    checked = 0
+    for file in tracked_files((".java", ".kt", ".xml", ".gradle", ".md", ".py", ".yml", ".yaml", ".toml")):
+        checked += 1
+        try:
+            text = file.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if CONFLICT_MARKERS.search(text):
+            problems.append(f"merge conflict marker in {file.relative_to(ROOT)}")
+    return checked
+
+
+def check_packages(problems: list[str]) -> int:
+    checked = 0
+    for file in tracked_files((".java", ".kt")):
+        parts = file.relative_to(ROOT).parts
+        if "java" not in parts and "kotlin" not in parts:
+            continue
+        anchor = parts.index("java") if "java" in parts else parts.index("kotlin")
+        expected = ".".join(parts[anchor + 1:-1])
+        if not expected:
+            continue
+        checked += 1
+        match = PACKAGE_PATTERN.search(file.read_text(encoding="utf-8", errors="ignore"))
+        if match is None:
+            problems.append(f"{file.relative_to(ROOT)} has no package declaration")
+        elif match.group(1) != expected:
+            problems.append(
+                f"{file.relative_to(ROOT)} declares package {match.group(1)} but lives in {expected}"
+            )
+    return checked
+
+
+def check_readme_links(problems: list[str]) -> int:
+    readme = ROOT / "README.md"
+    if not readme.is_file():
+        problems.append("README.md is missing")
+        return 0
+
+    text = readme.read_text(encoding="utf-8")
+    checked = 0
+    targets = re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", text)
+    targets += re.findall(r"(?<!!)\[[^\]]*\]\(([^)\s)]+)\)", text)
+    for target in targets:
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        path = target.split("#", 1)[0]
+        if not path:
+            continue
+        checked += 1
+        if not (ROOT / path).exists():
+            problems.append(f"README.md links to missing path: {target}")
+    return checked
+
+
+def check_no_build_outputs(problems: list[str]) -> int:
+    checked = 0
+    for relative in ("app/build", "build", ".gradle", ".idea", "local.properties"):
+        if (ROOT / relative).exists():
+            problems.append(f"build output present in the working tree: {relative}")
+        checked += 1
+
+    for pattern in ("*.apk", "*.aar", "*.ap_"):
+        for path in ROOT.glob(pattern):
+            problems.append(f"packaged binary committed: {path.name}")
+            checked += 1
+    return checked
+
+
+def check_workflows(problems: list[str]) -> int:
+    directory = ROOT / ".github/workflows"
+    if not directory.is_dir():
+        problems.append(".github/workflows is missing")
+        return 0
+
+    checked = 0
+    for file in sorted(directory.glob("*.yml")):
+        checked += 1
+        text = file.read_text(encoding="utf-8")
+        if "permissions:" not in text:
+            problems.append(f"{file.name} does not declare explicit permissions")
+        if "runs-on:" not in text:
+            problems.append(f"{file.name} has no runs-on")
+    return checked
+
+
+def main() -> int:
+    problems: list[str] = []
+    stats = {
+        "YAML files": check_yaml(problems),
+        "JSON files": check_json(problems),
+        "source files scanned": check_conflict_markers(problems),
+        "packages verified": check_packages(problems),
+        "README links verified": check_readme_links(problems),
+        "repository files scanned": check_no_build_outputs(problems),
+        "workflows validated": check_workflows(problems),
+    }
+
+    lines = ["### Code quality", "", "| Check | Count |", "| --- | --- |"]
+    lines += [f"| {name} | {count} |" for name, count in stats.items()]
+
+    if problems:
+        lines += ["", f"#### Problems ({len(problems)})", ""]
+        lines += [f"- {problem}" for problem in problems[:50]]
+
+    output = "\n".join(lines) + "\n"
+    print(output)
+    with SUMMARY_FILE.open("a", encoding="utf-8") as handle:
+        handle.write(output)
+
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" width="1600" height="420" role="img" aria-label="Sketchware IA — AI-powered Android app builder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060A16"/>
+      <stop offset="0.55" stop-color="#0B1226"/>
+      <stop offset="1" stop-color="#0E1B36"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C4DFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7C4DFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="markFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C4DFF"/>
+      <stop offset="0.55" stop-color="#5B6BFF"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD166"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C4DFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#7C8BB5" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+    <clipPath id="bannerClip">
+      <rect width="1600" height="420" rx="0"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+    <rect width="1600" height="420" fill="url(#bg)"/>
+    <rect width="1600" height="420" fill="url(#grid)"/>
+    <ellipse cx="250" cy="120" rx="420" ry="300" fill="url(#glowViolet)"/>
+    <ellipse cx="1500" cy="380" rx="420" ry="280" fill="url(#glowCyan)"/>
+
+    <!-- brand mark -->
+    <g transform="translate(72,110)">
+      <rect x="0" y="0" width="200" height="200" rx="48" fill="url(#markFill)"/>
+      <path d="M76 62 L36 100 L76 138" fill="none" stroke="#FFFFFF" stroke-width="15"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M124 62 L164 100 L124 138" fill="none" stroke="#FFFFFF" stroke-width="15"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M100 62 L109 91 L138 100 L109 109 L100 138 L91 109 L62 100 L91 91 Z" fill="url(#sparkFill)"/>
+    </g>
+
+    <!-- wordmark -->
+    <text x="312" y="196" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="82"
+          font-weight="800" letter-spacing="-1.5" fill="#FFFFFF">Sketchware<tspan fill="#7DD3FC"> IA</tspan></text>
+
+    <text x="314" y="250" font-family="'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif" font-size="32"
+          direction="rtl" text-anchor="end" fill="#B7C7E6">بناء تطبيقات أندرويد بالذكاء الاصطناعي</text>
+
+    <text x="314" y="296" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="22"
+          fill="#7F93B4">Visual blocks · Java &amp; Kotlin · AI assistant · one-tap APK builds</text>
+
+    <!-- feature chips -->
+    <g font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#CBD9F2">
+      <rect x="314" y="322" width="150" height="42" rx="21" fill="#141F3B" stroke="#2A3B63"/>
+      <text x="389" y="349" text-anchor="middle">AI Assistant</text>
+
+      <rect x="480" y="322" width="164" height="42" rx="21" fill="#141F3B" stroke="#2A3B63"/>
+      <text x="562" y="349" text-anchor="middle">Visual Blocks</text>
+
+      <rect x="660" y="322" width="152" height="42" rx="21" fill="#141F3B" stroke="#2A3B63"/>
+      <text x="736" y="349" text-anchor="middle">Java / Kotlin</text>
+
+      <rect x="828" y="322" width="146" height="42" rx="21" fill="#141F3B" stroke="#2A3B63"/>
+      <text x="901" y="349" text-anchor="middle">Material 3</text>
+
+      <rect x="990" y="322" width="132" height="42" rx="21" fill="#141F3B" stroke="#2A3B63"/>
+      <text x="1056" y="349" text-anchor="middle">APK Build</text>
+    </g>
+
+    <!-- editor preview cards -->
+    <g opacity="0.95">
+      <rect x="1150" y="72" width="380" height="278" rx="24" fill="#0C1730" stroke="url(#cardStroke)" stroke-width="2"/>
+      <rect x="1174" y="96" width="332" height="34" rx="10" fill="#16224A"/>
+      <circle cx="1196" cy="113" r="6" fill="#F87171"/>
+      <circle cx="1216" cy="113" r="6" fill="#FBBF24"/>
+      <circle cx="1236" cy="113" r="6" fill="#34D399"/>
+      <rect x="1174" y="148" width="150" height="12" rx="6" fill="#7C4DFF" fill-opacity="0.85"/>
+      <rect x="1336" y="148" width="120" height="12" rx="6" fill="#22D3EE" fill-opacity="0.55"/>
+      <rect x="1174" y="176" width="240" height="10" rx="5" fill="#2C3E6B"/>
+      <rect x="1174" y="198" width="300" height="10" rx="5" fill="#2C3E6B"/>
+      <rect x="1194" y="220" width="250" height="10" rx="5" fill="#24345C"/>
+      <rect x="1174" y="250" width="130" height="34" rx="10" fill="#1B2A50" stroke="#2A3B63"/>
+      <rect x="1318" y="250" width="130" height="34" rx="10" fill="#1B2A50" stroke="#2A3B63"/>
+      <rect x="1174" y="300" width="270" height="10" rx="5" fill="#2C3E6B"/>
+      <rect x="1174" y="322" width="180" height="10" rx="5" fill="#24345C"/>
+    </g>
+  </g>
+</svg>

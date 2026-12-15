@@ -70,3 +70,10 @@ release/
 _work/
 hs_err*.log
 replay*.log
+
+# Python helper scripts
+__pycache__/
+*.pyc
+
+# Local agent workspace
+.openhands/

@@ -51,12 +51,6 @@
 sha256sum -c SHA256SUMS.txt
 ```
 
-## المصدر وملفات البناء · Source and build files
-
-- [أرشيف المصدر ZIP](https://api.github.com/repos/write2mustaf-cpu/Sketchware-IA/zipball/main-build-49497577206-1-a10e988)
-- [أرشيف المصدر TAR](https://api.github.com/repos/write2mustaf-cpu/Sketchware-IA/tarball/main-build-49497577206-1-a10e988)
-- [بناء التطبيق من المصدر](../docs/BUILD.md)
-
 ## الإصدارات السابقة · Previous releases
 
 | الإصدار | التاريخ | ملفات APK | الحجم | التنزيلات | الصفحة |
@@ -96,4 +90,4 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-_آخر تحديث تلقائي · Last generated: 2026-12-15 08:37 UTC_
+_آخر تحديث تلقائي · Last generated: 2026-12-15 08:41 UTC_

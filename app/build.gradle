@@ -58,10 +58,15 @@ android {
     def gitCommitHash = "unknown"
     def shortCommitHash = "unknown"
     try {
-        def proc = "git rev-parse HEAD".execute(null, projectDir)
-        proc.waitFor()
-        if (proc.exitValue() == 0) {
-            gitCommitHash = proc.text.trim()
+        // providers.exec keeps the process out of the configuration phase's side effects,
+        // which Gradle 11 rejects (String.execute at configuration time is deprecated).
+        def git = providers.exec {
+            commandLine "git", "rev-parse", "HEAD"
+            workingDir = projectDir
+            ignoreExitValue = true
+        }
+        if (git.result.get().exitValue == 0) {
+            gitCommitHash = git.standardOutput.asText.get().trim()
             shortCommitHash = gitCommitHash.take(7)
         }
     } catch (Exception ignored) {

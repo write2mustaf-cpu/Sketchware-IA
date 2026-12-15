@@ -1,0 +1,78 @@
+name: "اقتراح تحسين التصميم · Design suggestion"
+description: "اقترح تحسيناً بصرياً أو في تجربة الاستخدام · Suggest a visual or usability improvement"
+title: "[تصميم · Design]: "
+labels: [ "design", "enhancement" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        التحسينات البصرية تُقيَّم حسب أثرها على الاستخدام اليومي، لا حسب حجم التغيير.
+
+        _Design changes are judged by their effect on daily use, not by their size._
+
+  - type: dropdown
+    id: screen
+    attributes:
+      label: "الشاشة أو الجزء · Screen or component"
+      options:
+        - "الشاشة الرئيسية والمشاريع · Home and projects"
+        - "محرر المنطق · Logic editor"
+        - "محرر الكود · Code editor"
+        - "مصمم الواجهات · UI designer"
+        - "مركز الذكاء الاصطناعي · AI center"
+        - "محرك الألعاب · Game engine"
+        - "الإعدادات · Settings"
+        - "أخرى · Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: "ما المشكلة في التصميم الحالي؟ · What is wrong today?"
+      description: "كن محدداً: التباس، ازدحام، صعوبة الوصول، تباين ضعيف... · Be specific: confusion, clutter, reach, contrast…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "التحسين المقترح · Proposed improvement"
+      description: "صف الشكل أو التفاعل الذي تريده. · Describe the look or interaction you want."
+    validations:
+      required: true
+
+  - type: textarea
+    id: mockup
+    attributes:
+      label: "رسم أو لقطة توضيحية · Mockup or screenshot"
+      description: "أرفق صورة مع تعليق يوضح موضع التغيير. · Attach an annotated image."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: direction
+    attributes:
+      label: "اتجاه الواجهة · Interface direction"
+      options:
+        - "عربي RTL · Arabic RTL"
+        - "إنجليزي LTR · English LTR"
+        - "كلاهما · Both"
+    validations:
+      required: false
+
+  - type: input
+    id: device
+    attributes:
+      label: "الجهاز وحجم الشاشة · Device and screen size"
+      placeholder: "Pixel 7 — 6.3 بوصة"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "قبل الإرسال · Before submitting"
+      options:
+        - label: "أرفقت لقطة شاشة أو وصفاً واضحاً · I attached a screenshot or a clear description"
+          required: false

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Sketchware IA social preview">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070B18"/>
+      <stop offset="0.6" stop-color="#0B1226"/>
+      <stop offset="1" stop-color="#101C3A"/>
+    </linearGradient>
+    <radialGradient id="sglow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C4DFF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7C4DFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sglow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="smark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C4DFF"/>
+      <stop offset="0.55" stop-color="#5B6BFF"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="sspark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD166"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="sgrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#7C8BB5" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#sbg)"/>
+  <rect width="1280" height="640" fill="url(#sgrid)"/>
+  <ellipse cx="240" cy="120" rx="420" ry="300" fill="url(#sglow1)"/>
+  <ellipse cx="1120" cy="560" rx="420" ry="300" fill="url(#sglow2)"/>
+
+  <g transform="translate(540,120)">
+    <rect x="0" y="0" width="200" height="200" rx="48" fill="url(#smark)"/>
+    <path d="M76 62 L36 100 L76 138" fill="none" stroke="#FFFFFF" stroke-width="15"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M124 62 L164 100 L124 138" fill="none" stroke="#FFFFFF" stroke-width="15"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 62 L109 91 L138 100 L109 109 L100 138 L91 109 L62 100 L91 91 Z" fill="url(#sspark)"/>
+  </g>
+
+  <text x="640" y="404" text-anchor="middle" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif"
+        font-size="72" font-weight="800" letter-spacing="-1" fill="#FFFFFF">Sketchware<tspan fill="#7DD3FC"> IA</tspan></text>
+
+  <text x="640" y="462" text-anchor="middle" font-family="'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif"
+        font-size="34" fill="#B7C7E6">استوديو بناء تطبيقات أندرويد بالذكاء الاصطناعي</text>
+
+  <text x="640" y="516" text-anchor="middle" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif"
+        font-size="24" fill="#7F93B4">Blocks · Java &amp; Kotlin · AI assistant · Material 3 · signed APKs</text>
+
+  <text x="640" y="586" text-anchor="middle" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif"
+        font-size="20" fill="#5B6E8F">github.com/write2mustaf-cpu/Sketchware-IA</text>
+</svg>

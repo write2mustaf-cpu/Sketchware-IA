@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import pro.sketchware.chat.AgentManager;
 import pro.sketchware.chat.ChatMessage;
@@ -125,7 +126,12 @@ public class ChatRuntimeAssemblyE2ETest {
         RunResult first = bridge.processUserMessage("Check how much context we have left.");
         assertTrue("first run must complete: " + safe(first.getFailureReason()),
                 first.isSuccessful());
-        assertEquals("done first", bridge.lastAssistantText());
+        // Listener callbacks are delivered on the event stream's background
+        // thread, so wait for the run's presentation to settle before asserting.
+        await("the tool execution to reach the host", () ->
+                listener.executedTools.contains("get_context_remaining"));
+        await("the first answer to reach the host", () ->
+                "done first".equals(bridge.lastAssistantText()));
         assertEquals("two LLM turns consumed (tool call then answer)",
                 2, gateway.turnsConsumed());
 
@@ -159,10 +165,23 @@ public class ChatRuntimeAssemblyE2ETest {
         RunResult second = bridge.processUserMessage("Keep going.");
         assertTrue("second run must complete: " + safe(second.getFailureReason()),
                 second.isSuccessful());
-        assertEquals("done second", bridge.lastAssistantText());
+        await("the second answer to reach the host", () ->
+                "done second".equals(bridge.lastAssistantText()));
         assertEquals("third LLM turn consumed", 3, gateway.turnsConsumed());
 
         bridge.close();
+    }
+
+    private static void await(String what, java.util.function.BooleanSupplier condition)
+            throws InterruptedException {
+        long deadline = System.currentTimeMillis() + 10_000L;
+        while (System.currentTimeMillis() < deadline) {
+            if (condition.getAsBoolean()) {
+                return;
+            }
+            Thread.sleep(10L);
+        }
+        fail("timed out waiting for " + what);
     }
 
     private static ChatMessage toolResultIn(List<ChatMessage> conversation) {

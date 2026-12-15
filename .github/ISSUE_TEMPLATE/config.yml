@@ -1,12 +1,14 @@
-# Disable blank issue creation
 blank_issues_enabled: false
 contact_links:
-  - name: Discord
+  - name: "قناة التحديثات · Updates channel"
+    url: https://t.me/SourceForging
+    about: "أحدث الإصدارات والملاحظات الرسمية · Official releases and notes."
+  - name: "مجموعة الدعم · Support group"
+    url: https://t.me/+ZXt8aHvs5ok2ZjM0
+    about: "أسئلة سريعة ونقاش المجتمع · Quick questions and community discussion."
+  - name: "الدردشة · Discord"
     url: http://discord.gg/kq39yhT4rX
-    about: Ask questions, discuss ideas, and get community help.
-  - name: Telegram
-    url: https://t.me/sketcware_ia
-    about: Follow updates and join the wider Sketchware IA community.
-  - name: Security report
+    about: "نقاش عام وأفكار · General discussion and ideas."
+  - name: "بلاغ أمني خاص · Private security report"
     url: mailto:sketchwarepromod@gmail.com
-    about: Report vulnerabilities privately instead of opening a public issue.
+    about: "أبلغ عن ثغرة بشكل خاص بدل فتح بلاغ عام · Report vulnerabilities privately instead of a public issue."

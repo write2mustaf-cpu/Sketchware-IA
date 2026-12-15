@@ -12,6 +12,9 @@ on:
         required: true
         default: '6'
 
+permissions:
+  actions: write
+
 jobs:
   deleteWorkflowRuns:
     name: Delete old workflow run(s)

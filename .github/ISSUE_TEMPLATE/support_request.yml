@@ -1,0 +1,76 @@
+name: "طلب مساعدة ودعم · Support request"
+description: "سؤال عن التثبيت أو البناء أو الاستخدام · A question about installing, building or using the app"
+title: "[دعم · Support]: "
+labels: [ "support", "question" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        قبل كتابة السؤال، راجع [الأسئلة الشائعة](../../docs/FAQ.md) و[دليل البناء](../../docs/BUILD.md) — كثير من الأسئلة المتكررة مجاب عنها هناك.
+
+        _Before asking, check the [FAQ](../../docs/FAQ.md) and the [build guide](../../docs/BUILD.md)._
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "موضوع السؤال · Topic"
+      options:
+        - "التثبيت والتحديث · Installation and updates"
+        - "البناء من المصدر · Building from source"
+        - "بناء APK داخل التطبيق · Building an APK in the app"
+        - "إعداد الذكاء الاصطناعي · AI provider setup"
+        - "البلوكات والمنطق · Blocks and logic"
+        - "تصدير المشروع · Exporting a project"
+        - "أخرى · Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: "سؤالك · Your question"
+      description: "اكتب السؤال مباشرة، واذكر ما جرّبته. · Ask directly and mention what you already tried."
+    validations:
+      required: true
+
+  - type: textarea
+    id: attempts
+    attributes:
+      label: "ما جرّبته · What you already tried"
+      description: "الخطوات أو الإعدادات التي استخدمتها. · Steps or settings you tried."
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "سجل أو لقطة شاشة · Logs or screenshots"
+      description: "يساعد كثيراً في فهم المشكلة. · Very helpful for understanding the problem."
+    validations:
+      required: false
+
+  - type: input
+    id: app-version
+    attributes:
+      label: "إصدار التطبيق · App version"
+      placeholder: "9.7.23 Preview"
+    validations:
+      required: false
+
+  - type: input
+    id: device
+    attributes:
+      label: "الجهاز والنظام · Device and OS"
+      placeholder: "Realme 9 — Android 13"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "قبل الإرسال · Before submitting"
+      options:
+        - label: "راجعت الأسئلة الشائعة أولاً · I checked the FAQ first"
+          required: true
+        - label: "أفهم أن الدعم تطوعي وقد يتأخر الرد · I understand support is voluntary and may take time"
+          required: false

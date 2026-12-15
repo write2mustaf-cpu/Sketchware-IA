@@ -1,41 +1,69 @@
-name: Feature request
-description: Suggest a focused improvement for Sketchware IA
-title: "[Feature]: "
+name: "طلب إضافة ميزة · Feature request"
+description: "اقترح وظيفة جديدة أو تحسيناً في السلوك · Suggest a new capability or behaviour change"
+title: "[ميزة · Feature]: "
 labels: [ "enhancement" ]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for suggesting an improvement. Clear, focused requests are much easier to review and build.
+        الطلبات المحدودة والواضحة تُنفَّذ أسرع من الطلبات العامة.
+
+        _Focused requests with a clear problem statement are much easier to build._
+
   - type: textarea
     id: problem
     attributes:
-      label: Problem to solve
-      description: What limitation, frustration, or missing capability are you trying to address?
-      placeholder: Explain the current problem or workflow pain point.
+      label: "المشكلة التي تحلّها الميزة · Problem to solve"
+      description: "ما القيد أو الإزعاج الحالي؟ · What limitation or pain point are you hitting?"
+      placeholder: "أحتاج إلى ... لكن التطبيق لا يسمح بـ ..."
     validations:
       required: true
+
   - type: textarea
     id: proposal
     attributes:
-      label: Proposed solution
-      description: Describe the improvement you would like to see.
-      placeholder: Explain the behavior, UI, or workflow you expect.
+      label: "الحل المقترح · Proposed solution"
+      description: "صف السلوك أو الواجهة التي تتوقعها. · Describe the behaviour or UI you expect."
     validations:
       required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "مجال الميزة · Area"
+      options:
+        - "الذكاء الاصطناعي · AI assistant"
+        - "محرر المنطق · Logic editor"
+        - "محرر الكود · Code editor"
+        - "مصمم الواجهات · UI designer"
+        - "البناء والتوقيع · Build and signing"
+        - "محرك الألعاب · Game engine"
+        - "تطبيقات الويب · Web apps"
+        - "الترجمة والواجهة · Localisation and UI"
+        - "أخرى · Other"
+    validations:
+      required: true
+
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives considered
-      description: What other ideas, workarounds, or designs did you consider?
-      placeholder: Share other options you evaluated.
+      label: "بدائل جرّبتها · Alternatives considered"
+      description: "حلول مؤقتة أو طرق أخرى فكّرت فيها. · Workarounds or other approaches."
     validations:
       required: false
+
   - type: textarea
-    id: extra-context
+    id: context
     attributes:
-      label: Additional context
-      description: Add screenshots, mockups, references, or links if helpful.
-      placeholder: Any extra context that would help evaluate this request.
+      label: "سياق إضافي · Additional context"
+      description: "صور توضيحية، أمثلة من تطبيقات أخرى، أو روابط. · Mockups, examples or links."
     validations:
       required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "قبل الإرسال · Before submitting"
+      options:
+        - label: "هذه الميزة غير مطلوبة في بلاغ سابق · This is not already requested in an existing issue"
+          required: true

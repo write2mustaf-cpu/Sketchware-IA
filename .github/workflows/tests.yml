@@ -42,6 +42,10 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          # Let feature branches save the cache too: the first job to resolve
+          # dependencies pays for Maven Central, the others restore locally.
+          cache-read-only: false
 
       - name: Run unit tests
         run: ./scripts/run_gradle.sh testDebugUnitTest

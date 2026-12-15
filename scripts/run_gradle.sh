@@ -7,14 +7,14 @@
 
 set -uo pipefail
 
-attempts="${GRADLE_ATTEMPTS:-3}"
-delay="${GRADLE_RETRY_DELAY:-90}"
+attempts="${GRADLE_ATTEMPTS:-4}"
+delay="${GRADLE_RETRY_DELAY:-45}"
 
 for attempt in $(seq 1 "$attempts"); do
   echo "::group::Gradle attempt ${attempt}/${attempts}: $*"
   ./gradlew --no-daemon --stacktrace \
     -Dorg.gradle.internal.repository.max.retries=6 \
-    -Dorg.gradle.internal.repository.initial.backoff=3000 \
+    -Dorg.gradle.internal.repository.initial.backoff=10000 \
     "$@"
   status=$?
   echo "::endgroup::"
@@ -25,7 +25,7 @@ for attempt in $(seq 1 "$attempts"); do
 
   echo "Gradle exited with ${status} on attempt ${attempt}/${attempts}"
   if [ "$attempt" -lt "$attempts" ]; then
-    sleep "$delay"
+    sleep $(( delay * attempt ))
   fi
 done
 

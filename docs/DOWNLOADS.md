@@ -5,11 +5,11 @@
 
 ## أحدث إصدار · Latest release
 
-### [`main-build-49551188334-1-a7528bd`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49551188334-1-a7528bd)
+### [`main-build-49556410491-1-7858c18`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49556410491-1-7858c18)
 
 | البند | القيمة |
 | --- | --- |
-| الاسم · Name | Development Build #7 (a7528bd) |
+| الاسم · Name | Development Build #8 (7858c18) |
 | تاريخ النشر · Published | 2026-12-15 |
 | عدد ملفات APK · APKs | 1 |
 | الحجم الكلي · Total size | 130.3 MiB |
@@ -23,7 +23,7 @@
 
 | # | النوع · Variant | المعماريات · ABIs | الحجم · Size | SHA-256 | التنزيل · Download |
 | --- | --- | --- | --- | --- | --- |
-| — | standard | — | 130.3 MiB | `33e212787df897a7…` | [تنزيل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/main-build-49551188334-1-a7528bd/Sketchware-IA-main-a7528bd-run7.apk) |
+| — | standard | — | 130.3 MiB | `dbf3b64ad7457331…` | [تنزيل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/main-build-49556410491-1-7858c18/Sketchware-IA-main-7858c18-run8.apk) |
 
 **كيف تختار الملف؟ · How to pick a file**
 
@@ -36,8 +36,8 @@
 
 | الملف · File | الرابط · Link |
 | --- | --- |
-| Source code (zip) | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/main-build-49551188334-1-a7528bd.zip) |
-| Source code (tar.gz) | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/main-build-49551188334-1-a7528bd.tar.gz) |
+| Source code (zip) | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/main-build-49556410491-1-7858c18.zip) |
+| Source code (tar.gz) | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/main-build-49556410491-1-7858c18.tar.gz) |
 | شجرة المشروع · Repository tree | [main](https://github.com/write2mustaf-cpu/Sketchware-IA/tree/main) |
 
 تعليمات إعادة البناء الكاملة في [دليل البناء](BUILD.md) · [Build guide](BUILD.md).
@@ -55,11 +55,11 @@ sha256sum -c SHA256SUMS.txt
 
 | الإصدار | التاريخ | ملفات APK | الحجم | التنزيلات | الصفحة |
 | --- | --- | --- | --- | --- | --- |
-| `main-build-49551188334-1-a7528bd` | 2026-12-15 | 1 | 130.3 MiB | 0 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49551188334-1-a7528bd) |
+| `main-build-49556410491-1-7858c18` | 2026-12-15 | 1 | 130.3 MiB | 0 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49556410491-1-7858c18) |
+| `main-build-49551188334-1-a7528bd` | 2026-12-15 | 1 | 130.3 MiB | 1 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49551188334-1-a7528bd) |
 | `main-build-49497577206-1-a10e988` | 2026-12-15 | 1 | 130.3 MiB | 6 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49497577206-1-a10e988) |
 | `main-build-49490893086-1-bce870e` | 2026-12-15 | 1 | 130.3 MiB | 3 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49490893086-1-bce870e) |
 | `main-build-49478708728-1-8869a88` | 2026-12-15 | 1 | 130.3 MiB | 1 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49478708728-1-8869a88) |
-| `main-build-49475116461-1-265c4fb` | 2026-12-15 | 1 | 130.3 MiB | 2 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49475116461-1-265c4fb) |
 | `v9.7.23-preview-hardened-15apks` | 2026-12-12 | 15 | 1899.9 MiB | 49 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.23-preview-hardened-15apks) |
 | `v9.7.42-preview-ios-r20-10apks` | 2026-12-12 | 10 | 1260.0 MiB | 11 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.42-preview-ios-r20-10apks) |
 | `v9.7.41-preview-ios-r19-10apks` | 2026-12-12 | 10 | 1260.0 MiB | 10 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.41-preview-ios-r19-10apks) |
@@ -90,4 +90,4 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-_آخر تحديث تلقائي · Last generated: 2026-12-15 13:37 UTC_
+_آخر تحديث تلقائي · Last generated: 2026-12-15 14:04 UTC_

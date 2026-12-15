@@ -5,11 +5,11 @@
 
 ## أحدث إصدار · Latest release
 
-### [`main-build-49490893086-1-bce870e`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49490893086-1-bce870e)
+### [`main-build-49497577206-1-a10e988`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49497577206-1-a10e988)
 
 | البند | القيمة |
 | --- | --- |
-| الاسم · Name | Development Build #5 (bce870e) |
+| الاسم · Name | Development Build #6 (a10e988) |
 | تاريخ النشر · Published | 2026-12-15 |
 | عدد ملفات APK · APKs | 1 |
 | الحجم الكلي · Total size | 130.3 MiB |
@@ -23,7 +23,7 @@
 
 | # | النوع · Variant | المعماريات · ABIs | الحجم · Size | SHA-256 | التنزيل · Download |
 | --- | --- | --- | --- | --- | --- |
-| — | standard | — | 130.3 MiB | `dec99321eb209bef…` | [تنزيل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/main-build-49490893086-1-bce870e/Sketchware-IA-main-bce870e-run5.apk) |
+| — | standard | — | 130.3 MiB | `d12354cbbd2584f7…` | [تنزيل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/main-build-49497577206-1-a10e988/Sketchware-IA-main-a10e988-run6.apk) |
 
 **كيف تختار الملف؟ · How to pick a file**
 
@@ -36,8 +36,8 @@
 
 | الملف · File | الرابط · Link |
 | --- | --- |
-| Source code (zip) | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/main-build-49490893086-1-bce870e.zip) |
-| Source code (tar.gz) | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/main-build-49490893086-1-bce870e.tar.gz) |
+| Source code (zip) | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/main-build-49497577206-1-a10e988.zip) |
+| Source code (tar.gz) | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/main-build-49497577206-1-a10e988.tar.gz) |
 | شجرة المشروع · Repository tree | [main](https://github.com/write2mustaf-cpu/Sketchware-IA/tree/main) |
 
 تعليمات إعادة البناء الكاملة في [دليل البناء](BUILD.md) · [Build guide](BUILD.md).
@@ -53,20 +53,20 @@ sha256sum -c SHA256SUMS.txt
 
 ## المصدر وملفات البناء · Source and build files
 
-- [أرشيف المصدر ZIP](https://api.github.com/repos/write2mustaf-cpu/Sketchware-IA/zipball/main-build-49490893086-1-bce870e)
-- [أرشيف المصدر TAR](https://api.github.com/repos/write2mustaf-cpu/Sketchware-IA/tarball/main-build-49490893086-1-bce870e)
+- [أرشيف المصدر ZIP](https://api.github.com/repos/write2mustaf-cpu/Sketchware-IA/zipball/main-build-49497577206-1-a10e988)
+- [أرشيف المصدر TAR](https://api.github.com/repos/write2mustaf-cpu/Sketchware-IA/tarball/main-build-49497577206-1-a10e988)
 - [بناء التطبيق من المصدر](../docs/BUILD.md)
 
 ## الإصدارات السابقة · Previous releases
 
 | الإصدار | التاريخ | ملفات APK | الحجم | التنزيلات | الصفحة |
 | --- | --- | --- | --- | --- | --- |
-| `main-build-49490893086-1-bce870e` | 2026-12-15 | 1 | 130.3 MiB | 0 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49490893086-1-bce870e) |
+| `main-build-49497577206-1-a10e988` | 2026-12-15 | 1 | 130.3 MiB | 0 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49497577206-1-a10e988) |
+| `main-build-49490893086-1-bce870e` | 2026-12-15 | 1 | 130.3 MiB | 2 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49490893086-1-bce870e) |
 | `main-build-49478708728-1-8869a88` | 2026-12-15 | 1 | 130.3 MiB | 1 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49478708728-1-8869a88) |
-| `main-build-49475116461-1-265c4fb` | 2026-12-15 | 1 | 130.3 MiB | 1 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49475116461-1-265c4fb) |
+| `main-build-49475116461-1-265c4fb` | 2026-12-15 | 1 | 130.3 MiB | 2 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49475116461-1-265c4fb) |
 | `main-build-49473022103-1-663e839` | 2026-12-15 | 1 | 130.3 MiB | 1 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49473022103-1-663e839) |
-| `main-build-49468511697-1-f491e07` | 2026-12-15 | 1 | 130.3 MiB | 1 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49468511697-1-f491e07) |
-| `v9.7.23-preview-hardened-15apks` | 2026-12-12 | 15 | 1899.9 MiB | 17 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.23-preview-hardened-15apks) |
+| `v9.7.23-preview-hardened-15apks` | 2026-12-12 | 15 | 1899.9 MiB | 25 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.23-preview-hardened-15apks) |
 | `v9.7.42-preview-ios-r20-10apks` | 2026-12-12 | 10 | 1260.0 MiB | 11 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.42-preview-ios-r20-10apks) |
 | `v9.7.41-preview-ios-r19-10apks` | 2026-12-12 | 10 | 1260.0 MiB | 10 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.41-preview-ios-r19-10apks) |
 | `v9.7.37-preview-ios-r15-10apks` | 2026-12-11 | 10 | 1260.0 MiB | 10 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.37-preview-ios-r15-10apks) |
@@ -96,4 +96,4 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-_آخر تحديث تلقائي · Last generated: 2026-12-15 07:57 UTC_
+_آخر تحديث تلقائي · Last generated: 2026-12-15 08:37 UTC_

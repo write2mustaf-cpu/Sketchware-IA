@@ -125,6 +125,11 @@ jobs:
           mv app/build/outputs/apk/release/app-release.apk \
              app/build/outputs/apk/release/app-release-${{ steps.set_sha.outputs.short_sha }}.apk
 
+      - name: Verify the release APK is signed
+        run: |
+          python3 scripts/verify_apk.py \
+            "app/build/outputs/apk/release/app-release-${{ steps.set_sha.outputs.short_sha }}.apk"
+
       - name: Upload Release APK
         uses: actions/upload-artifact@v6
         with:
@@ -178,6 +183,8 @@ jobs:
         continue-on-error: true
 
   publishRelease:
+    # A manual dispatch from a branch must not publish a "main-build-*" release.
+    if: github.ref == 'refs/heads/main'
     name: Publish APK to GitHub Releases
     runs-on: ${{ vars.IS_USING_HOSTED_RUNNERS == 'true' && 'self-hosted' || 'ubuntu-latest' }}
     needs: build

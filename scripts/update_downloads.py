@@ -205,12 +205,6 @@ def render(releases: list[dict]) -> str:
 
     lines += [
         "",
-        "## المصدر وملفات البناء · Source and build files",
-        "",
-        f"- [أرشيف المصدر ZIP]({latest['zipball_url']})",
-        f"- [أرشيف المصدر TAR]({latest['tarball_url']})",
-        f"- [بناء التطبيق من المصدر](../docs/BUILD.md)",
-        "",
         "## الإصدارات السابقة · Previous releases",
         "",
         "| الإصدار | التاريخ | ملفات APK | الحجم | التنزيلات | الصفحة |",

@@ -211,6 +211,26 @@ jobs:
           echo "apk_sha=${apk_sha}" >> "$GITHUB_OUTPUT"
           cat ./release-assets/SHA256SUMS.txt
 
+      - name: Describe the APK
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import zipfile
+
+          assets = {}
+          for apk in sorted(pathlib.Path("release-assets").glob("*.apk")):
+              with zipfile.ZipFile(apk) as archive:
+                  abis = sorted({name.split("/")[1] for name in archive.namelist()
+                                 if name.startswith("lib/") and name.count("/") >= 2})
+              assets[apk.name] = {"variant": "release", "abis": abis}
+
+          payload = json.dumps({"schema": 1, "assets": assets}, indent=2) + "\n"
+          pathlib.Path("release-assets/apk-metadata.json").write_text(payload, encoding="utf-8")
+          print(payload)
+          PY
+
       - name: Write release notes
         shell: bash
         run: |
@@ -235,6 +255,7 @@ jobs:
             -R "${GITHUB_REPOSITORY}" \
             "./release-assets/${{ steps.release_meta.outputs.asset_name }}" \
             "./release-assets/SHA256SUMS.txt" \
+            "./release-assets/apk-metadata.json" \
             --title "Development Build #${{ github.run_number }} (${{ needs.build.outputs.short_sha }})" \
             --notes-file release-notes.md \
             --latest \

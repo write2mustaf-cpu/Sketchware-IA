@@ -82,15 +82,32 @@ def apk_assets(release: dict) -> list[dict]:
     return [asset for asset in release["assets"] if asset["name"].lower().endswith(".apk")]
 
 
-def asset_rows(release: dict) -> list[str]:
+def fetch_metadata(release: dict) -> dict[str, dict]:
+    """An APK's real ABIs live inside the archive, not in its name, so the build publishes them."""
+    asset = next((item for item in release["assets"] if item["name"] == "apk-metadata.json"), None)
+    if not asset:
+        return {}
+    request = urllib.request.Request(asset["browser_download_url"])
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        request.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.load(response).get("assets") or {}
+    except (urllib.error.URLError, urllib.error.HTTPError, ValueError):
+        return {}
+
+
+def asset_rows(release: dict, metadata: dict[str, dict]) -> list[str]:
     rows = []
     for asset in sorted(apk_assets(release), key=lambda item: item["name"]):
         digest = (asset.get("digest") or "").removeprefix("sha256:") or "—"
+        meta = metadata.get(asset["name"]) or {}
         rows.append(
             "| {build} | {variant} | {abis} | {size} | `{sha}` | [تنزيل]({url}) |".format(
                 build=parse_build(asset["name"]),
-                variant=parse_variant(asset["name"]),
-                abis=parse_abis(asset["name"]),
+                variant=meta.get("variant") or parse_variant(asset["name"]),
+                abis=" + ".join(meta.get("abis") or []) or parse_abis(asset["name"]),
                 size=human_size(asset["size"]),
                 sha=digest[:16] + ("…" if len(digest) > 16 else ""),
                 url=asset["browser_download_url"],
@@ -165,7 +182,7 @@ def render(releases: list[dict]) -> str:
         "| # | النوع · Variant | المعماريات · ABIs | الحجم · Size | SHA-256 | التنزيل · Download |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
-    lines += asset_rows(latest)
+    lines += asset_rows(latest, fetch_metadata(latest))
     lines += [
         "",
         "**كيف تختار الملف؟ · How to pick a file**",

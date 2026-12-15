@@ -111,6 +111,7 @@ def main() -> int:
     actual = parse_badging(badging.stdout)
     expected = gradle_expectations()
     signed = signature_state(find_tool("apksigner"))
+    signature_ok = signed.startswith("signed")
 
     checks = [
         ("package", expected.get("package"), actual.get("package")),
@@ -121,6 +122,9 @@ def main() -> int:
     mismatches = [
         (label, want, got) for label, want, got in checks if want is not None and want != got
     ]
+    problems = [f"{label} is {got!r} but app/build.gradle says {want!r}" for label, want, got in mismatches]
+    if not signature_ok:
+        problems.append(f"the APK does not carry a valid signature: {signed}")
 
     lines = [
         "### APK identity",
@@ -137,15 +141,15 @@ def main() -> int:
     lines += [
         "",
         f"- ABIs: `{actual.get('abis', 'none')}`",
-        f"- Signature: {signed}",
+        f"- Signature: {signed}{'' if signature_ok else ' ❌'}",
         "",
-        "**Result:** " + ("identity changed" if mismatches else "the APK matches the source"),
+        "**Result:** " + ("failed" if problems else "the APK matches the source and is signed"),
     ]
     emit("\n".join(lines) + "\n")
 
-    for label, want, got in mismatches:
-        print(f"::error title=APK identity::{label} is {got!r} but app/build.gradle says {want!r}")
-    return 1 if mismatches else 0
+    for problem in problems:
+        print(f"::error title=APK verification::{problem}")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":

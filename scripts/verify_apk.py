@@ -68,7 +68,7 @@ def parse_badging(output: str) -> dict[str, str]:
                 values["package"] = name.group(1)
             if version:
                 values["versionName"] = version.group(1)
-        elif line.startswith("sdkVersion:"):
+        elif line.startswith(("sdkVersion:", "minSdkVersion:")):
             values["minSdk"] = line.split(":", 1)[1].strip().strip("'")
         elif line.startswith("targetSdkVersion:"):
             values["targetSdk"] = line.split(":", 1)[1].strip().strip("'")

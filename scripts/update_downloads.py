@@ -188,20 +188,32 @@ def render(releases: list[dict]) -> str:
         "",
         "## التحقق من سلامة الملفات · Verify file integrity",
         "",
-        "كل ملف APK منشور مع بصمة SHA-256 حقيقية، ويمكن التحقق محلياً:",
-        "",
-        "```bash",
-        "# نزّل SHA256SUMS.txt من صفحة الإصدار ثم:",
-        "sha256sum -c SHA256SUMS.txt",
-        "```",
     ]
 
     if checksums:
         lines += [
+            "نزّل ملف البصمات من صفحة الإصدار ثم تحقّق:",
+            "",
+            "```bash",
+            "sha256sum -c SHA256SUMS.txt",
+            "```",
             "",
             f"ملف البصمات: [SHA256SUMS.txt]({checksums['browser_download_url']}) "
             f"({human_size(checksums['size'])})",
         ]
+    else:
+        lines += [
+            "هذا الإصدار لا ينشر `SHA256SUMS.txt`، فاحسب البصمة وقارنها بالقيمة الكاملة:",
+            "",
+            "```bash",
+            "sha256sum <الملف المنزّل>",
+            "```",
+            "",
+        ]
+        for asset in latest_assets:
+            digest = (asset.get("digest") or "").removeprefix("sha256:")
+            if digest:
+                lines.append(f"- `{asset['name']}` → `{digest}`")
 
     lines += [
         "",

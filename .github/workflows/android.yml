@@ -204,6 +204,13 @@ jobs:
           cp ./release-assets/app-release-${{ needs.build.outputs.short_sha }}.apk \
              "./release-assets/${asset_name}"
 
+          # docs/DOWNLOADS.md tells users to run `sha256sum -c SHA256SUMS.txt`,
+          # so the release has to actually contain that file.
+          ( cd ./release-assets && sha256sum "${asset_name}" > SHA256SUMS.txt )
+          apk_sha=$(cut -d' ' -f1 "./release-assets/SHA256SUMS.txt")
+          echo "apk_sha=${apk_sha}" >> "$GITHUB_OUTPUT"
+          cat ./release-assets/SHA256SUMS.txt
+
       - name: Write release notes
         shell: bash
         run: |
@@ -214,6 +221,7 @@ jobs:
           - Commit: \`${{ github.sha }}\`
           - Run number: \`${{ github.run_number }}\`
           - Workflow run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          - SHA-256: \`${{ steps.release_meta.outputs.apk_sha }}\`
 
           This prerelease was generated automatically from the latest successful CI build for this run on \`main\`.
           EOF
@@ -226,6 +234,7 @@ jobs:
           gh release create "${{ steps.release_meta.outputs.release_tag }}" \
             -R "${GITHUB_REPOSITORY}" \
             "./release-assets/${{ steps.release_meta.outputs.asset_name }}" \
+            "./release-assets/SHA256SUMS.txt" \
             --title "Development Build #${{ github.run_number }} (${{ needs.build.outputs.short_sha }})" \
             --notes-file release-notes.md \
             --latest \

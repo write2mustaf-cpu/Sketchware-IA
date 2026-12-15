@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import pro.sketchware.chat.AgentManager;
 import pro.sketchware.chat.AiOperationContext;
@@ -185,7 +186,12 @@ public class RuntimeV2OnlyTest {
 
         assertTrue("run must finish and unblock the sync host",
                 finished.poll(5, TimeUnit.SECONDS) == Boolean.TRUE);
-        assertEquals("legacy-free answer", bridge.lastAssistantText());
+        // The event stream delivers host callbacks on its own thread, so the
+        // presentation can land just after the run result does.
+        await("the user message to reach the UI", () -> !added.isEmpty());
+        await("the final answer to reach the UI",
+                () -> updated.stream().anyMatch(ChatMessage::isBot));
+        await("the final answer text", () -> "legacy-free answer".equals(bridge.lastAssistantText()));
         assertFalse(added.isEmpty());
         assertFalse("user message must be echoed to the UI", added.get(0).isBot());
         assertTrue("assistant final text must reach the UI",
@@ -263,6 +269,10 @@ public class RuntimeV2OnlyTest {
         bridge.processUserMessage("read the file please");
 
         assertTrue("run must finish", finished.poll(5, TimeUnit.SECONDS) == Boolean.TRUE);
+        await("the thinking bubble and its removal",
+                () -> !added.isEmpty() && removed.stream().anyMatch(ChatMessage::isBot));
+        await("the final answer bubble", () -> added.stream()
+                .anyMatch(m -> m.isBot() && "here is the file".equals(m.getDisplayContent())));
 
         // The transient "thinking" bubble must have been created (item 29/31: it
         // must show up even though the turn went straight into a tool call, with
@@ -284,6 +294,19 @@ public class RuntimeV2OnlyTest {
     // ------------------------------------------------------------------
     // helpers
     // ------------------------------------------------------------------
+
+    /** Polls a condition the event thread satisfies shortly after a run ends. */
+    private static void await(String what, java.util.function.BooleanSupplier condition)
+            throws InterruptedException {
+        long deadline = System.currentTimeMillis() + 10_000L;
+        while (System.currentTimeMillis() < deadline) {
+            if (condition.getAsBoolean()) {
+                return;
+            }
+            Thread.sleep(10L);
+        }
+        fail("timed out waiting for " + what);
+    }
 
     /** A registry carrying ONE approval-gated tool ({@code edit_file}). */
     private static pro.sketchware.chat.agentsdk.tools.AxionToolRegistry

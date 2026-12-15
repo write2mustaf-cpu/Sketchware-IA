@@ -97,6 +97,7 @@ Add tests in the same package you change. For async behaviour use the existing `
 | `summarize_lint_results.py` | يلخّص تقرير Lint حسب الفئة في ملخّص المهمة | Android Lint |
 | `summarize_test_results.py` | يلخّص نتائج الاختبارات | Tests |
 | `verify_apk.py` | يتحقق من هوية الـ APK (الحزمة، SDK، الإصدار، التوقيع) | Build |
+| `check_links.py` | يتحقق من كل رابط خارجي في التوثيق أسبوعياً · Weekly check of every external doc link | Link check |
 | `verify_release_assets.py` | يطابق بصمات SHA-256 المنشورة مع بصمات GitHub | Download Center |
 | `update_downloads.py` | يولّد `docs/DOWNLOADS.md` وكتلة README من واجهة الإصدارات | Download Center |
 

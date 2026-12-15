@@ -78,7 +78,11 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(String.valueOf(RecentProjectsRegistry.b(scId).get("my_ws_name")));
         }
-        toolbar.setNavigationOnClickListener(v -> handleBack());
+        toolbar.setNavigationOnClickListener(v -> {
+            if (!handleBack()) {
+                finish();
+            }
+        });
 
         editor = findViewById(R.id.editor);
         preview = findViewById(R.id.preview);
@@ -337,18 +341,21 @@ public class WebAppEditorActivity extends BaseAppCompatActivity {
         dialog.start();
     }
 
-    private void handleBack() {
+    /** Returns true when the back gesture was consumed by the editor. */
+    private boolean handleBack() {
         if (previewVisible) {
             togglePreview();
-            return;
+            return true;
         }
         saveCurrentFile();
-        finish();
+        return false;
     }
 
     @Override
     public void onBackPressed() {
-        handleBack();
+        if (!handleBack()) {
+            super.onBackPressed();
+        }
     }
 
     @Override

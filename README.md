@@ -213,7 +213,7 @@ If a build is already installed with a different signing key, uninstall it first
 
 **المتطلبات · Requirements:** Android API 26+ · target API 36 · arm64-v8a / armeabi-v7a / x86_64 / x86
 **المصدر · Source:** [Source code (zip)](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/v9.7.23-preview-hardened-15apks.zip) · [Source code (tar.gz)](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/v9.7.23-preview-hardened-15apks.tar.gz) · [SHA256SUMS.txt](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.23-preview-hardened-15apks/SHA256SUMS.txt)
-**أحدث بناء تلقائي · Latest automated build:** [`main-build-49576929091-1-6c18d64`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49576929091-1-6c18d64) · 2026-12-15
+**أحدث بناء تلقائي · Latest automated build:** [`main-build-49584595218-1-402e1a2`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49584595218-1-402e1a2) · 2026-12-15
 
 [كل الملفات والإصدارات مع البصمات الكاملة · All files and releases →](docs/DOWNLOADS.md)
 <!-- downloads:end -->

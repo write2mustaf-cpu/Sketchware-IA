@@ -202,7 +202,7 @@ If a build is already installed with a different signing key, uninstall it first
 </div>
 
 <!-- downloads:start -->
-**أحدث إصدار · Latest release:** [`v9.7.23-preview-hardened-15apks`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.23-preview-hardened-15apks) — 15 ملف APK · 1899.9 MiB · 2026-12-12
+**أحدث إصدار موقّع · Latest signed release:** [`v9.7.23-preview-hardened-15apks`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.23-preview-hardened-15apks) — 15 ملف APK · 1899.9 MiB · 2026-12-12
 
 | المعمارية · ABI | الحجم · Size | SHA-256 | التنزيل · Download |
 | --- | --- | --- | --- |
@@ -210,6 +210,10 @@ If a build is already installed with a different signing key, uninstall it first
 | `armeabi-v7a` | 124.1 MiB | `26d934226c7c` | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.23-preview-hardened-15apks/Sketchware-IA-9.7.23-hardened-02-armeabi-v7a.apk) |
 | `x86_64` | 124.5 MiB | `5c52123a0a48` | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.23-preview-hardened-15apks/Sketchware-IA-9.7.23-hardened-04-x86_64.apk) |
 | `x86` | 124.4 MiB | `52caff2de2dc` | [تنزيل · Download](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.23-preview-hardened-15apks/Sketchware-IA-9.7.23-hardened-03-x86.apk) |
+
+**المتطلبات · Requirements:** Android API 26+ · target API 36 · arm64-v8a / armeabi-v7a / x86_64 / x86
+**المصدر · Source:** [Source code (zip)](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/v9.7.23-preview-hardened-15apks.zip) · [Source code (tar.gz)](https://github.com/write2mustaf-cpu/Sketchware-IA/archive/refs/tags/v9.7.23-preview-hardened-15apks.tar.gz) · [SHA256SUMS.txt](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/v9.7.23-preview-hardened-15apks/SHA256SUMS.txt)
+**أحدث بناء تلقائي · Latest automated build:** [`main-build-49468511697-1-f491e07`](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49468511697-1-f491e07) · 2026-12-15
 
 [كل الملفات والإصدارات مع البصمات الكاملة · All files and releases →](docs/DOWNLOADS.md)
 <!-- downloads:end -->

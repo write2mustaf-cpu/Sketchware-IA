@@ -99,6 +99,32 @@ def asset_rows(release: dict) -> list[str]:
     return rows
 
 
+
+def android_requirements() -> dict[str, str]:
+    """Read the real SDK levels from the module build script."""
+    values = {"min": "26", "target": "36", "compile": "37", "version": ""}
+    gradle = Path("app/build.gradle")
+    if not gradle.is_file():
+        return values
+    text = gradle.read_text(encoding="utf-8")
+    for key, pattern in (("min", r"minSdk\s*=?\s*(\d+)"),
+                         ("target", r"targetSdk\s*=?\s*(\d+)"),
+                         ("compile", r"compileSdk\s*=?\s*(\d+)")):
+        match = re.search(pattern, text)
+        if match:
+            values[key] = match.group(1)
+    version = re.search(r'versionName\s*=?\s*"([^"]+)"', text)
+    if version:
+        values["version"] = version.group(1)
+    return values
+
+
+def source_assets(release: dict) -> list[tuple[str, str]]:
+    tag = release["tag_name"]
+    base = f"https://github.com/{REPO}/archive/refs/tags/{tag}"
+    return [("Source code (zip)", f"{base}.zip"), ("Source code (tar.gz)", f"{base}.tar.gz")]
+
+
 def render(releases: list[dict]) -> str:
     if not releases:
         return "# مركز التنزيلات · Download Center\n\n_لا توجد إصدارات منشورة بعد._\n"
@@ -108,6 +134,7 @@ def render(releases: list[dict]) -> str:
     total_size = sum(asset["size"] for asset in latest_assets)
     total_downloads = sum(asset["download_count"] for asset in latest_assets)
     checksums = next((asset for asset in latest["assets"] if "SHA256" in asset["name"].upper()), None)
+    sdk = android_requirements()
 
     lines = [
         "# مركز التنزيلات · Download Center",
@@ -127,8 +154,11 @@ def render(releases: list[dict]) -> str:
         f"| عدد ملفات APK · APKs | {len(latest_assets)} |",
         f"| الحجم الكلي · Total size | {human_size(total_size)} |",
         f"| التنزيلات · Downloads | {total_downloads} |",
-        "| أقل إصدار أندرويد · Minimum Android | 8.0 (API 26) |",
-        "| الإصدار المستهدف · Target SDK | 36 |",
+        f"| أقل إصدار أندرويد · Minimum Android | API {sdk['min']} |",
+        f"| الإصدار المستهدف · Target SDK | API {sdk['target']} |",
+        f"| إصدار البناء · Compile SDK | API {sdk['compile']} |",
+        *([f"| إصدار موقّع كامل · Signed release | [`{signed['tag_name']}`]({signed['html_url']}) |"]
+          if (signed := next((item for item in releases if has_checksums(item)), None)) else []),
         "",
         "### ملفات APK · APK files",
         "",
@@ -144,6 +174,17 @@ def render(releases: list[dict]) -> str:
         "- `armeabi-v7a` — أجهزة 32-bit ARM الأقدم.",
         "- `x86_64` / `x86` — المحاكيات وأجهزة Chromebook.",
         "- الملف الذي يحتوي عدة معماريات يعمل على كلٍّ منها، لكن حجمه أكبر.",
+        "",
+        "## ملفات المصدر والبناء · Source and build files",
+        "",
+        "| الملف · File | الرابط · Link |",
+        "| --- | --- |",
+        *[f"| {label} | [تنزيل · Download]({url}) |" for label, url in source_assets(latest)],
+        *([f"| {checksums['name']} | [تنزيل · Download]({checksums['browser_download_url']}) |"] if checksums else []),
+        f"| شجرة المشروع · Repository tree | [main](https://github.com/{REPO}/tree/main) |",
+        "",
+        "تعليمات إعادة البناء الكاملة في [دليل البناء](BUILD.md) · "
+        "[Build guide](BUILD.md).",
         "",
         "## التحقق من سلامة الملفات · Verify file integrity",
         "",
@@ -212,7 +253,7 @@ README_END = "<!-- downloads:end -->"
 PREFERRED_ABIS = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86"]
 
 
-def render_readme_block(release: dict) -> str:
+def render_readme_block(release: dict, releases: list[dict]) -> str:
     """Compact, always-current download table embedded in README.md."""
     assets = apk_assets(release)
     chosen = []
@@ -226,7 +267,7 @@ def render_readme_block(release: dict) -> str:
 
     total_size = sum(asset["size"] for asset in assets)
     lines = [
-        f"**أحدث إصدار · Latest release:** [`{release['tag_name']}`]({release['html_url']}) — "
+        f"**أحدث إصدار موقّع · Latest signed release:** [`{release['tag_name']}`]({release['html_url']}) — "
         f"{len(assets)} ملف APK · {human_size(total_size)} · {release['published_at'][:10]}",
         "",
         "| المعمارية · ABI | الحجم · Size | SHA-256 | التنزيل · Download |",
@@ -234,9 +275,40 @@ def render_readme_block(release: dict) -> str:
     ]
     for asset in chosen:
         digest = (asset.get("digest") or "").removeprefix("sha256:") or "—"
+        abi = parse_abis(asset["name"])
+        if abi == "—":
+            abi = "غير محدّد · unspecified"
         lines.append(
-            f"| `{parse_abis(asset['name'])}` | {human_size(asset['size'])} | "
+            f"| `{abi}` | {human_size(asset['size'])} | "
             f"`{digest[:12]}` | [تنزيل · Download]({asset['browser_download_url']}) |"
+        )
+
+    sdk = android_requirements()
+    seen: list[str] = []
+    for asset in assets:
+        for token in ABI_PATTERN.findall(asset["name"]):
+            abi = ABI_ALIASES[token]
+            if abi not in seen:
+                seen.append(abi)
+    abis = [abi for abi in PREFERRED_ABIS if abi in seen]
+    sources = " · ".join(f"[{label}]({url})" for label, url in source_assets(release))
+    checksums = next((asset for asset in release["assets"] if "SHA256" in asset["name"].upper()), None)
+    if checksums:
+        sources += f" · [SHA256SUMS.txt]({checksums['browser_download_url']})"
+    requirements = f"Android API {sdk['min']}+ · target API {sdk['target']}"
+    if abis:
+        requirements += " · " + " / ".join(abis)
+    lines += [
+        "",
+        f"**المتطلبات · Requirements:** {requirements}",
+        f"**المصدر · Source:** {sources}",
+    ]
+
+    newest = next((item for item in releases if item is not release and not item["draft"]), None)
+    if newest is not None:
+        lines.append(
+            f"**أحدث بناء تلقائي · Latest automated build:** "
+            f"[`{newest['tag_name']}`]({newest['html_url']}) · {newest['published_at'][:10]}"
         )
     lines += [
         "",
@@ -245,7 +317,12 @@ def render_readme_block(release: dict) -> str:
     return "\n".join(lines)
 
 
-def update_readme(release: dict) -> bool:
+def has_checksums(release: dict) -> bool:
+    names = [asset["name"].upper() for asset in release["assets"]]
+    return any("SHA256" in name for name in names) and len(apk_assets(release)) >= 2
+
+
+def update_readme(release: dict, releases: list[dict]) -> bool:
     if not README.is_file():
         return False
     text = README.read_text(encoding="utf-8")
@@ -253,7 +330,7 @@ def update_readme(release: dict) -> bool:
         return False
     head, rest = text.split(README_START, 1)
     _, tail = rest.split(README_END, 1)
-    block = f"{README_START}\n{render_readme_block(release)}\n{README_END}"
+    block = f"{README_START}\n{render_readme_block(release, releases)}\n{README_END}"
     updated = head + block + tail
     if updated == text:
         return False
@@ -282,7 +359,8 @@ def main() -> int:
         OUTPUT.write_text(content, encoding="utf-8")
         print(f"Wrote {OUTPUT.relative_to(ROOT)} ({len(releases)} releases).")
 
-    if releases and update_readme(releases[0]):
+    highlight = next((item for item in releases if has_checksums(item)), None) or releases[0]
+    if releases and update_readme(highlight, releases):
         print("Updated the download block in README.md.")
 
     if not changed:

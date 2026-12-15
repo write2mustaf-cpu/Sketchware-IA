@@ -35,6 +35,35 @@ def tracked_files(suffixes: tuple[str, ...]) -> list[Path]:
     return found
 
 
+def strict_yaml_loader():
+    """PyYAML keeps the last of two identical keys; GitHub rejects the whole file.
+
+    A workflow that parses locally but carries a duplicate key is never executed,
+    so the check has to be as strict as the platform.
+    """
+    import yaml
+
+    class StrictLoader(yaml.SafeLoader):
+        pass
+
+    def construct_mapping(loader, node, deep=False):
+        mapping = {}
+        for key_node, value_node in node.value:
+            key = loader.construct_object(key_node, deep=deep)
+            if key in mapping:
+                raise yaml.constructor.ConstructorError(
+                    None,
+                    None,
+                    f"duplicate key {key!r} at line {key_node.start_mark.line + 1}",
+                    key_node.start_mark,
+                )
+            mapping[key] = loader.construct_object(value_node, deep=deep)
+        return mapping
+
+    StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_mapping)
+    return StrictLoader
+
+
 def check_yaml(problems: list[str]) -> int:
     try:
         import yaml
@@ -42,11 +71,12 @@ def check_yaml(problems: list[str]) -> int:
         problems.append("PyYAML is not installed, cannot validate YAML files")
         return 0
 
+    loader = strict_yaml_loader()
     checked = 0
     for file in tracked_files((".yml", ".yaml")):
         checked += 1
         try:
-            yaml.safe_load(file.read_text(encoding="utf-8"))
+            yaml.load(file.read_text(encoding="utf-8"), Loader=loader)
         except yaml.YAMLError as error:
             problems.append(f"invalid YAML in {file.relative_to(ROOT)}: {error}")
     return checked

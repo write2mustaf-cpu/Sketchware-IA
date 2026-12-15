@@ -183,8 +183,6 @@ jobs:
         continue-on-error: true
 
   publishRelease:
-    # A manual dispatch from a branch must not publish a "main-build-*" release.
-    if: github.ref == 'refs/heads/main'
     name: Publish APK to GitHub Releases
     runs-on: ${{ vars.IS_USING_HOSTED_RUNNERS == 'true' && 'self-hosted' || 'ubuntu-latest' }}
     needs: build

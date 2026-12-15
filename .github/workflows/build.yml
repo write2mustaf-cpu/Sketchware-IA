@@ -82,6 +82,8 @@ jobs:
             else
               echo "APK was not produced."
             fi
+            hash=$(grep -rho 'GIT_HASH = "[^"]*"' app/build/generated 2>/dev/null | head -1)
+            echo "BuildConfig ${hash:-GIT_HASH not found}"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload debug APK

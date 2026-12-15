@@ -28,6 +28,9 @@ BOILERPLATE = (
 MAX_LISTED = 25
 
 
+STACK_FRAME = re.compile(r"^(at\s|\s+at\s)|[\w$.]+\([\w$.]+\.java:\d+\)$")
+
+
 def normalise(line: str) -> str:
     line = TIMESTAMP.sub("", ANSI.sub("", line)).strip()
     return re.sub(r"\s+", " ", line)
@@ -40,6 +43,9 @@ def deprecations(log: Path) -> list[str]:
         if not line or not DEPRECATION.search(line):
             continue
         if any(marker in line for marker in BOILERPLATE):
+            continue
+        # Gradle's own logger appears in stack traces; a frame is not a finding.
+        if STACK_FRAME.search(line):
             continue
         if line not in seen:
             seen.append(line)

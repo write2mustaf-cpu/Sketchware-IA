@@ -105,7 +105,7 @@ def asset_rows(release: dict, metadata: dict[str, dict]) -> list[str]:
         meta = metadata.get(asset["name"]) or {}
         rows.append(
             "| {build} | {variant} | {abis} | {size} | `{sha}` | [تنزيل]({url}) |".format(
-                build=parse_build(asset["name"]),
+                build=str(meta.get("run") or parse_build(asset["name"])),
                 variant=meta.get("variant") or parse_variant(asset["name"]),
                 abis=" + ".join(meta.get("abis") or []) or parse_abis(asset["name"]),
                 size=human_size(asset["size"]),
@@ -182,15 +182,32 @@ def render(releases: list[dict]) -> str:
         "| # | النوع · Variant | المعماريات · ABIs | الحجم · Size | SHA-256 | التنزيل · Download |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
-    lines += asset_rows(latest, fetch_metadata(latest))
+    metadata = fetch_metadata(latest)
+    lines += asset_rows(latest, metadata)
+    single_abis = (
+        [meta.get("abis") or [] for meta in metadata.values()]
+        if len(latest_assets) == 1
+        else []
+    )
+    if single_abis and len(single_abis[0]) > 1:
+        lines += [
+            "",
+            "**الملف الوحيد يحتوي كل المعماريات · The single file contains every ABI**",
+            "",
+            f"`{' + '.join(single_abis[0])}` — نزّله مباشرة، لا حاجة للاختيار.",
+        ]
+    else:
+        lines += [
+            "",
+            "**كيف تختار الملف؟ · How to pick a file**",
+            "",
+            "- `arm64-v8a` — معظم الهواتف الحديثة (64-bit ARM).",
+            "- `armeabi-v7a` — أجهزة 32-bit ARM الأقدم.",
+            "- `x86_64` / `x86` — المحاكيات وأجهزة Chromebook.",
+            "- الملف الذي يحتوي عدة معماريات يعمل على كلٍّ منها، لكن حجمه أكبر.",
+        ]
+
     lines += [
-        "",
-        "**كيف تختار الملف؟ · How to pick a file**",
-        "",
-        "- `arm64-v8a` — معظم الهواتف الحديثة (64-bit ARM).",
-        "- `armeabi-v7a` — أجهزة 32-bit ARM الأقدم.",
-        "- `x86_64` / `x86` — المحاكيات وأجهزة Chromebook.",
-        "- الملف الذي يحتوي عدة معماريات يعمل على كلٍّ منها، لكن حجمه أكبر.",
         "",
         "## ملفات المصدر والبناء · Source and build files",
         "",

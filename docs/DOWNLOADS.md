@@ -13,7 +13,7 @@
 | تاريخ النشر · Published | 2026-12-15 |
 | عدد ملفات APK · APKs | 1 |
 | الحجم الكلي · Total size | 130.3 MiB |
-| التنزيلات · Downloads | 0 |
+| التنزيلات · Downloads | 1 |
 | أقل إصدار أندرويد · Minimum Android | API 26 |
 | الإصدار المستهدف · Target SDK | API 36 |
 | إصدار البناء · Compile SDK | API 37 |
@@ -25,12 +25,9 @@
 | --- | --- | --- | --- | --- | --- |
 | — | release | arm64-v8a + armeabi-v7a + x86 + x86_64 | 130.3 MiB | `645b037887725130…` | [تنزيل](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/download/main-build-49594631297-1-9688a65/Sketchware-IA-main-9688a65-run13.apk) |
 
-**كيف تختار الملف؟ · How to pick a file**
+**الملف الوحيد يحتوي كل المعماريات · The single file contains every ABI**
 
-- `arm64-v8a` — معظم الهواتف الحديثة (64-bit ARM).
-- `armeabi-v7a` — أجهزة 32-bit ARM الأقدم.
-- `x86_64` / `x86` — المحاكيات وأجهزة Chromebook.
-- الملف الذي يحتوي عدة معماريات يعمل على كلٍّ منها، لكن حجمه أكبر.
+`arm64-v8a + armeabi-v7a + x86 + x86_64` — نزّله مباشرة، لا حاجة للاختيار.
 
 ## ملفات المصدر والبناء · Source and build files
 
@@ -57,7 +54,7 @@ sha256sum -c SHA256SUMS.txt
 
 | الإصدار | التاريخ | ملفات APK | الحجم | التنزيلات | الصفحة |
 | --- | --- | --- | --- | --- | --- |
-| `main-build-49594631297-1-9688a65` | 2026-12-15 | 1 | 130.3 MiB | 0 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49594631297-1-9688a65) |
+| `main-build-49594631297-1-9688a65` | 2026-12-15 | 1 | 130.3 MiB | 1 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49594631297-1-9688a65) |
 | `main-build-49584595218-1-402e1a2` | 2026-12-15 | 1 | 130.3 MiB | 3 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49584595218-1-402e1a2) |
 | `main-build-49576929091-1-6c18d64` | 2026-12-15 | 1 | 130.3 MiB | 2 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49576929091-1-6c18d64) |
 | `main-build-49556410491-1-7858c18` | 2026-12-15 | 1 | 130.3 MiB | 6 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49556410491-1-7858c18) |
@@ -92,4 +89,4 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-_آخر تحديث تلقائي · Last generated: 2026-12-15 16:58 UTC_
+_آخر تحديث تلقائي · Last generated: 2026-12-16 03:38 UTC_

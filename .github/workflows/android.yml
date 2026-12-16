@@ -222,6 +222,7 @@ jobs:
           python3 - <<'PY'
           import json
           import pathlib
+          import re
           import zipfile
 
           assets = {}
@@ -229,7 +230,12 @@ jobs:
               with zipfile.ZipFile(apk) as archive:
                   abis = sorted({name.split("/")[1] for name in archive.namelist()
                                  if name.startswith("lib/") and name.count("/") >= 2})
-              assets[apk.name] = {"variant": "release", "abis": abis}
+              run = re.search(r"-run(\d+)\.apk$", apk.name)
+              assets[apk.name] = {
+                  "variant": "release",
+                  "abis": abis,
+                  "run": int(run.group(1)) if run else None,
+              }
 
           payload = json.dumps({"schema": 1, "assets": assets}, indent=2) + "\n"
           pathlib.Path("release-assets/apk-metadata.json").write_text(payload, encoding="utf-8")

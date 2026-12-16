@@ -225,8 +225,11 @@ jobs:
           import re
           import zipfile
 
+          # Only the published asset name is described: release-assets/ also holds the
+          # staging copy, and a metadata entry for a file the release does not ship
+          # points readers at something that cannot be downloaded.
           assets = {}
-          for apk in sorted(pathlib.Path("release-assets").glob("*.apk")):
+          for apk in sorted(pathlib.Path("release-assets").glob("Sketchware-IA-*.apk")):
               with zipfile.ZipFile(apk) as archive:
                   abis = sorted({name.split("/")[1] for name in archive.namelist()
                                  if name.startswith("lib/") and name.count("/") >= 2})
@@ -236,6 +239,9 @@ jobs:
                   "abis": abis,
                   "run": int(run.group(1)) if run else None,
               }
+
+          if not assets:
+              raise SystemExit("no Sketchware-IA-*.apk found in release-assets")
 
           payload = json.dumps({"schema": 1, "assets": assets}, indent=2) + "\n"
           pathlib.Path("release-assets/apk-metadata.json").write_text(payload, encoding="utf-8")

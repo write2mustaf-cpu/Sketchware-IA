@@ -89,4 +89,4 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-_آخر تحديث تلقائي · Last generated: 2026-12-16 14:30 UTC_
+_آخر تحديث تلقائي · Last generated: 2026-12-17 09:57 UTC_

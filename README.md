@@ -378,3 +378,11 @@ Contributions are welcome — read **[CONTRIBUTING.md](CONTRIBUTING.md)** and th
     Sketchware IA is an independent project and is not affiliated with Sketchware.
   </sub>
 </p>
+
+---
+
+## حقوق الملكية والاستناد / Copyright & Attribution
+
+© 2026 **مصطفى أبو محمد** — التعديلات في هذا المستودع. الشيفرة الأصلية حقوقها لمؤلفيها وفق
+ترخيص المشروع. يُمنع انتحال هوية المؤلفين الأصليين أو إزالة إشعارات حقوقهم.
+التفاصيل في [COPYRIGHT.md](COPYRIGHT.md).

@@ -13,7 +13,7 @@
 | تاريخ النشر · Published | 2026-12-16 |
 | عدد ملفات APK · APKs | 1 |
 | الحجم الكلي · Total size | 130.3 MiB |
-| التنزيلات · Downloads | 2 |
+| التنزيلات · Downloads | 5 |
 | أقل إصدار أندرويد · Minimum Android | API 26 |
 | الإصدار المستهدف · Target SDK | API 36 |
 | إصدار البناء · Compile SDK | API 37 |
@@ -54,12 +54,12 @@ sha256sum -c SHA256SUMS.txt
 
 | الإصدار | التاريخ | ملفات APK | الحجم | التنزيلات | الصفحة |
 | --- | --- | --- | --- | --- | --- |
-| `main-build-49714999164-1-0a977ef` | 2026-12-16 | 1 | 130.3 MiB | 2 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49714999164-1-0a977ef) |
+| `main-build-49714999164-1-0a977ef` | 2026-12-16 | 1 | 130.3 MiB | 5 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49714999164-1-0a977ef) |
 | `main-build-49712514205-1-6da5ce4` | 2026-12-16 | 1 | 130.3 MiB | 1 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49712514205-1-6da5ce4) |
 | `main-build-49594631297-1-9688a65` | 2026-12-15 | 1 | 130.3 MiB | 3 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49594631297-1-9688a65) |
 | `main-build-49584595218-1-402e1a2` | 2026-12-15 | 1 | 130.3 MiB | 3 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49584595218-1-402e1a2) |
 | `main-build-49576929091-1-6c18d64` | 2026-12-15 | 1 | 130.3 MiB | 2 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/main-build-49576929091-1-6c18d64) |
-| `v9.7.23-preview-hardened-15apks` | 2026-12-12 | 15 | 1899.9 MiB | 85 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.23-preview-hardened-15apks) |
+| `v9.7.23-preview-hardened-15apks` | 2026-12-12 | 15 | 1899.9 MiB | 99 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.23-preview-hardened-15apks) |
 | `v9.7.42-preview-ios-r20-10apks` | 2026-12-12 | 10 | 1260.0 MiB | 11 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.42-preview-ios-r20-10apks) |
 | `v9.7.41-preview-ios-r19-10apks` | 2026-12-12 | 10 | 1260.0 MiB | 10 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.41-preview-ios-r19-10apks) |
 | `v9.7.37-preview-ios-r15-10apks` | 2026-12-11 | 10 | 1260.0 MiB | 10 | [فتح](https://github.com/write2mustaf-cpu/Sketchware-IA/releases/tag/v9.7.37-preview-ios-r15-10apks) |
@@ -89,4 +89,4 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-_آخر تحديث تلقائي · Last generated: 2026-12-21 10:43 UTC_
+_آخر تحديث تلقائي · Last generated: 2026-12-22 10:22 UTC_
